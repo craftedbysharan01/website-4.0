@@ -13,3 +13,13 @@ prog();})();
 /* m2: keep the active operating-model tab in view on phones */
 (function(){var strip=document.querySelector('#om .omx-tabs');if(!strip)return;var mq=matchMedia('(max-width:760px)');
 new MutationObserver(function(){if(!mq.matches)return;var b=strip.querySelector('button.on');if(!b)return;strip.scrollTo({left:b.offsetLeft-20,behavior:'smooth'})}).observe(strip,{subtree:true,attributes:true,attributeFilter:['class']})})();
+/* m2 round 2: platform list opens one item at a time, and the open item carries the product card */
+(function(){var root=document.getElementById('pfa');if(!root)return;var stage=root.querySelector('.stage');var mq=matchMedia('(max-width:760px)');var home=stage.parentNode,next=stage.nextSibling;
+function place(){if(mq.matches){var on=root.querySelector('.pt.on');if(on&&on.nextSibling!==stage){on.parentNode.insertBefore(stage,on.nextSibling);dispatchEvent(new Event('resize'))}}else if(stage.parentNode!==home){home.insertBefore(stage,next);dispatchEvent(new Event('resize'))}}
+root.querySelectorAll('.pt').forEach(function(t){t.addEventListener('click',function(){setTimeout(place,0)})});
+mq.addEventListener('change',place);place();})();
+/* m2 round 2: run steps light up in turn while in view */
+(function(){var n=[].slice.call(document.querySelectorAll('#notes .note'));if(!n.length)return;var mq=matchMedia('(max-width:760px)'),i=-1,t=null,red=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function step(){i=(i+1)%n.length;n.forEach(function(x,k){x.classList.toggle('mact',k===i)})}
+if(red){n.forEach(function(x){x.classList.add('mact')});return}
+new IntersectionObserver(function(e){if(e[0].isIntersecting&&mq.matches){if(!t){step();t=setInterval(step,1800)}}else{clearInterval(t);t=null}},{threshold:.4}).observe(document.getElementById('notes'));})();
