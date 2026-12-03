@@ -1,0 +1,103 @@
+#!/usr/bin/env python3
+"""Build the inner pages from src/*.html.
+
+Each src page is the page body plus a header comment (title, description,
+script). The shared header, footer and customer logos are taken from
+index.html, so every page carries the same chrome as the homepage.
+
+Run from the repo root: python3 tools/build_pages.py
+"""
+import re, sys
+from pathlib import Path
+from bs4 import BeautifulSoup
+
+ROOT = Path(__file__).resolve().parent.parent
+
+# Pages that exist so far. Nav and footer links point at these; the rest stay "#".
+PAGES = {
+    'platform': 'platform.html',
+}
+
+AR = ('<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" '
+      'stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /></svg>')
+PLUS = ('<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" '
+        'stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /> <path d="M12 5v14" /></svg>')
+
+
+def chrome():
+    html = (ROOT / 'index.html').read_text()
+    header = html[html.index('<header class="nav"'):html.index('</header>') + 9]
+    footer = html[html.index('<footer'):html.index('</footer>') + 9]
+    soup = BeautifulSoup(html, 'html.parser')
+    logos = ''.join(str(c) for c in soup.select_one('main .hero .trust').find_all(recursive=False))
+    return header, footer, logos
+
+
+def link(fragment, label, href):
+    """Point the first <a> whose text starts with label at href."""
+    soup = BeautifulSoup(fragment, 'html.parser')
+    for a in soup.find_all('a'):
+        t = a.get_text(' ', strip=True)
+        if t == label or t.startswith(label + ' '):
+            a['href'] = href
+            break
+    return str(soup)
+
+
+def wire(header, footer):
+    header = header.replace('class="logo" href="#"', 'class="logo" href="index.html"', 1)
+    footer = footer.replace('href="#">Overview<', f'href="{PAGES["platform"]}">Overview<', 1)
+    # The Platform mega menu's feature card leads to the platform overview.
+    header = header.replace('<a class="mfeat" href="#">', f'<a class="mfeat" href="{PAGES["platform"]}">', 1)
+    return header, footer
+
+
+def faq_item(q, a):
+    return (f'<div class="q"><button type="button" aria-expanded="false">{q}{PLUS}</button>'
+            f'<div class="a" role="region"><p>{a}</p></div></div>')
+
+
+def build(name):
+    src = (ROOT / 'src' / f'{name}.html').read_text()
+    meta = dict(re.findall(r'^(\w+):\s*(.+)$', src[:src.index('-->')], re.M))
+    body = src[src.index('-->') + 3:].strip()
+    header, footer, logos = chrome()
+    header, footer = wire(header, footer)
+    body = body.replace('{{AR}}', AR).replace('{{LOGOS}}', logos)
+    body = re.sub(r'\{\{Q\|(.+?)\|(.+?)\}\}', lambda m: faq_item(m.group(1), m.group(2)), body)
+    script = meta.get('script')
+    out = f'''<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{meta["title"]}</title>
+<meta name="description" content="{meta["description"]}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Stack+Sans+Headline:wght@300;400&family=Geist+Mono:wght@400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/home.css">
+<link rel="stylesheet" href="css/mobile.css">
+<link rel="stylesheet" href="css/page.css">
+</head>
+<body class="inner">
+<a class="skip" href="#main">Skip to content</a>
+{header}
+<div id="main" tabindex="-1"></div>
+{body}
+{footer}
+<script src="js/vendor/gsap.min.js"></script>
+<script src="js/vendor/ScrollTrigger.min.js"></script>
+<script src="js/site.js"></script>
+{f'<script src="{script}"></script>' if script else ''}
+<script src="js/mobile.js"></script>
+</body>
+</html>
+'''
+    (ROOT / PAGES[name]).write_text(out)
+    print('built', PAGES[name], len(out))
+
+
+if __name__ == '__main__':
+    for n in (sys.argv[1:] or PAGES):
+        build(n)
