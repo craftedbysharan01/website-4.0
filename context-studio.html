@@ -12,6 +12,7 @@
 <link rel="stylesheet" href="css/mobile.css">
 <link rel="stylesheet" href="css/page.css">
 <link rel="stylesheet" href="css/parts.css">
+<link rel="stylesheet" href="css/look.css">
 </head>
 <body class="inner">
 <a class="skip" href="#main">Skip to content</a>
@@ -26,18 +27,17 @@
 </header>
 <div id="main" tabindex="-1"></div>
 <main class="pg ax">
-
 <section class="pg-hero pg-hero--sub">
-  <div class="bg plate p-sand" aria-hidden="true"></div>
-  <div class="wrap">
-    <div class="pg-hero__g">
-      <div class="pg-hero__t">
+<div aria-hidden="true" class="bg plate p-sand"></div>
+<div class="wrap">
+<div class="pg-hero__g">
+<div class="pg-hero__t">
 <span class="mono pg-eb">Context Studio</span>
 <h1>Manage everything your agents know, in one place<span class="fs">.</span></h1>
 <p class="pg-lede">Context Studio is where you capture, organise and govern the context AI agents need: your standards, your architecture, your codebase and its history. Set it at the right level once, and every agent, every run and every team works from it.</p>
-<div class="pg-ctas"><a class="btn btn-ink" href="#">Start free <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /></svg></a><a class="btn btn-ghost" href="#cs-levels">See the four levels </a></div>
+<div class="pg-ctas"><a class="btn btn-ink" href="#">Start free <svg aria-hidden="true" class="ic" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" viewbox="0 0 24 24"><path d="M5 12h14"></path> <path d="m12 5 7 7-7 7"></path></svg></a><a class="btn btn-ghost" href="#cs-levels">See the four levels </a></div>
 </div>
-      <div class="pg-hero__v">
+<div class="pg-hero__v">
 <div class="a-sf">
 <div class="a-sfh"><span>Context Studio</span><span>Effective context for this run</span></div>
 <div class="a-cs-console">
@@ -60,13 +60,10 @@
 </div>
 <p class="a-illu">Illustrative example.</p>
 </div>
-    </div>
-
-  </div>
+</div>
+</div>
 </section>
-
 <section class="pg-sec pg-paper"><div class="wrap">
-
 <div class="a-prob">
 <div>
 <span class="mono pg-eb">The problem</span>
@@ -80,12 +77,10 @@
 </ul>
 </div>
 </div></section>
-
 <section class="pg-sec" id="cs-levels"><div class="wrap">
+<div class="pg-h2 has-lede"><div><span class="mono pg-eb">Four levels of context</span><h2>Set context once, at the level it belongs.</h2></div><p class="pg-lede">Some context applies to everything you build. Some applies to one team, one repository or one workflow. Context Studio manages each at its own level, and every run automatically gets the right combination.</p></div>
 
-<span class="mono pg-eb">Four levels of context</span>
-<h2>Set context once, at the level it belongs.</h2>
-<p class="pg-lede">Some context applies to everything you build. Some applies to one team, one repository or one workflow. Context Studio manages each at its own level, and every run automatically gets the right combination.</p>
+
 <div class="a-tabset"><div aria-label="Context levels" class="a-tabs" role="tablist">
 <button aria-selected="true" role="tab">1 · Organisation</button><button aria-selected="false" role="tab">2 · Team</button><button aria-selected="false" role="tab">3 · Repository</button><button aria-selected="false" role="tab">4 · Workflow</button></div>
 <div class="a-tp a-on" role="tabpanel"><div class="a-lvx">
@@ -118,18 +113,14 @@
 <div><h3>See exactly what a run used</h3><p>Every run shows its effective context, item by item, with the level each one came from.</p></div>
 </div>
 </div></section>
-
 <section class="pg-sec pg-paper" id="cs-proof"><div class="wrap">
+<div class="pg-h2"><div><span class="mono pg-eb">The difference it makes</span><h2>Same task. One agent has your context.</h2></div></div>
 
-<span class="mono pg-eb">The difference it makes</span>
-<h2>Same task. One agent has your context.</h2>
 <div aria-label="Example tasks" class="a-tabs" id="cst" role="tablist"></div>
 <div id="csp" role="tabpanel"></div>
 <p class="a-illu">Illustrative examples.</p>
 </div></section>
-
 <section class="pg-sec dark"><div class="wrap">
-
 <div class="a-split">
 <div>
 <span class="mono pg-eb">Context ontology</span>
@@ -152,12 +143,10 @@
 </div>
 </div>
 </div></section>
-
 <section class="pg-sec"><div class="wrap">
+<div class="pg-h2 has-lede"><div><span class="mono pg-eb">Context graph</span><h2>Ask your estate a question. Get a straight answer.</h2></div><p class="pg-lede">Built on the ontology, the context graph connects your code, decisions, owners and history. Agents query it before they act, and so can your engineers.</p></div>
 
-<span class="mono pg-eb">Context graph</span>
-<h2>Ask your estate a question. Get a straight answer.</h2>
-<p class="pg-lede">Built on the ontology, the context graph connects your code, decisions, owners and history. Agents query it before they act, and so can your engineers.</p>
+
 <div class="a-tabset"><div aria-label="Graph questions" class="a-tabs" role="tablist">
 <button aria-selected="true" role="tab">What breaks if I change this?</button><button aria-selected="false" role="tab">Which rules apply here?</button><button aria-selected="false" role="tab">Who should review this?</button><button aria-selected="false" role="tab">Has this happened before?</button></div>
 <div class="a-tp a-on" role="tabpanel"><div class="a-qx"><div class="a-qq2">"What breaks if I change the signature of <code>capture()</code>?"</div><div class="a-sf"><div class="a-sfb a-ans"><div><span class="a-lab">Direct callers</span>3 · checkout-service, refunds-worker, admin-api</div><div><span class="a-lab">Services affected</span>3, owned by 2 teams</div><div><span class="a-lab">Public API</span>POST /payments/capture · 2 mobile apps</div><div><span class="a-lab">Contract tests</span>Present in 2 of 3 callers</div></div></div></div></div>
@@ -167,12 +156,10 @@
 </div>
 <p class="a-illu">Illustrative answers. </p>
 </div></section>
-
 <section class="pg-sec pg-paper"><div class="wrap">
+<div class="pg-h2 has-lede"><div><span class="mono pg-eb">Context scores</span><h2>The right context for each step, and nothing that isn't.</h2></div><p class="pg-lede">Giving an agent everything is as harmful as giving it nothing: prompts bloat, costs rise and the important rule gets lost. Context Studio scores every item, so each step gets only what's relevant, current and trustworthy.</p></div>
 
-<span class="mono pg-eb">Context scores</span>
-<h2>The right context for each step, and nothing that isn't.</h2>
-<p class="pg-lede">Giving an agent everything is as harmful as giving it nothing: prompts bloat, costs rise and the important rule gets lost. Context Studio scores every item, so each step gets only what's relevant, current and trustworthy.</p>
+
 <div class="a-scores">
 <div><span class="a-lab">Relevance</span><div class="a-sv">0.94</div><h3>Does this step need it?</h3><p>Items are ranked for each step, and only the most relevant are sent. Smaller prompts, sharper output, lower model cost.</p></div>
 <div><span class="a-lab">Freshness </span><div class="a-sv">Current</div><h3>Does it still match the code?</h3><p>Context that has drifted from the code is flagged before an agent relies on it.</p></div>
@@ -180,9 +167,7 @@
 <div><span class="a-lab">Coverage </span><div class="a-sv">96%</div><h3>Is anything missing?</h3><p>Shows how complete context is for each service, so gaps get fixed before they matter.</p></div>
 </div>
 </div></section>
-
 <section class="pg-sec"><div class="wrap">
-
 <div class="a-split">
 <div>
 <span class="mono pg-eb">Managed like code</span>
@@ -216,9 +201,7 @@
 </div>
 </div>
 </div></section>
-
 <section class="pg-sec dark"><div class="wrap">
-
 <div class="a-split">
 <div>
 <span class="mono pg-eb">Context health</span>
@@ -236,11 +219,9 @@
 </div>
 <p class="a-illu" style="color:var(--dmut)">Illustrative figures.</p>
 </div></section>
-
 <section class="pg-sec"><div class="wrap">
+<div class="pg-h2"><div><span class="mono pg-eb">Getting started</span><h2>Connect your repositories. The rest builds itself.</h2></div></div>
 
-<span class="mono pg-eb">Getting started</span>
-<h2>Connect your repositories. The rest builds itself.</h2>
 <div class="a-build">
 <div><h3>Connect repositories</h3><p>Link GitHub and choose what Revolte can read.</p><span class="a-who4">You</span></div>
 <div><h3>Map the estate</h3><p>The graph and repository-level context are built from your code.</p><span class="a-who4 a-auto">Automatic</span></div>
@@ -258,28 +239,25 @@
 </tbody>
 </table></div>
 </div></section>
-
 <section class="faq pg-faq" id="faq">
-  <div class="wrap g">
-    <div class="l rv"><span class="mono">FAQ</span><h2>Questions about Context Studio.</h2></div>
-    <div class="pg-qs rv">
-      <div class="q"><button type="button" aria-expanded="false">What is context management for AI agents?<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /> <path d="M12 5v14" /></svg></button><div class="a" role="region"><p>It's the practice of capturing, organising and governing the information AI agents need to do work that fits your organisation: standards, architecture, code structure, ownership and history. Context Studio manages it at four levels (organisation, team, repository and workflow) and gives each run the right combination.</p></div></div>
-      <div class="q"><button type="button" aria-expanded="false">How is Context Studio different from RAG?<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /> <path d="M12 5v14" /></svg></button><div class="a" role="region"><p>RAG searches documents for text that matches a question. Context Studio manages context deliberately: it's owned, versioned and scored. It's organised in an ontology and a graph of your estate, so agents get the rules and relationships that apply, not just passages that sound similar.</p></div></div>
-      <div class="q"><button type="button" aria-expanded="false">Can we start without writing any context?<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /> <path d="M12 5v14" /></svg></button><div class="a" role="region"><p>Yes. Repository-level context is built automatically from your code, so agents are grounded from the first run. Organisation and team rules add precision when you're ready.</p></div></div>
-      <div class="q"><button type="button" aria-expanded="false">Which languages does it support?<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /> <path d="M12 5v14" /></svg></button><div class="a" role="region"><p>Context Studio maps the major languages used in enterprise codebases. Check the docs for the current list. </p></div></div>
-      <div class="q"><button type="button" aria-expanded="false">What does Context Studio store?<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /> <path d="M12 5v14" /></svg></button><div class="a" role="region"><p>The context model: the graph, decisions, standards, ownership and approved knowledge. Source code isn't retained after a run, and your code is never used to train models. </p></div></div>
-      <div class="q"><button type="button" aria-expanded="false">Does it work across many repositories?<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /> <path d="M12 5v14" /></svg></button><div class="a" role="region"><p>Yes. The graph connects services across repositories and monorepos, so agents see what a change touches anywhere in the estate. </p></div></div>
-    </div>
-  </div>
+<div class="wrap g">
+<div class="l rv"><span class="mono">FAQ</span><h2>Questions about Context Studio.</h2></div>
+<div class="pg-qs rv">
+<div class="q"><button aria-expanded="false" type="button">What is context management for AI agents?<svg aria-hidden="true" class="ic" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" viewbox="0 0 24 24"><path d="M5 12h14"></path> <path d="M12 5v14"></path></svg></button><div class="a" role="region"><p>It's the practice of capturing, organising and governing the information AI agents need to do work that fits your organisation: standards, architecture, code structure, ownership and history. Context Studio manages it at four levels (organisation, team, repository and workflow) and gives each run the right combination.</p></div></div>
+<div class="q"><button aria-expanded="false" type="button">How is Context Studio different from RAG?<svg aria-hidden="true" class="ic" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" viewbox="0 0 24 24"><path d="M5 12h14"></path> <path d="M12 5v14"></path></svg></button><div class="a" role="region"><p>RAG searches documents for text that matches a question. Context Studio manages context deliberately: it's owned, versioned and scored. It's organised in an ontology and a graph of your estate, so agents get the rules and relationships that apply, not just passages that sound similar.</p></div></div>
+<div class="q"><button aria-expanded="false" type="button">Can we start without writing any context?<svg aria-hidden="true" class="ic" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" viewbox="0 0 24 24"><path d="M5 12h14"></path> <path d="M12 5v14"></path></svg></button><div class="a" role="region"><p>Yes. Repository-level context is built automatically from your code, so agents are grounded from the first run. Organisation and team rules add precision when you're ready.</p></div></div>
+<div class="q"><button aria-expanded="false" type="button">Which languages does it support?<svg aria-hidden="true" class="ic" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" viewbox="0 0 24 24"><path d="M5 12h14"></path> <path d="M12 5v14"></path></svg></button><div class="a" role="region"><p>Context Studio maps the major languages used in enterprise codebases. Check the docs for the current list. </p></div></div>
+<div class="q"><button aria-expanded="false" type="button">What does Context Studio store?<svg aria-hidden="true" class="ic" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" viewbox="0 0 24 24"><path d="M5 12h14"></path> <path d="M12 5v14"></path></svg></button><div class="a" role="region"><p>The context model: the graph, decisions, standards, ownership and approved knowledge. Source code isn't retained after a run, and your code is never used to train models. </p></div></div>
+<div class="q"><button aria-expanded="false" type="button">Does it work across many repositories?<svg aria-hidden="true" class="ic" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" viewbox="0 0 24 24"><path d="M5 12h14"></path> <path d="M12 5v14"></path></svg></button><div class="a" role="region"><p>Yes. The graph connects services across repositories and monorepos, so agents see what a change touches anywhere in the estate. </p></div></div>
+</div>
+</div>
 </section>
-
 <section class="close plate p-field pg-close">
-  <div class="wrap">
-    <h2 class="rv">Connect a repository. See what your agents will know<span class="fs">.</span></h2>
-    <div class="pg-ctas pg-ctas--c rv"><a class="btn btn-white" href="#">Start free <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /></svg></a><a class="btn btn-ghost" href="harness.html">Next: where agents do the work <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /></svg></a></div>
-  </div>
+<div class="wrap">
+<h2 class="rv">Connect a repository. See what your agents will know<span class="fs">.</span></h2>
+<div class="pg-ctas pg-ctas--c rv"><a class="btn btn-white" href="#">Start free <svg aria-hidden="true" class="ic" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" viewbox="0 0 24 24"><path d="M5 12h14"></path> <path d="m12 5 7 7-7 7"></path></svg></a><a class="btn btn-ghost" href="harness.html">Next: where agents do the work <svg aria-hidden="true" class="ic" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" viewbox="0 0 24 24"><path d="M5 12h14"></path> <path d="m12 5 7 7-7 7"></path></svg></a></div>
+</div>
 </section>
-
 </main>
 <footer class="dark">
 <div class="wrap">

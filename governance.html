@@ -12,6 +12,7 @@
 <link rel="stylesheet" href="css/mobile.css">
 <link rel="stylesheet" href="css/page.css">
 <link rel="stylesheet" href="css/parts.css">
+<link rel="stylesheet" href="css/look.css">
 </head>
 <body class="inner">
 <a class="skip" href="#main">Skip to content</a>
@@ -26,18 +27,17 @@
 </header>
 <div id="main" tabindex="-1"></div>
 <main class="pg ax">
-
 <section class="pg-hero pg-hero--sub">
-  <div class="bg plate p-sand" aria-hidden="true"></div>
-  <div class="wrap">
-    <div class="pg-hero__g">
-      <div class="pg-hero__t">
+<div aria-hidden="true" class="bg plate p-sand"></div>
+<div class="wrap">
+<div class="pg-hero__g">
+<div class="pg-hero__t">
 <span class="mono pg-eb">Governance</span>
 <h1>AI autonomy your auditors can sign off<span class="fs">.</span></h1>
 <p class="pg-lede">Revolte lets agents do real engineering work and keeps every decision with your people. Approvals, permissions, records and evidence are built into how every workflow runs, not bolted on afterwards.</p>
-<div class="pg-ctas"><a class="btn btn-ink" href="#">Start free <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /></svg></a><a class="btn btn-ghost" href="governance.html">Visit the Trust Center </a></div>
+<div class="pg-ctas"><a class="btn btn-ink" href="#">Start free <svg aria-hidden="true" class="ic" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" viewbox="0 0 24 24"><path d="M5 12h14"></path> <path d="m12 5 7 7-7 7"></path></svg></a><a class="btn btn-ghost" href="governance.html">Visit the Trust Center </a></div>
 </div>
-      <div class="pg-hero__v">
+<div class="pg-hero__v">
 <div class="a-sf">
 <div class="a-sfh"><span>Approval request · Vulnerability remediation</span><span class="a-st a-wait">Awaiting</span></div>
 <div class="a-sfb">
@@ -53,15 +53,12 @@
 </div>
 <p class="a-illu">Illustrative example.</p>
 </div>
-    </div>
-
-  </div>
+</div>
+</div>
 </section>
-
 <section class="pg-sec pg-paper"><div class="wrap">
+<div class="pg-h2"><div><span class="mono pg-eb">Built for review</span><h2>The four questions every auditor asks, answered for every run.</h2></div></div>
 
-<span class="mono pg-eb">Built for review</span>
-<h2>The four questions every auditor asks, answered for every run.</h2>
 <div class="a-qq">
 <div class="a-qrow"><h3>Who was allowed to act?</h3><p>Each run gets only the permissions its workflow declares, never more than the person who started it. Production access is blocked unless policy and a named approver allow it.</p><div class="a-art">scope: billing-service<br/>initiator: r.menon<br/>prod data: blocked</div></div>
 <div class="a-qrow"><h3>Who approved it?</h3><p>Each gate names a role, and the run holds until that person decides. The decision, and what they were shown, is recorded.</p><div class="a-art">gate: merge to main<br/>approved: S. Iyer, Security lead<br/>14:22 · with diff and scan</div></div>
@@ -69,9 +66,7 @@
 <div class="a-qrow"><h3>What couldn't be verified?</h3><p>Where a run can't prove something, it says so. Gaps are listed for a person to decide, never filled in with an assumption.</p><div class="a-art" style="color:var(--red)">gap: no integration tests<br/>for ledger-sync<br/>→ flagged to owner</div></div>
 </div>
 </div></section>
-
 <section class="pg-sec"><div class="wrap">
-
 <div class="a-split">
 <div>
 <span class="mono pg-eb">Approval gates</span>
@@ -85,11 +80,9 @@
 </ul>
 </div>
 </div></section>
-
 <section class="pg-sec pg-paper"><div class="wrap">
+<div class="pg-h2"><div><span class="mono pg-eb">Types of gates</span><h2>Five kinds of approval, each with the evidence to decide.</h2></div></div>
 
-<span class="mono pg-eb">Types of gates</span>
-<h2>Five kinds of approval, each with the evidence to decide.</h2>
 <div class="a-tabset"><div aria-label="Gate types" class="a-tabs" role="tablist">
 <button aria-selected="true" role="tab">Plan</button><button aria-selected="false" role="tab">Merge</button><button aria-selected="false" role="tab">Rollout</button><button aria-selected="false" role="tab">Production</button><button aria-selected="false" role="tab">Exception</button></div>
 <div class="a-tp a-on" role="tabpanel"><div class="a-gatex"><div class="a-facts"><div><span class="a-lab">When it fires</span><p>Before any code is written.</p></div></div><div class="a-facts"><div><span class="a-lab">Usually held by</span><p>Tech lead or architect</p></div></div><div class="a-facts"><div><span class="a-lab">The approver sees</span><p>The proposed approach, the files and services it will touch, and the risks the agent identified.</p></div></div></div></div>
@@ -99,11 +92,9 @@
 <div class="a-tp" role="tabpanel"><div class="a-gatex"><div class="a-facts"><div><span class="a-lab">When it fires</span><p>When a run wants to go beyond its declared scope.</p></div></div><div class="a-facts"><div><span class="a-lab">Usually held by</span><p>Security or the workflow owner</p></div></div><div class="a-facts"><div><span class="a-lab">The approver sees</span><p>What extra access is requested, why, and for how long. Otherwise, the run stops. </p></div></div></div></div>
 </div>
 </div></section>
-
 <section class="pg-sec dark"><div class="wrap">
+<div class="pg-h2"><div><span class="mono pg-eb">Done means proven</span><h2>Work closes on evidence, not assumptions.</h2></div></div>
 
-<span class="mono pg-eb">Done means proven</span>
-<h2>Work closes on evidence, not assumptions.</h2>
 <div class="a-scroll"><table class="a-closure a-stack">
 <thead><tr><th>Work</th><th>What proves it's done</th><th>Why it matters</th></tr></thead>
 <tbody>
@@ -114,9 +105,7 @@
 </tbody>
 </table></div>
 </div></section>
-
 <section class="pg-sec"><div class="wrap">
-
 <div class="a-split">
 <div>
 <span class="mono pg-eb">Compliance</span>
@@ -143,11 +132,9 @@
 </div>
 </div>
 </div></section>
-
 <section class="pg-sec dark"><div class="wrap">
+<div class="pg-h2"><div><span class="mono pg-eb">Policy as code</span><h2>Write the rule once. Every run obeys it.</h2></div></div>
 
-<span class="mono pg-eb">Policy as code</span>
-<h2>Write the rule once. Every run obeys it.</h2>
 <div class="a-tabset"><div aria-label="Policy examples" class="a-tabs" role="tablist">
 <button aria-selected="true" role="tab">Change freeze</button><button aria-selected="false" role="tab">Sensitive code</button><button aria-selected="false" role="tab">Rollout limits</button><button aria-selected="false" role="tab">Production data</button></div>
 <div class="a-tp a-on" role="tabpanel"><div class="a-agent" style="margin-top:0"><div class="a-sf"><pre class="a-yaml"><i>rule</i>   <b>trading-hours-freeze</b>
@@ -169,9 +156,7 @@
 </div>
 <p class="a-illu" style="color:var(--dmut)">Illustrative syntax. </p>
 </div></section>
-
 <section class="pg-sec"><div class="wrap">
-
 <div class="a-mx2">
 <div>
 <span class="mono pg-eb">Roles</span>
@@ -205,26 +190,23 @@
 </div>
 </div>
 </div></section>
-
 <section class="faq pg-faq" id="faq">
-  <div class="wrap g">
-    <div class="l rv"><span class="mono">FAQ</span><h2>Questions about governance.</h2></div>
-    <div class="pg-qs rv">
-      <div class="q"><button type="button" aria-expanded="false">What is AI agent governance?<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /> <path d="M12 5v14" /></svg></button><div class="a" role="region"><p>It's the set of controls that decide what an AI agent may do, who approves its actions, how those actions are recorded and how its work is verified. In Revolte, those controls are part of every workflow.</p></div></div>
-      <div class="q"><button type="button" aria-expanded="false">Won't approvals slow teams down?<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /> <path d="M12 5v14" /></svg></button><div class="a" role="region"><p>Only where you place them. Agents work freely in their sandboxes and stop only at the gates you set, typically before merges, rollouts or anything touching production.</p></div></div>
-      <div class="q"><button type="button" aria-expanded="false">Is Revolte SOC 2 compliant?<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /> <path d="M12 5v14" /></svg></button><div class="a" role="region"><p>Revolte is SOC 2 Type 2 certified and GDPR compliant. The report is available under NDA through the Trust Center.</p></div></div>
-      <div class="q"><button type="button" aria-expanded="false">Do agents have their own identity?<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /> <path d="M12 5v14" /></svg></button><div class="a" role="region"><p>Each run gets credentials issued for that run alone, tied to the person or trigger that started it, so every action is attributable. </p></div></div>
-    </div>
-  </div>
+<div class="wrap g">
+<div class="l rv"><span class="mono">FAQ</span><h2>Questions about governance.</h2></div>
+<div class="pg-qs rv">
+<div class="q"><button aria-expanded="false" type="button">What is AI agent governance?<svg aria-hidden="true" class="ic" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" viewbox="0 0 24 24"><path d="M5 12h14"></path> <path d="M12 5v14"></path></svg></button><div class="a" role="region"><p>It's the set of controls that decide what an AI agent may do, who approves its actions, how those actions are recorded and how its work is verified. In Revolte, those controls are part of every workflow.</p></div></div>
+<div class="q"><button aria-expanded="false" type="button">Won't approvals slow teams down?<svg aria-hidden="true" class="ic" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" viewbox="0 0 24 24"><path d="M5 12h14"></path> <path d="M12 5v14"></path></svg></button><div class="a" role="region"><p>Only where you place them. Agents work freely in their sandboxes and stop only at the gates you set, typically before merges, rollouts or anything touching production.</p></div></div>
+<div class="q"><button aria-expanded="false" type="button">Is Revolte SOC 2 compliant?<svg aria-hidden="true" class="ic" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" viewbox="0 0 24 24"><path d="M5 12h14"></path> <path d="M12 5v14"></path></svg></button><div class="a" role="region"><p>Revolte is SOC 2 Type 2 certified and GDPR compliant. The report is available under NDA through the Trust Center.</p></div></div>
+<div class="q"><button aria-expanded="false" type="button">Do agents have their own identity?<svg aria-hidden="true" class="ic" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" viewbox="0 0 24 24"><path d="M5 12h14"></path> <path d="M12 5v14"></path></svg></button><div class="a" role="region"><p>Each run gets credentials issued for that run alone, tied to the person or trigger that started it, so every action is attributable. </p></div></div>
+</div>
+</div>
 </section>
-
 <section class="close plate p-field pg-close">
-  <div class="wrap">
-    <h2 class="rv">Give your security team what it needs to say yes<span class="fs">.</span></h2>
-    <div class="pg-ctas pg-ctas--c rv"><a class="btn btn-white" href="#">Start free <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /></svg></a><a class="btn btn-ghost" href="governance.html">Visit the Trust Center </a></div>
-  </div>
+<div class="wrap">
+<h2 class="rv">Give your security team what it needs to say yes<span class="fs">.</span></h2>
+<div class="pg-ctas pg-ctas--c rv"><a class="btn btn-white" href="#">Start free <svg aria-hidden="true" class="ic" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" viewbox="0 0 24 24"><path d="M5 12h14"></path> <path d="m12 5 7 7-7 7"></path></svg></a><a class="btn btn-ghost" href="governance.html">Visit the Trust Center </a></div>
+</div>
 </section>
-
 </main>
 <footer class="dark">
 <div class="wrap">
