@@ -88,6 +88,27 @@ def faq_item(q, a):
             f'<div class="a" role="region"><p>{a}</p></div></div>')
 
 
+def section_heads(body):
+    """Group a section's eyebrow, heading and lede into one head block."""
+    soup = BeautifulSoup(body, 'html.parser')
+    for w in soup.select('section.pg-sec > .wrap'):
+        kids = [k for k in w.children if getattr(k, 'name', None)]
+        if len(kids) < 2 or kids[0].name != 'span' or 'pg-eb' not in (kids[0].get('class') or []) or kids[1].name != 'h2':
+            continue
+        take = kids[:2]
+        if len(kids) > 2 and kids[2].name == 'p' and 'pg-lede' in (kids[2].get('class') or []):
+            take.append(kids[2])
+        head = soup.new_tag('div', attrs={'class': 'pg-h2' + (' has-lede' if len(take) == 3 else '')})
+        take[0].insert_before(head)
+        left = soup.new_tag('div')
+        head.append(left)
+        for t in take[:2]:
+            left.append(t.extract())
+        if len(take) == 3:
+            head.append(take[2].extract())
+    return str(soup)
+
+
 def build(name):
     src = (ROOT / 'src' / f'{name}.html').read_text()
     meta = dict(re.findall(r'^(\w+):\s*(.+)$', src[:src.index('-->')], re.M))
@@ -96,6 +117,7 @@ def build(name):
     header, footer = wire(header, footer)
     body = body.replace('{{AR}}', AR).replace('{{LOGOS}}', logos)
     body = re.sub(r'\{\{Q\|(.+?)\|(.+?)\}\}', lambda m: faq_item(m.group(1), m.group(2)), body)
+    body = section_heads(body)
     script = meta.get('script')
     out = f'''<!doctype html>
 <html lang="en">
@@ -111,6 +133,7 @@ def build(name):
 <link rel="stylesheet" href="css/mobile.css">
 <link rel="stylesheet" href="css/page.css">
 <link rel="stylesheet" href="css/parts.css">
+<link rel="stylesheet" href="css/look.css">
 </head>
 <body class="inner">
 <a class="skip" href="#main">Skip to content</a>

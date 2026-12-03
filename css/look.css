@@ -1,0 +1,145 @@
+/* Platform look v2 (2026-12-03): one shared landscape, product-screen cards.
+   Loaded last on the inner pages. */
+
+:root{--land:url(../assets/platform/landscape.jpg);--glass:rgba(16,16,18,.62)}
+
+/* ---------- hero: the shared landscape, full bleed ---------- */
+.pg-hero{position:relative;isolation:isolate;overflow:hidden;color:var(--dtext);background:#101113 var(--land) center 62%/cover no-repeat;min-height:min(100svh,1000px);display:flex;align-items:center;padding:148px 0 112px}
+.pg-hero>.bg{display:none}
+.pg-hero::before{content:"";position:absolute;inset:0;z-index:-1;background:
+  linear-gradient(90deg,rgba(9,10,12,.82) 0%,rgba(9,10,12,.55) 38%,rgba(9,10,12,.12) 70%,rgba(9,10,12,.05) 100%),
+  linear-gradient(180deg,rgba(9,10,12,.5) 0%,transparent 28%,transparent 70%,rgba(9,10,12,.55) 100%)}
+.pg-hero::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background-image:radial-gradient(circle,rgba(255,255,255,.5) 1px,transparent 1.3px);background-size:6px 6px;opacity:.16;-webkit-mask-image:linear-gradient(110deg,transparent 40%,#000 100%);mask-image:linear-gradient(110deg,transparent 40%,#000 100%)}
+.pg-hero>.wrap{width:100%}
+.pg-hero h1{color:#fff}
+.pg-hero .pg-lede,.pg-hero--sub .pg-lede{color:rgba(247,246,243,.74)!important}
+.pg-hero .pg-hero__t>.mono,.pg-hero--sub .pg-hero__t>.pg-eb{color:rgba(247,246,243,.62)!important;display:inline-flex;align-items:center;gap:10px}
+.pg-hero .pg-hero__t>.mono::before,.pg-hero--sub .pg-hero__t>.pg-eb::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--red);box-shadow:0 0 0 4px rgba(255,71,58,.18)}
+.pg-hero .btn-ink{background:#fff;color:var(--ink)}
+.pg-hero .btn-ghost{background:rgba(255,255,255,.12);color:#fff;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
+.pg-hero .btn-ghost:hover{background:rgba(255,255,255,.2)}
+.pg-hero--sub{padding-bottom:112px}
+.pg-hero--wide{align-items:flex-end}
+.pg-hero--wide .pg-hero__v{margin-top:72px}
+.pg-hero .a-illu{color:rgba(247,246,243,.5)!important}
+
+/* ---------- product windows ---------- */
+.win,.pmap,.jr__panel,.ax .a-sf{position:relative;border-radius:10px!important;overflow:hidden}
+.ax .a-sf{box-shadow:0 1px 0 rgba(17,17,16,.04),0 30px 60px -36px rgba(17,17,16,.32);border-color:rgba(17,17,16,.09)!important}
+.ax .a-sfh{position:relative;align-items:center;min-height:42px;padding:10px 16px 10px 64px!important;background:linear-gradient(#FBFBF9,#F5F5F2);border-bottom-color:rgba(17,17,16,.07)!important;font-size:10.5px!important;letter-spacing:.07em}
+.ax .a-sfh::before,.jr__panel::before,.pmap::after{content:"";position:absolute;left:16px;top:50%;width:36px;height:8px;margin-top:-4px;background:radial-gradient(circle at 4px 4px,#D8D6D0 3.2px,transparent 3.7px),radial-gradient(circle at 18px 4px,#D8D6D0 3.2px,transparent 3.7px),radial-gradient(circle at 32px 4px,#D8D6D0 3.2px,transparent 3.7px)}
+.ax .dark .a-sf{background:#141416!important;box-shadow:0 30px 70px -40px rgba(0,0,0,.9),inset 0 0 0 1px rgba(255,255,255,.06);border-color:rgba(255,255,255,.08)!important}
+.ax .dark .a-sfh{background:linear-gradient(#1B1B1E,#161618);border-bottom-color:rgba(255,255,255,.07)!important;color:var(--dmut)}
+.ax .dark .a-sfh::before{background:radial-gradient(circle at 4px 4px,#3A3A3F 3.2px,transparent 3.7px),radial-gradient(circle at 18px 4px,#3A3A3F 3.2px,transparent 3.7px),radial-gradient(circle at 32px 4px,#3A3A3F 3.2px,transparent 3.7px)}
+.pg-hero .a-sf{box-shadow:0 50px 100px -40px rgba(0,0,0,.8),0 0 0 1px rgba(255,255,255,.06)!important;border:0!important}
+.pg-hero .pg-hero__v{transform:perspective(1800px) rotateY(-4deg) rotateX(1.5deg);transform-origin:left center}
+.pg-hero--wide .pg-hero__v{transform:none}
+
+/* platform map: glass window on the landscape */
+.pmap{background:var(--glass)!important;backdrop-filter:blur(22px) saturate(1.2);-webkit-backdrop-filter:blur(22px) saturate(1.2);box-shadow:0 60px 120px -50px rgba(0,0,0,.85),inset 0 0 0 1px rgba(255,255,255,.1)!important;padding:54px 22px 22px!important}
+.pmap::after{top:22px;margin-top:0;background:radial-gradient(circle at 4px 4px,rgba(255,255,255,.28) 3.2px,transparent 3.7px),radial-gradient(circle at 18px 4px,rgba(255,255,255,.28) 3.2px,transparent 3.7px),radial-gradient(circle at 32px 4px,rgba(255,255,255,.28) 3.2px,transparent 3.7px)}
+.pmap::before{-webkit-mask-image:none!important;mask-image:none!important;background:linear-gradient(180deg,rgba(255,255,255,.05),transparent 46px)!important;height:46px;inset:0 0 auto 0!important;border-bottom:1px solid rgba(255,255,255,.08)}
+.pmap .pmap__b{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.09)}
+.pmap button.pmap__b[aria-pressed="true"]{background:rgba(255,255,255,.13);border-color:rgba(255,255,255,.5)}
+
+/* journey panel as a run window */
+.jr__panel{padding-top:64px!important;box-shadow:0 1px 0 rgba(17,17,16,.04),0 40px 80px -46px rgba(17,17,16,.35)!important}
+.jr__panel::before{top:20px;margin-top:0}
+.jr__panel::after{content:"";position:absolute;inset:0 0 auto;height:44px;border-bottom:1px solid rgba(17,17,16,.07);background:linear-gradient(#FBFBF9,#F5F5F2);z-index:0}
+.jr__panel>*{position:relative;z-index:1}
+.jr__panel::before{z-index:2}
+
+/* ---------- cards become UI components ---------- */
+.ax .a-ways>div,.ax .a-cards4>div,.ax .a-surf>div,.ax .a-scores>div,.ax .a-aud>div,.ax .a-inc>div,.ax .a-nextc a,.ax .a-vs2>div,.ax .a-exits>div,.ax .a-anat>div,.ax .a-dec>div,.ax .a-secgrid>div,.ax .a-resolve .a-rs{position:relative;border-radius:10px!important;padding-top:46px!important;overflow:hidden}
+.ax .a-ways>div::before,.ax .a-cards4>div::before,.ax .a-surf>div::before,.ax .a-scores>div::before,.ax .a-aud>div::before,.ax .a-inc>div::before,.ax .a-nextc a::before,.ax .a-vs2>div::before,.ax .a-exits>div::before,.ax .a-anat>div::before,.ax .a-dec>div::before,.ax .a-secgrid>div::before{content:"";position:absolute;inset:0 0 auto;height:30px;border-bottom:1px solid rgba(17,17,16,.06);background:radial-gradient(circle at 16px 15px,#DAD8D2 2.6px,transparent 3px),radial-gradient(circle at 27px 15px,#DAD8D2 2.6px,transparent 3px),radial-gradient(circle at 38px 15px,#DAD8D2 2.6px,transparent 3px),linear-gradient(#FBFBF9,#F6F6F3)}
+.ax .dark .a-exits>div::before,.ax .dark .a-anat>div::before,.ax .dark .a-dec>div::before,.ax .dark .a-secgrid>div::before,.ax .dark .a-cards4>div::before,.ax .dark .a-ways>div::before{border-bottom-color:rgba(255,255,255,.07);background:radial-gradient(circle at 16px 15px,#3A3A3F 2.6px,transparent 3px),radial-gradient(circle at 27px 15px,#3A3A3F 2.6px,transparent 3px),radial-gradient(circle at 38px 15px,#3A3A3F 2.6px,transparent 3px),linear-gradient(#1B1B1E,#161618)}
+.ax .a-ways>div,.ax .a-cards4>div,.ax .a-surf>div,.ax .a-scores>div,.ax .a-aud>div,.ax .a-inc>div,.ax .a-nextc a,.ax .a-vs2>div{background:#fff;border:1px solid rgba(17,17,16,.08)!important;box-shadow:0 1px 0 rgba(17,17,16,.03),0 22px 44px -34px rgba(17,17,16,.28)!important;transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s}
+.ax .dark .a-exits>div,.ax .dark .a-anat>div,.ax .dark .a-dec>div,.ax .dark .a-secgrid>div{background:#141416;border:1px solid rgba(255,255,255,.08)!important;box-shadow:0 30px 60px -40px rgba(0,0,0,.9)}
+@media (hover:hover){
+  .ax .a-ways>div:hover,.ax .a-cards4>div:hover,.ax .a-surf>div:hover,.ax .a-scores>div:hover,.ax .a-aud>div:hover{transform:translateY(-3px);box-shadow:0 1px 0 rgba(17,17,16,.03),0 30px 60px -34px rgba(17,17,16,.34)!important}
+}
+.ax .a-vs2>div:last-child{border-color:rgba(17,17,16,.5)!important}
+.ax .a-resolve .a-rs{padding-top:14px!important}
+.ax .a-resolve .a-out{background:var(--ink)!important}
+
+/* ---------- section rhythm ---------- */
+.pg-sec{padding:136px 0}
+.pg-h2{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:48px;align-items:end;margin-bottom:56px}
+.pg-h2>div{display:grid;gap:0}
+.pg-h2 .pg-eb{margin-bottom:18px!important}
+.pg-h2 h2{max-width:20ch!important}
+.ax .pg-h2>.pg-lede{margin:0!important;max-width:46ch!important;justify-self:end;font-size:17px}
+.pg-h2:not(.has-lede){grid-template-columns:1fr}
+.ax .pg-h2+*{margin-top:0!important}
+.ax .pg-h2+.a-tabset>.a-tabs,.ax .pg-h2+.a-tabs{margin-top:0}
+.pg-intro{padding:120px 0 24px;background:#fff}
+.pg-intro .pg-def{margin-top:0!important;border-top:0!important;padding-top:0!important}
+.pg-intro .pg-logos{margin-top:88px}
+
+/* dark bands: a quiet echo of the landscape at the bottom edge */
+.ax .dark,.pg-loop{background:#0E0F11}
+.ax .dark::after,.pg-loop::after{content:"";position:absolute;inset:auto 0 0;height:55%;pointer-events:none;background:var(--land) center 82%/cover no-repeat;opacity:.16;-webkit-mask-image:linear-gradient(180deg,transparent,#000 75%);mask-image:linear-gradient(180deg,transparent,#000 75%)}
+.ax .dark>.wrap{position:relative;z-index:1}
+
+/* closing band: the same landscape */
+.pg-close{background:#0E0F11 var(--land) center 70%/cover no-repeat!important}
+.pg-close::before{filter:none!important;inset:0!important;background:linear-gradient(180deg,rgba(9,10,12,.82) 0%,rgba(9,10,12,.45) 55%,rgba(9,10,12,.7) 100%)!important;opacity:1!important}
+
+@media (max-width:1100px){
+  .pg-hero .pg-hero__v{transform:none}
+  .pg-h2{grid-template-columns:1fr;gap:20px}
+  .ax .pg-h2>.pg-lede{justify-self:start}
+}
+@media (max-width:760px){
+  :root{--land:url(../assets/platform/landscape-m.jpg)}
+  .pg-hero{min-height:100svh;align-items:flex-start;padding:112px 0 64px;background-position:62% 70%}
+  .pg-hero::before{background:linear-gradient(180deg,rgba(9,10,12,.78) 0%,rgba(9,10,12,.55) 45%,rgba(9,10,12,.35) 75%,rgba(9,10,12,.7) 100%)}
+  .pg-hero--wide .pg-hero__v{margin-top:40px}
+  .pg-sec{padding:88px 0}
+  .pg-h2{margin-bottom:36px}
+  .pg-intro{padding:72px 0 8px}
+  .pg-intro .pg-logos{margin-top:56px}
+  .pmap{padding:48px 14px 14px!important}
+  .pmap::after{top:19px;left:14px}
+  .jr__panel{padding-top:56px!important}
+  .ax .a-sfh{padding-left:58px!important}
+  .ax .a-sfh::before{left:12px}
+}
+@media (prefers-reduced-motion:reduce){.ax .a-ways>div,.ax .a-cards4>div{transition:none}}
+
+/* ---------- tabbed explorers as app windows ---------- */
+.ax .a-tabset{position:relative;background:#fff;border:1px solid rgba(17,17,16,.08);border-radius:10px;overflow:hidden;box-shadow:0 1px 0 rgba(17,17,16,.03),0 34px 70px -46px rgba(17,17,16,.34)}
+.ax .a-tabset>.a-tabs{position:relative;margin:0!important;padding:0 20px 0 74px!important;background:linear-gradient(#FBFBF9,#F5F5F2);border-bottom:1px solid rgba(17,17,16,.07)!important;overflow-x:auto;scrollbar-width:none}
+.ax .a-tabset>.a-tabs::before{content:"";position:absolute;left:18px;top:50%;width:36px;height:8px;margin-top:-4px;background:radial-gradient(circle at 4px 4px,#D8D6D0 3.2px,transparent 3.7px),radial-gradient(circle at 18px 4px,#D8D6D0 3.2px,transparent 3.7px),radial-gradient(circle at 32px 4px,#D8D6D0 3.2px,transparent 3.7px)}
+.ax .a-tabset>.a-tabs button{min-height:48px}
+.ax .a-tabset>.a-tp{margin:0!important;padding:28px}
+.ax .a-tabset .a-sf{box-shadow:none!important}
+.ax .dark .a-tabset{background:#141416;border-color:rgba(255,255,255,.08);box-shadow:0 40px 80px -46px rgba(0,0,0,.9)}
+.ax .dark .a-tabset>.a-tabs{background:linear-gradient(#1B1B1E,#161618);border-bottom-color:rgba(255,255,255,.07)!important}
+.ax .dark .a-tabset>.a-tabs::before{background:radial-gradient(circle at 4px 4px,#3A3A3F 3.2px,transparent 3.7px),radial-gradient(circle at 18px 4px,#3A3A3F 3.2px,transparent 3.7px),radial-gradient(circle at 32px 4px,#3A3A3F 3.2px,transparent 3.7px)}
+#cst{margin:0}
+
+/* surfaces without a title bar still get window chrome */
+.ax .a-sf:not(:has(>.a-sfh)){padding-top:30px}
+.ax .a-sf:not(:has(>.a-sfh))::before{content:"";position:absolute;inset:0 0 auto;height:30px;border-bottom:1px solid rgba(17,17,16,.06);background:radial-gradient(circle at 16px 15px,#DAD8D2 2.6px,transparent 3px),radial-gradient(circle at 27px 15px,#DAD8D2 2.6px,transparent 3px),radial-gradient(circle at 38px 15px,#DAD8D2 2.6px,transparent 3px),linear-gradient(#FBFBF9,#F6F6F3)}
+.ax .dark .a-sf:not(:has(>.a-sfh))::before{border-bottom-color:rgba(255,255,255,.07);background:radial-gradient(circle at 16px 15px,#3A3A3F 2.6px,transparent 3px),radial-gradient(circle at 27px 15px,#3A3A3F 2.6px,transparent 3px),radial-gradient(circle at 38px 15px,#3A3A3F 2.6px,transparent 3px),linear-gradient(#1B1B1E,#161618)}
+
+/* tables read as data views */
+.ax table.a-stack,.ax table.a-roles,.ax table.a-cat,.pg .cmp{border-collapse:separate!important;border-spacing:0;background:#fff;border:1px solid rgba(17,17,16,.08);border-radius:10px;overflow:hidden;box-shadow:0 1px 0 rgba(17,17,16,.03),0 30px 60px -44px rgba(17,17,16,.3)}
+.ax table.a-stack th,.ax table.a-roles th,.ax table.a-cat th,.pg .cmp th{background:#F7F7F4;padding-top:14px!important;padding-bottom:14px!important}
+.ax table.a-stack :is(th,td):first-child,.ax table.a-roles :is(th,td):first-child,.ax table.a-cat :is(th,td):first-child,.pg .cmp :is(th,td):first-child{padding-left:22px!important}
+.ax table.a-stack :is(th,td):last-child,.ax table.a-roles :is(th,td):last-child,.ax table.a-cat :is(th,td):last-child,.pg .cmp :is(th,td):last-child{padding-right:22px!important}
+.ax table tr:last-child td{border-bottom:0!important}
+.ax .dark table.a-stack,.ax .dark table.a-roles,.ax .dark table.a-cat{background:#141416;border-color:rgba(255,255,255,.08);box-shadow:0 40px 80px -46px rgba(0,0,0,.9)}
+.ax .dark table.a-stack th,.ax .dark table.a-roles th,.ax .dark table.a-cat th{background:#1A1A1D}
+.pg .cmp td.cmp__us,.pg .cmp th.cmp__us{border-radius:0!important}
+@media (max-width:600px){
+  .ax table.a-stack,.ax .dark table.a-stack{background:transparent;border:0;box-shadow:none;border-radius:0;overflow:visible}
+  .ax .a-tabset>.a-tp{padding:20px 16px}
+  .ax .a-tabset>.a-tabs{padding-left:62px!important}
+  .ax .a-tabset>.a-tabs::before{left:14px}
+}
+@media (max-width:760px){.pg .cmp{background:transparent;border:0;box-shadow:none;border-radius:0;overflow:visible}.pg .cmp :is(th,td):first-child{padding-left:0!important}.pg .cmp :is(th,td):last-child{padding-right:0!important}.pg .cmp .cmp__us{padding-left:16px!important}}
+.ax .a-tabset .a-sf:not(:has(>.a-sfh)){padding-top:0}
+.ax .a-tabset .a-sf:not(:has(>.a-sfh))::before{display:none}
+@media (max-width:600px){.ax table.a-stack :is(th,td){padding-left:0!important;padding-right:0!important}.ax table.a-stack th{background:transparent}}

@@ -12,6 +12,7 @@
 <link rel="stylesheet" href="css/mobile.css">
 <link rel="stylesheet" href="css/page.css">
 <link rel="stylesheet" href="css/parts.css">
+<link rel="stylesheet" href="css/look.css">
 </head>
 <body class="inner">
 <a class="skip" href="#main">Skip to content</a>
@@ -26,12 +27,11 @@
 </header>
 <div id="main" tabindex="-1"></div>
 <main class="pg ax">
-
 <section class="pg-hero pg-hero--sub pg-hero--wide">
-  <div class="bg plate p-sand" aria-hidden="true"></div>
-  <div class="wrap">
-    <div class="pg-hero__t"><span class="mono pg-eb">Revolte Harness</span><h1>The runtime for agents that work while you sleep<span class="fs">.</span></h1><p class="pg-lede">Harness runs Revolte's agents for as long as the work takes, whether that's minutes, hours or overnight. Every run gets its own isolated sandbox with only the access it needs, and the sandbox is removed when the run ends.</p><div class="pg-ctas"><a class="btn btn-ink" href="#">Start free <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /></svg></a><a class="btn btn-ghost" href="governance.html">See how runs are governed </a></div></div>
-    <div class="pg-hero__v"><div class="a-sf" style="margin-top:48px">
+<div aria-hidden="true" class="bg plate p-sand"></div>
+<div class="wrap">
+<div class="pg-hero__t"><span class="mono pg-eb">Revolte Harness</span><h1>The runtime for agents that work while you sleep<span class="fs">.</span></h1><p class="pg-lede">Harness runs Revolte's agents for as long as the work takes, whether that's minutes, hours or overnight. Every run gets its own isolated sandbox with only the access it needs, and the sandbox is removed when the run ends.</p><div class="pg-ctas"><a class="btn btn-ink" href="#">Start free <svg aria-hidden="true" class="ic" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" viewbox="0 0 24 24"><path d="M5 12h14"></path> <path d="m12 5 7 7-7 7"></path></svg></a><a class="btn btn-ghost" href="governance.html">See how runs are governed </a></div></div>
+<div class="pg-hero__v"><div class="a-sf" style="margin-top:48px">
 <div class="a-sfh"><span>Run 7731 · Framework upgrade · billing-service</span><span class="a-st a-ok">Completed</span></div>
 <div class="a-life">
 <div><span class="a-tm">Fri 18:40</span><b>Sandbox created</b><span class="a-mut a-sm">Scoped to billing-service</span><div class="a-bar"></div></div>
@@ -41,11 +41,9 @@
 <div><span class="a-tm">Sat 09:41</span><b>Sandbox removed</b><span class="a-mut a-sm">Evidence kept, nothing else</span><div class="a-bar" style="background:var(--mint)"></div></div>
 </div>
 </div><p class="a-illu">Illustrative run.</p></div>
-  </div>
+</div>
 </section>
-
 <section class="pg-sec pg-paper"><div class="wrap">
-
 <div class="a-prob">
 <div>
 <span class="mono pg-eb">The problem</span>
@@ -59,11 +57,9 @@
 </ul>
 </div>
 </div></section>
-
 <section class="pg-sec"><div class="wrap">
+<div class="pg-h2"><div><span class="mono pg-eb">The run lifecycle</span><h2>What Harness guarantees at every stage.</h2></div></div>
 
-<span class="mono pg-eb">The run lifecycle</span>
-<h2>What Harness guarantees at every stage.</h2>
 <div class="a-flow4">
 <div><span class="a-who3">1 · Provision</span><h3 style="margin-top:8px">Built like your service</h3><p>The sandbox is created from your service's build setup at a fixed commit, so results are reproducible. </p></div>
 <div><span class="a-who3">2 · Scope</span><h3 style="margin-top:8px">Only the access it needs</h3><p>Credentials are issued for this run alone and expire with it. Nothing is shared between runs.</p></div>
@@ -71,11 +67,9 @@
 <div><span class="a-who3">4 · Tear down</span><h3 style="margin-top:8px">Removed on every exit</h3><p>Whether the run succeeds, stops or fails, the sandbox is destroyed and the record is kept.</p></div>
 </div>
 </div></section>
-
 <section class="pg-sec dark"><div class="wrap">
+<div class="pg-h2"><div><span class="mono pg-eb">Every exit is handled</span><h2>Runs end cleanly, even when they don't succeed.</h2></div></div>
 
-<span class="mono pg-eb">Every exit is handled</span>
-<h2>Runs end cleanly, even when they don't succeed.</h2>
 <div class="a-exits">
 <div><h3>Completed</h3><p>Expected outputs produced, with evidence attached and the sandbox removed.</p></div>
 <div><h3>Waiting for approval</h3><p>The run pauses at the gate and resumes when a named person decides.</p></div>
@@ -83,11 +77,9 @@
 <div><h3>Couldn't finish</h3><p>Retries are exhausted or context is missing. It stops, explains why and flags a person.</p></div>
 </div>
 </div></section>
-
 <section class="pg-sec pg-paper"><div class="wrap">
+<div class="pg-h2"><div><span class="mono pg-eb">Inside a sandbox</span><h2>Exactly what an agent can, and can't, reach.</h2></div></div>
 
-<span class="mono pg-eb">Inside a sandbox</span>
-<h2>Exactly what an agent can, and can't, reach.</h2>
 <div class="a-tabset"><div aria-label="Sandbox" class="a-tabs" role="tablist">
 <button aria-selected="true" role="tab">What's inside</button><button aria-selected="false" role="tab">What it can reach</button><button aria-selected="false" role="tab">What it can't touch</button><button aria-selected="false" role="tab">What's kept</button></div>
 <div class="a-tp a-on" role="tabpanel"><div class="a-ctx2"><p class="pg-lede" style="margin:0">Everything needed to build and test the service, as it is at the commit the run started from.</p><ul class="a-plist"><li><b>Your code at a fixed commit</b><span>So the run is reproducible. </span></li><li><b>Your toolchain and dependencies</b><span>Built the way the service is normally built and tested.</span></li><li><b>Test data</b><span>Not live production data. </span></li></ul></div></div>
@@ -96,9 +88,7 @@
 <div class="a-tp" role="tabpanel"><div class="a-ctx2"><p class="pg-lede" style="margin:0">Outputs go to your tools, and the record goes to the audit trail. Everything else is destroyed.</p><ul class="a-plist"><li><b>Outputs</b><span>Pull requests, reports and test results, delivered to your tools.</span></li><li><b>The run record</b><span>Every action, approval and result, for audit and review.</span></li><li><b>Not kept</b><span>The sandbox, its data and its credentials.</span></li></ul></div></div>
 </div>
 </div></section>
-
 <section class="pg-sec"><div class="wrap">
-
 <div class="a-split">
 <div>
 <span class="mono pg-eb">Many runs at once</span>
@@ -111,11 +101,9 @@
 </div>
 </div>
 </div></section>
-
 <section class="pg-sec dark"><div class="wrap">
+<div class="pg-h2"><div><span class="mono pg-eb">Cloud or local</span><h2>One runtime. Choose where each run belongs.</h2></div></div>
 
-<span class="mono pg-eb">Cloud or local</span>
-<h2>One runtime. Choose where each run belongs.</h2>
 <div class="a-scroll"><table class="a-ck a-stack">
 <thead><tr><th></th><th>Revolte Cloud</th><th>Your cloud (BYOC)</th><th>Local</th></tr></thead>
 <tbody>
@@ -128,9 +116,7 @@
 </table></div>
 <a class="a-doc" href="#" style="margin-top:24px;color:var(--dtext)">Compare deployment options in detail →</a>
 </div></section>
-
 <section class="pg-sec"><div class="wrap">
-
 <div class="a-split">
 <div>
 <span class="mono pg-eb">Live view</span>
@@ -151,26 +137,23 @@
 </div>
 <p class="a-illu">Illustrative run.</p>
 </div></section>
-
 <section class="faq pg-faq" id="faq">
-  <div class="wrap g">
-    <div class="l rv"><span class="mono">FAQ</span><h2>Questions about Harness.</h2></div>
-    <div class="pg-qs rv">
-      <div class="q"><button type="button" aria-expanded="false">Can an agent touch production?<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /> <path d="M12 5v14" /></svg></button><div class="a" role="region"><p>Not by default. Runs execute in a sandbox, and any action that affects production has to pass an approval gate held by a named person.</p></div></div>
-      <div class="q"><button type="button" aria-expanded="false">How long can a run last?<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /> <path d="M12 5v14" /></svg></button><div class="a" role="region"><p>There's no short session limit. A run continues until the work is finished, it reaches a gate or it stops. </p></div></div>
-      <div class="q"><button type="button" aria-expanded="false">What happens if I close my laptop?<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /> <path d="M12 5v14" /></svg></button><div class="a" role="region"><p>Cloud runs keep going. Local runs execute on your machine, so use the cloud for long-running work.</p></div></div>
-      <div class="q"><button type="button" aria-expanded="false">What is an AI agent sandbox?<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /> <path d="M12 5v14" /></svg></button><div class="a" role="region"><p>It's an isolated environment where an AI agent can change code and run tests without touching shared systems. Revolte Harness creates one for every run, scoped to the task, and destroys it when the run ends.</p></div></div>
-    </div>
-  </div>
+<div class="wrap g">
+<div class="l rv"><span class="mono">FAQ</span><h2>Questions about Harness.</h2></div>
+<div class="pg-qs rv">
+<div class="q"><button aria-expanded="false" type="button">Can an agent touch production?<svg aria-hidden="true" class="ic" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" viewbox="0 0 24 24"><path d="M5 12h14"></path> <path d="M12 5v14"></path></svg></button><div class="a" role="region"><p>Not by default. Runs execute in a sandbox, and any action that affects production has to pass an approval gate held by a named person.</p></div></div>
+<div class="q"><button aria-expanded="false" type="button">How long can a run last?<svg aria-hidden="true" class="ic" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" viewbox="0 0 24 24"><path d="M5 12h14"></path> <path d="M12 5v14"></path></svg></button><div class="a" role="region"><p>There's no short session limit. A run continues until the work is finished, it reaches a gate or it stops. </p></div></div>
+<div class="q"><button aria-expanded="false" type="button">What happens if I close my laptop?<svg aria-hidden="true" class="ic" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" viewbox="0 0 24 24"><path d="M5 12h14"></path> <path d="M12 5v14"></path></svg></button><div class="a" role="region"><p>Cloud runs keep going. Local runs execute on your machine, so use the cloud for long-running work.</p></div></div>
+<div class="q"><button aria-expanded="false" type="button">What is an AI agent sandbox?<svg aria-hidden="true" class="ic" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" viewbox="0 0 24 24"><path d="M5 12h14"></path> <path d="M12 5v14"></path></svg></button><div class="a" role="region"><p>It's an isolated environment where an AI agent can change code and run tests without touching shared systems. Revolte Harness creates one for every run, scoped to the task, and destroys it when the run ends.</p></div></div>
+</div>
+</div>
 </section>
-
 <section class="close plate p-field pg-close">
-  <div class="wrap">
-    <h2 class="rv">Queue the work on Friday. Review it on Monday<span class="fs">.</span></h2>
-    <div class="pg-ctas pg-ctas--c rv"><a class="btn btn-white" href="#">Start free <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /></svg></a><a class="btn btn-ghost" href="idp.html">Next: rolling it out to every team <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /></svg></a></div>
-  </div>
+<div class="wrap">
+<h2 class="rv">Queue the work on Friday. Review it on Monday<span class="fs">.</span></h2>
+<div class="pg-ctas pg-ctas--c rv"><a class="btn btn-white" href="#">Start free <svg aria-hidden="true" class="ic" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" viewbox="0 0 24 24"><path d="M5 12h14"></path> <path d="m12 5 7 7-7 7"></path></svg></a><a class="btn btn-ghost" href="idp.html">Next: rolling it out to every team <svg aria-hidden="true" class="ic" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" viewbox="0 0 24 24"><path d="M5 12h14"></path> <path d="m12 5 7 7-7 7"></path></svg></a></div>
+</div>
 </section>
-
 </main>
 <footer class="dark">
 <div class="wrap">
