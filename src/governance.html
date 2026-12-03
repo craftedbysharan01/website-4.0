@@ -1,0 +1,206 @@
+<!--
+title: Governance: approvals, audit and evidence for AI engineering | Revolte
+description: Named approvals, scoped permissions, a full audit trail, and work that closes only on evidence.
+script: js/platform.js
+-->
+<main class="pg ax">
+
+<section class="pg-hero pg-hero--sub">
+  <div class="bg plate p-sand" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="pg-hero__g">
+      <div class="pg-hero__t">
+<span class="mono pg-eb">Governance</span>
+<h1>AI autonomy your auditors can sign off<span class="fs">.</span></h1>
+<p class="pg-lede">Revolte lets agents do real engineering work and keeps every decision with your people. Approvals, permissions, records and evidence are built into how every workflow runs, not bolted on afterwards.</p>
+<div class="pg-ctas"><a class="btn btn-ink" href="#">Start free {{AR}}</a><a class="btn btn-ghost" href="governance.html">Visit the Trust Center </a></div>
+</div>
+      <div class="pg-hero__v">
+<div class="a-sf">
+<div class="a-sfh"><span>Approval request · Vulnerability remediation</span><span class="a-st a-wait">Awaiting</span></div>
+<div class="a-sfb">
+<h3>Patch CVE in auth-gateway and 4 dependent services</h3>
+<dl class="a-kv" style="margin-top:14px">
+<dt>Requested of</dt><dd>Security lead (named role)</dd>
+<dt>Changes</dt><dd>5 pull requests · diffs attached</dd>
+<dt>Verified</dt><dd>Fresh scan confirms fix · all tests passing</dd>
+<dt>Not verified</dt><dd>1 service has no integration tests</dd>
+</dl>
+</div>
+<div aria-hidden="true" class="a-acts"><span>Approve</span><span>Request changes</span><span>Reject</span></div>
+</div>
+<p class="a-illu">Illustrative example.</p>
+</div>
+    </div>
+
+  </div>
+</section>
+
+<section class="pg-sec pg-paper"><div class="wrap">
+
+<span class="mono pg-eb">Built for review</span>
+<h2>The four questions every auditor asks, answered for every run.</h2>
+<div class="a-qq">
+<div class="a-qrow"><h3>Who was allowed to act?</h3><p>Each run gets only the permissions its workflow declares, never more than the person who started it. Production access is blocked unless policy and a named approver allow it.</p><div class="a-art">scope: billing-service<br/>initiator: r.menon<br/>prod data: blocked</div></div>
+<div class="a-qrow"><h3>Who approved it?</h3><p>Each gate names a role, and the run holds until that person decides. The decision, and what they were shown, is recorded.</p><div class="a-art">gate: merge to main<br/>approved: S. Iyer, Security lead<br/>14:22 · with diff and scan</div></div>
+<div class="a-qrow"><h3>What actually happened?</h3><p>Every agent action, tool call and result is logged against the run and linked to the ticket that started it. Exportable.</p><div class="a-art">214 actions logged<br/>0 outside declared scope<br/>linked: SEC-1182</div></div>
+<div class="a-qrow"><h3>What couldn't be verified?</h3><p>Where a run can't prove something, it says so. Gaps are listed for a person to decide, never filled in with an assumption.</p><div class="a-art" style="color:var(--red)">gap: no integration tests<br/>for ledger-sync<br/>→ flagged to owner</div></div>
+</div>
+</div></section>
+
+<section class="pg-sec"><div class="wrap">
+
+<div class="a-split">
+<div>
+<span class="mono pg-eb">Approval gates</span>
+<h2>Gates where the risk is. Speed everywhere else.</h2>
+<p class="pg-lede">Put approvals where a mistake would be expensive, and let agents move freely where it wouldn't. You set gates by workflow, team or risk level.</p>
+</div>
+<ul class="a-plist">
+<li><b>Gates that guard production stay on</b><span>A team can't switch off a gate that governs its own production changes.</span></li>
+<li><b>Every change to a gate is recorded</b><span>Who changed it, when and why, versioned like the workflow itself.</span></li>
+<li><b>Pending approvals stay visible</b><span>A waiting run stays in its approver's queue until someone decides. Nothing past the gate happens on its own.</span></li>
+</ul>
+</div>
+</div></section>
+
+<section class="pg-sec pg-paper"><div class="wrap">
+
+<span class="mono pg-eb">Types of gates</span>
+<h2>Five kinds of approval, each with the evidence to decide.</h2>
+<div class="a-tabset"><div aria-label="Gate types" class="a-tabs" role="tablist">
+<button aria-selected="true" role="tab">Plan</button><button aria-selected="false" role="tab">Merge</button><button aria-selected="false" role="tab">Rollout</button><button aria-selected="false" role="tab">Production</button><button aria-selected="false" role="tab">Exception</button></div>
+<div class="a-tp a-on" role="tabpanel"><div class="a-gatex"><div class="a-facts"><div><span class="a-lab">When it fires</span><p>Before any code is written.</p></div></div><div class="a-facts"><div><span class="a-lab">Usually held by</span><p>Tech lead or architect</p></div></div><div class="a-facts"><div><span class="a-lab">The approver sees</span><p>The proposed approach, the files and services it will touch, and the risks the agent identified.</p></div></div></div></div>
+<div class="a-tp" role="tabpanel"><div class="a-gatex"><div class="a-facts"><div><span class="a-lab">When it fires</span><p>Before a change reaches the main branch.</p></div></div><div class="a-facts"><div><span class="a-lab">Usually held by</span><p>Service owner, through your normal review</p></div></div><div class="a-facts"><div><span class="a-lab">The approver sees</span><p>The diff, test results, what proves it's done and any gaps.</p></div></div></div></div>
+<div class="a-tp" role="tabpanel"><div class="a-gatex"><div class="a-facts"><div><span class="a-lab">When it fires</span><p>Before the next phase of an estate-wide change.</p></div></div><div class="a-facts"><div><span class="a-lab">Usually held by</span><p>Head of Platform or Security lead</p></div></div><div class="a-facts"><div><span class="a-lab">The approver sees</span><p>Results of the previous phase, failures, and the services in the next one.</p></div></div></div></div>
+<div class="a-tp" role="tabpanel"><div class="a-gatex"><div class="a-facts"><div><span class="a-lab">When it fires</span><p>Before any action that affects production, if policy allows it at all.</p></div></div><div class="a-facts"><div><span class="a-lab">Usually held by</span><p>A role outside the team making the change</p></div></div><div class="a-facts"><div><span class="a-lab">The approver sees</span><p>The exact action, its expected effect, and the rollback that will be used if it fails.</p></div></div></div></div>
+<div class="a-tp" role="tabpanel"><div class="a-gatex"><div class="a-facts"><div><span class="a-lab">When it fires</span><p>When a run wants to go beyond its declared scope.</p></div></div><div class="a-facts"><div><span class="a-lab">Usually held by</span><p>Security or the workflow owner</p></div></div><div class="a-facts"><div><span class="a-lab">The approver sees</span><p>What extra access is requested, why, and for how long. Otherwise, the run stops. </p></div></div></div></div>
+</div>
+</div></section>
+
+<section class="pg-sec dark"><div class="wrap">
+
+<span class="mono pg-eb">Done means proven</span>
+<h2>Work closes on evidence, not assumptions.</h2>
+<div class="a-scroll"><table class="a-closure a-stack">
+<thead><tr><th>Work</th><th>What proves it's done</th><th>Why it matters</th></tr></thead>
+<tbody>
+<tr><td data-l="Work">Security fixes</td><td data-l="Proof">A fresh scan confirms the vulnerability is gone</td><td data-l="Why">A reported fix isn't a closed finding</td></tr>
+<tr><td data-l="Work">Bug fixes</td><td data-l="Proof">A test that fails before the fix and passes after it</td><td data-l="Why">It proves the fix addresses the actual bug</td></tr>
+<tr><td data-l="Work">Upgrades and migrations</td><td data-l="Proof">Old and new behaviour tested side by side</td><td data-l="Why">Nothing changes that shouldn't</td></tr>
+<tr><td data-l="Work">Cost optimisation</td><td data-l="Proof">Savings measured after a set period</td><td data-l="Why">Estimates don't count as savings</td></tr>
+</tbody>
+</table></div>
+</div></section>
+
+<section class="pg-sec"><div class="wrap">
+
+<div class="a-split">
+<div>
+<span class="mono pg-eb">Compliance</span>
+<h2>Audit season, without the scramble.</h2>
+<p class="pg-lede">Every change, approval and test result Revolte handles is recorded against the ticket that started it. When an auditor asks for evidence, you export it. Nobody spends weeks chasing screenshots across five tools.</p>
+<p>The SOC 2 evidence capture workflow assembles that record for any control set and period. If evidence is missing, the workflow says so, and you find the gap before your auditor does.</p>
+<div class="a-nextc" style="margin-top:28px">
+<a href="governance.html"><span class="a-lab">Workflow</span><b>SOC 2 evidence capture</b></a>
+<a href="governance.html"><span class="a-lab">Trust Center</span><b>Revolte's own SOC 2 Type 2 report, policies and sub-processors</b></a>
+</div>
+</div>
+<div>
+<div class="a-scroll"><table class="a-src a-stack" style="margin-top:0">
+<thead><tr><th>Auditors ask for</th><th>Revolte already has</th></tr></thead>
+<tbody>
+<tr><td data-l="Auditors ask for">Change approval</td><td data-l="Revolte has">Who approved each change, when, and the diff and test results they saw</td></tr>
+<tr><td data-l="Auditors ask for">Separation of duties</td><td data-l="Revolte has">Who started each run and who approved it, recorded separately</td></tr>
+<tr><td data-l="Auditors ask for">Access control</td><td data-l="Revolte has">The permissions each run was given and every action taken within them</td></tr>
+<tr><td data-l="Auditors ask for">Testing before release</td><td data-l="Revolte has">Test results attached to every change</td></tr>
+<tr><td data-l="Auditors ask for">Incident response</td><td data-l="Revolte has">The full incident timeline, every action and who approved it</td></tr>
+</tbody>
+</table></div>
+<p class="a-illu">Examples of common controls. Your auditor decides what evidence satisfies each one.</p>
+</div>
+</div>
+</div></section>
+
+<section class="pg-sec dark"><div class="wrap">
+
+<span class="mono pg-eb">Policy as code</span>
+<h2>Write the rule once. Every run obeys it.</h2>
+<div class="a-tabset"><div aria-label="Policy examples" class="a-tabs" role="tablist">
+<button aria-selected="true" role="tab">Change freeze</button><button aria-selected="false" role="tab">Sensitive code</button><button aria-selected="false" role="tab">Rollout limits</button><button aria-selected="false" role="tab">Production data</button></div>
+<div class="a-tp a-on" role="tabpanel"><div class="a-agent" style="margin-top:0"><div class="a-sf"><pre class="a-yaml"><i>rule</i>   <b>trading-hours-freeze</b>
+<i>when</i>   Mon–Fri 08:00–16:30 ET
+<i>block</i>  merge, deploy
+<i>scope</i>  services tagged trading</pre></div><p class="pg-lede" style="margin:0">No merges or deployments to trading services during market hours, whichever team or workflow is involved.</p></div></div>
+<div class="a-tp" role="tabpanel"><div class="a-agent" style="margin-top:0"><div class="a-sf"><pre class="a-yaml"><i>rule</i>     <b>pii-requires-security</b>
+<i>when</i>     change touches paths under /pii
+<i>require</i>  approval from Security lead
+<i>also</i>     attach data-flow notes</pre></div><p class="pg-lede" style="margin:0">Any change to code that handles personal data needs security sign-off, with the reasoning attached.</p></div></div>
+<div class="a-tp" role="tabpanel"><div class="a-agent" style="margin-top:0"><div class="a-sf"><pre class="a-yaml"><i>rule</i>     <b>safe-rollout</b>
+<i>phase</i>    max 20 services
+<i>advance</i>  only if 95% succeeded
+<i>require</i>  Head of Platform per phase</pre></div><p class="pg-lede" style="margin:0">Estate-wide changes move in limited phases, and only advance when the previous phase succeeded.</p></div></div>
+<div class="a-tp" role="tabpanel"><div class="a-agent" style="margin-top:0"><div class="a-sf"><pre class="a-yaml"><i>rule</i>   <b>no-production-data</b>
+<i>deny</i>   read, write production data
+<i>for</i>    all workflows
+<i>except</i> none</pre></div><p class="pg-lede" style="margin:0">Agents never read or write production data, in any workflow, without exception.</p></div></div>
+</div>
+<p class="a-illu" style="color:var(--dmut)">Illustrative syntax. </p>
+</div></section>
+
+<section class="pg-sec"><div class="wrap">
+
+<div class="a-mx2">
+<div>
+<span class="mono pg-eb">Roles</span>
+<h2 style="font-size:clamp(28px,3vw,40px)">Clear separation of duties.</h2>
+<div class="a-sf" style="margin-top:24px"><div class="a-scroll"><table class="a-roles">
+<thead><tr><th>Can…</th><th>Admin</th><th>Workflow owner</th><th>Approver</th><th>Runner</th><th>Auditor</th></tr></thead>
+<tbody>
+<tr><td>Set policy</td><td>●</td><td></td><td></td><td></td><td></td></tr>
+<tr><td>Edit a workflow</td><td>●</td><td>●</td><td></td><td></td><td></td></tr>
+<tr><td>Run a workflow</td><td>●</td><td>●</td><td></td><td>●</td><td></td></tr>
+<tr><td>Approve a gate</td><td></td><td></td><td>●</td><td></td><td></td></tr>
+<tr><td>Read audit records</td><td>●</td><td></td><td></td><td></td><td>●</td></tr>
+</tbody></table></div></div>
+<p class="a-illu">Illustrative role set. </p>
+</div>
+<div>
+<span class="mono pg-eb">Audit records</span>
+<h2 style="font-size:clamp(28px,3vw,40px)">What every record contains.</h2>
+<ul class="a-fields" style="margin-top:24px">
+<li><b>Initiator</b><span>Who or what started the run</span></li>
+<li><b>Workflow version</b><span>Exactly what ran</span></li>
+<li><b>Permissions</b><span>The scope the run was given</span></li>
+<li><b>Context used</b><span>The decisions and sources it relied on</span></li>
+<li><b>Every action</b><span>Each agent and tool action, with a timestamp</span></li>
+<li><b>Approvals</b><span>Who, when and what they saw</span></li>
+<li><b>Evidence</b><span>What proves the outcome</span></li>
+<li><b>Gaps</b><span>What couldn't be verified</span></li>
+<li><b>Outcome</b><span>How the run ended, and why</span></li>
+<li><b>Cost and time</b><span>For accountability</span></li>
+</ul>
+</div>
+</div>
+</div></section>
+
+<section class="faq pg-faq" id="faq">
+  <div class="wrap g">
+    <div class="l rv"><span class="mono">FAQ</span><h2>Questions about governance.</h2></div>
+    <div class="pg-qs rv">
+      {{Q|What is AI agent governance?|It's the set of controls that decide what an AI agent may do, who approves its actions, how those actions are recorded and how its work is verified. In Revolte, those controls are part of every workflow.}}
+      {{Q|Won't approvals slow teams down?|Only where you place them. Agents work freely in their sandboxes and stop only at the gates you set, typically before merges, rollouts or anything touching production.}}
+      {{Q|Is Revolte SOC 2 compliant?|Revolte is SOC 2 Type 2 certified and GDPR compliant. The report is available under NDA through the Trust Center.}}
+      {{Q|Do agents have their own identity?|Each run gets credentials issued for that run alone, tied to the person or trigger that started it, so every action is attributable. }}
+    </div>
+  </div>
+</section>
+
+<section class="close plate p-field pg-close">
+  <div class="wrap">
+    <h2 class="rv">Give your security team what it needs to say yes<span class="fs">.</span></h2>
+    <div class="pg-ctas pg-ctas--c rv"><a class="btn btn-white" href="#">Start free {{AR}}</a><a class="btn btn-ghost" href="governance.html">Visit the Trust Center </a></div>
+  </div>
+</section>
+
+</main>

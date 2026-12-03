@@ -48,3 +48,43 @@ show(0);
 /* phones: the same six steps as one readable timeline */
 mob.innerHTML=jr.map(function(s,i){return '<li><i aria-hidden="true">'+n2(i)+'</i><div><span class="mono">'+esc(s[0])+'</span><h3>'+esc(s[1])+'</h3><p>'+esc(s[2])+'</p><div class="jr-m__c">'+chips(s[3])+'</div></div></li>'}).join('');
 })();
+
+/* sub-pages: tab sets (workflow explorer and friends) */
+(function(){
+[].slice.call(document.querySelectorAll('.a-tabset')).forEach(function(ts,n){
+  var bs=[].slice.call(ts.querySelectorAll(':scope>.a-tabs>button')),ps=[].slice.call(ts.querySelectorAll(':scope>.a-tp'));
+  bs.forEach(function(b,i){b.type='button';b.id='ts'+n+'b'+i;if(ps[i]){ps[i].id='ts'+n+'p'+i;b.setAttribute('aria-controls',ps[i].id);ps[i].setAttribute('aria-labelledby',b.id);ps[i].tabIndex=0}
+    b.tabIndex=b.getAttribute('aria-selected')==='true'?0:-1;b.addEventListener('click',function(){go(i)})});
+  function go(i,f){bs.forEach(function(x,j){x.setAttribute('aria-selected',j===i);x.tabIndex=j===i?0:-1});ps.forEach(function(p,j){p.classList.toggle('a-on',j===i)});if(f)bs[i].focus()}
+  ts.querySelector(':scope>.a-tabs').addEventListener('keydown',function(e){var i=bs.indexOf(document.activeElement);if(i<0)return;var k=e.key,m=null;
+    if(k==='ArrowRight'||k==='ArrowDown')m=(i+1)%bs.length;else if(k==='ArrowLeft'||k==='ArrowUp')m=(i-1+bs.length)%bs.length;else if(k==='Home')m=0;else if(k==='End')m=bs.length-1;
+    if(m!==null){e.preventDefault();go(m,true)}});
+});
+})();
+
+/* Context Studio: generic agent versus Revolte, per task */
+(function(){
+var tt=document.getElementById('cst'),pp=document.getElementById('csp');if(!tt||!pp)return;
+var esc=function(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
+var cs=[
+ ['Stripe webhook','Add a webhook that marks subscriptions paid when an invoice succeeds.',
+  ['Updates the users table without tenant scoping','Calls a deprecated Stripe API','Logs to the console instead of your telemetry','No idempotency, so a retried event can apply twice'],
+  ['Scopes every write by tenant, as ADR-042 requires','Uses the current subscription model in your schema','Reuses the idempotent event pattern from PR #389','Logs through your telemetry library with PII masking']],
+ ['Redis caching','Cache user profile lookups to cut latency on /api/me.',
+  ['Caches the full user object, permission claims included','Never invalidates on a role change, so revoked access lingers','Uses a single-node client against a clustered setup','Hard-codes a time-to-live'],
+  ['Caches the public profile only, per ADR-017','Invalidates on role and membership events','Uses the cluster-aware client already in your codebase','Reads the time-to-live from your shared cache policy']],
+ ['Legacy endpoint','Move GET /v1/orders from the legacy Express app to the Fastify service.',
+  ['Copies a validation bug that was fixed in a later patch','Drops response fields two mobile apps still read','Misses the rate limit applied by Express middleware','Writes tests that lock in the bug'],
+  ['Carries over the reviewed fix and its regression test','Keeps every field registered consumers use','Applies the same rate-limit policy in Fastify','Runs contract tests against both versions before cut-over']],
+ ['Idempotency keys','Add idempotency keys to POST /payments/capture so client retries never charge twice.',
+  ['Stores keys in memory, so they are lost on every deploy','No unique constraint, so concurrent retries race','Replays a bare success instead of the original response','Ignores the retention window the payments team set'],
+  ['Persists keys in the payments database behind a unique constraint','Returns the stored response for a repeated key','Follows the retention window in the payments ADR','Checks the key before the fraud call, matching the call graph']]];
+tt.innerHTML=cs.map(function(c,i){return '<button type="button" role="tab" id="cst'+i+'" aria-controls="csp" aria-selected="'+(i===0)+'" tabindex="'+(i===0?0:-1)+'">'+esc(c[0])+'</button>'}).join('');
+var bs=[].slice.call(tt.querySelectorAll('button'));pp.tabIndex=0;
+function li(a){return a.map(function(l){return '<li>'+esc(l)+'</li>'}).join('')}
+function go(i,f){var x=cs[i];bs.forEach(function(b,k){b.setAttribute('aria-selected',k===i);b.tabIndex=k===i?0:-1});if(f)bs[i].focus();pp.setAttribute('aria-labelledby','cst'+i);
+  pp.innerHTML='<div class="a-task">Task: "'+esc(x[1])+'"</div><div class="a-vs2"><div><span class="a-lab">Generic agent</span><h3>Compiles. Doesn\'t fit.</h3><ul>'+li(x[2])+'</ul></div><div><span class="a-lab a-us">Revolte with Context Studio</span><h3>Fits your system.</h3><ul>'+li(x[3])+'</ul></div></div>'}
+tt.addEventListener('click',function(e){var b=e.target.closest('button');if(b)go(bs.indexOf(b))});
+tt.addEventListener('keydown',function(e){var i=bs.indexOf(document.activeElement);if(i<0)return;var m=null;if(e.key==='ArrowRight')m=(i+1)%bs.length;else if(e.key==='ArrowLeft')m=(i-1+bs.length)%bs.length;if(m!==null){e.preventDefault();go(m,true)}});
+go(0);
+})();

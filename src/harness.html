@@ -1,0 +1,152 @@
+<!--
+title: Revolte Harness: the runtime for long-running agents | Revolte
+description: A scoped sandbox for every run, in Revolte Cloud, your cloud or locally, removed when the run ends.
+script: js/platform.js
+-->
+<main class="pg ax">
+
+<section class="pg-hero pg-hero--sub pg-hero--wide">
+  <div class="bg plate p-sand" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="pg-hero__t"><span class="mono pg-eb">Revolte Harness</span><h1>The runtime for agents that work while you sleep<span class="fs">.</span></h1><p class="pg-lede">Harness runs Revolte's agents for as long as the work takes, whether that's minutes, hours or overnight. Every run gets its own isolated sandbox with only the access it needs, and the sandbox is removed when the run ends.</p><div class="pg-ctas"><a class="btn btn-ink" href="#">Start free {{AR}}</a><a class="btn btn-ghost" href="governance.html">See how runs are governed </a></div></div>
+    <div class="pg-hero__v"><div class="a-sf" style="margin-top:48px">
+<div class="a-sfh"><span>Run 7731 · Framework upgrade · billing-service</span><span class="a-st a-ok">Completed</span></div>
+<div class="a-life">
+<div><span class="a-tm">Fri 18:40</span><b>Sandbox created</b><span class="a-mut a-sm">Scoped to billing-service</span><div class="a-bar"></div></div>
+<div><span class="a-tm">18:41 – 23:15</span><b>Agents working</b><span class="a-mut a-sm">Upgrade, fix, test, repeat</span><div class="a-bar"></div></div>
+<div><span class="a-tm">23:15 – Sat 09:02</span><b>Paused at approval</b><span class="a-mut a-sm">Waiting for the tech lead</span><div class="a-bar a-p"></div></div>
+<div><span class="a-tm">Sat 09:04 – 09:40</span><b>Resumed</b><span class="a-mut a-sm">Final checks, pull request opened</span><div class="a-bar"></div></div>
+<div><span class="a-tm">Sat 09:41</span><b>Sandbox removed</b><span class="a-mut a-sm">Evidence kept, nothing else</span><div class="a-bar" style="background:var(--mint)"></div></div>
+</div>
+</div><p class="a-illu">Illustrative run.</p></div>
+  </div>
+</section>
+
+<section class="pg-sec pg-paper"><div class="wrap">
+
+<div class="a-prob">
+<div>
+<span class="mono pg-eb">The problem</span>
+<h2>Real engineering work doesn't fit in a chat session.</h2>
+<p class="pg-lede">A framework upgrade or a vulnerability fix across services takes hours. Run that on a laptop and it stops when the lid closes. Run it in a shared environment with broad credentials and nobody can say what it touched.</p>
+</div>
+<ul class="a-plist">
+<li><b>It keeps going</b><span>Runs continue overnight and across weekends, and pick up again after an approval.</span></li>
+<li><b>It stays contained</b><span>Each run works in its own sandbox, never in a shared environment.</span></li>
+<li><b>It's accountable</b><span>Every action inside the sandbox is recorded against the run.</span></li>
+</ul>
+</div>
+</div></section>
+
+<section class="pg-sec"><div class="wrap">
+
+<span class="mono pg-eb">The run lifecycle</span>
+<h2>What Harness guarantees at every stage.</h2>
+<div class="a-flow4">
+<div><span class="a-who3">1 · Provision</span><h3 style="margin-top:8px">Built like your service</h3><p>The sandbox is created from your service's build setup at a fixed commit, so results are reproducible. </p></div>
+<div><span class="a-who3">2 · Scope</span><h3 style="margin-top:8px">Only the access it needs</h3><p>Credentials are issued for this run alone and expire with it. Nothing is shared between runs.</p></div>
+<div><span class="a-who3">3 · Execute</span><h3 style="margin-top:8px">Agents and actions, contained</h3><p>Steps run inside the sandbox with test data, not live production data. </p></div>
+<div><span class="a-who3">4 · Tear down</span><h3 style="margin-top:8px">Removed on every exit</h3><p>Whether the run succeeds, stops or fails, the sandbox is destroyed and the record is kept.</p></div>
+</div>
+</div></section>
+
+<section class="pg-sec dark"><div class="wrap">
+
+<span class="mono pg-eb">Every exit is handled</span>
+<h2>Runs end cleanly, even when they don't succeed.</h2>
+<div class="a-exits">
+<div><h3>Completed</h3><p>Expected outputs produced, with evidence attached and the sandbox removed.</p></div>
+<div><h3>Waiting for approval</h3><p>The run pauses at the gate and resumes when a named person decides.</p></div>
+<div><h3>Stopped by a person</h3><p>Stop at any time. Nothing is merged, and the record shows where it ended.</p></div>
+<div><h3>Couldn't finish</h3><p>Retries are exhausted or context is missing. It stops, explains why and flags a person.</p></div>
+</div>
+</div></section>
+
+<section class="pg-sec pg-paper"><div class="wrap">
+
+<span class="mono pg-eb">Inside a sandbox</span>
+<h2>Exactly what an agent can, and can't, reach.</h2>
+<div class="a-tabset"><div aria-label="Sandbox" class="a-tabs" role="tablist">
+<button aria-selected="true" role="tab">What's inside</button><button aria-selected="false" role="tab">What it can reach</button><button aria-selected="false" role="tab">What it can't touch</button><button aria-selected="false" role="tab">What's kept</button></div>
+<div class="a-tp a-on" role="tabpanel"><div class="a-ctx2"><p class="pg-lede" style="margin:0">Everything needed to build and test the service, as it is at the commit the run started from.</p><ul class="a-plist"><li><b>Your code at a fixed commit</b><span>So the run is reproducible. </span></li><li><b>Your toolchain and dependencies</b><span>Built the way the service is normally built and tested.</span></li><li><b>Test data</b><span>Not live production data. </span></li></ul></div></div>
+<div class="a-tp" role="tabpanel"><div class="a-ctx2"><p class="pg-lede" style="margin:0">Only the systems the workflow declares, using credentials issued for that run.</p><ul class="a-plist"><li><b>Declared repositories</b><span>Read and branch, as the workflow allows.</span></li><li><b>Declared tools</b><span>Jira, GitHub, Figma and MCP connections the workflow lists.</span></li><li><b>Approved network destinations</b><span>Package registries and the services the task needs. </span></li></ul></div></div>
+<div class="a-tp" role="tabpanel"><div class="a-ctx2"><p class="pg-lede" style="margin:0">The boundaries hold for the whole run, including after it resumes from an approval.</p><ul class="a-plist"><li><b>Production</b><span>Out of reach by default. Opening it takes policy plus a named approval.</span></li><li><b>Other runs</b><span>Sandboxes are never shared and can't see each other.</span></li><li><b>Anything undeclared</b><span>Tools, repositories or secrets the workflow didn't list.</span></li></ul></div></div>
+<div class="a-tp" role="tabpanel"><div class="a-ctx2"><p class="pg-lede" style="margin:0">Outputs go to your tools, and the record goes to the audit trail. Everything else is destroyed.</p><ul class="a-plist"><li><b>Outputs</b><span>Pull requests, reports and test results, delivered to your tools.</span></li><li><b>The run record</b><span>Every action, approval and result, for audit and review.</span></li><li><b>Not kept</b><span>The sandbox, its data and its credentials.</span></li></ul></div></div>
+</div>
+</div></section>
+
+<section class="pg-sec"><div class="wrap">
+
+<div class="a-split">
+<div>
+<span class="mono pg-eb">Many runs at once</span>
+<h2>Upgrade forty services in parallel, each in its own sandbox.</h2>
+<p class="pg-lede">Estate-wide work, such as a vulnerability across every repository or a framework upgrade across a fleet, runs as many isolated sandboxes at once. Your policy sets how many run together and how many must succeed before the next phase starts. </p>
+</div>
+<div class="a-sf"><div class="a-sfh"><span>Phase 3 · 24 services</span><span>Concurrency limit 12</span></div>
+<div aria-hidden="true" class="a-par"><span class="a-d"></span><span class="a-d"></span><span class="a-d"></span><span class="a-d"></span><span class="a-d"></span><span class="a-d"></span><span class="a-d"></span><span class="a-d"></span><span></span><span></span><span></span><span></span><span></span><span></span><span class="a-r"></span><span></span><span></span><span></span><span class="a-q"></span><span class="a-q"></span><span class="a-q"></span><span class="a-q"></span><span class="a-q"></span><span class="a-q"></span></div>
+<div class="a-legend"><span><i style="background:var(--mint)"></i>Done</span><span><i style="background:#111110"></i>Running</span><span><i style="background:#FF473A"></i>Waiting for approval</span><span><i style="background:#F3F3F3;border:1px solid #ccc"></i>Queued</span></div>
+</div>
+</div>
+</div></section>
+
+<section class="pg-sec dark"><div class="wrap">
+
+<span class="mono pg-eb">Cloud or local</span>
+<h2>One runtime. Choose where each run belongs.</h2>
+<div class="a-scroll"><table class="a-ck a-stack">
+<thead><tr><th></th><th>Revolte Cloud</th><th>Your cloud (BYOC)</th><th>Local</th></tr></thead>
+<tbody>
+<tr><td data-l="">Runs for hours, unattended</td><td class="a-y" data-l="Revolte Cloud"><span class="a-ok">✓</span></td><td class="a-y" data-l="BYOC"><span class="a-ok">✓</span></td><td data-l="Local">While your machine is on</td></tr>
+<tr><td data-l="">Many runs in parallel</td><td class="a-y" data-l="Revolte Cloud"><span class="a-ok">✓</span></td><td class="a-y" data-l="BYOC"><span class="a-ok">✓</span></td><td data-l="Local">Limited by your machine</td></tr>
+<tr><td data-l="">Where execution happens</td><td data-l="Revolte Cloud">Revolte-managed environment</td><td data-l="BYOC">Your AWS or Google Cloud account</td><td data-l="Local">The developer's machine</td></tr>
+<tr><td data-l="">Set-up</td><td data-l="Revolte Cloud">None</td><td data-l="BYOC">With your platform team, on Enterprise</td><td data-l="Local">Install the CLI</td></tr>
+<tr><td data-l="">Best for</td><td class="a-y" data-l="Revolte Cloud">Getting started, team-wide workflows</td><td class="a-y" data-l="BYOC">Regulated estates, data residency</td><td class="a-y" data-l="Local">Interactive work that stays on device</td></tr>
+</tbody>
+</table></div>
+<a class="a-doc" href="#" style="margin-top:24px;color:var(--dtext)">Compare deployment options in detail →</a>
+</div></section>
+
+<section class="pg-sec"><div class="wrap">
+
+<div class="a-split">
+<div>
+<span class="mono pg-eb">Live view</span>
+<h2>Watch any run as it happens.</h2>
+<p class="pg-lede">Open a run from the console or CLI to see the current step, what the agent is doing, elapsed time and cost so far. Stop it at any point, and nothing past that point happens. </p>
+</div>
+<div class="a-sf"><div class="a-sfh"><span>Run 7731 · live</span><span>2h 14m · $3.80 so far</span></div>
+<div class="a-live">
+<div>✓ 1  Assess billing-service</div>
+<div>✓ 2  Upgrade dependencies</div>
+<div>✓ 3  Build</div>
+<div class="a-now">● 4  Fix failing tests · attempt 2 of 3</div>
+<div style="color:var(--mut)">○ 5  Check behaviour against v2.7</div>
+<div style="color:var(--mut)">○ 6  Approval: tech lead</div>
+</div>
+<div aria-hidden="true" class="a-ctrl"><span>Open logs</span><span>Stop run</span></div>
+</div>
+</div>
+<p class="a-illu">Illustrative run.</p>
+</div></section>
+
+<section class="faq pg-faq" id="faq">
+  <div class="wrap g">
+    <div class="l rv"><span class="mono">FAQ</span><h2>Questions about Harness.</h2></div>
+    <div class="pg-qs rv">
+      {{Q|Can an agent touch production?|Not by default. Runs execute in a sandbox, and any action that affects production has to pass an approval gate held by a named person.}}
+      {{Q|How long can a run last?|There's no short session limit. A run continues until the work is finished, it reaches a gate or it stops. }}
+      {{Q|What happens if I close my laptop?|Cloud runs keep going. Local runs execute on your machine, so use the cloud for long-running work.}}
+      {{Q|What is an AI agent sandbox?|It's an isolated environment where an AI agent can change code and run tests without touching shared systems. Revolte Harness creates one for every run, scoped to the task, and destroys it when the run ends.}}
+    </div>
+  </div>
+</section>
+
+<section class="close plate p-field pg-close">
+  <div class="wrap">
+    <h2 class="rv">Queue the work on Friday. Review it on Monday<span class="fs">.</span></h2>
+    <div class="pg-ctas pg-ctas--c rv"><a class="btn btn-white" href="#">Start free {{AR}}</a><a class="btn btn-ghost" href="idp.html">Next: rolling it out to every team {{AR}}</a></div>
+  </div>
+</section>
+
+</main>
