@@ -1,0 +1,261 @@
+<!--
+title: Context Studio: codebase context for AI agents | Revolte
+description: Manage what your agents know at four levels, from organisation-wide rules to a single workflow, so every run is grounded in your codebase.
+script: js/platform.js
+-->
+<main class="pg ax">
+
+<section class="pg-hero pg-hero--sub">
+  <div class="bg plate p-sand" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="pg-hero__g">
+      <div class="pg-hero__t">
+<span class="mono pg-eb">Context Studio</span>
+<h1>Manage everything your agents know, in one place<span class="fs">.</span></h1>
+<p class="pg-lede">Context Studio is where you capture, organise and govern the context AI agents need: your standards, your architecture, your codebase and its history. Set it at the right level once, and every agent, every run and every team works from it.</p>
+<div class="pg-ctas"><a class="btn btn-ink" href="#">Start free {{AR}}</a><a class="btn btn-ghost" href="#cs-levels">See the four levels </a></div>
+</div>
+      <div class="pg-hero__v">
+<div class="a-sf">
+<div class="a-sfh"><span>Context Studio</span><span>Effective context for this run</span></div>
+<div class="a-cs-console">
+<div aria-label="Context levels" class="a-cs-tree">
+<div class="a-lv"><span class="a-lab">Organisation</span>Acme Corp</div>
+<div class="a-lv a-l2"><span class="a-lab">Team</span>Payments</div>
+<div class="a-lv a-l3"><span class="a-lab">Repository</span>payments-api</div>
+<div class="a-lv a-l4 a-on"><span class="a-lab">Workflow</span>Story to PR</div>
+</div>
+<ul class="a-cs-eff">
+<li><span class="a-lvb a-o">Org</span><span>Never log card data</span><span class="a-sc">0.98</span></li>
+<li><span class="a-lvb a-t">Team</span><span>Use the Money type for amounts</span><span class="a-sc">0.91</span></li>
+<li><span class="a-lvb a-r">Repo</span><span>ADR-042 · scope writes by tenant</span><span class="a-sc">0.94</span></li>
+<li><span class="a-lvb a-r">Repo</span><span>3 callers of <code>capture()</code></span><span class="a-sc">0.88</span></li>
+<li><span class="a-lvb a-w">Flow</span><span>Acceptance criteria from PAY-412</span><span class="a-sc">0.96</span></li>
+<li class="a-dim"><span class="a-lvb a-t">Team</span><span>Legacy v1 API notes</span><span class="a-sc">0.21</span></li>
+</ul>
+</div>
+<div class="a-sfb" style="border-top:1px solid var(--hair);padding:10px 16px"><span class="a-sm a-mut">5 items sent to this step · 1 held back as not relevant</span></div>
+</div>
+<p class="a-illu">Illustrative example.</p>
+</div>
+    </div>
+
+  </div>
+</section>
+
+<section class="pg-sec pg-paper"><div class="wrap">
+
+<div class="a-prob">
+<div>
+<span class="mono pg-eb">The problem</span>
+<h2>Your agents are only as good as what they're told.</h2>
+<p class="pg-lede">Today, the context that makes AI output fit your system lives in senior engineers' heads, scattered wikis and prompts pasted from one chat to the next. Nobody owns it, nobody reviews it, and nobody notices when it goes out of date.</p>
+</div>
+<ul class="a-plist">
+<li><b>Explained again, every time</b><span>Engineers re-brief agents on the same conventions in every session.</span></li>
+<li><b>Different on every team</b><span>Each team's agents follow a different version of your standards.</span></li>
+<li><b>Silently out of date</b><span>Old decisions keep shaping new code long after they were replaced.</span></li>
+</ul>
+</div>
+</div></section>
+
+<section class="pg-sec" id="cs-levels"><div class="wrap">
+
+<span class="mono pg-eb">Four levels of context</span>
+<h2>Set context once, at the level it belongs.</h2>
+<p class="pg-lede">Some context applies to everything you build. Some applies to one team, one repository or one workflow. Context Studio manages each at its own level, and every run automatically gets the right combination.</p>
+<div class="a-tabset"><div aria-label="Context levels" class="a-tabs" role="tablist">
+<button aria-selected="true" role="tab">1 · Organisation</button><button aria-selected="false" role="tab">2 · Team</button><button aria-selected="false" role="tab">3 · Repository</button><button aria-selected="false" role="tab">4 · Workflow</button></div>
+<div class="a-tp a-on" role="tabpanel"><div class="a-lvx">
+<div><h3>The rules everyone builds by</h3><p class="a-mut">Set once by your architecture, security or platform leads. Applies to every team, repository and run.</p><div class="a-chips3"><span>Security policies</span><span>Compliance rules</span><span>Coding standards</span><span>Approved libraries</span><span>Engineering glossary</span></div></div>
+<div class="a-facts"><div><span class="a-lab">Managed by</span><p>Architecture, security and platform leads</p></div><div><span class="a-lab">Kept current by</span><p>Owners, with changes reviewed before they apply</p></div><div><span class="a-lab">Example</span><p>"Never log card data, in any service, in any workflow."</p></div></div>
+</div></div>
+<div class="a-tp" role="tabpanel"><div class="a-lvx">
+<div><h3>How each team works</h3><p class="a-mut">Each team adds its own conventions and domain knowledge on top of the organisation's rules, without editing them.</p><div class="a-chips3"><span>Domain conventions</span><span>Team decisions</span><span>Service ownership</span><span>Runbooks</span><span>Domain terms</span></div></div>
+<div class="a-facts"><div><span class="a-lab">Managed by</span><p>Team leads and senior engineers</p></div><div><span class="a-lab">Kept current by</span><p>The team, with suggestions from its own runs</p></div><div><span class="a-lab">Example</span><p>"In Payments, all amounts use the Money type, never floats."</p></div></div>
+</div></div>
+<div class="a-tp" role="tabpanel"><div class="a-lvx">
+<div><h3>What the code itself says</h3><p class="a-mut">Mapped from your repositories and refreshed as they change, so this level largely maintains itself.</p><div class="a-chips3"><span>Code graph</span><span>Dependencies</span><span>Architecture decisions</span><span>Test conventions</span><span>Change and incident history</span></div></div>
+<div class="a-facts"><div><span class="a-lab">Managed by</span><p>Mostly automatic, with repository owners adding decisions</p></div><div><span class="a-lab">Kept current by</span><p>Refreshes as code changes </p></div><div><span class="a-lab">Example</span><p>"ADR-042: every write in payments-api is scoped by tenant."</p></div></div>
+</div></div>
+<div class="a-tp" role="tabpanel"><div class="a-lvx">
+<div><h3>What this job needs</h3><p class="a-mut">The context a single workflow requires to do its job well, declared by the workflow's owner.</p><div class="a-chips3"><span>Required context</span><span>Task instructions</span><span>Ticket and design inputs</span><span>Output expectations</span><span>Run memory</span></div></div>
+<div class="a-facts"><div><span class="a-lab">Managed by</span><p>The workflow's owner</p></div><div><span class="a-lab">Kept current by</span><p>Versioned with the workflow</p></div><div><span class="a-lab">Example</span><p>"Story to PR needs acceptance criteria and the linked Figma frame before it starts."</p></div></div>
+</div></div>
+</div>
+<div class="a-resolve">
+<div class="a-rs"><span class="a-lvb a-o">Org</span><span>Rules everyone builds by</span></div><div class="a-rp">+</div>
+<div class="a-rs"><span class="a-lvb a-t">Team</span><span>How this team works</span></div><div class="a-rp">+</div>
+<div class="a-rs"><span class="a-lvb a-r">Repo</span><span>What the code says</span></div><div class="a-rp">+</div>
+<div class="a-rs"><span class="a-lvb a-w">Flow</span><span>What this job needs</span></div><div class="a-rp">=</div>
+<div class="a-rs a-out"><b>Effective context</b><span>for this run</span></div>
+</div>
+<div class="a-three" style="margin-top:28px">
+<div><h3>Inherited automatically</h3><p>Each level inherits everything above it, so a new repository starts with your organisation's and team's context on day one.</p></div>
+<div><h3>Tighten, never loosen</h3><p>A team can add stricter rules for its own work, but it can't override an organisation-wide rule. </p></div>
+<div><h3>See exactly what a run used</h3><p>Every run shows its effective context, item by item, with the level each one came from.</p></div>
+</div>
+</div></section>
+
+<section class="pg-sec pg-paper" id="cs-proof"><div class="wrap">
+
+<span class="mono pg-eb">The difference it makes</span>
+<h2>Same task. One agent has your context.</h2>
+<div aria-label="Example tasks" class="a-tabs" id="cst" role="tablist"></div>
+<div id="csp" role="tabpanel"></div>
+<p class="a-illu">Illustrative examples.</p>
+</div></section>
+
+<section class="pg-sec dark"><div class="wrap">
+
+<div class="a-split">
+<div>
+<span class="mono pg-eb">Context ontology</span>
+<h2>A shared language for your engineering estate.</h2>
+<p class="pg-lede">Context Studio describes your estate with one consistent model: services, owners, decisions, standards, incidents and how they relate. Agents reason about what things are and how they connect, not just about which files mention them, and every team means the same thing by the same word.</p>
+<div class="a-chips3 a-dkc" style="margin-top:24px"><span>Service</span><span>Module</span><span>API</span><span>Team</span><span>Owner</span><span>Decision</span><span>Standard</span><span>Dependency</span><span>Environment</span><span>Incident</span><span>Workflow</span></div>
+<p class="a-sm" style="color:var(--dmut);margin-top:12px">Core entity types. </p>
+</div>
+<div class="a-sf">
+<div class="a-sfh"><span>Relationships · payments-api</span><span>Ontology view</span></div>
+<ul class="a-triples">
+<li><b>payments-api</b><i>owned by</i><b>Payments team</b></li>
+<li><b>payments-api</b><i>depends on</i><b>ledger-service</b></li>
+<li><b>payments-api</b><i>governed by</i><b>ADR-042</b></li>
+<li><b>ADR-042</b><i>supersedes</i><b>ADR-019</b></li>
+<li><b>INC-2291</b><i>affected</i><b>capture()</b></li>
+<li><b>capture()</b><i>exposed as</i><b>POST /payments/capture</b></li>
+<li><b>Org standard S-3</b><i>applies to</i><b>all services</b></li>
+</ul>
+</div>
+</div>
+</div></section>
+
+<section class="pg-sec"><div class="wrap">
+
+<span class="mono pg-eb">Context graph</span>
+<h2>Ask your estate a question. Get a straight answer.</h2>
+<p class="pg-lede">Built on the ontology, the context graph connects your code, decisions, owners and history. Agents query it before they act, and so can your engineers.</p>
+<div class="a-tabset"><div aria-label="Graph questions" class="a-tabs" role="tablist">
+<button aria-selected="true" role="tab">What breaks if I change this?</button><button aria-selected="false" role="tab">Which rules apply here?</button><button aria-selected="false" role="tab">Who should review this?</button><button aria-selected="false" role="tab">Has this happened before?</button></div>
+<div class="a-tp a-on" role="tabpanel"><div class="a-qx"><div class="a-qq2">"What breaks if I change the signature of <code>capture()</code>?"</div><div class="a-sf"><div class="a-sfb a-ans"><div><span class="a-lab">Direct callers</span>3 · checkout-service, refunds-worker, admin-api</div><div><span class="a-lab">Services affected</span>3, owned by 2 teams</div><div><span class="a-lab">Public API</span>POST /payments/capture · 2 mobile apps</div><div><span class="a-lab">Contract tests</span>Present in 2 of 3 callers</div></div></div></div></div>
+<div class="a-tp" role="tabpanel"><div class="a-qx"><div class="a-qq2">"Which rules apply to a change in payments-api?"</div><div class="a-sf"><div class="a-sfb a-ans"><div><span class="a-lab">Organisation</span>S-3 never log card data · S-7 approved crypto libraries</div><div><span class="a-lab">Team</span>Money type for amounts · idempotency on writes</div><div><span class="a-lab">Repository</span>ADR-042 tenant scoping (ADR-019 superseded, ignored)</div></div></div></div></div>
+<div class="a-tp" role="tabpanel"><div class="a-qx"><div class="a-qq2">"Who should review a change to ledger-sync?"</div><div class="a-sf"><div class="a-sfb a-ans"><div><span class="a-lab">Owner</span>Ledger team</div><div><span class="a-lab">Downstream owners</span>Payments, Reporting</div><div><span class="a-lab">Required approver</span>Ledger tech lead, per team policy</div></div></div></div></div>
+<div class="a-tp" role="tabpanel"><div class="a-qx"><div class="a-qq2">"Has a timeout in ledger calls caused problems before?"</div><div class="a-sf"><div class="a-sfb a-ans"><div><span class="a-lab">Incident</span>INC-2291 · duplicate charges on retry · March</div><div><span class="a-lab">Fix</span>PR #389 · idempotent event handling</div><div><span class="a-lab">Lesson recorded</span>Retry only with an idempotency key</div></div></div></div></div>
+</div>
+<p class="a-illu">Illustrative answers. </p>
+</div></section>
+
+<section class="pg-sec pg-paper"><div class="wrap">
+
+<span class="mono pg-eb">Context scores</span>
+<h2>The right context for each step, and nothing that isn't.</h2>
+<p class="pg-lede">Giving an agent everything is as harmful as giving it nothing: prompts bloat, costs rise and the important rule gets lost. Context Studio scores every item, so each step gets only what's relevant, current and trustworthy.</p>
+<div class="a-scores">
+<div><span class="a-lab">Relevance</span><div class="a-sv">0.94</div><h3>Does this step need it?</h3><p>Items are ranked for each step, and only the most relevant are sent. Smaller prompts, sharper output, lower model cost.</p></div>
+<div><span class="a-lab">Freshness </span><div class="a-sv">Current</div><h3>Does it still match the code?</h3><p>Context that has drifted from the code is flagged before an agent relies on it.</p></div>
+<div><span class="a-lab">Authority </span><div class="a-sv">Approved</div><h3>Can it be trusted?</h3><p>An approved decision outranks a wiki note, and a superseded decision drops out entirely.</p></div>
+<div><span class="a-lab">Coverage </span><div class="a-sv">96%</div><h3>Is anything missing?</h3><p>Shows how complete context is for each service, so gaps get fixed before they matter.</p></div>
+</div>
+</div></section>
+
+<section class="pg-sec"><div class="wrap">
+
+<div class="a-split">
+<div>
+<span class="mono pg-eb">Managed like code</span>
+<h2>Review, version and own context like the code it describes.</h2>
+<ul class="a-plist" style="margin-top:28px">
+<li><b>Every item has an owner</b><span>So someone is accountable for keeping it right.</span></li>
+<li><b>Every change is versioned</b><span>See what changed, who changed it and which runs used each version. Roll back in one step.</span></li>
+<li><b>Runs propose, people approve</b><span>When a run learns something new, it suggests an update. It applies once an owner approves it. </span></li>
+<li><b>Required context is enforced</b><span>If a workflow's required context is missing, the run won't start. It tells you exactly what's needed.</span></li>
+</ul>
+</div>
+<div>
+<div class="a-sf">
+<div class="a-sfh"><span>Suggested update · from Run 7731</span><span class="a-st a-wait">Needs review</span></div>
+<div class="a-sfb">
+<span class="a-lab">Level · Team (Payments)</span>
+<h3 style="margin-top:8px">Add convention: retry ledger calls only with an idempotency key</h3>
+<dl class="a-kv" style="margin-top:14px">
+<dt>Why</dt><dd>Run 7731 hit the same failure as INC-2291 and fixed it this way</dd>
+<dt>Evidence</dt><dd>PR #1204 · tests passing · linked incident</dd>
+<dt>Owner</dt><dd>Payments tech lead</dd>
+</dl>
+</div>
+<div aria-hidden="true" class="a-acts"><span>Approve</span><span>Edit</span><span>Dismiss</span></div>
+</div>
+<div class="a-sf" style="margin-top:12px">
+<div class="a-sfh"><span>Run blocked · Story to PR</span><span style="color:var(--red)">Missing context</span></div>
+<div class="a-sfb a-sm">Acceptance criteria are missing from PAY-418. Add them to the ticket and the run will start.</div>
+</div>
+<p class="a-illu">Illustrative examples.</p>
+</div>
+</div>
+</div></section>
+
+<section class="pg-sec dark"><div class="wrap">
+
+<div class="a-split">
+<div>
+<span class="mono pg-eb">Context health</span>
+<h2>See what your agents know, and what they don't.</h2>
+<p class="pg-lede">Context Studio shows where knowledge is missing or out of date at every level: services with no owner, decisions that conflict with each other, suggestions waiting for review. Fix the gaps before an agent depends on them. </p>
+</div>
+<div class="a-sf"><div class="a-sfh"><span>Context health · Acme Corp</span><span>Updated today</span></div>
+<div class="a-health">
+<div><span class="a-lab">Repositories mapped</span><div class="a-v">142 / 150</div><span class="a-w">8 repositories not connected</span></div>
+<div><span class="a-lab">Active decisions</span><div class="a-v">38</div><span class="a-w">2 conflict with each other</span></div>
+<div><span class="a-lab">Ownership</span><div class="a-v">96%</div><span class="a-w">4 services without an owner</span></div>
+<div><span class="a-lab">Pending suggestions</span><div class="a-v">7</div><span class="a-w">Waiting for owner review</span></div>
+</div>
+</div>
+</div>
+<p class="a-illu" style="color:var(--dmut)">Illustrative figures.</p>
+</div></section>
+
+<section class="pg-sec"><div class="wrap">
+
+<span class="mono pg-eb">Getting started</span>
+<h2>Connect your repositories. The rest builds itself.</h2>
+<div class="a-build">
+<div><h3>Connect repositories</h3><p>Link GitHub and choose what Revolte can read.</p><span class="a-who4">You</span></div>
+<div><h3>Map the estate</h3><p>The graph and repository-level context are built from your code.</p><span class="a-who4 a-auto">Automatic</span></div>
+<div><h3>Add your rules</h3><p>Bring organisation and team standards, decisions and docs.</p><span class="a-who4">You</span></div>
+<div><h3>Stay in sync</h3><p>Repository context refreshes as your code changes. </p><span class="a-who4 a-auto">Automatic</span></div>
+</div>
+<div class="a-scroll"><table class="a-src a-stack">
+<thead><tr><th>Source</th><th>What it contributes</th><th>Connected through</th></tr></thead>
+<tbody>
+<tr><td data-l="Source">Code repositories</td><td data-l="Contributes">Structure, dependencies, call paths and conventions in use</td><td data-l="Via">GitHub (native)</td></tr>
+<tr><td data-l="Source">Decisions and docs</td><td data-l="Contributes">Architecture decisions, standards and design docs</td><td data-l="Via">Your repositories, or docs tools over MCP</td></tr>
+<tr><td data-l="Source">Tickets</td><td data-l="Contributes">Requirements, and why past changes were made</td><td data-l="Via">Jira (native)</td></tr>
+<tr><td data-l="Source">Designs</td><td data-l="Contributes">Interface designs and specifications</td><td data-l="Via">Figma (native)</td></tr>
+<tr><td data-l="Source">Incidents and runbooks</td><td data-l="Contributes">What broke, where and how it was fixed</td><td data-l="Via">Your incident tools over MCP </td></tr>
+</tbody>
+</table></div>
+</div></section>
+
+<section class="faq pg-faq" id="faq">
+  <div class="wrap g">
+    <div class="l rv"><span class="mono">FAQ</span><h2>Questions about Context Studio.</h2></div>
+    <div class="pg-qs rv">
+      {{Q|What is context management for AI agents?|It's the practice of capturing, organising and governing the information AI agents need to do work that fits your organisation: standards, architecture, code structure, ownership and history. Context Studio manages it at four levels (organisation, team, repository and workflow) and gives each run the right combination.}}
+      {{Q|How is Context Studio different from RAG?|RAG searches documents for text that matches a question. Context Studio manages context deliberately: it's owned, versioned and scored. It's organised in an ontology and a graph of your estate, so agents get the rules and relationships that apply, not just passages that sound similar.}}
+      {{Q|Can we start without writing any context?|Yes. Repository-level context is built automatically from your code, so agents are grounded from the first run. Organisation and team rules add precision when you're ready.}}
+      {{Q|Which languages does it support?|Context Studio maps the major languages used in enterprise codebases. Check the docs for the current list. }}
+      {{Q|What does Context Studio store?|The context model: the graph, decisions, standards, ownership and approved knowledge. Source code isn't retained after a run, and your code is never used to train models. }}
+      {{Q|Does it work across many repositories?|Yes. The graph connects services across repositories and monorepos, so agents see what a change touches anywhere in the estate. }}
+    </div>
+  </div>
+</section>
+
+<section class="close plate p-field pg-close">
+  <div class="wrap">
+    <h2 class="rv">Connect a repository. See what your agents will know<span class="fs">.</span></h2>
+    <div class="pg-ctas pg-ctas--c rv"><a class="btn btn-white" href="#">Start free {{AR}}</a><a class="btn btn-ghost" href="harness.html">Next: where agents do the work {{AR}}</a></div>
+  </div>
+</section>
+
+</main>

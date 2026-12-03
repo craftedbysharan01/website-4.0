@@ -16,6 +16,21 @@ ROOT = Path(__file__).resolve().parent.parent
 # Pages that exist so far. Nav and footer links point at these; the rest stay "#".
 PAGES = {
     'platform': 'platform.html',
+    'workflows-and-agents': 'workflows-and-agents.html',
+    'context-studio': 'context-studio.html',
+    'harness': 'harness.html',
+    'idp': 'idp.html',
+    'governance': 'governance.html',
+    'delivery-intelligence': 'delivery-intelligence.html',
+}
+# Nav and footer labels that lead to each page.
+NAV = {
+    'workflows-and-agents': ['AI Workflows & Agents', 'Workflows, agents and templates'],
+    'context-studio': ['Context Studio', 'Context Management'],
+    'harness': ['Revolte Harness', 'Harness'],
+    'idp': ['Revolte IDP & Platform', 'IDP and Platform'],
+    'governance': ['Governance'],
+    'delivery-intelligence': ['Delivery Intelligence'],
 }
 
 AR = ('<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" '
@@ -49,7 +64,23 @@ def wire(header, footer):
     footer = footer.replace('href="#">Overview<', f'href="{PAGES["platform"]}">Overview<', 1)
     # The Platform mega menu's feature card leads to the platform overview.
     header = header.replace('<a class="mfeat" href="#">', f'<a class="mfeat" href="{PAGES["platform"]}">', 1)
+    for slug, labels in NAV.items():
+        for lab in labels:
+            header = link_all(header, lab, PAGES[slug])
+            footer = link_all(footer, lab, PAGES[slug])
     return header, footer
+
+
+def link_all(fragment, label, href):
+    soup = BeautifulSoup(fragment, 'html.parser')
+    for a in soup.find_all('a', href='#'):
+        if 'mfeat' in (a.get('class') or []):
+            continue
+        b = a.find('b')
+        t = (b.get_text(' ', strip=True) if b else a.get_text(' ', strip=True))
+        if t == label:
+            a['href'] = href
+    return str(soup)
 
 
 def faq_item(q, a):
@@ -79,6 +110,7 @@ def build(name):
 <link rel="stylesheet" href="css/home.css">
 <link rel="stylesheet" href="css/mobile.css">
 <link rel="stylesheet" href="css/page.css">
+<link rel="stylesheet" href="css/parts.css">
 </head>
 <body class="inner">
 <a class="skip" href="#main">Skip to content</a>
@@ -98,6 +130,16 @@ def build(name):
     print('built', PAGES[name], len(out))
 
 
+def wire_home():
+    """Give the homepage the same working nav and footer links."""
+    p = ROOT / 'index.html'
+    html = p.read_text()
+    header, footer, _ = chrome()
+    h2, f2 = wire(header, footer)
+    p.write_text(html.replace(header, h2, 1).replace(footer, f2, 1))
+
+
 if __name__ == '__main__':
     for n in (sys.argv[1:] or PAGES):
         build(n)
+    wire_home()
