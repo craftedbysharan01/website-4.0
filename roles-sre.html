@@ -33,7 +33,7 @@
 <li><span class="a-tm">02:19</span><span>Likely cause: deploy #4471 reduced the DB connection pool</span><span></span></li>
 <li><span class="a-tm">02:21</span><span>Mitigation proposed: roll back pool setting</span><span class="a-ap">Approved by IC</span></li>
 <li><span class="a-tm">02:40</span><span>Fix with a test raised as PR #1236</span><span></span></li>
-<li><span class="a-tm">02:41</span><span>Incident timeline updated</span><span></span></li></ul></div><p class="a-illu">Illustrative incident.</p></div></div></div></div>
+<li><span class="a-tm">02:41</span><span>Incident timeline updated</span><span></span></li></ul></div></div></div></div></div>
 <section class="pg-sec"><div class="wrap"><div class="a-ans2"><span class="a-lab">Short answer</span><h2>How can AI help SRE teams with incidents without acting on its own?</h2><p>AI can do the investigation work during an incident while people stay in charge. In Revolte's incident management workflow, agents correlate alerts, traces and recent changes, locate the likely cause, propose a mitigation and prepare a fix with a test. The incident commander approves every action, and nothing runs unattended. Each step is written to the incident timeline.</p></div></div></section>
 <section class="pg-sec dark"><div aria-hidden="true" class="x-ph" style="background-image:url(assets/img/tx-idp.jpg)"></div><div aria-hidden="true" class="x-wash"></div><div class="wrap"><div class="pg-h2"><div><span class="mono pg-eb">The pressure on SRE teams</span><h2>Toil is rising, and incidents still start with manual investigation.</h2></div></div><div class="a-press"><div><h3>Toil is not falling</h3><p>Repetitive operational work still takes a large share of the week, even as AI tools arrive.</p></div><div><h3>Investigation eats the incident</h3><p>Much of the time in an incident goes to correlating alerts, traces and recent changes before anyone can act.</p></div><div><h3>Runbooks and records fall behind</h3><p>Systems change faster than runbooks and change records are updated, so the next responder starts from stale information.</p></div></div>
 <div class="a-statline"><div style="max-width:720px"><span style="color:#ddd;font-size:16px">Median toil is 34% of an engineer's time, up from 20% the year before. Only 49% of respondents say AI has reduced it.</span><span class="a-src">Catchpoint, The SRE Report 2026</span></div></div></div></section>
@@ -61,7 +61,7 @@
 <li style="border-color:var(--dhair)"><b>Tickets</b><span style="color:var(--dmut)">Jira natively, for support tickets and follow-ups.</span></li>
 </ul>
 </div></div>
-<p class="a-illu" style="color:var(--dmut)">Tool names are examples of MCP connections, not native integrations.</p></section>
+</section>
 <section class="pg-sec pg-paper"><div class="wrap"><div class="pg-h2"><div><span class="mono pg-eb">Where to start</span><h2>Start between incidents.</h2></div></div><div class="a-wk"><div><span class="a-t">Step 1</span><h3>Register your most-paged services</h3><p>So workflows know their dependencies and alerts.</p></div><div><span class="a-t">Step 2</span><h3>Generate tested runbooks</h3><p>Every step executed in non-production, with gaps listed.</p></div><div><span class="a-t">Step 3</span><h3>Connect your signals</h3><p>Bring observability and incident tools in through MCP.</p></div><div><span class="a-t">Step 4</span><h3>Turn on incident management</h3><p>With the incident commander approving every action.</p></div></div></div></section>
 <section class="faq pg-faq" id="faq">
 <div class="wrap g">

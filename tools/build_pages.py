@@ -226,6 +226,13 @@ def v4(body, name, photo=None):
         nx = wrap.find_next_sibling()
         if nx is not None and 'a-illu' in (nx.get('class') or []):
             inner.append(nx.extract())
+    # no 'illustrative' captions anywhere on the site
+    for e in soup.select('.a-illu'):
+        e.decompose()
+    for e in soup.find_all(['p', 'div', 'span', 'small']):
+        t = e.get_text(' ', strip=True)
+        if t.lower().startswith('illustrative') and len(t) < 90 and not e.find(['div', 'table', 'ul']):
+            e.decompose()
     for c in soup.select('section.close'):
         c.insert(0, BeautifulSoup(ph('why-revolte') + '<div class="x-wash" aria-hidden="true"></div>', 'html.parser'))
     return str(soup)
