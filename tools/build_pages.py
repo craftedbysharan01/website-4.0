@@ -199,12 +199,15 @@ def v4(body, name, photo=None):
         v = hero.select_one('.pg-hero__v')
         text = ''.join(str(c) for c in t.contents) if t else ''
         vis = ''.join(str(c) for c in v.contents) if v else ''
-        new = (f'<section class="pg-hero">{ph(imgs[0])}<div class="x-wash" aria-hidden="true"></div>'
+        app = 'x-app' in vis
+        new = (f'<section class="pg-hero{" x-hero-app" if app else ""}">{ph(imgs[0])}<div class="x-wash" aria-hidden="true"></div>'
                f'<div class="wrap"><div class="pg-hero__t">{text}</div></div></section>')
         if vis.strip():
-            app = 'x-app' in vis
-            new += (f'<div class="x-stage{" x-dk" if app else ""}"><div class="wrap"><div class="x-plate x-rise{" x-has-app" if app else ""}">{ph(imgs[0])}'
-                    f'<div>{vis}</div></div></div></div>')
+            if app:
+                new += f'<div class="x-stage x-dk"><div class="wrap"><div class="x-shot x-rise">{vis}</div></div></div>'
+            else:
+                new += (f'<div class="x-stage"><div class="wrap"><div class="x-plate x-rise">{ph(imgs[0])}'
+                        f'<div>{vis}</div></div></div></div>')
         hero.replace_with(BeautifulSoup(new, 'html.parser'))
     for sec in soup.select('section.pg-sec.dark'):
         sec.insert(0, BeautifulSoup(ph(next(nxt)) + '<div class="x-wash" aria-hidden="true"></div>', 'html.parser'))

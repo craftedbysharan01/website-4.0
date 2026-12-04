@@ -198,7 +198,7 @@
 .rvp.rv-m .rv-stats{grid-template-columns:1fr 1fr}
 .rvx-v>.rvc{zoom:1.08}
 .rvx-v::after{height:56px}
-.rvp.rv-m .rv-aside.rv-keep-m{display:flex!important;width:100%;border-left:0}
+.rvp.rv-m .rv-aside.rv-keep-m{display:flex!important;width:100%!important;border-left:0}
 .rvx-t .rv-sub2{font-size:13.5px;color:rgba(255,255,255,.45);margin-top:10px}
 .rvx-t .ex+.ex{margin-top:0;border-top-color:rgba(255,255,255,.05)}
 .rvx-eq{display:flex;align-items:stretch;gap:10px;margin-top:20px}
@@ -212,9 +212,7 @@
 .rvx-3 p{color:rgba(255,255,255,.6);margin:0;font-size:15px;line-height:1.55}
 @media (max-width:900px){.rvx-eq{flex-direction:column}.rvx-eq>i{align-self:flex-start;padding-left:16px}.rvx-3{grid-template-columns:1fr}}
 /* product heroes sit on a continuous dark field, like the product itself */
-.x-stage.x-dk{background:linear-gradient(#0000 0 calc(clamp(88px,12vh,140px) - 8px),#0e0e0f 0);padding-bottom:clamp(72px,9vw,128px)}
 .x-stage.x-dk+section.pg-sec:not(.dark):not(.rvx){border-top:0}
-@media (max-width:760px){.x-stage.x-dk{background:linear-gradient(#0000 0 64px,#0e0e0f 0)}.x-stage .x-plate.x-has-app{padding:10px}}
 .rvp-lane{display:flex;align-items:center;gap:8px}
 .rvp-lane>div{flex:1;border:1px solid var(--rv-hl2);border-radius:9px;padding:10px;display:flex;flex-direction:column;gap:5px;align-items:flex-start;background:var(--rv-bg)}
 .rvp-lane>div b{font:400 20px var(--head);letter-spacing:-.02em}
@@ -266,3 +264,33 @@ main.ax .a-sf .a-par span.a-d{background:rgba(74,222,128,.55)!important}
 .rvx .x-plate{margin-left:0;margin-right:0}
 .rvx>.wrap>.pg-lede{margin:20px 0 0}
 .rv-stat b span{display:inline;font-size:inherit;margin:0}
+
+/* ---------- product hero: screen straight on the background, fading into black (wonderful.ai AI Gateway) ---------- */
+.pg-hero.x-hero-app{--ov:clamp(200px,26vh,300px);min-height:0;padding-bottom:calc(var(--ov) + clamp(40px,6vh,72px))}
+.pg-hero.x-hero-app::after{content:"";position:absolute;left:0;right:0;bottom:0;height:46%;z-index:1;pointer-events:none;
+  background:linear-gradient(to bottom,rgba(11,11,12,0) 0%,rgba(11,11,12,.55) 45%,#0b0b0c 100%)}
+.pg-hero.x-hero-app>.wrap{position:relative;z-index:2}
+.x-stage.x-dk{--ov:clamp(200px,26vh,300px);margin-top:calc(var(--ov) * -1);background:linear-gradient(#0000 0 var(--ov),#0b0b0c 0);padding-bottom:clamp(40px,6vw,88px)}
+.x-stage.x-dk .wrap{max-width:1360px}
+.x-shot{position:relative}
+.x-shot .x-app{position:relative}
+.x-shot .rv-fit{border-radius:16px 16px 0 0;
+  -webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 62%,rgba(0,0,0,.4) 86%,transparent 100%);
+          mask-image:linear-gradient(to bottom,#000 0%,#000 62%,rgba(0,0,0,.4) 86%,transparent 100%)}
+.x-shot .rvp{border-radius:16px 16px 0 0;background:#0e0e0f;
+  box-shadow:0 0 0 1px rgba(255,255,255,.11),inset 0 1px 0 rgba(255,255,255,.09),0 -30px 120px -20px rgba(0,0,0,.55)}
+.x-shot .rv-fit::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:16px 16px 0 0;
+  background:radial-gradient(120% 60% at 50% -10%,rgba(255,255,255,.07),rgba(255,255,255,0) 60%)}
+@media (max-width:760px){
+  .pg-hero.x-hero-app,.x-stage.x-dk{--ov:150px}
+  .x-shot .rv-fit,.x-shot .rvp,.x-shot .rv-fit::after{border-radius:12px 12px 0 0}
+}
+/* card sets used outside the hero (no app chrome) */
+.rvx-cards{display:grid;gap:12px;margin-top:clamp(40px,5vw,64px)}
+.rvx-g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.rvx-cards>.rv-card{background:#141416;padding:18px!important;min-height:178px!important;box-shadow:0 24px 48px -28px rgba(0,0,0,.5)}
+.rvx-agents{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:12px;margin-top:clamp(40px,5vw,64px)}
+.rvx-g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.rvx-agents .rv-card{background:#141416;padding:18px!important}
+@media (max-width:900px){.rvx-g3,.rvx-g2,.rvx-agents{grid-template-columns:1fr}}
+.rvx-agents .rvx-g2>.rv-card{min-height:0!important}
