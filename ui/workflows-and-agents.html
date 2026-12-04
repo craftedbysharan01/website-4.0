@@ -161,3 +161,30 @@
 </div></div></div><div class="rvx-t"><h3>Build from scratch</h3><p>Model a process of your own. Use the same building blocks on a blank canvas for work no template covers, such as your release checklist or an internal migration.</p><div class="ex"><b>Best for</b>processes unique to your organisation.</div></div></article>
 
 </div></div></section>
+
+<section data-sec="3" class="pg-sec dark rvx-econ"><div class="wrap">
+<div class="rvx-econ-g">
+<div class="rvx-econ-l">
+<span class="mono pg-eb">Built to be economical</span>
+<h2>Pay for intelligence only where it's needed.</h2>
+<p class="pg-lede">Not every step needs a frontier model, and many need no model at all. Revolte workflows mix deterministic actions with agent steps, and each agent step uses the Claude model that fits the job.</p>
+<ol class="rvx-princ">
+<li><b>Deterministic where possible</b><span>Running tests, opening pull requests and updating tickets are actions, not prompts.</span></li>
+<li><b>The right model per step</b><span>Use a fast model for triage and a more capable one for planning or review.</span></li>
+<li><b>Lean context per step</b><span>Each step gets only the context it needs, so prompts stay small and focused.</span></li>
+</ol>
+</div>
+<div class="rvc rvx-econ-r">
+<div class="rv-card" style="background:#141416;padding:6px 6px 0">
+ <div style="display:flex;align-items:center;gap:10px;padding:12px 14px 10px"><b style="font-weight:500;font-size:14px">Jira ticket to pull request</b><span class="rv-dim" style="font-size:12px">Cost per run</span><span class="rv-pill s-plain" style="margin-left:auto">8 steps</span></div>
+ <table class="rv-tbl rvq-econ"><thead><tr><th>Step</th><th>Type</th><th><span class="rvx-n">1 · 2</span>Runs on</th><th><span class="rvx-n">3</span>Context</th><th class="num">Cost</th></tr></thead><tbody><tr><td><span class="c"><span class="k-tr" style="display:flex"><svg class="i"><use href="#i-play"/></svg></span>Jira trigger</span></td><td class="rv-mu">Trigger</td><td><span class="rv-pill s-ok">No model</span></td><td class="rv-mu">—</td><td class="num"><span class="rvq-cost"><i style="width:0%"></i></span>$0.00</td></tr><tr><td><span class="c"><span class="k-ag" style="display:flex"><svg class="i"><use href="#i-bot"/></svg></span>Triage the ticket</span></td><td class="rv-mu">Agent</td><td><span class="rv-pill s-plain" style="background:#202023;color:#f7f6f3">Haiku 4.5</span></td><td class="rv-mu">3k tokens</td><td class="num"><span class="rvq-cost"><i style="width:2%"></i></span>$0.01</td></tr><tr><td><span class="c"><span class="k-ag" style="display:flex"><svg class="i"><use href="#i-bot"/></svg></span>Plan the change</span></td><td class="rv-mu">Agent</td><td><span class="rv-pill s-plain" style="background:#202023;color:#f7f6f3">Opus 5.5</span></td><td class="rv-mu">18k tokens</td><td class="num"><span class="rvq-cost"><i style="width:65%"></i></span>$0.34</td></tr><tr><td><span class="c"><span class="k-ag" style="display:flex"><svg class="i"><use href="#i-bot"/></svg></span>Implement and write tests</span></td><td class="rv-mu">Agent</td><td><span class="rv-pill s-plain" style="background:#202023;color:#f7f6f3">Sonnet 5</span></td><td class="rv-mu">24k tokens</td><td class="num"><span class="rvq-cost"><i style="width:100%"></i></span>$0.52</td></tr><tr><td><span class="c"><span class="k-ac" style="display:flex"><svg class="i"><use href="#i-zap"/></svg></span>Run the test suite</span></td><td class="rv-mu">Action</td><td><span class="rv-pill s-ok">No model</span></td><td class="rv-mu">—</td><td class="num"><span class="rvq-cost"><i style="width:0%"></i></span>$0.00</td></tr><tr><td><span class="c"><span class="k-ag" style="display:flex"><svg class="i"><use href="#i-bot"/></svg></span>Review the change</span></td><td class="rv-mu">Agent</td><td><span class="rv-pill s-plain" style="background:#202023;color:#f7f6f3">Opus 5.5</span></td><td class="rv-mu">9k tokens</td><td class="num"><span class="rvq-cost"><i style="width:40%"></i></span>$0.21</td></tr><tr><td><span class="c"><span class="k-ac" style="display:flex"><svg class="i"><use href="#i-zap"/></svg></span>Open the pull request</span></td><td class="rv-mu">Action</td><td><span class="rv-pill s-ok">No model</span></td><td class="rv-mu">—</td><td class="num"><span class="rvq-cost"><i style="width:0%"></i></span>$0.00</td></tr><tr><td><span class="c"><span class="k-ac" style="display:flex"><svg class="i"><use href="#i-zap"/></svg></span>Update the Jira ticket</span></td><td class="rv-mu">Action</td><td><span class="rv-pill s-ok">No model</span></td><td class="rv-mu">—</td><td class="num"><span class="rvq-cost"><i style="width:0%"></i></span>$0.00</td></tr></tbody></table>
+ <div class="rvq-econ-f">
+  <div><span>Actions</span><b>4 of 8 steps</b><em>No model, no tokens</em></div>
+  <div><span>Agent steps</span><b>3 models, 4 steps</b><em>Haiku, Sonnet or Opus, per job</em></div>
+  <div><span>Per run</span><b>$1.08</b><em>vs $2.90 with one frontier model everywhere</em></div>
+ </div>
+</div>
+<p class="rvx-note" style="margin-top:12px;font-size:13px">Illustrative figures.</p>
+</div>
+</div>
+</div></section>
