@@ -1,26 +1,27 @@
 <!--
 title: Revolte Harness: the runtime for long-running agents | Revolte
 description: A scoped sandbox for every run, in Revolte Cloud, your cloud or locally, removed when the run ends.
+photo: harness
 script: js/platform.js
 -->
-<main class="pg ax">
+<main class="pg ax" id="p-harness">
 
-<section class="pg-hero pg-hero--sub pg-hero--wide">
-  <div class="bg plate p-sand" aria-hidden="true"></div>
+<section class="pg-hero">
   <div class="wrap">
     <div class="pg-hero__t"><span class="mono pg-eb">Revolte Harness</span><h1>The runtime for agents that work while you sleep<span class="fs">.</span></h1><p class="pg-lede">Harness runs Revolte's agents for as long as the work takes, whether that's minutes, hours or overnight. Every run gets its own isolated sandbox with only the access it needs, and the sandbox is removed when the run ends.</p><div class="pg-ctas"><a class="btn btn-ink" href="#">Start free {{AR}}</a><a class="btn btn-ghost" href="governance.html">See how runs are governed </a></div></div>
-    <div class="pg-hero__v"><div class="a-sf" style="margin-top:48px">
+  </div>
+</section>
+
+<section class="pg-sec pg-paper x-after"><div class="wrap"><div class="a-sf" style="margin-top:48px">
 <div class="a-sfh"><span>Run 7731 · Framework upgrade · billing-service</span><span class="a-st a-ok">Completed</span></div>
 <div class="a-life">
 <div><span class="a-tm">Fri 18:40</span><b>Sandbox created</b><span class="a-mut a-sm">Scoped to billing-service</span><div class="a-bar"></div></div>
 <div><span class="a-tm">18:41 – 23:15</span><b>Agents working</b><span class="a-mut a-sm">Upgrade, fix, test, repeat</span><div class="a-bar"></div></div>
 <div><span class="a-tm">23:15 – Sat 09:02</span><b>Paused at approval</b><span class="a-mut a-sm">Waiting for the tech lead</span><div class="a-bar a-p"></div></div>
 <div><span class="a-tm">Sat 09:04 – 09:40</span><b>Resumed</b><span class="a-mut a-sm">Final checks, pull request opened</span><div class="a-bar"></div></div>
-<div><span class="a-tm">Sat 09:41</span><b>Sandbox removed</b><span class="a-mut a-sm">Evidence kept, nothing else</span><div class="a-bar" style="background:var(--mint)"></div></div>
+<div><span class="a-tm">Sat 09:41</span><b>Sandbox removed</b><span class="a-mut a-sm">Evidence kept, nothing else</span><div class="a-bar" style="background:rgba(61,214,140,.22)"></div></div>
 </div>
-</div><p class="a-illu">Illustrative run.</p></div>
-  </div>
-</section>
+</div><p class="a-illu">Illustrative run.</p></div></section>
 
 <section class="pg-sec pg-paper"><div class="wrap">
 
@@ -85,7 +86,7 @@ script: js/platform.js
 </div>
 <div class="a-sf"><div class="a-sfh"><span>Phase 3 · 24 services</span><span>Concurrency limit 12</span></div>
 <div aria-hidden="true" class="a-par"><span class="a-d"></span><span class="a-d"></span><span class="a-d"></span><span class="a-d"></span><span class="a-d"></span><span class="a-d"></span><span class="a-d"></span><span class="a-d"></span><span></span><span></span><span></span><span></span><span></span><span></span><span class="a-r"></span><span></span><span></span><span></span><span class="a-q"></span><span class="a-q"></span><span class="a-q"></span><span class="a-q"></span><span class="a-q"></span><span class="a-q"></span></div>
-<div class="a-legend"><span><i style="background:var(--mint)"></i>Done</span><span><i style="background:#111110"></i>Running</span><span><i style="background:#FF473A"></i>Waiting for approval</span><span><i style="background:#F3F3F3;border:1px solid #ccc"></i>Queued</span></div>
+<div class="a-legend"><span><i style="background:rgba(61,214,140,.22)"></i>Done</span><span><i style="background:#111110"></i>Running</span><span><i style="background:#FF473A"></i>Waiting for approval</span><span><i style="background:#F3F3F3;border:1px solid #ccc"></i>Queued</span></div>
 </div>
 </div>
 </div></section>
@@ -104,7 +105,7 @@ script: js/platform.js
 <tr><td data-l="">Best for</td><td class="a-y" data-l="Revolte Cloud">Getting started, team-wide workflows</td><td class="a-y" data-l="BYOC">Regulated estates, data residency</td><td class="a-y" data-l="Local">Interactive work that stays on device</td></tr>
 </tbody>
 </table></div>
-<a class="a-doc" href="#" style="margin-top:24px;color:var(--dtext)">Compare deployment options in detail →</a>
+<a class="a-doc" href="harness.html" style="margin-top:24px;color:#F4F1EC">Compare deployment options in detail →</a>
 </div></section>
 
 <section class="pg-sec"><div class="wrap">
@@ -135,17 +136,17 @@ script: js/platform.js
     <div class="l rv"><span class="mono">FAQ</span><h2>Questions about Harness.</h2></div>
     <div class="pg-qs rv">
       {{Q|Can an agent touch production?|Not by default. Runs execute in a sandbox, and any action that affects production has to pass an approval gate held by a named person.}}
-      {{Q|How long can a run last?|There's no short session limit. A run continues until the work is finished, it reaches a gate or it stops. }}
+      {{Q|How long can a run last?|There's no short session limit. A run continues until the work is finished, it reaches a gate or it stops.}}
       {{Q|What happens if I close my laptop?|Cloud runs keep going. Local runs execute on your machine, so use the cloud for long-running work.}}
       {{Q|What is an AI agent sandbox?|It's an isolated environment where an AI agent can change code and run tests without touching shared systems. Revolte Harness creates one for every run, scoped to the task, and destroys it when the run ends.}}
     </div>
   </div>
 </section>
 
-<section class="close plate p-field pg-close">
+<section class="close pg-close">
   <div class="wrap">
     <h2 class="rv">Queue the work on Friday. Review it on Monday<span class="fs">.</span></h2>
-    <div class="pg-ctas pg-ctas--c rv"><a class="btn btn-white" href="#">Start free {{AR}}</a><a class="btn btn-ghost" href="idp.html">Next: rolling it out to every team {{AR}}</a></div>
+    <div class="pg-ctas pg-ctas--c rv"><a class="btn btn-white" href="#">Start free {{AR}}</a><a class="btn btn-ghost" href="idp.html">Next: rolling it out to every team </a></div>
   </div>
 </section>
 

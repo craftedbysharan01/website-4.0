@@ -12,7 +12,10 @@ function slideTo(el,item){el.scrollTo({left:item.offsetLeft-el.offsetLeft-(parse
 function inView(el,cb,th){if(!('IntersectionObserver' in window)){cb(true);return}new IntersectionObserver(function(e){cb(e[0].isIntersecting)},{threshold:th||.3}).observe(el)}
 
 /* hero intro */
-if(hasG){gsap.from('.x-in',{y:26,opacity:0,duration:.9,ease:'power3.out',stagger:.09,delay:.1,clearProps:'transform,opacity'})}
+if(hasG){gsap.from('.pg-hero__t>*',{y:26,opacity:0,duration:.9,ease:'power3.out',stagger:.08,delay:.1,clearProps:'transform,opacity'});
+  var hp=document.querySelector('.pg-hero>.x-ph');if(hp&&window.ScrollTrigger)gsap.fromTo(hp,{scale:1.12},{scale:1,yPercent:8,ease:'none',scrollTrigger:{trigger:'.pg-hero',start:'top top',end:'bottom top',scrub:true}});
+  gsap.utils.toArray('.x-rise').forEach(function(el){gsap.fromTo(el,{y:60,opacity:0},{y:0,opacity:1,duration:1.1,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 92%',once:true}})});
+  gsap.utils.toArray('.pg-sec.dark>.x-ph').forEach(function(el){gsap.fromTo(el,{yPercent:-8,scale:1.15},{yPercent:8,scale:1.15,ease:'none',scrollTrigger:{trigger:el.parentNode,start:'top bottom',end:'bottom top',scrub:true}})});}
 
 /* platform board: tabs on desktop, swipe deck on phones */
 (function(){var map=$('#map');if(!map)return;

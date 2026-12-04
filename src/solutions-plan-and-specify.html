@@ -1,0 +1,85 @@
+<!--
+title: AI for Requirements and Solution Design | Revolte
+description: Turn epics into stories written against your real codebase, and compare solution options on cost and risk before development starts.
+parts: css/parts-solutions.css
+photo: platform
+script: js/platform.js
+-->
+<main class="pg ax" id="p-plan-and-specify">
+
+<section class="pg-hero">
+  <div class="wrap">
+    <div class="pg-hero__t"><nav aria-label="Breadcrumb" class="x-crumb"><a href="solutions.html">Solutions</a><span>›</span><span>Plan and specify</span></nav><h1 class="x-h1eb">Plan and specify · AI requirements and solution design</h1><p class="x-dh1">Stories that already know what they touch<span class="fs">.</span></p><p class="pg-lede">Revolte turns epics into stories written against your real codebase, and compares solution options on cost and risk before anyone writes code. Refinement stops consuming your senior engineers.</p><div class="pg-ctas"><a class="btn btn-ink" href="#">Start free {{AR}}</a><a class="btn btn-ghost" href="#ps-wf">See the workflows </a></div></div>
+    <div class="pg-hero__v"><div class="a-sf"><div class="a-sfh"><span>Epic PAY-400 · refined</span><span class="a-st a-ok">Ready for review</span></div><div class="a-sfb"><h3>Split payments at checkout</h3><dl class="a-kv" style="margin-top:14px"><dt>Stories</dt><dd>6 stories with acceptance criteria</dd><dt>Touches</dt><dd>checkout-service, payments-api, ledger-service</dd><dt>Tests affected</dt><dd>14 suites across 3 services</dd><dt>Open questions</dt><dd>2 · refund rules for partial captures</dd></dl></div></div><p class="a-illu">Illustrative example.</p></div>
+  </div>
+</section>
+
+<section class="pg-sec pg-paper x-after"><div class="wrap"><div class="a-defq"><h2>What is plan and specify?</h2><p>Plan and specify is Revolte's solution for the work between an idea and the first line of code. AI workflows break epics into stories and acceptance criteria written against your live codebase, and compare implementation options on cost, impact and risk. Architects and product owners approve every output.</p></div></div></section>
+
+<section class="pg-sec pg-paper"><div class="wrap">
+
+<span class="mono pg-eb">What comes back</span>
+<h2>From a one-line epic to stories your team can build.</h2>
+<div class="a-tabset"><div aria-label="Refinement output" class="a-tabs" role="tablist"><button aria-selected="true" role="tab">The epic</button><button aria-selected="false" role="tab">The stories</button><button aria-selected="false" role="tab">The impact</button><button aria-selected="false" role="tab">The open questions</button></div>
+<div class="a-tp a-on" role="tabpanel"><div class="a-ctx2"><p class="a-qq2">"Customers should be able to split a payment across two cards at checkout."</p><p class="pg-lede" style="margin:0">That's all most epics say. Normally someone senior spends hours finding out what it touches before anyone can estimate it.</p></div></div>
+<div class="a-tp" role="tabpanel"><div class="a-out3"><div><span class="a-lab">Story 1</span><p style="margin-top:6px">Accept two payment methods in checkout session</p></div><div><span class="a-lab">Story 2</span><p style="margin-top:6px">Capture split amounts atomically in payments-api</p></div><div><span class="a-lab">Story 3</span><p style="margin-top:6px">Record split captures as linked ledger entries</p></div><div><span class="a-lab">Story 4</span><p style="margin-top:6px">Handle partial failure and roll back the first capture</p></div><div><span class="a-lab">Story 5</span><p style="margin-top:6px">Show split breakdown on the receipt</p></div><div><span class="a-lab">Story 6</span><p style="margin-top:6px">Extend contract tests for split captures</p></div></div><p class="a-sum">Each story carries acceptance criteria and the components it changes.</p></div>
+<div class="a-tp" role="tabpanel"><div class="a-ctx2"><ul class="a-plist"><li><b>3 services change</b><span>checkout-service, payments-api, ledger-service</span></li><li><b>1 public API changes</b><span>POST /payments/capture · 2 mobile apps consume it</span></li><li><b>2 decisions apply</b><span>Tenant scoping and idempotent writes</span></li></ul><ul class="a-plist"><li><b>14 test suites affected</b><span>Contract tests missing in 1 consumer</span></li><li><b>Similar past change</b><span>Multi-currency capture, linked for reference</span></li><li><b>Owners notified</b><span>Payments and Ledger teams</span></li></ul></div></div>
+<div class="a-tp" role="tabpanel"><div class="a-ctx2"><p class="pg-lede" style="margin:0">What can't be answered from the code becomes a named question, not an assumption baked into a story.</p><ul class="a-plist"><li><b>Refunds on a split payment</b><span>Refund to both cards proportionally, or to one?</span></li><li><b>Card limits</b><span>Is there a minimum amount per card?</span></li></ul></div></div>
+</div>
+<p class="a-illu">Illustrative example.</p>
+</div></section>
+
+<section class="pg-sec"><div class="wrap">
+
+<div class="a-split"><div><span class="mono pg-eb">Solution blueprint</span><h2>Options compared, not opinions asserted.</h2><p class="pg-lede">Before a big change, Revolte researches your estate and lays out two or three ways to build it, each checked against the real code and scored on cost, impact and risk. Your architect makes the call, and the reasoning is attached to the ticket.</p></div>
+<div class="a-sf"><div class="a-sfh"><span>Options paper · Split payments</span><span>Architect to select</span></div><div class="a-opt">
+<div><span class="a-lab">Option A</span><b>Extend capture()</b><div style="margin-top:10px"><div class="a-row"><span>Cost</span><span>Low</span></div><div class="a-row"><span>Services changed</span><span>2</span></div><div class="a-row"><span>Risk</span><span>Medium</span></div></div></div>
+<div class="a-pick"><span class="a-lab">Option B · recommended</span><b>New split-capture flow</b><div style="margin-top:10px"><div class="a-row"><span>Cost</span><span>Medium</span></div><div class="a-row"><span>Services changed</span><span>3</span></div><div class="a-row"><span>Risk</span><span>Low</span></div></div></div>
+<div><span class="a-lab">Option C</span><b>Ledger-first saga</b><div style="margin-top:10px"><div class="a-row"><span>Cost</span><span>High</span></div><div class="a-row"><span>Services changed</span><span>4</span></div><div class="a-row"><span>Risk</span><span>Low</span></div></div></div>
+</div></div></div>
+<p class="a-illu">Illustrative example.</p>
+</div></section>
+
+<section class="pg-sec pg-paper" id="ps-wf"><div class="wrap">
+<span class="mono pg-eb">The workflows</span><h2>Two workflows, from idea to buildable plan.</h2><p class="pg-lede">Both run against your live codebase through Context Studio, so plans reflect how your system really works.</p>
+<div class="a-tabset"><div aria-label="Workflows" class="a-tabs" role="tablist"><button aria-selected="true" role="tab">Requirement grooming</button><button aria-selected="false" role="tab">Solution blueprint</button></div><div class="a-tp a-on" role="tabpanel"><div class="a-wfx">
+<div class="a-facts"><div><span class="a-lab">What it does</span><p>Breaks an epic into stories and acceptance criteria written against the code as it is today.</p></div><div><span class="a-lab">Starts when</span><p>An epic moves to Ready for refinement in Jira.</p></div><div><span class="a-lab">Hands back</span><p>Stories with linked components, an impact list and open questions.</p></div></div>
+<div><span class="a-lab" style="display:block;margin-bottom:6px">The steps</span><ol class="a-steps"><li><span>Find the components the epic touches</span><span class="a-t a-ag">Agent</span></li><li><span>Pull similar past changes</span><span class="a-t">Action</span></li><li><span>Enough detail to proceed?</span><span class="a-t">Condition</span></li><li><span>Draft stories and acceptance criteria</span><span class="a-t a-ag">Agent</span></li><li><span>Attach affected services and test points</span><span class="a-t a-ag">Agent</span></li><li><span>Architect or product owner reviews</span><span class="a-t a-ap">Approval</span></li><li><span>Write the stories back to Jira</span><span class="a-t">Action</span></li></ol></div>
+<div class="a-facts"><div><span class="a-lab">People approve</span><p>The story set, before it's written to the tracker.</p></div><div><span class="a-lab">Proof it's done</span><p>Every story links to the components it changes.</p></div><div><span class="a-lab">If it can't finish</span><p>Unclear epics come back with the specific questions that need answers.</p></div></div>
+</div></div><div class="a-tp" role="tabpanel"><div class="a-wfx">
+<div class="a-facts"><div><span class="a-lab">What it does</span><p>Researches the existing estate and compares two or three ways to build something, scored on cost, impact and risk.</p></div><div><span class="a-lab">Starts when</span><p>Started by hand on a ticket or epic.</p></div><div><span class="a-lab">Hands back</span><p>An options paper with diagrams, an impact report per option and a recommendation.</p></div></div>
+<div><span class="a-lab" style="display:block;margin-bottom:6px">The steps</span><ol class="a-steps"><li><span>Gather constraints and past architecture decisions</span><span class="a-t a-ag">Agent</span></li><li><span>For each option: probe feasibility in the code</span><span class="a-t a-lp">Loop</span></li><li><span>Score cost, impact and risk</span><span class="a-t a-ag">Agent</span></li><li><span>Generate solution and sequence diagrams</span><span class="a-t a-ag">Agent</span></li><li><span>Architect selects an option</span><span class="a-t a-ap">Approval</span></li><li><span>Attach the decision to the ticket</span><span class="a-t">Action</span></li></ol></div>
+<div class="a-facts"><div><span class="a-lab">People approve</span><p>The architect chooses. Revolte recommends, but never decides.</p></div><div><span class="a-lab">Proof it's done</span><p>Every option is checked against the actual codebase, not assumed.</p></div><div><span class="a-lab">If it can't finish</span><p>Options that can't be assessed are marked as such, with the reason.</p></div></div>
+</div></div></div>
+<p class="a-illu">Based on each template's design.</p>
+</div></section>
+
+<section class="pg-sec"><div class="wrap"><span class="mono pg-eb">Scope</span><h2>What it needs to work well.</h2>
+<div class="a-bounds"><div><span class="a-lab">Works on</span><ul><li>Epics and tickets in Jira</li><li>Services mapped in Context Studio</li><li>Changes to existing systems</li></ul></div><div><span class="a-lab">Stays with your people</span><ul><li>Product discovery and prioritisation</li><li>Visual and brand design</li><li>The final choice between options</li></ul></div><div><span class="a-lab">Ready to start when you have</span><ul><li>Jira connected</li><li>Repositories connected to Context Studio</li><li>Architecture decisions recorded</li><li>Named architects or product owners as approvers</li></ul></div></div></div></section>
+
+<section class="pg-sec dark"><div class="wrap">
+
+<div class="a-proofb"><div><span class="mono pg-eb">Under the hood</span><h2 style="font-size:clamp(26px,3vw,38px)">Runs on the Revolte platform.</h2><div class="a-pcs"><a class="a-pc" href="context-studio.html"><b>Context Studio</b><span>Finds which services, decisions and owners an epic touches</span></a><a class="a-pc" href="workflows-and-agents.html"><b>AI Workflows &amp; Agents</b><span>Grooming and blueprint templates, adaptable to your process</span></a><a class="a-pc" href="governance.html"><b>Governance</b><span>Architects and product owners sign off every output</span></a></div></div></div>
+<div class="a-relr"><span class="a-lab">Related solutions</span><div><a href="solutions-forward-engineering.html"><b>Forward engineering</b><span>Build what you planned</span></a><a href="solutions-one-off-assessments.html"><b>One-off assessments</b><span>Assess before you plan</span></a><a href="solutions-modernisation-and-migration.html"><b>Modernisation and migration</b><span>Plan a migration</span></a></div></div>
+</div></section>
+
+<section class="faq pg-faq" id="faq">
+  <div class="wrap g">
+    <div class="l rv"><span class="mono">FAQ</span><h2>Questions about planning with Revolte.</h2></div>
+    <div class="pg-qs rv">
+      {{Q|Does Revolte decide what we build?|No. Your people define the intent and choose between options. Revolte does the research, decomposition and comparison that usually take senior engineers hours.}}
+      {{Q|Where do the stories go?|Back into Jira, linked to the epic, once a person approves them.}}
+      {{Q|Can it use our Figma designs?|Yes. Linked Figma frames become part of the context when stories and acceptance criteria are drafted.}}
+    </div>
+  </div>
+</section>
+
+<section class="close pg-close">
+  <div class="wrap">
+    <h2 class="rv">Give Revolte your next epic<span class="fs">.</span></h2>
+    <div class="pg-ctas pg-ctas--c rv"><a class="btn btn-white" href="#">Start free {{AR}}</a><a class="btn btn-ghost" href="solutions-forward-engineering.html">See forward engineering </a></div>
+  </div>
+</section>
+
+</main>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Service", "name": "Revolte Plan and specify", "serviceType": "AI requirements and solution design", "description": "Plan and specify is Revolte's solution for the work between an idea and the first line of code. AI workflows break epics into stories and acceptance criteria written against your live codebase, and compare implementation options on cost, impact and risk. Architects and product owners approve every output.", "provider": {"@type": "Organization", "name": "Revolte", "url": "https://revolte.ai"}, "url": "https://revolte.ai/solutions/plan-and-specify", "isRelatedTo": [{"@type": "SoftwareApplication", "name": "Revolte Context Studio"}, {"@type": "SoftwareApplication", "name": "Revolte AI Workflows & Agents"}, {"@type": "SoftwareApplication", "name": "Revolte Governance"}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://revolte.ai/"}, {"@type": "ListItem", "position": 2, "name": "Solutions", "item": "https://revolte.ai/solutions"}, {"@type": "ListItem", "position": 3, "name": "Plan and specify", "item": "https://revolte.ai/solutions/plan-and-specify"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is plan and specify?", "acceptedAnswer": {"@type": "Answer", "text": "Plan and specify is Revolte's solution for the work between an idea and the first line of code. AI workflows break epics into stories and acceptance criteria written against your live codebase, and compare implementation options on cost, impact and risk. Architects and product owners approve every output."}}, {"@type": "Question", "name": "Does Revolte decide what we build?", "acceptedAnswer": {"@type": "Answer", "text": "No. Your people define the intent and choose between options. Revolte does the research, decomposition and comparison that usually take senior engineers hours."}}, {"@type": "Question", "name": "Where do the stories go?", "acceptedAnswer": {"@type": "Answer", "text": "Back into Jira, linked to the epic, once a person approves them."}}, {"@type": "Question", "name": "Can it use our Figma designs?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Linked Figma frames become part of the context when stories and acceptance criteria are drafted."}}]}]}</script>

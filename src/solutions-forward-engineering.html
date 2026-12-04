@@ -1,0 +1,119 @@
+<!--
+title: AI Feature Development and Defect Resolution | Revolte
+description: Revolte builds features, fixes reproduced defects and changes APIs and pipelines, raising pull requests with tests, consumer checks and reasoning attached.
+parts: css/parts-solutions.css
+photo: workflows-and-agents
+script: js/platform.js
+-->
+<main class="pg ax" id="p-forward-engineering">
+
+<section class="pg-hero">
+  <div class="wrap">
+    <div class="pg-hero__t"><nav aria-label="Breadcrumb" class="x-crumb"><a href="solutions.html">Solutions</a><span>›</span><span>Forward engineering</span></nav><h1 class="x-h1eb">Forward engineering · AI feature development and defect resolution</h1><p class="x-dh1">From accepted story to reviewed pull request<span class="fs">.</span></p><p class="pg-lede">Revolte builds features, fixes defects and changes APIs and data pipelines, and every pull request arrives with the tests, checks and reasoning your reviewers need. Your engineers review and merge. They don't start from scratch.</p><div class="pg-ctas"><a class="btn btn-ink" href="#">Start free {{AR}}</a><a class="btn btn-ghost" href="#fe-pr">Anatomy of a Revolte pull request </a></div></div>
+    <div class="pg-hero__v"><div class="a-sf a-pr"><div class="a-prh"><b>PAY-412 · Split capture in payments-api</b><span class="a-st a-ok">Ready for review</span></div><div class="a-blk"><span class="a-lab">Tests</span><span>412 passing · 18 new</span></div><div class="a-blk"><span class="a-lab">Coverage</span><span>+2.4%</span></div><div class="a-blk"><span class="a-lab">Consumers</span><span>3 of 3 verified</span></div><div class="a-blk"><span class="a-lab">Flagged</span><span>1 item for reviewer</span></div></div><p class="a-illu">Illustrative pull request.</p></div>
+  </div>
+</section>
+
+<section class="pg-sec pg-paper x-after"><div class="wrap"><div class="a-defq"><h2>What is forward engineering in Revolte?</h2><p>Forward engineering is Revolte's solution for turning accepted work into reviewed code. AI workflows build features across API, data, interface and mobile layers, reproduce and fix defects, change APIs and data pipelines with consumer checks, and speed up CI pipelines. Every result is a tested pull request for human review.</p></div></div></section>
+
+<section class="pg-sec pg-paper" id="fe-pr"><div class="wrap">
+
+<span class="mono pg-eb">Anatomy of a Revolte pull request</span>
+<h2>Everything a reviewer needs, already attached.</h2>
+<div class="a-proofx" style="margin-top:36px">
+<div class="a-sf a-pr"><div class="a-prh"><b>PAY-412 · Split capture in payments-api</b><span class="a-mut a-sm">opened by Revolte</span></div>
+<div class="a-blk"><span class="a-lab">1 · Why</span><span>Implements PAY-412. Follows ADR-042 tenant scoping and reuses the idempotency pattern from PR #389.</span></div>
+<div class="a-blk"><span class="a-lab">2 · Changes</span><span>payments-api, checkout-service · 11 files</span></div>
+<div class="a-blk"><span class="a-lab">3 · Tests</span><span>18 new · 412 passing · coverage +2.4%</span></div>
+<div class="a-blk"><span class="a-lab">4 · Consumers</span><span>checkout-service, refunds-worker, admin-api verified</span></div>
+<div class="a-blk"><span class="a-lab">5 · Checks</span><span>Static analysis and policy checks clean</span></div>
+<div class="a-blk"><span class="a-lab">6 · For you</span><span style="color:var(--red)">Refund rule for partial capture assumed proportional. Please confirm.</span></div>
+</div>
+<ol class="a-anno">
+<li><b>The reasoning</b><span>Which story, which decisions and which past work shaped the change.</span></li>
+<li><b>The scope</b><span>Exactly what changed, and where.</span></li>
+<li><b>The tests</b><span>New tests for new behaviour, and the full suite passing.</span></li>
+<li><b>The consumers</b><span>Proof that nothing calling this code breaks.</span></li>
+<li><b>The checks</b><span>Static analysis and your policies, run before you see it.</span></li>
+<li><b>The open point</b><span>Anything it couldn't confirm is flagged to you, not guessed.</span></li>
+</ol>
+</div>
+<p class="a-illu">Illustrative pull request.</p>
+</div></section>
+
+<section class="pg-sec dark"><div class="wrap">
+
+<span class="mono pg-eb">Built-in checks</span>
+<h2>Each kind of change has its own safety net.</h2>
+<div class="a-scroll"><table class="a-ck a-stack">
+<thead><tr><th>Change</th><th>Checked before review</th><th>What it prevents</th></tr></thead>
+<tbody>
+<tr><td data-l="Change">New features</td><td class="a-y" data-l="Checked">Full suite green, no coverage loss</td><td data-l="Prevents">Untested code reaching review</td></tr>
+<tr><td data-l="Change">Bug fixes</td><td class="a-y" data-l="Checked">The bug is reproduced first, and a test proves the fix</td><td data-l="Prevents">Fixes for bugs that were never understood</td></tr>
+<tr><td data-l="Change">API changes</td><td class="a-y" data-l="Checked">Contract checks run for each consumer, declared or observed</td><td data-l="Prevents">Breaking another team's service</td></tr>
+<tr><td data-l="Change">Data models</td><td class="a-y" data-l="Checked">Everyone who reads the changed columns is identified</td><td data-l="Prevents">Silent breakage of reports and dashboards</td></tr>
+<tr><td data-l="Change">Mobile</td><td class="a-y" data-l="Checked">Runs on the devices and OS versions you support</td><td data-l="Prevents">Crashes on devices nobody tested</td></tr>
+<tr><td data-l="Change">CI pipelines</td><td class="a-y" data-l="Checked">A benchmark beats the previous build time</td><td data-l="Prevents">Optimisations that don't actually help</td></tr>
+</tbody>
+</table></div>
+</div></section>
+
+<section class="pg-sec pg-paper"><div class="wrap">
+<span class="mono pg-eb">The workflows</span><h2>Six workflows, from story to merge-ready.</h2><p class="pg-lede">Pick the kind of work to see how it runs.</p>
+<div class="a-tabset"><div aria-label="Workflows" class="a-tabs" role="tablist"><button aria-selected="true" role="tab">Full stack features</button><button aria-selected="false" role="tab">Mobile</button><button aria-selected="false" role="tab">Defect resolution</button><button aria-selected="false" role="tab">APIs and integrations</button><button aria-selected="false" role="tab">Data pipelines</button><button aria-selected="false" role="tab">CI pipeline speed</button></div><div class="a-tp a-on" role="tabpanel"><div class="a-wfx">
+<div class="a-facts"><div><span class="a-lab">What it does</span><p>Builds an accepted story across API, data and interface layers, with tests.</p></div><div><span class="a-lab">Starts when</span><p>A story moves to Ready for development.</p></div><div><span class="a-lab">Hands back</span><p>A pull request with tests, results and the coverage change.</p></div></div>
+<div><span class="a-lab" style="display:block;margin-bottom:6px">The steps</span><ol class="a-steps"><li><span>Load context for the affected services</span><span class="a-t a-ag">Agent</span></li><li><span>Build the change across layers</span><span class="a-t a-ag">Agent</span></li><li><span>Add tests covering the new behaviour</span><span class="a-t a-ag">Agent</span></li><li><span>Run tests, static analysis and policy checks</span><span class="a-t">Action</span></li><li><span>Retry fixes, three attempts at most</span><span class="a-t a-lp">Loop</span></li><li><span>Raise the pull request; Jira updates itself</span><span class="a-t">Action</span></li></ol></div>
+<div class="a-facts"><div><span class="a-lab">People approve</span><p>The pull request, through your usual reviewers.</p></div><div><span class="a-lab">Proof it's done</span><p>Green suite, and coverage holds or rises.</p></div><div><span class="a-lab">If it can't finish</span><p>Stops with what it tried and why it couldn't pass.</p></div></div>
+</div></div><div class="a-tp" role="tabpanel"><div class="a-wfx">
+<div class="a-facts"><div><span class="a-lab">What it does</span><p>Builds a mobile feature and verifies it across your supported devices and OS versions.</p></div><div><span class="a-lab">Starts when</span><p>A story on a mobile component.</p></div><div><span class="a-lab">Hands back</span><p>A pull request with build artefacts and the device matrix result.</p></div></div>
+<div><span class="a-lab" style="display:block;margin-bottom:6px">The steps</span><ol class="a-steps"><li><span>Build the change</span><span class="a-t a-ag">Agent</span></li><li><span>Build for each target platform</span><span class="a-t">Action</span></li><li><span>Run on the device and OS matrix</span><span class="a-t">Action</span></li><li><span>Fix failures, up to 3 times</span><span class="a-t a-lp">Loop</span></li><li><span>Open the pull request with the matrix result</span><span class="a-t">Action</span></li></ol></div>
+<div class="a-facts"><div><span class="a-lab">People approve</span><p>The pull request, with the matrix result attached.</p></div><div><span class="a-lab">Proof it's done</span><p>Every supported device and OS combination passes.</p></div><div><span class="a-lab">If it can't finish</span><p>Device combinations that couldn't be tested are named.</p></div></div>
+</div></div><div class="a-tp" role="tabpanel"><div class="a-wfx">
+<div class="a-facts"><div><span class="a-lab">What it does</span><p>Reproduces a reported bug before fixing it, then proves the fix.</p></div><div><span class="a-lab">Starts when</span><p>A defect ticket is assigned in Jira.</p></div><div><span class="a-lab">Hands back</span><p>A root-cause record, reproduction evidence, a regression test and a pull request.</p></div></div>
+<div><span class="a-lab" style="display:block;margin-bottom:6px">The steps</span><ol class="a-steps"><li><span>Triage the report, logs and recent deploys</span><span class="a-t a-ag">Agent</span></li><li><span>Duplicate or missing information?</span><span class="a-t">Condition</span></li><li><span>Reproduce the bug in a sandbox</span><span class="a-t a-ag">Agent</span></li><li><span>Reproduced?</span><span class="a-t">Condition</span></li><li><span>Find the fault, fix it and add a regression test</span><span class="a-t a-ag">Agent</span></li><li><span>Retry the fix, up to 3 times</span><span class="a-t a-lp">Loop</span></li><li><span>Raise the pull request, then close the loop on the ticket</span><span class="a-t">Action</span></li></ol></div>
+<div class="a-facts"><div><span class="a-lab">People approve</span><p>The fix, once the reproduction is confirmed.</p></div><div><span class="a-lab">Proof it's done</span><p>A regression test that's red before the fix and green after.</p></div><div><span class="a-lab">If it can't finish</span><p>Bugs that can't be reproduced go back with every step that was tried.</p></div></div>
+</div></div><div class="a-tp" role="tabpanel"><div class="a-wfx">
+<div class="a-facts"><div><span class="a-lab">What it does</span><p>Changes an interface and verifies it against every consumer before it can merge.</p></div><div><span class="a-lab">Starts when</span><p>A ticket on an API or integration component.</p></div><div><span class="a-lab">Hands back</span><p>A pull request, contract test results and a consumer impact list.</p></div></div>
+<div><span class="a-lab" style="display:block;margin-bottom:6px">The steps</span><ol class="a-steps"><li><span>Find every consumer, declared and observed</span><span class="a-t">Action</span></li><li><span>Make the provider change</span><span class="a-t a-ag">Agent</span></li><li><span>Update contract definitions</span><span class="a-t a-ag">Agent</span></li><li><span>Verify provider and every consumer</span><span class="a-t">Action</span></li><li><span>All consumers pass?</span><span class="a-t">Condition</span></li><li><span>Open the pull request</span><span class="a-t">Action</span></li></ol></div>
+<div class="a-facts"><div><span class="a-lab">People approve</span><p>The interface change, with its consumer impact list.</p></div><div><span class="a-lab">Proof it's done</span><p>Contract verification passes for each consumer.</p></div><div><span class="a-lab">If it can't finish</span><p>Returns the list of consumers that would break.</p></div></div>
+</div></div><div class="a-tp" role="tabpanel"><div class="a-wfx">
+<div class="a-facts"><div><span class="a-lab">What it does</span><p>Changes a dbt model or pipeline, tests it on sample data, and checks who actually reads the affected columns.</p></div><div><span class="a-lab">Starts when</span><p>A ticket on a data component.</p></div><div><span class="a-lab">Hands back</span><p>A pull request, data quality results and a list of affected consumers.</p></div></div>
+<div><span class="a-lab" style="display:block;margin-bottom:6px">The steps</span><ol class="a-steps"><li><span>Read declared lineage</span><span class="a-t">Action</span></li><li><span>Find observed readers from query history</span><span class="a-t">Action</span></li><li><span>Any unaccounted readers?</span><span class="a-t">Condition</span></li><li><span>Make the model change</span><span class="a-t a-ag">Agent</span></li><li><span>Run data quality tests on sample data</span><span class="a-t">Action</span></li><li><span>Open the pull request</span><span class="a-t">Action</span></li></ol></div>
+<div class="a-facts"><div><span class="a-lab">People approve</span><p>The model change, with its list of affected readers.</p></div><div><span class="a-lab">Proof it's done</span><p>Data tests pass and every reader is accounted for.</p></div><div><span class="a-lab">If it can't finish</span><p>Unknown readers of changed columns are listed for a decision.</p></div></div>
+</div></div><div class="a-tp" role="tabpanel"><div class="a-wfx">
+<div class="a-facts"><div><span class="a-lab">What it does</span><p>Finds what slows your builds across repositories and raises the fixes.</p></div><div><span class="a-lab">Starts when</span><p>Scheduled, against CI history.</p></div><div><span class="a-lab">Hands back</span><p>Pull requests per repository, with before-and-after build times.</p></div></div>
+<div><span class="a-lab" style="display:block;margin-bottom:6px">The steps</span><ol class="a-steps"><li><span>Analyse build time, cache hits and test parallelism</span><span class="a-t">Action</span></li><li><span>Find the biggest cost per repository</span><span class="a-t a-ag">Agent</span></li><li><span>Change the pipeline configuration</span><span class="a-t a-ag">Agent</span></li><li><span>Benchmark against the previous baseline</span><span class="a-t">Action</span></li><li><span>Faster than before?</span><span class="a-t">Condition</span></li><li><span>Raise one pull request per repository</span><span class="a-t">Action</span></li></ol></div>
+<div class="a-facts"><div><span class="a-lab">People approve</span><p>Each pipeline change, by the repository owner.</p></div><div><span class="a-lab">Proof it's done</span><p>A benchmark run beats the baseline.</p></div><div><span class="a-lab">If it can't finish</span><p>Repositories with no improvement are reported, not changed.</p></div></div>
+</div></div></div>
+<p class="a-illu">Based on each template's design.</p>
+</div></section>
+
+<section class="pg-sec"><div class="wrap"><span class="mono pg-eb">Scope</span><h2>Where it fits, and where it doesn't.</h2>
+<div class="a-bounds"><div><span class="a-lab">Works on</span><ul><li>Stories on services mapped in Context Studio</li><li>Features your test suite can verify</li><li>Bugs reproducible in a sandbox</li></ul></div><div><span class="a-lab">Stays with your people</span><ul><li>Merging: always a person</li><li>Bugs that only appear under production load</li><li>Live incidents (see Run and operate)</li></ul></div><div><span class="a-lab">Ready to start when you have</span><ul><li>Repositories connected</li><li>A test suite the workflow can run</li><li>Jira fields mapped</li><li>Reviewers named for each service</li></ul></div></div></div></section>
+
+<section class="pg-sec dark"><div class="wrap">
+
+<div class="a-proofb a-two"><div><span class="mono pg-eb">Under the hood</span><h2 style="font-size:clamp(26px,3vw,38px)">Runs on the Revolte platform.</h2><div class="a-pcs"><a class="a-pc" href="context-studio.html"><b>Context Studio</b><span>Brings your conventions, decisions and consumers into every change</span></a><a class="a-pc" href="harness.html"><b>Revolte Harness</b><span>Builds and tests each change in an isolated sandbox</span></a><a class="a-pc" href="governance.html"><b>Governance</b><span>Nothing merges without your reviewers</span></a></div></div><div><div class="a-cust"><span class="a-lab">In production</span><h3>Lucid</h3><span class="a-ind">Fintech · Egypt</span><p>Lucid is growing from buy-now-pay-later into a neo bank, and uses Revolte forward engineering workflows to take features from specification to tested, reviewed pull requests. </p><a class="a-doc" href="solutions-forward-engineering.html">Read the story →</a></div><div class="a-cstat"><div class="a-k2">Up to 8x</div><p>faster releases when delivery work moves into Revolte workflows</p></div></div></div>
+<div class="a-relr"><span class="a-lab">Related solutions</span><div><a href="solutions-quality-engineering.html"><b>Quality engineering</b><span>Keep the suite honest</span></a><a href="solutions-plan-and-specify.html"><b>Plan and specify</b><span>Start from better stories</span></a><a href="solutions-run-and-operate.html"><b>Run and operate</b><span>Fix what breaks in production</span></a></div></div>
+</div></section>
+
+<section class="faq pg-faq" id="faq">
+  <div class="wrap g">
+    <div class="l rv"><span class="mono">FAQ</span><h2>Questions about forward engineering.</h2></div>
+    <div class="pg-qs rv">
+      {{Q|Will Revolte merge its own pull requests?|No. Every pull request goes through your normal review, and a person merges it.}}
+      {{Q|How is this different from a coding assistant?|A coding assistant helps a developer write code in an editor. Revolte takes a story or a defect and returns a tested, checked pull request, working in the background while your engineers do other things.}}
+      {{Q|Does it fit our existing review process?|Yes. Pull requests arrive in GitHub like any other, with your required reviewers and branch protections applied.}}
+    </div>
+  </div>
+</section>
+
+<section class="close pg-close">
+  <div class="wrap">
+    <h2 class="rv">Hand Revolte your next story<span class="fs">.</span></h2>
+    <div class="pg-ctas pg-ctas--c rv"><a class="btn btn-white" href="#">Start free {{AR}}</a><a class="btn btn-ghost" href="solutions-quality-engineering.html">See quality engineering </a></div>
+  </div>
+</section>
+
+</main>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Service", "name": "Revolte Forward engineering", "serviceType": "AI feature development and defect resolution", "description": "Forward engineering is Revolte's solution for turning accepted work into reviewed code. AI workflows build features across API, data, interface and mobile layers, reproduce and fix defects, change APIs and data pipelines with consumer checks, and speed up CI pipelines. Every result is a tested pull request for human review.", "provider": {"@type": "Organization", "name": "Revolte", "url": "https://revolte.ai"}, "url": "https://revolte.ai/solutions/forward-engineering", "isRelatedTo": [{"@type": "SoftwareApplication", "name": "Revolte Context Studio"}, {"@type": "SoftwareApplication", "name": "Revolte Revolte Harness"}, {"@type": "SoftwareApplication", "name": "Revolte Governance"}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://revolte.ai/"}, {"@type": "ListItem", "position": 2, "name": "Solutions", "item": "https://revolte.ai/solutions"}, {"@type": "ListItem", "position": 3, "name": "Forward engineering", "item": "https://revolte.ai/solutions/forward-engineering"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is forward engineering in Revolte?", "acceptedAnswer": {"@type": "Answer", "text": "Forward engineering is Revolte's solution for turning accepted work into reviewed code. AI workflows build features across API, data, interface and mobile layers, reproduce and fix defects, change APIs and data pipelines with consumer checks, and speed up CI pipelines. Every result is a tested pull request for human review."}}, {"@type": "Question", "name": "Will Revolte merge its own pull requests?", "acceptedAnswer": {"@type": "Answer", "text": "No. Every pull request goes through your normal review, and a person merges it."}}, {"@type": "Question", "name": "How is this different from a coding assistant?", "acceptedAnswer": {"@type": "Answer", "text": "A coding assistant helps a developer write code in an editor. Revolte takes a story or a defect and returns a tested, checked pull request, working in the background while your engineers do other things."}}, {"@type": "Question", "name": "Does it fit our existing review process?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Pull requests arrive in GitHub like any other, with your required reviewers and branch protections applied."}}]}]}</script>

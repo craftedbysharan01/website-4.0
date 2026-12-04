@@ -13,17 +13,8 @@ from bs4 import BeautifulSoup
 
 ROOT = Path(__file__).resolve().parent.parent
 
-# Pages that exist so far. Nav and footer links point at these; the rest stay "#".
-PAGES = {
-    'platform': 'platform.html',
-    'workflows-and-agents': 'workflows-and-agents.html',
-    'context-studio': 'context-studio.html',
-    'harness': 'harness.html',
-    'idp': 'idp.html',
-    'governance': 'governance.html',
-    'delivery-intelligence': 'delivery-intelligence.html',
-}
-# Nav and footer labels that lead to each page.
+# Every page in src/ becomes <stem>.html at the root. Nav and footer labels that lead to each page:
+PAGES = {f.stem: f.stem + '.html' for f in sorted((ROOT / 'src').glob('*.html'))}
 NAV = {
     'workflows-and-agents': ['AI Workflows & Agents', 'Workflows, agents and templates'],
     'context-studio': ['Context Studio', 'Context Management'],
@@ -31,6 +22,22 @@ NAV = {
     'idp': ['Revolte IDP & Platform', 'IDP and Platform'],
     'governance': ['Governance'],
     'delivery-intelligence': ['Delivery Intelligence'],
+    'integrations': ['Integrations'],
+    'solutions-plan-and-specify': ['Plan & specify', 'Plan and specify'],
+    'solutions-forward-engineering': ['Forward engineering'],
+    'solutions-quality-engineering': ['Quality engineering'],
+    'solutions-non-functional-assurance': ['Security & compliance', 'Non-functional assurance'],
+    'solutions-modernisation-and-migration': ['Modernisation & migration', 'Modernisation and migration'],
+    'solutions-fleet-operations': ['Fleet operations'],
+    'solutions-run-and-operate': ['Run & operate', 'Run and operate'],
+    'solutions-one-off-assessments': ['Architecture & code reviews', 'One-off assessments'],
+    'workflows': ['Workflows', 'Workflow library'],
+    'why-revolte': ['Enterprise', 'Engineering leaders'],
+    'why-revolte-developers': ['Developers', 'Engineers and QE'],
+    'why-revolte-security': ['Security teams', 'Security and compliance'],
+    'roles-platform-engineers': ['Platform teams'],
+    'glossary': ['Glossary'],
+    'compare': ['Compare'],
 }
 
 AR = ('<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" '
@@ -109,18 +116,79 @@ def section_heads(body):
     return str(soup)
 
 
+# Photographs, one per page (assets/img/<slug>.jpg). Plates and chapters on a page cycle through
+# its own photograph first, then the others, so every page has its own colour.
+IMGS = ['platform', 'workflows-and-agents', 'context-studio', 'harness', 'idp', 'governance',
+        'delivery-intelligence', 'solutions', 'integrations', 'workflows', 'compare', 'why-revolte']
+
+
+def img_for(name):
+    return name if name in IMGS else 'platform'
+
+
+def pool(name):
+    own = img_for(name)
+    rest = [i for i in IMGS if i != own]
+    k = IMGS.index(own)
+    return [own] + rest[k:] + rest[:k]
+
+
+def ph(slug):
+    return f'<div class="x-ph" style="background-image:url(assets/img/{slug}.jpg)" aria-hidden="true"></div>'
+
+
+def v4(body, name, photo=None):
+    """Lay a page out in system v4: photo hero, product views on photo plates, photo chapters."""
+    soup = BeautifulSoup(body, 'html.parser')
+    imgs = pool(photo or name)
+    nxt = iter(imgs[1:] * 4)
+    hero = soup.select_one('section.pg-hero')
+    if hero:
+        t = hero.select_one('.pg-hero__t')
+        v = hero.select_one('.pg-hero__v')
+        text = ''.join(str(c) for c in t.contents) if t else ''
+        vis = ''.join(str(c) for c in v.contents) if v else ''
+        new = (f'<section class="pg-hero">{ph(imgs[0])}<div class="x-wash" aria-hidden="true"></div>'
+               f'<div class="wrap"><div class="pg-hero__t">{text}</div></div></section>')
+        if vis.strip():
+            new += (f'<div class="x-stage"><div class="wrap"><div class="x-plate x-rise">{ph(imgs[0])}'
+                    f'<div>{vis}</div></div></div></div>')
+        hero.replace_with(BeautifulSoup(new, 'html.parser'))
+    for sec in soup.select('section.pg-sec.dark'):
+        sec.insert(0, BeautifulSoup(ph(next(nxt)) + '<div class="x-wash" aria-hidden="true"></div>', 'html.parser'))
+    for sf in soup.select('section.pg-sec:not(.dark) .a-sf'):
+        if sf.find_parent(class_='x-plate') or sf.find_parent(class_='a-sf'):
+            continue
+        sibs = [c for c in sf.parent.find_all(recursive=False) if 'a-sf' in (c.get('class') or [])]
+        if len(sibs) > 1:
+            continue
+        wrap = soup.new_tag('div', attrs={'class': 'x-plate x-rise'})
+        sf.insert_before(wrap)
+        wrap.append(BeautifulSoup(ph(next(nxt)), 'html.parser'))
+        inner = soup.new_tag('div')
+        wrap.append(inner)
+        inner.append(sf.extract())
+        nx = wrap.find_next_sibling()
+        if nx is not None and 'a-illu' in (nx.get('class') or []):
+            inner.append(nx.extract())
+    for c in soup.select('section.close'):
+        c.insert(0, BeautifulSoup(ph('why-revolte') + '<div class="x-wash" aria-hidden="true"></div>', 'html.parser'))
+    return str(soup)
+
+
 def build(name):
     src = (ROOT / 'src' / f'{name}.html').read_text()
-    meta = dict(re.findall(r'^(\w+):\s*(.+)$', src[:src.index('-->')], re.M))
+    meta = dict(re.findall(r'^(\w+):[ \t]*(.*)$', src[:src.index('-->')], re.M))
     body = src[src.index('-->') + 3:].strip()
     header, footer, logos = chrome()
     header, footer = wire(header, footer)
     body = body.replace('{{AR}}', AR).replace('{{LOGOS}}', logos)
     body = re.sub(r'\{\{Q\|(.+?)\|(.+?)\}\}', lambda m: faq_item(m.group(1), m.group(2)), body)
     body = section_heads(body)
+    body = v4(body, name, meta.get('photo'))
     script = meta.get('script')
     # Pages on the v3 system name their stylesheet; older pages keep the pg-/a- sheets.
-    sheets = [meta['css']] if meta.get('css') else ['css/page.css', 'css/parts.css', 'css/look.css']
+    sheets = [meta['css']] if meta.get('css') else [meta.get('parts', 'css/parts.css'), 'css/x4.css']
     styles = '\n'.join(f'<link rel="stylesheet" href="{h}">' for h in sheets)
     out = f'''<!doctype html>
 <html lang="en">
@@ -147,6 +215,7 @@ def build(name):
 <script src="js/vendor/ScrollTrigger.min.js"></script>
 <script src="js/site.js"></script>
 {f'<script src="{script}"></script>' if script else ''}
+{'' if script == 'js/inner.js' or meta.get('css') else '<script src="js/inner.js"></script>'}
 <script src="js/mobile.js"></script>
 </body>
 </html>

@@ -1,0 +1,131 @@
+<!--
+title: AI Defect Triage and Resolution Workflow | Revolte
+description: Revolte reproduces each assigned bug before fixing it, then proves the fix with a regression test and raises a pull request your team reviews and merges.
+parts: css/parts-workflows.css
+photo: harness
+script: js/platform.js
+-->
+<main class="pg ax" id="p-triage-and-defect-resolution">
+
+<section class="pg-hero">
+  <div class="wrap">
+    <div class="pg-hero__t"><nav aria-label="Breadcrumb" class="x-crumb"><a href="workflows.html">Workflows</a><span>›</span><span>Triage and defect resolution</span></nav><h1 class="x-h1eb">Triage and defect resolution workflow · AI that reproduces, fixes and proves bug fixes</h1><p class="x-dh1">Bugs come back fixed, with the proof attached<span class="fs">.</span></p><p class="pg-lede">Assign a defect in Jira and Revolte takes it from there. It checks the bug is new, reproduces it in a sandbox, fixes the fault and proves the fix with a regression test. Your engineer reviews one pull request instead of starting an investigation.</p><div class="pg-ctas"><a class="btn btn-ink" href="#">Start free {{AR}}</a><a class="btn btn-ghost" href="#wd-run">Walk through a run </a></div></div>
+    <div class="pg-hero__v"><div class="a-sf"><div class="a-sfh"><span>Run · PAY-1047 · Refund total wrong on partial capture</span><span class="a-st a-ok">Fixed</span></div><div class="a-sfb a-ans">
+<div><span class="a-lab">Triage</span>New defect · not a duplicate · P2</div><div><span class="a-lab">Reproduced</span>At commit 8f3c21a, first attempt</div><div><span class="a-lab">Root cause</span>Rounding applied before currency conversion</div><div><span class="a-lab">Regression test</span>Red before the fix · green after</div><div><span class="a-lab">Pull request</span>#1209 · awaiting review</div></div></div><p class="a-illu">Illustrative run.</p></div>
+  </div>
+</section>
+
+<section class="pg-sec pg-paper x-after"><div class="wrap"><div class="a-defq"><h2>What is AI defect triage and resolution?</h2><p>AI defect triage and resolution is a workflow in which AI agents take an assigned bug, check whether it is new and actionable, reproduce it in an isolated sandbox, find and fix the fault, and prove the fix with a regression test that fails before the change and passes after it. In Revolte, the result arrives as a pull request for your team to review and merge.</p></div></div></section>
+
+<section class="pg-sec"><div class="wrap">
+<div class="a-wfacts">
+<div><span class="a-lab">Solution</span><p><a href="workflows.html">Forward engineering</a></p></div>
+<div><span class="a-lab">Starts when</span><p>A defect is assigned in Jira</p></div>
+<div><span class="a-lab">Hands back</span><p>A tested pull request and a root-cause record</p></div>
+<div><span class="a-lab">People decide</span><p>The engineer who reviews and merges</p></div>
+<div><span class="a-lab">Works with</span><p>Jira, GitHub, observability tools via MCP</p></div>
+</div>
+</div></section>
+
+<section class="pg-sec dark" id="wd-run"><div class="wrap">
+
+<span class="mono pg-eb">Walk through a run</span>
+<h2>Eight steps from assigned bug to merged fix.</h2>
+<div class="a-tabset a-rg"><div aria-label="Run steps" class="a-tabs" role="tablist"><button aria-selected="true" role="tab"><span class="a-n">01</span><span>A defect is assigned</span><span class="a-ty a-tr">Trigger</span></button><button aria-selected="false" role="tab"><span class="a-n">02</span><span>Triage the report</span><span class="a-ty a-ag">Agent</span></button><button aria-selected="false" role="tab"><span class="a-n">03</span><span>Is it actionable?</span><span class="a-ty a-cd">Condition</span></button><button aria-selected="false" role="tab"><span class="a-n">04</span><span>Reproduce it</span><span class="a-ty a-ag">Agent</span></button><button aria-selected="false" role="tab"><span class="a-n">05</span><span>Did it reproduce?</span><span class="a-ty a-cd">Condition</span></button><button aria-selected="false" role="tab"><span class="a-n">06</span><span>Find the fault and fix it</span><span class="a-ty a-lp">Loop</span></button><button aria-selected="false" role="tab"><span class="a-n">07</span><span>Raise the pull request</span><span class="a-ty a-ac">Action</span></button><button aria-selected="false" role="tab"><span class="a-n">08</span><span>Your team reviews and merges</span><span class="a-ty a-ap">Approval</span></button></div><div class="a-tp a-on" role="tabpanel"><span class="a-lab" style="color:var(--dmut)">Step 1 · Trigger</span><h3 style="margin-top:6px">A defect is assigned</h3><p style="margin-top:10px;color:#ddd">A bug assigned in the Jira projects you choose starts a run. You can narrow it by priority, label or component.</p><div class="a-kv2"><div><span class="a-lab">Reads</span><p>The ticket, its priority, component and any linked logs or screenshots.</p></div><div><span class="a-lab">Produces</span><p>A run record tied to the ticket.</p></div></div></div><div class="a-tp" role="tabpanel"><span class="a-lab" style="color:var(--dmut)">Step 2 · Agent</span><h3 style="margin-top:6px">Triage the report</h3><p style="margin-top:10px;color:#ddd">The triage agent reads the report alongside recent deploys, logs and traces, and the component's history in Context Studio. It classifies the defect, drafts reproduction steps and checks the queue for duplicates.</p><div class="a-kv2"><div><span class="a-lab">Reads</span><p>The ticket, recent changes in GitHub, logs and traces through MCP tools such as your observability platform, and component context.</p></div><div><span class="a-lab">Produces</span><p>A triage summary and draft reproduction steps.</p></div></div></div><div class="a-tp" role="tabpanel"><span class="a-lab" style="color:var(--dmut)">Step 3 · Condition</span><h3 style="margin-top:6px">Is it actionable?</h3><p style="margin-top:10px;color:#ddd">The run only continues if the defect is new and has enough detail to reproduce.</p><div class="a-kv2"><div><span class="a-lab">Reads</span><p>The triage summary.</p></div><div><span class="a-lab">Produces</span><p>A decision, recorded on the run.</p></div></div><div class="a-exit"><b>Exit path.</b> Two exits: a duplicate is linked to the original ticket, and a report that lacks detail goes back to the reporter with specific questions.</div></div><div class="a-tp" role="tabpanel"><span class="a-lab" style="color:var(--dmut)">Step 4 · Agent</span><h3 style="margin-top:6px">Reproduce it</h3><p style="margin-top:10px;color:#ddd">In an isolated sandbox at the reported commit, the agent recreates the failure and captures it as a failing test.</p><div class="a-kv2"><div><span class="a-lab">Reads</span><p>The code at the reported commit, and the draft reproduction steps.</p></div><div><span class="a-lab">Produces</span><p>A failing test and reproduction evidence.</p></div></div></div><div class="a-tp" role="tabpanel"><span class="a-lab" style="color:var(--dmut)">Step 5 · Condition</span><h3 style="margin-top:6px">Did it reproduce?</h3><p style="margin-top:10px;color:#ddd">No reproduction, no fix. This stops speculative changes reaching review.</p><div class="a-kv2"><div><span class="a-lab">Reads</span><p>The reproduction attempt.</p></div><div><span class="a-lab">Produces</span><p>A decision, recorded on the run.</p></div></div><div class="a-exit"><b>Exit path.</b> One exit: the ticket gets a record of every reproduction attempt, so the next person starts ahead.</div></div><div class="a-tp" role="tabpanel"><span class="a-lab" style="color:var(--dmut)">Step 6 · Loop</span><h3 style="margin-top:6px">Find the fault and fix it</h3><p style="margin-top:10px;color:#ddd">The agent locates the fault using the component graph, writes the fix and a regression test, and runs your suite. If the test does not go from red to green, it tries again, up to three times.</p><div class="a-kv2"><div><span class="a-lab">Reads</span><p>The failing test, the component graph and your test suite.</p></div><div><span class="a-lab">Produces</span><p>A fix, a regression test and a root-cause record.</p></div></div><div class="a-exit"><b>Exit path.</b> One exit: if the retries run out, the run hands back its findings and the narrowed fault location for an engineer.</div></div><div class="a-tp" role="tabpanel"><span class="a-lab" style="color:var(--dmut)">Step 7 · Action</span><h3 style="margin-top:6px">Raise the pull request</h3><p style="margin-top:10px;color:#ddd">A draft pull request opens with the root cause, the reproduction, the regression test and the test results. The Jira ticket is updated with the link.</p><div class="a-kv2"><div><span class="a-lab">Reads</span><p>The fix and its evidence.</p></div><div><span class="a-lab">Produces</span><p>A pull request in GitHub and a comment on the ticket.</p></div></div></div><div class="a-tp" role="tabpanel"><span class="a-lab" style="color:var(--dmut)">Step 8 · Approval</span><h3 style="margin-top:6px">Your team reviews and merges</h3><p style="margin-top:10px;color:#ddd">An engineer reviews the pull request through your normal process. Revolte responds to review comments, but never merges.</p><div class="a-kv2"><div><span class="a-lab">Reads</span><p>The pull request.</p></div><div><span class="a-lab">Produces</span><p>A merged fix, attributed to the person who approved it.</p></div></div></div></div>
+<p class="a-illu" style="color:var(--dmut)">Click a step to see what happens inside it.</p>
+</div></section>
+
+<section class="pg-sec pg-paper"><div class="wrap">
+
+<span class="mono pg-eb">Every way a run can end</span>
+<h2>Fixed, or handed back with what it learned.</h2>
+<div class="a-scroll"><table class="a-src a-stack a-ends">
+<thead><tr><th>Ending</th><th>When it happens</th><th>What your team gets</th></tr></thead>
+<tbody>
+<tr><td data-l="Ending"><b class="a-ok">Fixed</b></td><td data-l="When">The bug reproduced and the regression test went red to green</td><td data-l="Gets">A draft pull request with root cause, reproduction and test results, linked on the ticket</td></tr>
+<tr><td data-l="Ending"><b>Duplicate</b></td><td data-l="When">The same defect is already open or recently fixed</td><td data-l="Gets">The ticket linked to the original, with the reason</td></tr>
+<tr><td data-l="Ending"><b>Needs information</b></td><td data-l="When">The report is too thin to reproduce</td><td data-l="Gets">Specific questions posted to the reporter, not a generic request</td></tr>
+<tr><td data-l="Ending"><b>Cannot reproduce</b></td><td data-l="When">The failure did not appear at the reported commit</td><td data-l="Gets">Every attempt recorded on the ticket, so no one repeats them</td></tr>
+<tr><td data-l="Ending"><b>Retries used up</b></td><td data-l="When">Three fix attempts did not turn the test green</td><td data-l="Gets">The narrowed fault location and findings, handed to an engineer</td></tr>
+</tbody>
+</table></div>
+</div></section>
+
+<section class="pg-sec"><div class="wrap">
+
+<span class="mono pg-eb">What lands in your tools</span>
+<h2>Evidence your reviewer can check in minutes.</h2>
+<div class="a-twosurf">
+<div class="a-sf a-pr"><div class="a-prh"><b>Fix refund rounding on partial capture · #1209</b><span class="a-st a-ok">Checks passing</span></div>
+<div class="a-blk"><span class="a-lab">Root cause</span><span>Rounding ran before currency conversion, losing up to 1 minor unit per line</span></div>
+<div class="a-blk"><span class="a-lab">Reproduction</span><span>Failing test <code>test_partial_capture_refund_total</code> at 8f3c21a</span></div>
+<div class="a-blk"><span class="a-lab">Regression test</span><span>Red before · green after</span></div>
+<div class="a-blk"><span class="a-lab">Suite</span><span>1,284 passed · 0 failed</span></div></div>
+<div class="a-sf"><div class="a-sfh"><span>PAY-1047 · Jira</span><span>Comment from Revolte</span></div><div class="a-sfb"><p style="font-size:14.5px">Reproduced at 8f3c21a and fixed. Root cause: rounding before conversion in <code>refunds/calc.py</code>. Regression test added. Pull request #1209 is ready for review. <u>Run record</u></p></div></div>
+</div>
+<p class="a-illu">Illustrative outputs.</p>
+</div></section>
+
+<section class="pg-sec pg-paper"><div class="wrap">
+
+<div class="a-split">
+<div><span class="mono pg-eb">Make it yours</span><h2>Tune it in Workflow Studio.</h2><p class="pg-lede">Start with the template as designed, then adjust it to your projects, your risk and your stack.</p></div>
+<ul class="a-plist">
+<li><b>Which bugs it takes</b><span>Limit runs to chosen projects, priorities, labels or components. </span></li>
+<li><b>How hard it tries</b><span>Change the retry limit for the fix loop. </span></li>
+<li><b>Where people step in</b><span>Add an approval before the fix on critical services, on top of the pull request review.</span></li>
+<li><b>What it can see</b><span>Connect logs and traces through MCP, and add runbooks and known issues in Context Studio.</span></li>
+<li><b>Which model does what</b><span>Choose the model for triage, reproduction and fixing separately.</span></li>
+</ul>
+</div>
+</div></section>
+
+<section class="pg-sec"><div class="wrap"><span class="mono pg-eb">Scope</span><h2>Where it works, and where it hands over.</h2>
+<div class="a-bounds"><div><span class="a-lab">Works on</span><ul><li>Defects that can be reproduced in a sandbox at the reported commit</li><li>Services registered in Context Studio</li><li>Code your existing test suite can verify</li></ul></div><div><span class="a-lab">Stays with your people</span><ul><li>Merging: a person always approves</li><li>Failures that need production traffic or real customer data to appear</li><li>Live incidents, which go to <a href="workflows.html">incident management</a></li></ul></div><div><span class="a-lab">Ready to start when you have</span><ul><li>A Jira project and GitHub repositories connected</li><li>Tests that can run in an isolated sandbox</li><li>Logs or traces reachable through MCP (recommended)</li></ul></div></div></div></section>
+
+<section class="pg-sec pg-paper"><div class="wrap">
+
+<span class="mono pg-eb">Measure it</span>
+<h2>See what it does to your bug backlog.</h2>
+<div class="a-meas">
+<div><h3>Time to fix</h3><p>From assignment to a reviewable pull request.</p></div>
+<div><h3>Reproduction rate</h3><p>How many reported bugs were confirmed before anyone worked on them.</p></div>
+<div><h3>Reopen rate</h3><p>Whether fixes stay fixed once regression tests guard them.</p></div>
+<div><h3>Engineer hours returned</h3><p>Investigation time the team no longer spends.</p></div>
+</div>
+<p class="a-illu">Tracked in Delivery Intelligence.</p>
+</div></section>
+
+<section class="pg-sec"><div class="wrap">
+<span class="mono pg-eb">Related workflows</span>
+<h2>Often run alongside this one.</h2>
+<div class="a-relr" style="border:0;padding:0;margin-top:28px"><div>
+<a href="workflows.html"><b>Incident management</b><span>When the bug is live and customers feel it now</span></a>
+<a href="workflows.html"><b>Automated production support</b><span>L2 and L3 tickets that may not be code defects</span></a>
+<a href="workflows.html"><b>Regression test automation</b><span>Keeps tests aligned as fixes change the code</span></a>
+<a href="workflows.html"><b>Flaky test triage</b><span>When the failing test is the problem, not the code</span></a>
+</div></div>
+</div></section>
+
+<section class="faq pg-faq" id="faq">
+  <div class="wrap g">
+    <div class="l rv"><span class="mono">FAQ</span><h2>Questions about AI defect resolution.</h2></div>
+    <div class="pg-qs rv">
+      {{Q|Is this the same as AI code review or code generation?|No. Those help with code someone has already started. This workflow starts from a bug report and does the investigation, reproduction and fix itself, so your engineer reviews a finished, proven change.}}
+      {{Q|What if the bug cannot be reproduced?|The run stops and records every attempt on the ticket. It never sends an unconfirmed fix for review.}}
+      {{Q|Will Revolte merge the fix on its own?|No. Every fix arrives as a draft pull request, and a person on your team reviews and merges it.}}
+      {{Q|What access does the workflow need?|Read access to the Jira projects and repositories you choose, write access for branches, pull requests and ticket comments, and optional read access to logs and traces through MCP.}}
+      {{Q|Which languages and frameworks does it support?|Any codebase whose tests can run in the sandbox. Confirm your stack with us during setup.}}
+    </div>
+  </div>
+</section>
+
+<section class="close pg-close">
+  <div class="wrap">
+    <h2 class="rv">Hand Revolte your next bug<span class="fs">.</span></h2>
+    <div class="pg-ctas pg-ctas--c rv"><a class="btn btn-white" href="#">Start free {{AR}}</a><a class="btn btn-ghost" href="workflows.html">Back to the library </a></div>
+  </div>
+</section>
+
+</main>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "name": "AI Defect Triage and Resolution Workflow | Revolte", "url": "https://revolte.ai/workflows/triage-and-defect-resolution", "description": "Revolte reproduces each assigned bug before fixing it, then proves the fix with a regression test and raises a pull request your team reviews and merges.", "about": {"@type": "SoftwareApplication", "name": "Revolte", "applicationCategory": "DeveloperApplication"}}, {"@type": "HowTo", "name": "How Revolte triages and resolves a defect", "step": [{"@type": "HowToStep", "position": 1, "name": "A defect is assigned", "text": "A bug assigned in the Jira projects you choose starts a run. You can narrow it by priority, label or component."}, {"@type": "HowToStep", "position": 2, "name": "Triage the report", "text": "The triage agent reads the report alongside recent deploys, logs and traces, and the component's history in Context Studio. It classifies the defect, drafts reproduction steps and checks the queue for duplicates."}, {"@type": "HowToStep", "position": 3, "name": "Is it actionable?", "text": "The run only continues if the defect is new and has enough detail to reproduce."}, {"@type": "HowToStep", "position": 4, "name": "Reproduce it", "text": "In an isolated sandbox at the reported commit, the agent recreates the failure and captures it as a failing test."}, {"@type": "HowToStep", "position": 5, "name": "Did it reproduce?", "text": "No reproduction, no fix. This stops speculative changes reaching review."}, {"@type": "HowToStep", "position": 6, "name": "Find the fault and fix it", "text": "The agent locates the fault using the component graph, writes the fix and a regression test, and runs your suite. If the test does not go from red to green, it tries again, up to three times."}, {"@type": "HowToStep", "position": 7, "name": "Raise the pull request", "text": "A draft pull request opens with the root cause, the reproduction, the regression test and the test results. The Jira ticket is updated with the link."}, {"@type": "HowToStep", "position": 8, "name": "Your team reviews and merges", "text": "An engineer reviews the pull request through your normal process. Revolte responds to review comments, but never merges."}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://revolte.ai/"}, {"@type": "ListItem", "position": 2, "name": "Workflows", "item": "https://revolte.ai/workflows"}, {"@type": "ListItem", "position": 3, "name": "Triage and defect resolution", "item": "https://revolte.ai/workflows/triage-and-defect-resolution"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is AI defect triage and resolution?", "acceptedAnswer": {"@type": "Answer", "text": "AI defect triage and resolution is a workflow in which AI agents take an assigned bug, check whether it is new and actionable, reproduce it in an isolated sandbox, find and fix the fault, and prove the fix with a regression test that fails before the change and passes after it. In Revolte, the result arrives as a pull request for your team to review and merge."}}, {"@type": "Question", "name": "Is this the same as AI code review or code generation?", "acceptedAnswer": {"@type": "Answer", "text": "No. Those help with code someone has already started. This workflow starts from a bug report and does the investigation, reproduction and fix itself, so your engineer reviews a finished, proven change."}}, {"@type": "Question", "name": "What if the bug cannot be reproduced?", "acceptedAnswer": {"@type": "Answer", "text": "The run stops and records every attempt on the ticket. It never sends an unconfirmed fix for review."}}, {"@type": "Question", "name": "Will Revolte merge the fix on its own?", "acceptedAnswer": {"@type": "Answer", "text": "No. Every fix arrives as a draft pull request, and a person on your team reviews and merges it."}}, {"@type": "Question", "name": "What access does the workflow need?", "acceptedAnswer": {"@type": "Answer", "text": "Read access to the Jira projects and repositories you choose, write access for branches, pull requests and ticket comments, and optional read access to logs and traces through MCP."}}, {"@type": "Question", "name": "Which languages and frameworks does it support?", "acceptedAnswer": {"@type": "Answer", "text": "Any codebase whose tests can run in the sandbox. Confirm your stack with us during setup."}}]}]}</script>

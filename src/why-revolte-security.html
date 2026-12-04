@@ -1,0 +1,105 @@
+<!--
+title: Revolte for Security Leaders: Govern AI Agents in Engineering
+description: Govern AI agents in your engineering org: isolated sandboxes, scoped access, named approvals and a full audit trail. Then clear your security backlog with proof.
+parts: css/parts-why-revolte.css
+photo: governance
+script: js/platform.js
+-->
+<main class="pg ax" id="p-security">
+
+<section class="pg-hero">
+  <div class="wrap">
+    <div class="pg-hero__t"><nav aria-label="Breadcrumb" class="x-crumb"><a href="why-revolte-security.html">Why Revolte</a><span>›</span><span>For security leaders</span></nav><h1 class="x-h1eb">Revolte for security leaders · Govern AI agents in software engineering, then clear the security backlog with evidence</h1><p class="x-dh1">Govern AI agents in engineering. Keep the evidence<span class="fs">.</span></p><p class="pg-lede">AI agents are already part of software delivery. Revolte runs them inside defined workflows, with an isolated sandbox for every run, scoped access, approval gates for higher-risk actions and a complete audit trail. Security teams can also use Revolte to remediate vulnerabilities and assemble audit evidence.</p><div class="pg-ctas"><a class="btn btn-ink" href="#">Book a security review {{AR}}</a><a class="btn btn-ghost" href="why-revolte-security.html">Request the security pack </a></div><p class="a-trustline">SOC 2 Type 2 · GDPR · Zero code retention · No training on customer code · BYOC on AWS and Google Cloud</p></div>
+    <div class="pg-hero__v"><div class="a-sf"><div class="a-sfh"><span>Run 4812 · audit trail</span><span class="a-st a-ok">Complete</span></div><ul class="a-tline">
+<li><span class="a-tm">14:02</span><span>Sandbox created · scope: 6 repositories · no production access</span><span></span></li>
+<li><span class="a-tm">14:03</span><span>Connections: GitHub (read, branch write) · Jira (comment)</span><span></span></li>
+<li><span class="a-tm">15:48</span><span>CVE-2026-31337 patched · re-scan clean in 6 of 6</span><span></span></li>
+<li><span class="a-tm">16:10</span><span>6 pull requests approved by service owners</span><span class="a-ap">Approved</span></li>
+<li><span class="a-tm">16:12</span><span>Sandbox removed · code not retained</span><span></span></li></ul></div><p class="a-illu">Illustrative audit trail.</p></div>
+  </div>
+</section>
+
+<section class="pg-sec"><div class="wrap"><div class="a-ans2"><span class="a-lab">Short answer</span><h2>How do you govern AI agents in software development?</h2><p>Govern AI agents in software development the way you govern any privileged identity. Know where each agent runs, limit what it can reach, require approval for risky actions, and keep a complete record. In Revolte, every agent runs in an isolated sandbox per run, connections are scoped per workflow, risky actions wait for a named approver, and every action is logged. Code is never retained or used for training.</p></div></div></section>
+
+<section class="pg-sec dark"><div class="wrap">
+
+<span class="mono pg-eb">Where are your agents? What can they reach? What can they do?</span><h2>Visibility, access and authority for every agent.</h2>
+<div class="a-q3">
+<div><span class="a-n">01 · Where</span><h3>Inside a sandbox, per run</h3><p>Revolte agents run only inside Revolte Harness: an isolated environment created for each run and torn down when it ends.</p><ul><li>Revolte Cloud, your AWS or Google Cloud account, or locally</li><li>No long-lived agent hosts to track down</li></ul></div>
+<div><span class="a-n">02 · Reach</span><h3>Only what the workflow declares</h3><p>You choose the repositories, projects and accounts. Each workflow lists the tools and actions it may use, and nothing else is reachable.</p><ul><li>Read-only by default where tools allow it</li><li>Credentials scoped to the run </li></ul></div>
+<div><span class="a-n">03 · Do</span><h3>Only within the gates you set</h3><p>Risky actions wait for a named approver. Agents never merge their own work, and every action is logged.</p><ul><li>Gates by workflow, team or risk level</li><li>Named sign-off on every run</li></ul></div>
+</div>
+<div class="a-statline"><div><b>Fewer than half</b><span>of CISOs are confident they can identify all AI agents in their environment, or centrally control what those agents can access. Okta, Global CISO Insights 2026.</span></div></div>
+</div></section>
+
+<section class="pg-sec pg-paper"><div class="wrap">
+
+<span class="mono pg-eb">Agent risks and controls</span><h2>How Revolte addresses the main risks of AI agents.</h2>
+<div class="a-scroll"><table class="a-bvx"><thead><tr><th>Risk</th><th>Revolte control</th></tr></thead><tbody>
+<tr><th scope="row">Over-broad access</th><td class="rv" data-l="Control">Connections are limited to the repositories, projects and accounts you choose, read-only by default where the tool allows it, and each workflow has an allowlist of tools and actions.</td></tr>
+<tr><th scope="row">Unreviewed code changes</th><td class="rv" data-l="Control">Agents work on their own branches. Every change is a pull request, and a person merges it.</td></tr>
+<tr><th scope="row">Actions outside the task, including instructions hidden in code, tickets or documents</th><td class="rv" data-l="Control">Agents can only use the tools and actions their workflow declares. Higher-risk actions wait for a named approver, and every call is logged. </td></tr>
+<tr><th scope="row">Source code exposure</th><td class="rv" data-l="Control">Zero code retention, and no training on customer code. With BYOC, execution stays in your own cloud account.</td></tr>
+<tr><th scope="row">Persistent environments and credentials</th><td class="rv" data-l="Control">A new sandbox for every run, removed when it ends, with credentials scoped to the run. </td></tr>
+<tr><th scope="row">Impact on production</th><td class="rv" data-l="Control">No production access unless a workflow is explicitly granted it, with approval gates on any production action.</td></tr>
+<tr><th scope="row">Missing traceability</th><td class="rv" data-l="Control">A complete audit trail for every run, including each named approval.</td></tr>
+</tbody></table></div>
+</div></section>
+
+<section class="pg-sec"><div class="wrap">
+
+<div class="a-split"><div><span class="mono pg-eb">Your code's journey</span><h2>What happens to your code during a run.</h2><p class="pg-lede">Code is used to do the work, and then it's gone. With BYOC, it never leaves your cloud account.</p></div>
+<div class="a-journey">
+<div><h3>Checked out into an isolated sandbox</h3><p>Created for this run only, in Revolte Cloud or in your own AWS or Google Cloud account.</p></div>
+<div><h3>Processed by Claude models</h3><p>Under zero-retention terms. Customer code is never used to train any model. </p></div>
+<div><h3>Returned as a pull request</h3><p>The change lands in your repository for your normal review.</p></div>
+<div><h3>Sandbox destroyed, code not retained</h3><p>Nothing from the run's checkout is kept after it ends. </p></div>
+</div></div>
+</div></section>
+
+<section class="pg-sec pg-paper"><div class="wrap">
+
+<span class="mono pg-eb">Controls and evidence</span><h2>Controls you already report on, with evidence to match.</h2>
+<div class="a-scroll"><table class="a-bvx"><thead><tr><th>Control area</th><th>How Revolte enforces it</th><th>Evidence you get</th></tr></thead><tbody><tr><th scope="row">Access control</th><td data-l="How Revolte enforces it">Connections scoped per workflow; you choose the repositories, projects and accounts</td><td class="rv" data-l="Evidence you get">Connection scopes and per-workflow allowlists </td></tr><tr><th scope="row">Change management</th><td data-l="How Revolte enforces it">Every code change is a pull request; approval gates by workflow, team or risk level</td><td class="rv" data-l="Evidence you get">Named approver and timestamp on every gated action</td></tr><tr><th scope="row">Segregation of duties</th><td data-l="How Revolte enforces it">Agents never merge their own work; people approve</td><td class="rv" data-l="Evidence you get">Approval records separate from the actions they approve</td></tr><tr><th scope="row">Logging and monitoring</th><td data-l="How Revolte enforces it">Every agent action, tool call and approval recorded per run</td><td class="rv" data-l="Evidence you get">An exportable audit trail per run </td></tr><tr><th scope="row">Data protection</th><td data-l="How Revolte enforces it">Zero code retention; no training on customer code; BYOC on AWS or Google Cloud</td><td class="rv" data-l="Evidence you get">SOC 2 Type 2 report under NDA; DPA in Enterprise agreements</td></tr><tr><th scope="row">Third-party risk</th><td data-l="How Revolte enforces it">SOC 2 Type 2 and GDPR; Claude models</td><td class="rv" data-l="Evidence you get">Trust Center: policies and sub-processors </td></tr></tbody></table></div>
+</div></section>
+
+<section class="pg-sec"><div class="wrap">
+
+<span class="mono pg-eb">Security workflows</span><h2>Remediate faster, with verified closure.</h2>
+<div class="a-scroll"><table class="a-bvx"><thead><tr><th>Workflow</th><th>What it does</th><th>How it closes</th></tr></thead><tbody><tr><th scope="row">Vulnerability remediation</th><td data-l="What it does">An advisory is traced to every affected repository, patched in phases and verified per repository.</td><td class="rv" data-l="How it closes">A residual-exposure list, not a closed ticket</td></tr><tr><th scope="row">Security testing and remediation</th><td data-l="What it does">SAST, DAST and dependency findings are triaged, fixed and checked with a fresh scan.</td><td class="rv" data-l="How it closes">Closure confirmed by a fresh scan</td></tr><tr><th scope="row">Pen-test remediation</th><td data-l="What it does">Findings from your penetration test are mapped to code, fixed and packaged for retest.</td><td class="rv" data-l="How it closes">A retest pack per finding</td></tr><tr><th scope="row">SBOM maintenance</th><td data-l="What it does">Bills of materials stay current across the estate as builds change.</td><td class="rv" data-l="How it closes">An accurate blast list before the next advisory</td></tr><tr><th scope="row">Open-source compliance</th><td data-l="What it does">Licences are checked against your policy on every release build.</td><td class="rv" data-l="How it closes">Attestation, plus a list of violations</td></tr><tr><th scope="row">SOC 2 evidence capture</th><td data-l="What it does">Evidence for a control set is assembled from the delivery record.</td><td class="rv" data-l="How it closes">An evidence pack, with gaps listed, never inferred</td></tr></tbody></table></div>
+</div></section>
+
+<section class="pg-sec dark"><div class="wrap"><div class="a-split">
+<div><span class="mono pg-eb">Adopt at your pace</span><h2>Start with limited access. Expand as confidence grows.</h2></div>
+<div class="a-journey" style="border-color:var(--dhair)">
+<div><h3 style="color:#fff">Read-only first</h3><p style="color:var(--dmut)">Assessments and scans on chosen repositories, with no write access.</p></div>
+<div><h3 style="color:#fff">Pull requests behind review</h3><p style="color:var(--dmut)">Fixes arrive as pull requests that owners approve. Nothing merges on its own.</p></div>
+<div><h3 style="color:#fff">Your cloud, your keys</h3><p style="color:var(--dmut)">Move runs into your AWS or Google Cloud account with BYOC when you're ready.</p></div>
+<div><h3 style="color:#fff">Scale with policy</h3><p style="color:var(--dmut)">Set approvals by team and risk, and let the audit trail prove it is working.</p></div>
+</div>
+</div></div></section>
+
+<section class="faq pg-faq" id="faq">
+  <div class="wrap g">
+    <div class="l rv"><span class="mono">FAQ</span><h2>Questions security leaders ask.</h2></div>
+    <div class="pg-qs rv">
+      {{Q|Does Revolte retain our source code?|No. Code is used during a run inside an isolated sandbox and is not retained afterwards. Customer code is never used to train models.}}
+      {{Q|Can Revolte run in our own cloud?|Yes. With BYOC, agent sandboxes run in your AWS account or Google Cloud project, under your network controls and IAM. On-prem deployment is coming soon.}}
+      {{Q|Can agents reach production systems?|Only if a workflow is explicitly given that access, and only for the actions on its allowlist. Risky actions can require a named approver.}}
+      {{Q|Is there a SOC 2 report?|Yes. Revolte is SOC 2 Type 2 certified, and the report is available under NDA. Revolte is also GDPR compliant.}}
+      {{Q|Which AI models process our code?|Claude models from Anthropic. You can choose the model for each workflow step.}}
+    </div>
+  </div>
+</section>
+
+<section class="pg-sec pg-paper"><div class="wrap"><span class="mono pg-eb">Why Revolte</span><h2 style="font-size:30px">Revolte for the rest of your team.</h2><div class="a-siblings"><a href="why-revolte.html"><span class="a-lab">For enterprises</span><h3>Scale AI across engineering teams, with control.</h3></a><a href="why-revolte-startups.html"><span class="a-lab">For startups</span><h3>Ship product faster with the team you have.</h3></a><a href="why-revolte-developers.html"><span class="a-lab">For developers</span><h3>Delegate maintenance work and review every change.</h3></a></div></div></section>
+
+<section class="close pg-close">
+  <div class="wrap">
+    <h2 class="rv">Review Revolte with our security team<span class="fs">.</span></h2>
+    <div class="pg-ctas pg-ctas--c rv"><a class="btn btn-white" href="#">Book a security review {{AR}}</a><a class="btn btn-ghost" href="why-revolte-security.html">Request the security pack </a></div>
+  </div>
+</section>
+
+</main>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "name": "Revolte for Security Leaders: Govern AI Agents in Engineering", "url": "https://revolte.ai/why-revolte/security", "description": "Govern AI agents in your engineering org: isolated sandboxes, scoped access, named approvals and a full audit trail. Then clear your security backlog with proof.", "dateModified": "2026-12-03", "audience": {"@type": "Audience", "audienceType": "CISOs and security leaders"}, "about": {"@type": "SoftwareApplication", "name": "Revolte", "applicationCategory": "DeveloperApplication", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://revolte.ai/"}, {"@type": "ListItem", "position": 2, "name": "Why Revolte", "item": "https://revolte.ai/why-revolte"}, {"@type": "ListItem", "position": 3, "name": "For security leaders", "item": "https://revolte.ai/why-revolte/security"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do you govern AI agents in software development?", "acceptedAnswer": {"@type": "Answer", "text": "Govern AI agents in software development the way you govern any privileged identity. Know where each agent runs, limit what it can reach, require approval for risky actions, and keep a complete record. In Revolte, every agent runs in an isolated sandbox per run, connections are scoped per workflow, risky actions wait for a named approver, and every action is logged. Code is never retained or used for training."}}, {"@type": "Question", "name": "Does Revolte retain our source code?", "acceptedAnswer": {"@type": "Answer", "text": "No. Code is used during a run inside an isolated sandbox and is not retained afterwards. Customer code is never used to train models."}}, {"@type": "Question", "name": "Can Revolte run in our own cloud?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. With BYOC, agent sandboxes run in your AWS account or Google Cloud project, under your network controls and IAM. On-prem deployment is coming soon."}}, {"@type": "Question", "name": "Can agents reach production systems?", "acceptedAnswer": {"@type": "Answer", "text": "Only if a workflow is explicitly given that access, and only for the actions on its allowlist. Risky actions can require a named approver."}}, {"@type": "Question", "name": "Is there a SOC 2 report?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Revolte is SOC 2 Type 2 certified, and the report is available under NDA. Revolte is also GDPR compliant."}}, {"@type": "Question", "name": "Which AI models process our code?", "acceptedAnswer": {"@type": "Answer", "text": "Claude models from Anthropic. You can choose the model for each workflow step."}}]}]}</script>
