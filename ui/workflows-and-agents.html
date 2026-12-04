@@ -13,30 +13,30 @@
   </div>
   <div class="rv-canvas" style="height:600px">
     <svg class="rv-wire" viewBox="0 0 1300 600" preserveAspectRatio="none" aria-hidden="true">
-      <path d="M308 139H356M576 139H625M845 139H893M1003 210V289M893 362H845M625 362H576"/>
-      <circle cx="308" cy="139" r="3.3"/><circle cx="356" cy="139" r="3.3"/><circle cx="576" cy="139" r="3.3"/><circle cx="625" cy="139" r="3.3"/>
-      <circle cx="845" cy="139" r="3.3"/><circle cx="893" cy="139" r="3.3"/><circle cx="1003" cy="210" r="3.3"/><circle cx="1003" cy="289" r="3.3"/>
-      <circle cx="893" cy="362" r="3.3"/><circle cx="845" cy="362" r="3.3"/><circle cx="625" cy="362" r="3.3"/><circle cx="576" cy="362" r="3.3"/>
+      <path d="M358 139H406M626 139H675M895 139H943M1053 210V289M943 362H895M675 362H626"/>
+      <circle cx="358" cy="139" r="3.3"/><circle cx="406" cy="139" r="3.3"/><circle cx="626" cy="139" r="3.3"/><circle cx="675" cy="139" r="3.3"/>
+      <circle cx="895" cy="139" r="3.3"/><circle cx="943" cy="139" r="3.3"/><circle cx="1053" cy="210" r="3.3"/><circle cx="1053" cy="289" r="3.3"/>
+      <circle cx="943" cy="362" r="3.3"/><circle cx="895" cy="362" r="3.3"/><circle cx="675" cy="362" r="3.3"/><circle cx="626" cy="362" r="3.3"/>
     </svg>
-    <div class="rv-node" style="left:87px;top:66px"><header><span class="k k-tr"><svg class="i"><use href="#i-play"/></svg></span>Trigger<span class="dots">···</span></header>
+    <div class="rv-node" style="left:137px;top:66px"><header><span class="k k-tr"><svg class="i"><use href="#i-play"/></svg></span>Trigger<span class="dots">···</span></header>
       <div class="in"><div class="t"><span class="rv-ic"><svg class="i"><use href="#i-jira"/></svg></span><div><b>Jira trigger</b><span>When a ticket changes status</span></div></div>
       <dl><dt>Project</dt><dd>Customer banking</dd><dt>Status</dt><dd>Ready for dev</dd></dl></div></div>
-    <div class="rv-node" style="left:356px;top:66px"><header><span class="k k-ag"><svg class="i"><use href="#i-bot"/></svg></span>Agent<span class="dots">···</span></header>
+    <div class="rv-node" style="left:406px;top:66px"><header><span class="k k-ag"><svg class="i"><use href="#i-bot"/></svg></span>Agent<span class="dots">···</span></header>
       <div class="in"><div class="t"><span class="rv-ic"><svg class="i"><use href="#i-code"/></svg></span><div><b>Developer</b><span>Builds the change</span></div></div>
       <dl><dt>Model</dt><dd>Sonnet 5</dd><dt>Effort</dt><dd>Medium</dd></dl></div></div>
-    <div class="rv-node sel" style="left:625px;top:66px"><header><span class="k k-ag"><svg class="i"><use href="#i-bot"/></svg></span>Agent<span class="dots">···</span></header>
+    <div class="rv-node sel" style="left:675px;top:66px"><header><span class="k k-ag"><svg class="i"><use href="#i-bot"/></svg></span>Agent<span class="dots">···</span></header>
       <div class="in"><div class="t"><span class="rv-ic"><svg class="i"><use href="#i-eye"/></svg></span><div><b>Reviewer</b><span>Reviews the change</span></div></div>
       <dl><dt>Model</dt><dd>Sonnet 5</dd><dt>Effort</dt><dd>High</dd></dl></div></div>
-    <div class="rv-node" style="left:893px;top:66px"><header><span class="k k-ac"><svg class="i"><use href="#i-zap"/></svg></span>Action<span class="dots">···</span></header>
+    <div class="rv-node" style="left:943px;top:66px"><header><span class="k k-ac"><svg class="i"><use href="#i-zap"/></svg></span>Action<span class="dots">···</span></header>
       <div class="in"><div class="t"><span class="rv-ic"><svg class="i"><use href="#i-term"/></svg></span><div><b>Build and test</b><span>Runs a script</span></div></div>
       <dl><dt>Command</dt><dd class="rv-mono" style="font-size:11px">npm run build</dd><dt>On failure</dt><dd>Stop</dd></dl></div></div>
-    <div class="rv-node" style="left:356px;top:289px"><header><span class="k k-ac"><svg class="i"><use href="#i-zap"/></svg></span>Action<span class="dots">···</span></header>
+    <div class="rv-node" style="left:406px;top:289px"><header><span class="k k-ac"><svg class="i"><use href="#i-zap"/></svg></span>Action<span class="dots">···</span></header>
       <div class="in"><div class="t"><span class="rv-ic"><svg class="i"><use href="#i-gh"/></svg></span><div><b>Create draft PR</b><span>Opens a draft pull request</span></div></div>
       <dl><dt>Repository</dt><dd>customer-banking</dd><dt>Base branch</dt><dd>main</dd></dl></div></div>
-    <div class="rv-node" style="left:625px;top:289px"><header><span class="k k-ap"><svg class="i"><use href="#i-usercheck"/></svg></span>Approval<span class="dots">···</span></header>
+    <div class="rv-node" style="left:675px;top:289px"><header><span class="k k-ap"><svg class="i"><use href="#i-usercheck"/></svg></span>Approval<span class="dots">···</span></header>
       <div class="in"><div class="t"><span class="rv-ic"><svg class="i"><use href="#i-hand"/></svg></span><div><b>Approval gate</b><span>Waits for a person</span></div></div>
       <dl><dt>Approver</dt><dd>Tech lead</dd><dt>Timeout</dt><dd>24 hours</dd></dl></div></div>
-    <div class="rv-node" style="left:893px;top:289px"><header><span class="k k-ac"><svg class="i"><use href="#i-zap"/></svg></span>Action<span class="dots">···</span></header>
+    <div class="rv-node" style="left:943px;top:289px"><header><span class="k k-ac"><svg class="i"><use href="#i-zap"/></svg></span>Action<span class="dots">···</span></header>
       <div class="in"><div class="t"><span class="rv-ic"><svg class="i"><use href="#i-jira"/></svg></span><div><b>Update Jira</b><span>Moves the ticket</span></div></div>
       <dl><dt>Move to</dt><dd>In review</dd><dt>Comment</dt><dd>PR link</dd></dl></div></div>
     <div class="rv-dock rv-hide-m" style="left:24px;bottom:22px"><i><svg class="i"><use href="#i-undo"/></svg></i><i><svg class="i"><use href="#i-redo"/></svg></i></div>
