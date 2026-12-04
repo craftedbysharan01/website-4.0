@@ -320,3 +320,9 @@ main.ax .a-sf .a-par span.a-d{background:rgba(74,222,128,.55)!important}
 .rvq-econ-f b{display:block;font:400 22px var(--head);letter-spacing:-.02em;margin-top:4px}
 .rvq-econ-f em{display:block;font-style:normal;color:var(--rv-mu);font-size:12px;margin-top:2px}
 @media (max-width:900px){.rvx-econ-g{grid-template-columns:1fr}.rvx-econ-r{overflow-x:auto}.rvq-econ{min-width:600px}.rvq-econ-f{grid-template-columns:1fr}.rvq-econ-f>div{border-left:0;border-top:1px solid var(--rv-hl)}}
+/* Revolte product light theme (used for card sets on paper sections) */
+.rvc.rvc-light{--rv-bg:#f7f7f5;--rv-pn:#ffffff;--rv-cd:#ffffff;--rv-up:#f1f1ee;--rv-hl:rgba(17,17,16,.08);--rv-hl2:rgba(17,17,16,.12);
+  --rv-tx:#111110;--rv-mu:#5f5f63;--rv-dm:#8a8a8f;--rv-gr:#15803d;--rv-grb:rgba(21,128,61,.1);--rv-bl:#1d4ed8;--rv-blb:rgba(29,78,216,.08);color:var(--rv-tx)}
+.rvc.rvc-light.rvx-cards>.rv-card{background:#fff;border-color:rgba(17,17,16,.09);box-shadow:0 1px 2px rgba(17,17,16,.04),0 24px 48px -32px rgba(17,17,16,.25)}
+.rvc.rvc-light .rv-ic{background:#f4f4f1;border-color:rgba(17,17,16,.1);color:#3f3f43}
+.rvc.rvc-light .rv-pill{background:#f1f1ee;color:#4b4b50}
