@@ -2326,3 +2326,11 @@ section.pov{padding-top:120px!important}
 /* r191: placeholder clears as soon as the box is focused */.hero .prompt .pin.typed::placeholder{color:transparent!important}
 
 /* r192: headline full stops in orange */.fs{color:var(--red)!important;opacity:1!important}
+/* Menu: Platform overview card — full card on the Platform background, workflow animation, one title and a button */
+.mfeat.mfx{position:relative;background:#0b0b0c url(../assets/img/tx-platform.jpg) center/cover no-repeat!important;color:#fff;min-height:300px;isolation:isolate}
+.mfeat.mfx::before{content:"";position:absolute;inset:0;z-index:0;background:linear-gradient(to bottom,rgba(11,11,12,.05) 30%,rgba(11,11,12,.7) 100%);pointer-events:none}
+.mfeat.mfx .mfp.mflow{position:relative!important;z-index:1;background:transparent!important;height:200px!important}
+.mfeat.mfx .mft{position:relative;z-index:1;padding:4px 20px 20px!important;gap:12px!important}
+.mfeat.mfx .mft b{color:#fff;font-size:26px;letter-spacing:-.025em}
+.mfeat.mfx .mft span{justify-self:start;align-self:flex-start;margin-top:0!important;background:#fff;color:#0d0d0e!important;padding:9px 14px;border-radius:6px}
+.mfeat.mfx:hover .mft span{background:#ececea}
