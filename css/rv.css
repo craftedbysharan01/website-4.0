@@ -384,3 +384,48 @@ main.ax .a-sf>.a-sfh.x-tl-only{padding:11px 16px;min-height:0}
 .rvw-tabs button{flex:none}
 .rvw-n{min-width:0}.rvw-back{display:none}
 @media (min-width:1001px){.rvw-back{display:block}}
+/* Platform overview: "Do it once. Run it everywhere." compounding infographic */
+.xc{position:relative;margin-top:clamp(48px,6vw,80px)}
+.xc-curve{position:absolute;left:0;right:0;bottom:84px;width:100%;height:58%;pointer-events:none}
+.xc-row{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,2vw,28px);position:relative;align-items:end}
+.xc-s{display:flex;flex-direction:column;gap:6px;color:#fff}
+.xc-s:nth-child(1) .xc-v{transform:translateY(0)}
+.xc-s:nth-child(2) .xc-v{margin-bottom:24px}
+.xc-s:nth-child(3) .xc-v{margin-bottom:56px}
+.xc-s:nth-child(4) .xc-v{margin-bottom:104px}
+.xc-v{margin-bottom:0}
+.xc-p{background:rgba(20,20,22,.92)!important;padding:14px!important;display:flex;flex-direction:column;gap:10px;box-shadow:0 30px 60px -30px rgba(0,0,0,.7);backdrop-filter:blur(6px)}
+.xc-n{font:400 11px var(--mono);letter-spacing:.08em;color:rgba(255,255,255,.45);margin-top:18px;padding-top:14px;border-top:1px solid rgba(255,255,255,.14)}
+.xc-s h3{font:400 clamp(20px,1.7vw,24px) var(--head);letter-spacing:-.02em;margin:0;color:#fff}
+.xc-s p{margin:0;color:rgba(255,255,255,.62);font-size:14.5px;line-height:1.5;max-width:30ch}
+.xc-m{font-style:normal;margin-top:10px;display:flex;align-items:baseline;gap:8px;color:rgba(255,255,255,.55);font-size:13px}
+.xc-m b{font:300 clamp(34px,3.4vw,48px) var(--head);letter-spacing:-.04em;color:#fff;line-height:1}
+.xc-chips{display:flex;gap:6px;flex-wrap:wrap}
+.xc-chips span{font-size:11.5px;color:var(--rv-mu);border:1px solid var(--rv-hl2);border-radius:6px;padding:3px 8px}
+.xc-fan{display:flex;gap:8px}
+.xc-fan span{width:28px;height:28px;border-radius:7px;display:grid;place-items:center;background:var(--rv-up);color:var(--rv-mu);border:1px solid var(--rv-hl2)}
+.xc-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:4px}
+.xc-grid i{aspect-ratio:1;border-radius:2px;background:rgba(74,222,128,.55)}
+.xc-grid i:nth-child(7n+3){background:rgba(255,255,255,.85)}
+.xc-grid i:nth-child(n+31){background:#202023}
+.xc-spark{width:100%;height:56px}
+.xc-back{position:relative;margin-top:18px;height:40px}
+.xc-back svg{position:absolute;inset:0;width:100%;height:100%}
+.xc-back span{position:absolute;left:50%;bottom:-6px;transform:translateX(-10%);font:400 10.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.55);background:transparent;padding:0 10px}
+@media (max-width:900px){
+  .xc-row{grid-template-columns:1fr 1fr;row-gap:40px}
+  .xc-s .xc-v{margin-bottom:0!important}
+  .xc-curve,.xc-back{display:none}
+}
+@media (max-width:560px){.xc-row{grid-template-columns:1fr}}
+.xc-row{align-items:stretch}
+.xc-v{height:250px;display:flex;flex-direction:column;justify-content:flex-end;margin-bottom:0!important}
+.xc-s:nth-child(1) .xc-v{padding-bottom:0}
+.xc-s:nth-child(2) .xc-v{padding-bottom:28px}
+.xc-s:nth-child(3) .xc-v{padding-bottom:64px}
+.xc-s:nth-child(4) .xc-v{padding-bottom:104px}
+.xc-curve{top:0;bottom:auto;height:250px;z-index:0}
+.xc-v>.rv-card{position:relative;z-index:1}
+.xc-back span{left:50%;transform:translateX(-50%);bottom:-4px;background:transparent}
+@media (max-width:900px){.xc-v{height:auto;padding-bottom:0!important}}
+.xc-m{margin-top:auto!important;padding-top:14px}
