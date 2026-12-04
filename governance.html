@@ -172,19 +172,19 @@
 <div class="pg-h2"><div><span class="mono pg-eb">Policy as code</span><h2>Write the rule once. Every run obeys it.</h2></div></div>
 <div class="a-tabset"><div aria-label="Policy examples" class="a-tabs" role="tablist">
 <button aria-selected="true" role="tab">Change freeze</button><button aria-selected="false" role="tab">Sensitive code</button><button aria-selected="false" role="tab">Rollout limits</button><button aria-selected="false" role="tab">Production data</button></div>
-<div class="a-tp a-on" role="tabpanel"><div class="a-agent" style="margin-top:0"><div class="a-sf"><pre class="a-yaml"><i>rule</i>   <b>trading-hours-freeze</b>
+<div class="a-tp a-on" role="tabpanel"><div class="a-agent" style="margin-top:0"><div class="a-sf"><div class="a-sfh x-tl-only"></div><pre class="a-yaml"><i>rule</i>   <b>trading-hours-freeze</b>
 <i>when</i>   Mon–Fri 08:00–16:30 ET
 <i>block</i>  merge, deploy
 <i>scope</i>  services tagged trading</pre></div><p class="pg-lede" style="margin:0">No merges or deployments to trading services during market hours, whichever team or workflow is involved.</p></div></div>
-<div class="a-tp" role="tabpanel"><div class="a-agent" style="margin-top:0"><div class="a-sf"><pre class="a-yaml"><i>rule</i>     <b>pii-requires-security</b>
+<div class="a-tp" role="tabpanel"><div class="a-agent" style="margin-top:0"><div class="a-sf"><div class="a-sfh x-tl-only"></div><pre class="a-yaml"><i>rule</i>     <b>pii-requires-security</b>
 <i>when</i>     change touches paths under /pii
 <i>require</i>  approval from Security lead
 <i>also</i>     attach data-flow notes</pre></div><p class="pg-lede" style="margin:0">Any change to code that handles personal data needs security sign-off, with the reasoning attached.</p></div></div>
-<div class="a-tp" role="tabpanel"><div class="a-agent" style="margin-top:0"><div class="a-sf"><pre class="a-yaml"><i>rule</i>     <b>safe-rollout</b>
+<div class="a-tp" role="tabpanel"><div class="a-agent" style="margin-top:0"><div class="a-sf"><div class="a-sfh x-tl-only"></div><pre class="a-yaml"><i>rule</i>     <b>safe-rollout</b>
 <i>phase</i>    max 20 services
 <i>advance</i>  only if 95% succeeded
 <i>require</i>  Head of Platform per phase</pre></div><p class="pg-lede" style="margin:0">Estate-wide changes move in limited phases, and only advance when the previous phase succeeded.</p></div></div>
-<div class="a-tp" role="tabpanel"><div class="a-agent" style="margin-top:0"><div class="a-sf"><pre class="a-yaml"><i>rule</i>   <b>no-production-data</b>
+<div class="a-tp" role="tabpanel"><div class="a-agent" style="margin-top:0"><div class="a-sf"><div class="a-sfh x-tl-only"></div><pre class="a-yaml"><i>rule</i>   <b>no-production-data</b>
 <i>deny</i>   read, write production data
 <i>for</i>    all workflows
 <i>except</i> none</pre></div><p class="pg-lede" style="margin:0">Agents never read or write production data, in any workflow, without exception.</p></div></div>
@@ -196,7 +196,7 @@
 <div>
 <span class="mono pg-eb">Roles</span>
 <h2 style="font-size:clamp(28px,3vw,40px)">Clear separation of duties.</h2>
-<div class="x-plate x-rise"><div aria-hidden="true" class="x-ph" style="background-image:url(assets/img/tx-integrations.jpg)"></div><div><div class="a-sf" style="margin-top:24px"><div class="a-scroll"><table class="a-roles">
+<div class="x-plate x-rise"><div aria-hidden="true" class="x-ph" style="background-image:url(assets/img/tx-integrations.jpg)"></div><div><div class="a-sf" style="margin-top:24px"><div class="a-sfh x-tl-only"></div><div class="a-scroll"><table class="a-roles">
 <thead><tr><th>Can…</th><th>Admin</th><th>Workflow owner</th><th>Approver</th><th>Runner</th><th>Auditor</th></tr></thead>
 <tbody>
 <tr><td>Set policy</td><td>●</td><td></td><td></td><td></td><td></td></tr>

@@ -226,6 +226,11 @@ def v4(body, name, photo=None):
         nx = wrap.find_next_sibling()
         if nx is not None and 'a-illu' in (nx.get('class') or []):
             inner.append(nx.extract())
+    # every explaining window card gets a title bar (for the macOS window controls)
+    for sf in soup.select('main .a-sf'):
+        first = next((c for c in sf.children if getattr(c, 'name', None)), None)
+        if first is None or 'a-sfh' not in (first.get('class') or []):
+            sf.insert(0, BeautifulSoup('<div class="a-sfh x-tl-only"></div>', 'html.parser'))
     # no 'illustrative' captions anywhere on the site
     for e in soup.select('.a-illu'):
         e.decompose()
