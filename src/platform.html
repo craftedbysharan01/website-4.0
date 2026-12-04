@@ -1,97 +1,201 @@
 <!--
 title: Revolte Platform: The AI SDLC platform for engineering teams
 description: One platform to define, run, govern and measure AI engineering workflows: Workflow Studio, Context Studio, Harness, IDP, Governance and Delivery Intelligence.
-script: js/platform.js
+css: css/inner.css
+script: js/inner.js
 -->
-<main class="pg">
+<main class="x">
 
-<section class="pg-hero">
-  <div class="bg plate p-sand" aria-hidden="true"></div>
+<section class="x-hero x-dark">
+  <div class="x-hero__bg" aria-hidden="true"></div>
   <div class="wrap">
-    <div class="pg-hero__g">
-      <div class="pg-hero__t">
-        <span class="mono rv">The Revolte platform</span>
-        <h1 class="rv">Everything it takes to run engineering on AI<span class="fs">.</span></h1>
-        <p class="pg-lede rv">Revolte is an AI SDLC platform. It gives you the workflows, the codebase context, the runtime, the controls and the measurement to run engineering work with AI agents, around the clock and under your rules.</p>
-        <div class="pg-ctas rv"><a class="btn btn-ink" href="#">Start free {{AR}}</a><a class="btn btn-ghost" href="#jr">Follow a piece of work</a></div>
-      </div>
-
-      <div class="pmap rv" id="map" role="group" aria-label="Revolte platform map">
-        <div class="pmap__l is-static"><span class="mono">You work in</span>
-          <div class="pmap__r"><div class="pmap__b"><b>Web console</b><small>Run, review, approve</small></div><div class="pmap__b"><b>CLI and IDE</b><small>Same engine, your terminal</small></div></div></div>
-        <div class="pmap__l"><span class="mono">Define</span>
-          <div class="pmap__r"><button type="button" class="pmap__b" data-k="workflows" aria-pressed="false"><b>AI Workflows &amp; Agents</b><small>What gets done</small></button><button type="button" class="pmap__b" data-k="context-studio" aria-pressed="true"><b>Context Studio</b><small>What agents know</small></button></div></div>
-        <div class="pmap__l"><span class="mono">Run</span>
-          <div class="pmap__r"><button type="button" class="pmap__b" data-k="harness" aria-pressed="false"><b>Revolte Harness</b><small>Where agents work</small></button><button type="button" class="pmap__b" data-k="governance" aria-pressed="false"><b>Governance</b><small>Who decides</small></button></div></div>
-        <div class="pmap__l"><span class="mono">Operate</span>
-          <div class="pmap__r"><button type="button" class="pmap__b" data-k="idp" aria-pressed="false"><b>IDP &amp; Platform</b><small>How teams adopt it</small></button><button type="button" class="pmap__b" data-k="delivery-intelligence" aria-pressed="false"><b>Delivery Intelligence</b><small>What it returned</small></button></div></div>
-        <div class="pmap__d" id="md" aria-live="polite"><span class="mono">Context Studio</span><p>Manage what your agents know at four levels, from organisation-wide rules to a single workflow, so every run is grounded.</p><a class="link" href="#">Explore Context Studio {{AR}}</a></div>
-      </div>
+    <span class="mono x-eb x-in">The Revolte platform</span>
+    <div class="x-hero__head">
+    <h1 class="x-in">Everything it takes to run engineering on AI<span class="fs">.</span></h1>
+    <div class="x-hero__row x-in">
+      <p class="x-lede">Revolte is an AI SDLC platform. It gives you the workflows, the codebase context, the runtime, the controls and the measurement to run engineering work with AI agents, around the clock and under your rules.</p>
+      <div class="x-ctas"><a class="btn btn-white" href="#">Start free {{AR}}</a><a class="btn btn-ghost" href="#jr">Follow a piece of work</a></div>
+    </div>
     </div>
 
+    <div class="x-board x-in" id="map">
+      <div class="x-lanes" role="tablist" aria-label="Revolte platform map" aria-orientation="vertical">
+        <div class="x-lane is-static" role="presentation"><span class="mono">You work in</span>
+          <div class="x-lane__t"><div class="x-tile"><b>Web console</b><small>Run, review, approve</small></div><div class="x-tile"><b>CLI and IDE</b><small>Same engine, your terminal</small></div></div></div>
+        <div class="x-lane" role="presentation"><span class="mono">Define</span>
+          <div class="x-lane__t"><button type="button" class="x-tile" role="tab" id="xt-workflows" aria-controls="xp-workflows" aria-selected="true"><b>AI Workflows &amp; Agents</b><small>What gets done</small></button><button type="button" class="x-tile" role="tab" id="xt-context" aria-controls="xp-context" aria-selected="false" tabindex="-1"><b>Context Studio</b><small>What agents know</small></button></div></div>
+        <div class="x-lane" role="presentation"><span class="mono">Run</span>
+          <div class="x-lane__t"><button type="button" class="x-tile" role="tab" id="xt-harness" aria-controls="xp-harness" aria-selected="false" tabindex="-1"><b>Revolte Harness</b><small>Where agents work</small></button><button type="button" class="x-tile" role="tab" id="xt-governance" aria-controls="xp-governance" aria-selected="false" tabindex="-1"><b>Governance</b><small>Who decides</small></button></div></div>
+        <div class="x-lane" role="presentation"><span class="mono">Operate</span>
+          <div class="x-lane__t"><button type="button" class="x-tile" role="tab" id="xt-idp" aria-controls="xp-idp" aria-selected="false" tabindex="-1"><b>IDP &amp; Platform</b><small>How teams adopt it</small></button><button type="button" class="x-tile" role="tab" id="xt-di" aria-controls="xp-di" aria-selected="false" tabindex="-1"><b>Delivery Intelligence</b><small>What it returned</small></button></div></div>
+      </div>
+
+      <div class="x-panes" id="panes">
+        <article class="x-pane is-on" role="tabpanel" id="xp-workflows" aria-labelledby="xt-workflows">
+          <div class="x-vig" aria-hidden="true">
+            <div class="x-vig__h"><span>Workflow Studio · Story to pull request</span><span>v1.4</span></div>
+            <ol class="x-vr x-vr--rail">
+              <li><i>Trigger</i><span>Jira story moves to Ready</span></li>
+              <li><i>Agent</i><span>Plan the change from the story and codebase</span><em>Opus</em></li>
+              <li class="is-key"><i>Approval</i><span>Tech lead approves the plan</span><em>named role</em></li>
+              <li><i>Agent</i><span>Implement and write tests</span><em>Sonnet</em></li>
+              <li><i>Exit</i><span>Open pull request with test results</span></li>
+            </ol>
+          </div>
+          <div class="x-pane__t"><h3 class="x-pane__n">AI Workflows &amp; Agents</h3><p>Repeatable engineering work, from templates or built in Workflow Studio, saved as agents any team can run.</p><a class="link" href="workflows-and-agents.html">Explore AI Workflows &amp; Agents {{AR}}</a></div>
+        </article>
+
+        <article class="x-pane" role="tabpanel" id="xp-context" aria-labelledby="xt-context">
+          <div class="x-vig" aria-hidden="true">
+            <div class="x-vig__h"><span>Context Studio · Effective context for this run</span><span>payments-api</span></div>
+            <ol class="x-vr">
+              <li><i>Org</i><span>Never log card data</span><em>0.98</em></li>
+              <li><i>Team</i><span>Use the Money type for amounts</span><em>0.91</em></li>
+              <li><i>Repo</i><span>ADR-042 · scope writes by tenant</span><em>0.94</em></li>
+              <li><i>Flow</i><span>Acceptance criteria from PAY-412</span><em>0.96</em></li>
+              <li class="is-off"><i>Team</i><span>Legacy v1 API notes</span><em>0.21</em></li>
+            </ol>
+          </div>
+          <div class="x-pane__t"><h3 class="x-pane__n">Context Studio</h3><p>Manage what your agents know at four levels, from organisation-wide rules to a single workflow, so every run is grounded.</p><a class="link" href="context-studio.html">Explore Context Studio {{AR}}</a></div>
+        </article>
+
+        <article class="x-pane" role="tabpanel" id="xp-harness" aria-labelledby="xt-harness">
+          <div class="x-vig" aria-hidden="true">
+            <div class="x-vig__h"><span>Run 7731 · Framework upgrade · billing-service</span><span class="x-ok">Completed</span></div>
+            <ol class="x-vr x-vr--rail x-vr--time">
+              <li><i>Fri 18:40</i><span>Sandbox created</span><em>Scoped to billing-service</em></li>
+              <li><i>18:41</i><span>Agents working</span><em>Upgrade, fix, test, repeat</em></li>
+              <li class="is-key"><i>23:15</i><span>Paused at approval</span><em>Waiting for the tech lead</em></li>
+              <li><i>Sat 09:04</i><span>Resumed</span><em>Final checks, pull request opened</em></li>
+              <li><i>Sat 09:41</i><span>Sandbox removed</span><em>Evidence kept, nothing else</em></li>
+            </ol>
+          </div>
+          <div class="x-pane__t"><h3 class="x-pane__n">Revolte Harness</h3><p>The runtime for long-running agents: a scoped sandbox per run, in the cloud or locally, removed when the run ends.</p><a class="link" href="harness.html">Explore Revolte Harness {{AR}}</a></div>
+        </article>
+
+        <article class="x-pane" role="tabpanel" id="xp-governance" aria-labelledby="xt-governance">
+          <div class="x-vig" aria-hidden="true">
+            <div class="x-vig__h"><span>Approval request · Vulnerability remediation</span><span class="x-wait">Awaiting</span></div>
+            <p class="x-vig__t">Patch CVE in auth-gateway and 4 dependent services</p>
+            <ol class="x-vr x-vr--kv">
+              <li><i>Requested of</i><span>Security lead (named role)</span></li>
+              <li><i>Verified</i><span>Fresh scan confirms fix · all tests passing</span></li>
+              <li><i>Not verified</i><span>1 service has no integration tests</span></li>
+            </ol>
+            <div class="x-vig__b"><span class="is-pri">Approve</span><span>Request changes</span><span>Reject</span></div>
+          </div>
+          <div class="x-pane__t"><h3 class="x-pane__n">Governance</h3><p>Named approvals, scoped permissions, a full audit trail, and work that closes only on evidence.</p><a class="link" href="governance.html">Explore Governance {{AR}}</a></div>
+        </article>
+
+        <article class="x-pane" role="tabpanel" id="xp-idp" aria-labelledby="xt-idp">
+          <div class="x-vig" aria-hidden="true">
+            <div class="x-vig__h"><span>Revolte IDP · Workflow catalogue</span><span>Payments org</span></div>
+            <ol class="x-vr x-vr--cat">
+              <li><span>Story to pull request</span><i>Platform</i><em>v1.4</em><b>Run</b></li>
+              <li><span>Vulnerability remediation</span><i>Security</i><em>v2.1</em><b>Run</b></li>
+              <li><span>Framework upgrade · Spring</span><i>Platform</i><em>v1.0</em><b>Run</b></li>
+              <li><span>Flaky test triage</span><i>QE</i><em>v1.2</em><b>Run</b></li>
+            </ol>
+          </div>
+          <div class="x-pane__t"><h3 class="x-pane__n">IDP &amp; Platform</h3><p>Publish workflows as golden paths, control who runs what, and keep one record of every run.</p><a class="link" href="idp.html">Explore IDP &amp; Platform {{AR}}</a></div>
+        </article>
+
+        <article class="x-pane" role="tabpanel" id="xp-di" aria-labelledby="xt-di">
+          <div class="x-vig" aria-hidden="true">
+            <div class="x-vig__h"><span>Delivery Intelligence · This quarter</span><span>All teams</span></div>
+            <div class="x-kpi">
+              <div><small>Work completed</small><b>1,248</b><em>↑ 34% vs last quarter</em></div>
+              <div><small>Verified on first review</small><b>89%</b><em>↑ 6 pts</em></div>
+              <div><small>Median cycle time</small><b>1.9 days</b><em>↓ from 4.6 days</em></div>
+              <div><small>Cost per completed item</small><b>$14</b><em>↓ 22%</em></div>
+            </div>
+          </div>
+          <div class="x-pane__t"><h3 class="x-pane__n">Delivery Intelligence</h3><p>Outcome, quality, time and cost per workflow and team, so you know what AI returns.</p><a class="link" href="delivery-intelligence.html">Explore Delivery Intelligence {{AR}}</a></div>
+        </article>
+      </div>
+      <p class="x-board__f mono">Product screens are illustrative</p>
+    </div>
   </div>
 </section>
 
-<section class="pg-intro">
+<section class="x-def">
   <div class="wrap">
-    <div class="pg-def rv">
-      <h2>What is an AI SDLC platform?</h2>
-      <p>It's a platform that runs the software development lifecycle with AI agents, covering planning, building, testing, security, modernisation and operations rather than code suggestions alone. Revolte packages each kind of work as a governed workflow that agents run end to end, and people approve.</p>
+    <div class="x-def__g">
+      <h2 class="rv">What is an AI SDLC platform?</h2>
+      <p class="x-state" id="state">It's a platform that runs the software development lifecycle with AI agents, covering planning, building, testing, security, modernisation and operations rather than code suggestions alone. Revolte packages each kind of work as a governed workflow that agents run end to end, and people approve.</p>
     </div>
-
-    <div class="pg-logos rv">
+    <div class="x-logos rv">
       <p>Up to 8x faster releases for engineering teams at</p>
-      <div class="pg-logos__r">{{LOGOS}}<span class="cl wm">Indium</span><span class="cl wm">Hedge Legal</span></div>
+      <div class="x-logos__r">{{LOGOS}}<span class="cl wm">Indium</span><span class="cl wm">Hedge Legal</span></div>
     </div>
   </div>
 </section>
 
-<section class="pg-sec pg-paper" id="jr">
+<section class="x-jr dark" id="jr">
   <div class="wrap">
-    <div class="pg-head rv"><span class="mono">One piece of work, end to end</span><h2>Follow a ticket through the platform.</h2></div>
-    <div class="jr rv">
-      <div class="jr__tabs" id="jrt" role="tablist" aria-label="Steps" aria-orientation="vertical"></div>
-      <div class="jr__panel" id="jrp" role="tabpanel" tabindex="0"></div>
+    <div class="x-head rv"><span class="mono">One piece of work, end to end</span><h2>Follow a ticket through the platform.</h2></div>
+    <div class="x-jr__g">
+      <ol class="x-steps" id="steps">
+        <li class="x-step is-on"><span class="mono"><i>01</i>Trigger</span><h3>Ticket arrives</h3><p>PAY-412 moves to Ready in Jira, and the "Story to pull request" workflow starts. Nobody writes a prompt.</p><div class="x-at"><span class="mono">Platform at work</span><b>AI Workflows &amp; Agents</b></div></li>
+        <li class="x-step"><span class="mono"><i>02</i>Context</span><h3>Agents get briefed</h3><p>Context Studio supplies the payments service structure, its architecture decisions, its owner and the incidents that touched it.</p><div class="x-at"><span class="mono">Platform at work</span><b>Context Studio</b></div></li>
+        <li class="x-step"><span class="mono"><i>03</i>Run</span><h3>Work begins in a sandbox</h3><p>Harness creates a sandbox scoped to this service. Agents plan, implement and test, and keep going for as long as it takes.</p><div class="x-at"><span class="mono">Platform at work</span><b>Revolte Harness</b></div></li>
+        <li class="x-step"><span class="mono"><i>04</i>Approve</span><h3>A person decides</h3><p>The run pauses for the tech lead to approve the plan, then again before merge. Each decision is recorded.</p><div class="x-at"><span class="mono">Platform at work</span><b>Governance</b></div></li>
+        <li class="x-step"><span class="mono"><i>05</i>Deliver</span><h3>A verified pull request</h3><p>The pull request lands in GitHub with test results and any open gaps listed. Jira updates automatically.</p><div class="x-at"><span class="mono">Platform at work</span><b>IDP &amp; Platform</b><b>Governance</b></div></li>
+        <li class="x-step"><span class="mono"><i>06</i>Measure</span><h3>The outcome is counted</h3><p>Delivery Intelligence records the outcome, cycle time and cost against the workflow and the team.</p><div class="x-at"><span class="mono">Platform at work</span><b>Delivery Intelligence</b></div></li>
+      </ol>
+
+      <div class="x-rec" id="rec" aria-hidden="true">
+        <div class="x-rec__h"><span class="x-rec__id">PAY-412</span><span class="x-rec__w">Story to pull request</span><span class="x-rec__s" id="recs">Started</span></div>
+        <div class="x-rec__p"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <ol class="x-rec__r">
+          <li><i></i><span>Trigger</span><p>PAY-412 moves to Ready in Jira</p></li>
+          <li><i></i><span>Context</span><p>Service structure, decisions, owner, incidents</p></li>
+          <li><i></i><span>Run</span><p>Sandbox scoped to this service</p></li>
+          <li><i></i><span>Approve</span><p>Tech lead approves the plan, then the merge</p></li>
+          <li><i></i><span>Deliver</span><p>Pull request with test results and open gaps</p></li>
+          <li><i></i><span>Measure</span><p>Outcome, cycle time and cost recorded</p></li>
+        </ol>
+        <div class="x-rec__f"><span>Run record</span><span>Illustrative run</span></div>
+      </div>
     </div>
-    <ol class="jr-m" id="jrm"></ol>
   </div>
 </section>
 
-<section class="pg-sec dark pg-loop">
+<section class="x-loop plate p-steel dark">
   <div class="wrap">
-    <div class="pg-head pg-head--split rv"><div><span class="mono">Why it compounds</span><h2>Do it once. Run it everywhere.</h2></div><p class="sub">Most AI help disappears when the chat ends. In Revolte, work you do once with an agent can become a workflow your whole organisation runs, and every run makes the next one cheaper and better.</p></div>
-    <ol class="cyc">
-      <li class="rv"><i class="cyc__n" aria-hidden="true">01</i><span class="mono">Do</span><h3>Solve it once</h3><p>An engineer works through a task with an agent in the console or CLI.</p></li>
-      <li class="rv"><i class="cyc__n" aria-hidden="true">02</i><span class="mono">Codify</span><h3>Save it as a workflow</h3><p>The steps, context and checks become a reusable workflow or saved agent.</p></li>
-      <li class="rv"><i class="cyc__n" aria-hidden="true">03</i><span class="mono">Run</span><h3>Run it unattended</h3><p>Triggered by a ticket, an alert or a schedule, with approvals where you set them.</p></li>
-      <li class="rv"><i class="cyc__n" aria-hidden="true">04</i><span class="mono">Measure</span><h3>Improve what works</h3><p>Outcomes and costs show which workflows to scale, tune or retire.</p></li>
+    <div class="x-head x-head--split rv"><div><span class="mono">Why it compounds</span><h2>Do it once. Run it everywhere.</h2></div><p class="sub">Most AI help disappears when the chat ends. In Revolte, work you do once with an agent can become a workflow your whole organisation runs, and every run makes the next one cheaper and better.</p></div>
+    <ol class="x-stair" id="stair">
+      <li class="rv"><i aria-hidden="true">01</i><span class="mono">Do</span><h3>Solve it once</h3><p>An engineer works through a task with an agent in the console or CLI.</p></li>
+      <li class="rv"><i aria-hidden="true">02</i><span class="mono">Codify</span><h3>Save it as a workflow</h3><p>The steps, context and checks become a reusable workflow or saved agent.</p></li>
+      <li class="rv"><i aria-hidden="true">03</i><span class="mono">Run</span><h3>Run it unattended</h3><p>Triggered by a ticket, an alert or a schedule, with approvals where you set them.</p></li>
+      <li class="rv"><i aria-hidden="true">04</i><span class="mono">Measure</span><h3>Improve what works</h3><p>Outcomes and costs show which workflows to scale, tune or retire.</p></li>
     </ol>
-    <svg class="cyc__back rv" viewBox="0 0 1000 60" preserveAspectRatio="none" aria-hidden="true"><path d="M875 4 V30 Q875 52 853 52 H147 Q125 52 125 30 V10" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="1.2" stroke-dasharray="4 5" vector-effect="non-scaling-stroke"/><path d="M119 16 L125 6 L131 16" fill="none" stroke="rgba(255,255,255,.4)" stroke-width="1.2" vector-effect="non-scaling-stroke"/></svg>
+    <svg class="x-stair__back" viewBox="0 0 1000 70" preserveAspectRatio="none" aria-hidden="true"><path d="M880 0 V34 Q880 58 856 58 H144 Q120 58 120 34 V10" fill="none" stroke="rgba(255,255,255,.38)" stroke-width="1.2" stroke-dasharray="3 6" vector-effect="non-scaling-stroke"/><path d="M114 18 L120 7 L126 18" fill="none" stroke="rgba(255,255,255,.7)" stroke-width="1.2" vector-effect="non-scaling-stroke"/></svg>
   </div>
 </section>
 
-<section class="pg-sec">
+<section class="x-sec x-paper">
   <div class="wrap">
-    <div class="pg-head rv"><span class="mono">Why one platform</span><h2>Six jobs you'd otherwise stitch together.</h2></div>
-    <table class="cmp rv">
-      <thead><tr><th scope="col">The job</th><th scope="col">Without a platform</th><th scope="col" class="cmp__us"><span>With Revolte</span></th></tr></thead>
+    <div class="x-head rv"><span class="mono">Why one platform</span><h2>Six jobs you'd otherwise stitch together.</h2></div>
+    <table class="x-cmp rv">
+      <thead><tr><th scope="col">The job</th><th scope="col">Without a platform</th><th scope="col" class="x-us"><span>With Revolte</span></th></tr></thead>
       <tbody>
-        <tr><th scope="row">Define the work</th><td data-l="Without a platform">Prompts in chat windows, steps in a wiki</td><td class="cmp__us" data-l="With Revolte">Versioned workflows any team can run</td></tr>
-        <tr><th scope="row">Give agents context</th><td data-l="Without a platform">Pasted files and re-explained conventions</td><td class="cmp__us" data-l="With Revolte">Context Studio grounds every run in your codebase</td></tr>
-        <tr><th scope="row">Run agents safely</th><td data-l="Without a platform">Laptops, shared environments, broad credentials</td><td class="cmp__us" data-l="With Revolte">A scoped sandbox for every run, in the cloud or locally</td></tr>
-        <tr><th scope="row">Control what ships</th><td data-l="Without a platform">Approvals buried in pull request comments</td><td class="cmp__us" data-l="With Revolte">Named approvals and a full audit trail</td></tr>
-        <tr><th scope="row">Roll it out to teams</th><td data-l="Without a platform">Every team builds its own version</td><td class="cmp__us" data-l="With Revolte">Golden paths published once, through the IDP</td></tr>
-        <tr><th scope="row">Prove the value</th><td data-l="Without a platform">Seat counts and anecdotes</td><td class="cmp__us" data-l="With Revolte">Outcome, time and cost per workflow</td></tr>
+        <tr><th scope="row">Define the work</th><td data-l="Without a platform">Prompts in chat windows, steps in a wiki</td><td class="x-us" data-l="With Revolte">Versioned workflows any team can run</td></tr>
+        <tr><th scope="row">Give agents context</th><td data-l="Without a platform">Pasted files and re-explained conventions</td><td class="x-us" data-l="With Revolte">Context Studio grounds every run in your codebase</td></tr>
+        <tr><th scope="row">Run agents safely</th><td data-l="Without a platform">Laptops, shared environments, broad credentials</td><td class="x-us" data-l="With Revolte">A scoped sandbox for every run, in the cloud or locally</td></tr>
+        <tr><th scope="row">Control what ships</th><td data-l="Without a platform">Approvals buried in pull request comments</td><td class="x-us" data-l="With Revolte">Named approvals and a full audit trail</td></tr>
+        <tr><th scope="row">Roll it out to teams</th><td data-l="Without a platform">Every team builds its own version</td><td class="x-us" data-l="With Revolte">Golden paths published once, through the IDP</td></tr>
+        <tr><th scope="row">Prove the value</th><td data-l="Without a platform">Seat counts and anecdotes</td><td class="x-us" data-l="With Revolte">Outcome, time and cost per workflow</td></tr>
       </tbody>
     </table>
-    <p class="cmp__note rv">Works with what you have: native GitHub, Jira and Figma integrations, MCP for everything else, and Claude models from Anthropic underneath.</p>
+    <p class="x-note rv">Works with what you have: native GitHub, Jira and Figma integrations, MCP for everything else, and Claude models from Anthropic underneath.</p>
   </div>
 </section>
 
-<section class="faq pg-faq" id="faq">
+<section class="faq x-faq" id="faq">
   <div class="wrap g">
     <div class="l rv"><span class="mono">FAQ</span><h2>Questions about the platform.</h2></div>
-    <div class="pg-qs rv">
+    <div class="x-qs rv">
       {{Q|Do we have to adopt the whole platform?|No. Most teams start with one workflow on one repository. The runtime, context and controls come with it automatically. The IDP and Delivery Intelligence become more valuable as more teams join.}}
       {{Q|Does Revolte replace our CI/CD or repositories?|No. Revolte works with your existing repositories, tracker and pipelines, and delivers its work the way your team already reviews it: as pull requests, comments and tickets.}}
       {{Q|Which AI models does Revolte use?|Revolte runs on Claude models from Anthropic. Each workflow step can use a different model, so routine steps run on faster, cheaper models and complex reasoning gets the most capable one.}}
@@ -102,9 +206,9 @@ script: js/platform.js
 
 </main>
 
-<section class="close plate p-field pg-close">
+<section class="close plate p-field x-close">
   <div class="wrap">
     <h2 class="rv">Run your first workflow today<span class="fs">.</span></h2>
-    <div class="pg-ctas pg-ctas--c rv"><a class="btn btn-white" href="#">Start free {{AR}}</a><a class="btn btn-ghost" href="#">Book a demo</a></div>
+    <div class="x-ctas x-ctas--c rv"><a class="btn btn-white" href="#">Start free {{AR}}</a><a class="btn btn-ghost" href="#">Book a demo</a></div>
   </div>
 </section>

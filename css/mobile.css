@@ -266,3 +266,32 @@ h2{font-size:30px!important}
 .close .cprompt .btn .ic{stroke:#fff!important}
 #pfa .stage{min-height:0!important;height:400px!important}
 }
+
+/* m3 (2026-12-04): phone rhythm and native feel.
+   The 64px section spacing above was losing to later desktop rules, so phones were getting 120px+ of dead space between sections. */
+html{-webkit-tap-highlight-color:transparent}
+a,button,summary{touch-action:manipulation}
+@media(max-width:760px){
+body section.om,body section.doors-s,body section.faq{padding-top:72px!important}
+body section.pf{padding-top:80px!important;padding-bottom:40px!important}
+body section.uc{padding-top:40px!important;padding-bottom:16px!important}
+body section.run{padding-top:64px!important;padding-bottom:72px!important}
+body section.doors-s{padding-bottom:72px!important}
+body section.trust-s{padding-top:0!important}
+body section.trust-s>.wrap{padding:0!important}
+body section.trust-s .ent{border-radius:0!important;padding-left:var(--gut)!important;padding-right:var(--gut)!important}
+body section.proof .ox{padding-top:16px!important;padding-bottom:40px!important}
+body section.pov{padding-top:48px!important;padding-bottom:72px!important}
+body section.pov .link.more{margin-top:20px!important}
+body section.faq{padding-bottom:72px!important}
+.integ{margin-top:48px!important}
+/* template cards: the whole line, never cut off mid-sentence */
+body .tgh .tgg .tcard .tcb p{display:block!important;-webkit-line-clamp:unset!important;line-clamp:unset!important;overflow:visible!important;font-size:12.5px!important}
+/* notch and home-indicator room once the page runs edge to edge */
+.nav .wrap{padding-left:max(var(--gut),env(safe-area-inset-left))!important;padding-right:max(var(--gut),env(safe-area-inset-right))!important}
+.mnav{padding-bottom:calc(32px + env(safe-area-inset-bottom,0px))!important}
+footer .legal{padding-bottom:env(safe-area-inset-bottom,0px)}
+/* press feedback, since touch has no hover */
+.btn:active,.chip:active,.tcard:active,.pdoor:active,.mnav summary:active,.mnav>a:active{opacity:.82}
+.btn{-webkit-user-select:none;user-select:none}
+}

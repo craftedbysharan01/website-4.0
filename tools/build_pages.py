@@ -119,11 +119,15 @@ def build(name):
     body = re.sub(r'\{\{Q\|(.+?)\|(.+?)\}\}', lambda m: faq_item(m.group(1), m.group(2)), body)
     body = section_heads(body)
     script = meta.get('script')
+    # Pages on the v3 system name their stylesheet; older pages keep the pg-/a- sheets.
+    sheets = [meta['css']] if meta.get('css') else ['css/page.css', 'css/parts.css', 'css/look.css']
+    styles = '\n'.join(f'<link rel="stylesheet" href="{h}">' for h in sheets)
     out = f'''<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="{'#0c0d0f' if meta.get('css') else '#101113'}">
 <title>{meta["title"]}</title>
 <meta name="description" content="{meta["description"]}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -131,9 +135,7 @@ def build(name):
 <link href="https://fonts.googleapis.com/css2?family=Stack+Sans+Headline:wght@300;400&family=Geist+Mono:wght@400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/home.css">
 <link rel="stylesheet" href="css/mobile.css">
-<link rel="stylesheet" href="css/page.css">
-<link rel="stylesheet" href="css/parts.css">
-<link rel="stylesheet" href="css/look.css">
+{styles}
 </head>
 <body class="inner">
 <a class="skip" href="#main">Skip to content</a>
@@ -144,6 +146,7 @@ def build(name):
 <script src="js/vendor/gsap.min.js"></script>
 <script src="js/vendor/ScrollTrigger.min.js"></script>
 <script src="js/site.js"></script>
+<script src="js/menu.js"></script>
 {f'<script src="{script}"></script>' if script else ''}
 <script src="js/mobile.js"></script>
 </body>
