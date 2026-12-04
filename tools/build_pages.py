@@ -126,7 +126,7 @@ def build(name):
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="{'#0c0d0f' if meta.get('css') else '#101113'}">
 <title>{meta["title"]}</title>
 <meta name="description" content="{meta["description"]}">
