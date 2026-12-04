@@ -134,7 +134,58 @@ def pool(name):
 
 
 def ph(slug):
-    return f'<div class="x-ph" style="background-image:url(assets/img/{slug}.jpg)" aria-hidden="true"></div>'
+    return f'<div class="x-ph" style="background-image:url(assets/img/tx-{slug}.jpg)" aria-hidden="true"></div>'
+
+
+RV_NAV = [('plusc', 'New workflow'), ('box', 'Create application'), ('tpl', 'Workflow templates'), ('folder', 'Projects'),
+          ('doc', 'Context'), ('plug', 'Integrations'), ('cpu', 'Models'), ('bot', 'Agents'), ('server', 'Environments')]
+
+
+def rv_side(arg):
+    """Revolte app sidebar (Figma SB/R screens). arg: 'Active nav|chat-or-workflows|active project row'."""
+    active, mode, proj = (arg.split('|') + ['', '', ''])[:3]
+    nav = ''.join(f'<div class="rv-nav{" on" if l == active else ""}"><svg class="i"><use href="#i-{i}"/></svg>{l}'
+                  + ('<span class="new">New</span>' if l == 'Context' else '') + '</div>' for i, l in RV_NAV)
+    rows = ['RW-001 · Add account lockout', 'RW-002 · Review every PR'] if mode != 'chat' else ['Webhook delivery dashboard', 'Upgrade to Next.js 15']
+    pr = ''.join(f'<div class="rv-proj{" on" if r.startswith(proj) and proj else ""}">{r}</div>' for r in rows)
+    seg = ('<i class="on">Chat</i><i>Workflows</i>' if mode == 'chat' else '<i>Chat</i><i class="on">Workflows</i>')
+    return (f'<aside class="rv-side"><div class="rv-logo"><b><svg><use href="#i-mark"/></svg>Revolte</b>'
+            f'<span><svg class="i"><use href="#i-inbox"/></svg><svg class="i"><use href="#i-panel"/></svg><svg class="i"><use href="#i-search"/></svg></span></div>'
+            f'<div class="rv-seg">{seg}</div>{nav}<div class="rv-cap">Projects</div>'
+            f'<div class="rv-nav"><svg class="i"><use href="#i-folder"/></svg>PAMS</div>{pr}'
+            f'<div class="rv-user"><span class="rv-av">JH</span>James Hall <em>Team plan</em></div></aside>')
+
+
+UI = ROOT / 'ui'
+
+
+def ui_overrides(body, name):
+    """ui/<name>.html holds hand-built product screens: a data-slot="hero" block replaces the
+    hero visual, and <section data-sec="N"> replaces the Nth top-level section of main."""
+    f = UI / f'{name}.html'
+    if not f.exists():
+        return body
+    ui = BeautifulSoup(re.sub(r'\{\{SIDE:([^}]*)\}\}', lambda m: rv_side(m.group(1)), f.read_text()), 'html.parser')
+    soup = BeautifulSoup(body, 'html.parser')
+    main = soup.find('main')
+    secs = main.find_all('section', recursive=False)
+    for rep in ui.select('section[data-sec]'):
+        i = int(rep['data-sec'])
+        del rep['data-sec']
+        secs[i].replace_with(BeautifulSoup(str(rep), 'html.parser'))
+    hero = ui.select_one('[data-slot=hero]')
+    if hero is not None:
+        v = soup.select_one('section.pg-hero .pg-hero__v')
+        if v is None and soup.select_one('section.pg-hero') is not None:
+            v = soup.new_tag('div', attrs={'class': 'pg-hero__v'})
+            soup.select_one('section.pg-hero').append(v)
+        if v is not None:
+            v.clear()
+            v.append(BeautifulSoup('<div class="x-app">' + hero.decode_contents() + '</div>', 'html.parser'))
+    sp = UI / '_sprite.html'
+    if sp.exists():
+        main.insert(0, BeautifulSoup(sp.read_text(), 'html.parser'))
+    return str(soup)
 
 
 def v4(body, name, photo=None):
@@ -151,7 +202,8 @@ def v4(body, name, photo=None):
         new = (f'<section class="pg-hero">{ph(imgs[0])}<div class="x-wash" aria-hidden="true"></div>'
                f'<div class="wrap"><div class="pg-hero__t">{text}</div></div></section>')
         if vis.strip():
-            new += (f'<div class="x-stage"><div class="wrap"><div class="x-plate x-rise">{ph(imgs[0])}'
+            app = 'x-app' in vis
+            new += (f'<div class="x-stage{" x-dk" if app else ""}"><div class="wrap"><div class="x-plate x-rise{" x-has-app" if app else ""}">{ph(imgs[0])}'
                     f'<div>{vis}</div></div></div></div>')
         hero.replace_with(BeautifulSoup(new, 'html.parser'))
     for sec in soup.select('section.pg-sec.dark'):
@@ -185,10 +237,11 @@ def build(name):
     body = body.replace('{{AR}}', AR).replace('{{LOGOS}}', logos)
     body = re.sub(r'\{\{Q\|(.+?)\|(.+?)\}\}', lambda m: faq_item(m.group(1), m.group(2)), body)
     body = section_heads(body)
+    body = ui_overrides(body, name)
     body = v4(body, name, meta.get('photo'))
     script = meta.get('script')
     # Pages on the v3 system name their stylesheet; older pages keep the pg-/a- sheets.
-    sheets = [meta['css']] if meta.get('css') else [meta.get('parts', 'css/parts.css'), 'css/x4.css']
+    sheets = [meta['css']] if meta.get('css') else [meta.get('parts', 'css/parts.css'), 'css/x4.css', 'css/rv.css']
     styles = '\n'.join(f'<link rel="stylesheet" href="{h}">' for h in sheets)
     out = f'''<!doctype html>
 <html lang="en">
@@ -216,6 +269,7 @@ def build(name):
 <script src="js/site.js"></script>
 {f'<script src="{script}"></script>' if script else ''}
 {'' if script == 'js/inner.js' or meta.get('css') else '<script src="js/inner.js"></script>'}
+{'<script src="js/rv.js"></script>' if 'rv-fit' in body else ''}
 <script src="js/mobile.js"></script>
 </body>
 </html>

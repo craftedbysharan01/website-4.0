@@ -1,0 +1,97 @@
+<!-- Context Studio: Context screen (Figma SB03/SB06) and the four levels as component cards -->
+<div data-slot="hero">
+<div class="rv-fit" data-w="1440" data-h="720" data-mw="560" data-mh="480" role="img" aria-label="Revolte Context: documents, live sources, repositories and integrations for the Acme payments project, each indexed and kept current.">
+<div class="rvp"><div class="rv-shell">
+{{SIDE:Context|chat|}}
+<div class="rv-main"><div class="rv-col">
+ <div class="rv-top" style="height:54px;padding:0 24px"><b style="font-size:15px">Context</b></div>
+ <div class="rv-body" style="padding:18px 24px;gap:16px">
+  <div style="display:flex;align-items:center;gap:10px">
+   <span class="rv-tabs"><i class="on">Documents</i><i>Live sources</i><i>Repositories</i><i class="rv-hide-m">Integrations</i></span>
+   <span class="rv-in rv-hide-m" style="color:var(--rv-tx);gap:10px"><svg class="i"><use href="#i-folder"/></svg>Acme payments<svg class="i"><use href="#i-chev"/></svg></span>
+   <span style="flex:1"></span>
+   <span class="rv-in rv-hide-m" style="width:220px"><svg class="i"><use href="#i-search"/></svg>Search documents</span>
+   <span class="rv-btn pri rv-hide-m"><svg class="i"><use href="#i-upload"/></svg>Upload document</span>
+  </div>
+  <div class="rv-frame">
+   <table class="rv-tbl">
+    <thead><tr><th>Name</th><th>Level</th><th class="rv-hide-m">Added by</th><th class="rv-hide-m">Added</th><th class="rv-hide-m">Size</th><th>Status</th><th class="rv-hide-m"></th></tr></thead>
+    <tbody>
+     <tr><td><span class="c"><svg class="i"><use href="#i-doc"/></svg>Core_Banking_Security_Standards.pdf</span></td><td>Organisation</td><td class="rv-hide-m">James Hall</td><td class="rv-hide-m">6 Jul 2026</td><td class="rv-hide-m">24 MB</td><td><span class="rv-pill s-ok">Indexed</span></td><td class="rv-hide-m">···</td></tr>
+     <tr><td><span class="c"><svg class="i"><use href="#i-doc"/></svg>Engineering_Glossary.md</span></td><td>Organisation</td><td class="rv-hide-m">Priya Nair</td><td class="rv-hide-m">4 Jul 2026</td><td class="rv-hide-m">212 KB</td><td><span class="rv-pill s-ok">Indexed</span></td><td class="rv-hide-m">···</td></tr>
+     <tr><td><span class="c"><svg class="i"><use href="#i-doc"/></svg>Fraud_Prevention_Techniques.docx</span></td><td>Team · Payments</td><td class="rv-hide-m">Joshua Tan</td><td class="rv-hide-m">6 Jul 2026</td><td class="rv-hide-m">30 MB</td><td><span class="rv-pill s-ok">Indexed</span></td><td class="rv-hide-m">···</td></tr>
+     <tr><td><span class="c"><svg class="i"><use href="#i-doc"/></svg>payments-api-runbook.md</span></td><td>Team · Payments</td><td class="rv-hide-m">James Hall</td><td class="rv-hide-m">2 Jul 2026</td><td class="rv-hide-m">48 KB</td><td><span class="rv-pill s-run">Indexing</span></td><td class="rv-hide-m">···</td></tr>
+     <tr><td><span class="c"><svg class="i"><use href="#i-doc"/></svg>ADR-042-tenant-scoped-writes.md</span></td><td>Repository</td><td class="rv-hide-m">Mapped from repo</td><td class="rv-hide-m">1 Jul 2026</td><td class="rv-hide-m">9 KB</td><td><span class="rv-pill s-ok">Indexed</span></td><td class="rv-hide-m">···</td></tr>
+     <tr><td><span class="c"><svg class="i"><use href="#i-doc"/></svg>PCI-DSS-checklist.pdf</span></td><td>Organisation</td><td class="rv-hide-m">Priya Nair</td><td class="rv-hide-m">28 Jun 2026</td><td class="rv-hide-m">3.1 MB</td><td><span class="rv-pill s-ok">Indexed</span></td><td class="rv-hide-m">···</td></tr>
+     <tr><td><span class="c"><svg class="i"><use href="#i-doc"/></svg>story-to-pr.context.yaml</span></td><td>Workflow</td><td class="rv-hide-m">Workflow owner</td><td class="rv-hide-m">27 Jun 2026</td><td class="rv-hide-m">4 KB</td><td><span class="rv-pill s-ok">Indexed</span></td><td class="rv-hide-m">···</td></tr>
+    </tbody>
+   </table>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px" class="rv-hide-m">
+   <div class="rv-card" style="padding:12px 14px;display:flex;gap:12px;align-items:center"><span class="rv-ic lg"><svg class="i"><use href="#i-gh"/></svg></span><div><b style="font-weight:500">4 repositories</b><div class="rv-dim" style="font-size:12px">Code graph refreshed 12 min ago</div></div></div>
+   <div class="rv-card" style="padding:12px 14px;display:flex;gap:12px;align-items:center"><span class="rv-ic lg"><svg class="i"><use href="#i-globe"/></svg></span><div><b style="font-weight:500">2 live sources</b><div class="rv-dim" style="font-size:12px">Confluence space, API reference</div></div></div>
+   <div class="rv-card" style="padding:12px 14px;display:flex;gap:12px;align-items:center"><span class="rv-ic lg"><svg class="i"><use href="#i-jira"/></svg></span><div><b style="font-weight:500">Jira project linked</b><div class="rv-dim" style="font-size:12px">PAY · tickets used as inputs</div></div></div>
+  </div>
+ </div>
+</div></div></div></div>
+</div>
+</div>
+
+<section data-sec="2" class="pg-sec rvx"><div class="wrap">
+<span class="mono pg-eb">Four levels of context</span>
+<h2>Set context once, at the level it belongs.</h2>
+<p class="pg-lede">Some context applies to everything you build. Some applies to one team, one repository or one workflow. Context Studio manages each at its own level, and every run automatically gets the right combination.</p>
+<div class="rvx-grid">
+
+<article class="rvx-c"><div class="rvx-v"><div class="rvc"><div class="rv-card" style="padding:6px 6px 2px">
+ <div class="rv-cap" style="padding:6px 8px">Organisation · applies to every run</div>
+ <div class="rv-nav"><svg class="i"><use href="#i-shield"/></svg><span style="color:var(--rv-tx)">Security policies</span><span class="rv-pill s-ok" style="margin-left:auto">Active</span></div>
+ <div class="rv-nav"><svg class="i"><use href="#i-doc"/></svg><span style="color:var(--rv-tx)">Compliance rules</span><span class="rv-pill s-ok" style="margin-left:auto">Active</span></div>
+ <div class="rv-nav"><svg class="i"><use href="#i-code"/></svg><span style="color:var(--rv-tx)">Coding standards</span><span class="rv-pill s-ok" style="margin-left:auto">Active</span></div>
+ <div class="rv-nav"><svg class="i"><use href="#i-box"/></svg><span style="color:var(--rv-tx)">Approved libraries</span><span class="rv-pill s-wait" style="margin-left:auto">1 change in review</span></div>
+</div></div></div><div class="rvx-t"><small>1 · Organisation</small><h3>The rules everyone builds by</h3><p>Set once by your architecture, security or platform leads. Applies to every team, repository and run.</p><p class="rv-sub2">Security policies · Compliance rules · Coding standards · Approved libraries · Engineering glossary</p>
+<div class="ex"><b>Managed by</b>Architecture, security and platform leads</div><div class="ex"><b>Kept current by</b>Owners, with changes reviewed before they apply</div><div class="ex"><b>Example</b>"Never log card data, in any service, in any workflow."</div></div></article>
+
+<article class="rvx-c"><div class="rvx-v"><div class="rvc"><div class="rv-card" style="padding:12px">
+ <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px"><span class="rv-ic"><svg class="i"><use href="#i-doc"/></svg></span><b style="font-weight:500">Payments conventions</b><span class="rv-pill s-plain" style="margin-left:auto">Team · Payments</span></div>
+ <div class="rv-card" style="background:var(--rv-bg);padding:10px 12px;font-size:12.5px;line-height:1.55;color:var(--rv-mu)"><span class="rv-tx" style="color:var(--rv-tx)">Money.</span> All amounts use the <span class="rv-mono" style="color:var(--rv-tx);font-size:11.5px">Money</span> type, never floats.<br><span style="color:var(--rv-tx)">Ownership.</span> payments-api, ledger-service: Payments.<br><span style="color:var(--rv-tx)">Runbook.</span> payments-api-runbook.md</div>
+ <div style="display:flex;align-items:center;gap:8px;margin-top:10px;font-size:12px" class="rv-dim"><svg class="i" style="width:13px"><use href="#i-sparkle"/></svg>2 suggestions from this team's runs</div>
+</div></div></div><div class="rvx-t"><small>2 · Team</small><h3>How each team works</h3><p>Each team adds its own conventions and domain knowledge on top of the organisation's rules, without editing them.</p><p class="rv-sub2">Domain conventions · Team decisions · Service ownership · Runbooks · Domain terms</p>
+<div class="ex"><b>Managed by</b>Team leads and senior engineers</div><div class="ex"><b>Kept current by</b>The team, with suggestions from its own runs</div><div class="ex"><b>Example</b>"In Payments, all amounts use the Money type, never floats."</div></div></article>
+
+<article class="rvx-c"><div class="rvx-v"><div class="rvc"><div class="rv-card" style="padding:6px">
+ <div style="display:flex;align-items:center;gap:8px;padding:8px"><svg class="i"><use href="#i-gh"/></svg><b style="font-weight:500">payments-api</b><span class="rv-dim" style="margin-left:auto;font-size:12px;display:flex;gap:5px;align-items:center"><svg class="i" style="width:12px"><use href="#i-refresh"/></svg>Refreshed 12 min ago</span></div>
+ <table class="rv-tbl"><tbody>
+  <tr><td>Code graph</td><td class="num">1,842 symbols</td></tr>
+  <tr><td>Dependencies</td><td class="num">63 packages</td></tr>
+  <tr><td>Architecture decisions</td><td class="num">ADR-001 to ADR-042</td></tr>
+  <tr><td>Test conventions</td><td class="num">Vitest · 88% coverage</td></tr>
+ </tbody></table>
+</div></div></div><div class="rvx-t"><small>3 · Repository</small><h3>What the code itself says</h3><p>Mapped from your repositories and refreshed as they change, so this level largely maintains itself.</p><p class="rv-sub2">Code graph · Dependencies · Architecture decisions · Test conventions · Change and incident history</p>
+<div class="ex"><b>Managed by</b>Mostly automatic, with repository owners adding decisions</div><div class="ex"><b>Kept current by</b>Refreshes as code changes</div><div class="ex"><b>Example</b>"ADR-042: every write in payments-api is scoped by tenant."</div></div></article>
+
+<article class="rvx-c"><div class="rvx-v"><div class="rvc"><div class="rv-card" style="padding:12px;font-family:var(--mono);font-size:11.5px;line-height:1.7;color:var(--rv-mu)">
+ <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;font-family:var(--body);font-size:12.5px"><svg class="i"><use href="#i-doc"/></svg><span style="color:var(--rv-tx)">story-to-pr.context.yaml</span><span class="rv-pill s-ok" style="margin-left:auto">Valid</span></div>
+ <div><span class="rv-b">requires</span>:</div>
+ <div>&nbsp;&nbsp;- acceptance_criteria</div>
+ <div>&nbsp;&nbsp;- figma_frame <span class="rv-dim"># linked design</span></div>
+ <div><span class="rv-b">output</span>: draft_pull_request</div>
+ <div><span class="rv-b">memory</span>: per_run</div>
+</div></div></div><div class="rvx-t"><small>4 · Workflow</small><h3>What this job needs</h3><p>The context a single workflow requires to do its job well, declared by the workflow's owner.</p><p class="rv-sub2">Required context · Task instructions · Ticket and design inputs · Output expectations · Run memory</p>
+<div class="ex"><b>Managed by</b>The workflow's owner</div><div class="ex"><b>Kept current by</b>Versioned with the workflow</div><div class="ex"><b>Example</b>"Story to PR needs acceptance criteria and the linked Figma frame before it starts."</div></div></article>
+
+</div>
+
+<div class="rvx-eq" role="img" aria-label="Org, rules everyone builds by, plus Team, how this team works, plus Repo, what the code says, plus Flow, what this job needs, equals effective context for this run.">
+ <div><b>Org</b><span>Rules everyone builds by</span></div><i>+</i>
+ <div><b>Team</b><span>How this team works</span></div><i>+</i>
+ <div><b>Repo</b><span>What the code says</span></div><i>+</i>
+ <div><b>Flow</b><span>What this job needs</span></div><i>=</i>
+ <div class="on"><b>Effective context</b><span>for this run</span></div>
+</div>
+<div class="rvx-3">
+ <div><h3>Inherited automatically</h3><p>Each level inherits everything above it, so a new repository starts with your organisation's and team's context on day one.</p></div>
+ <div><h3>Tighten, never loosen</h3><p>A team can add stricter rules for its own work, but it can't override an organisation-wide rule.</p></div>
+ <div><h3>See exactly what a run used</h3><p>Every run shows its effective context, item by item, with the level each one came from.</p></div>
+</div>
+</div></section>

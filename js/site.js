@@ -9,7 +9,7 @@ $$('#nav .mi').forEach(function(m){var t=m.querySelector('.top');function set(v)
   m.addEventListener('mouseenter',function(){set(true)});m.addEventListener('mouseleave',function(){set(false)});
   m.addEventListener('focusin',function(){set(true)});m.addEventListener('focusout',function(e){if(!m.contains(e.relatedTarget))set(false)});
   m.addEventListener('keydown',function(e){if(e.key==='Escape'){set(false);t.focus();m.classList.add('shut');setTimeout(function(){m.classList.remove('shut')},400)}})});
-var nav=document.getElementById('nav'),darks=$$('.dark,.close,.pg-hero,.x-dark'),lastY=scrollY;
+var nav=document.getElementById('nav'),darks=$$('.dark,.close,.pg-hero,.x-dark,.rvx,.x-dk'),lastY=scrollY;
 function onS(){var y=scrollY;nav.classList.toggle('scrolled',y>24);
   nav.classList.toggle('ondark',darks.some(function(d){var r=d.getBoundingClientRect();return r.top<=30&&r.bottom>30}));
   if(y>lastY+6&&y>400)nav.classList.add('away');else if(y<lastY-6||y<=400)nav.classList.remove('away');lastY=y}

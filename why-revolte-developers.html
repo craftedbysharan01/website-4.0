@@ -13,6 +13,7 @@
 <link rel="stylesheet" href="css/mobile.css">
 <link rel="stylesheet" href="css/parts-why-revolte.css">
 <link rel="stylesheet" href="css/x4.css">
+<link rel="stylesheet" href="css/rv.css">
 </head>
 <body class="inner">
 <a class="skip" href="#main">Skip to content</a>
@@ -27,7 +28,7 @@
 </header>
 <div id="main" tabindex="-1"></div>
 <main class="pg ax" id="p-developers">
-<section class="pg-hero"><div aria-hidden="true" class="x-ph" style="background-image:url(assets/img/workflows-and-agents.jpg)"></div><div aria-hidden="true" class="x-wash"></div><div class="wrap"><div class="pg-hero__t"><nav aria-label="Breadcrumb" class="x-crumb"><a href="why-revolte-developers.html">Why Revolte</a><span>›</span><span>For developers</span></nav><h1 class="x-h1eb">Revolte for developers · Hand off engineering toil to AI workflows, review the results like any pull request</h1><p class="x-dh1">Delegate the maintenance work. Review every change<span class="fs">.</span></p><p class="pg-lede">Revolte runs recurring engineering tasks, such as flaky tests, dependency upgrades, CVE fixes and test migrations, as AI workflows. Each run works on its own branch in an isolated sandbox and opens a pull request with tests and evidence. You review and merge as usual.</p><div class="pg-ctas"><a class="btn btn-ink" href="#">Start free <svg aria-hidden="true" class="ic" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" viewbox="0 0 24 24"><path d="M5 12h14"></path> <path d="m12 5 7 7-7 7"></path></svg></a><a class="btn btn-ghost" href="https://docs.revolte.ai/">Read the docs </a></div><p class="a-trustline">Free plan · CLI and web console · Works through GitHub pull requests · Zero code retention</p></div></div></section><div class="x-stage"><div class="wrap"><div class="x-plate x-rise"><div aria-hidden="true" class="x-ph" style="background-image:url(assets/img/workflows-and-agents.jpg)"></div><div><div class="a-term"><div class="a-tb"><i></i><i></i><i></i></div><pre><span class="a-p">$</span> revolte run flaky-test-triage --repo payments-api
+<section class="pg-hero"><div aria-hidden="true" class="x-ph" style="background-image:url(assets/img/tx-workflows-and-agents.jpg)"></div><div aria-hidden="true" class="x-wash"></div><div class="wrap"><div class="pg-hero__t"><nav aria-label="Breadcrumb" class="x-crumb"><a href="why-revolte-developers.html">Why Revolte</a><span>›</span><span>For developers</span></nav><h1 class="x-h1eb">Revolte for developers · Hand off engineering toil to AI workflows, review the results like any pull request</h1><p class="x-dh1">Delegate the maintenance work. Review every change<span class="fs">.</span></p><p class="pg-lede">Revolte runs recurring engineering tasks, such as flaky tests, dependency upgrades, CVE fixes and test migrations, as AI workflows. Each run works on its own branch in an isolated sandbox and opens a pull request with tests and evidence. You review and merge as usual.</p><div class="pg-ctas"><a class="btn btn-ink" href="#">Start free <svg aria-hidden="true" class="ic" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" viewbox="0 0 24 24"><path d="M5 12h14"></path> <path d="m12 5 7 7-7 7"></path></svg></a><a class="btn btn-ghost" href="https://docs.revolte.ai/">Read the docs </a></div><p class="a-trustline">Free plan · CLI and web console · Works through GitHub pull requests · Zero code retention</p></div></div></section><div class="x-stage"><div class="wrap"><div class="x-plate x-rise"><div aria-hidden="true" class="x-ph" style="background-image:url(assets/img/tx-workflows-and-agents.jpg)"></div><div><div class="a-term"><div class="a-tb"><i></i><i></i><i></i></div><pre><span class="a-p">$</span> revolte run flaky-test-triage --repo payments-api
 <span class="a-d">› context loaded: payments-api (3 standards, 1 ADR)</span>
 <span class="a-d">› sandbox ready · 1,284 tests · 40 reruns per suspect</span>
 <span class="a-d">› 9 unstable tests found</span>
@@ -50,7 +51,7 @@
 <li><b>Open questions</b><span>Anything uncertain is raised for you, not guessed.</span></li>
 <li><b>Links</b><span>The ticket that started the work, and the full run record.</span></li>
 </ul></div>
-<div class="x-plate x-rise"><div aria-hidden="true" class="x-ph" style="background-image:url(assets/img/idp.jpg)"></div><div><div class="a-sf a-pr"><div class="a-prh"><b>Upgrade payments-api to Spring Boot 3.3 · #1221</b><span class="a-st a-ok">Checks passing</span></div>
+<div class="x-plate x-rise"><div aria-hidden="true" class="x-ph" style="background-image:url(assets/img/tx-idp.jpg)"></div><div><div class="a-sf a-pr"><div class="a-prh"><b>Upgrade payments-api to Spring Boot 3.3 · #1221</b><span class="a-st a-ok">Checks passing</span></div>
 <div class="a-blk"><span class="a-lab">Why</span><span>Spring Boot 2.7 is out of support. Required for PAY-388.</span></div>
 <div class="a-blk"><span class="a-lab">Verified</span><span>1,284 existing tests pass, none modified</span></div>
 <div class="a-blk"><span class="a-lab">Scope</span><span>payments-api only · 14 files</span></div>
@@ -59,7 +60,7 @@
 </div>
 <p class="a-illu">Illustrative pull request.</p>
 </div></section>
-<section class="pg-sec dark"><div aria-hidden="true" class="x-ph" style="background-image:url(assets/img/context-studio.jpg)"></div><div aria-hidden="true" class="x-wash"></div><div class="wrap">
+<section class="pg-sec dark"><div aria-hidden="true" class="x-ph" style="background-image:url(assets/img/tx-context-studio.jpg)"></div><div aria-hidden="true" class="x-wash"></div><div class="wrap">
 <div class="pg-h2"><div><span class="mono pg-eb">Verification</span><h2>How each result is verified.</h2></div></div>
 <div class="a-q3">
 <div><span class="a-n">Bugs and tests</span><h3>Fails before, passes after</h3><p>A regression test fails on the old code and passes on the fix. Tests that cannot fail are discarded.</p></div>
@@ -89,7 +90,7 @@
 <li><b>Your coding assistant</b><span>Keep Claude Code, Cursor or Copilot for interactive work. Revolte handles the background work.</span></li>
 </ul>
 </div></div></section>
-<section class="pg-sec dark"><div aria-hidden="true" class="x-ph" style="background-image:url(assets/img/harness.jpg)"></div><div aria-hidden="true" class="x-wash"></div><div class="wrap">
+<section class="pg-sec dark"><div aria-hidden="true" class="x-ph" style="background-image:url(assets/img/tx-harness.jpg)"></div><div aria-hidden="true" class="x-wash"></div><div class="wrap">
 <div class="pg-h2"><div><span class="mono pg-eb">Defaults</span><h2>What Revolte never does.</h2></div></div>
 <div class="a-nots">
 <div><h3>Merge its own changes</h3><p>A person merges every pull request.</p></div>
@@ -131,7 +132,7 @@
 </div>
 </section>
 <section class="pg-sec pg-paper"><div class="wrap"><div class="pg-h2"><div><span class="mono pg-eb">Why Revolte</span><h2 style="font-size:30px">Revolte for the rest of your team.</h2></div></div><div class="a-siblings"><a href="why-revolte.html"><span class="a-lab">For enterprises</span><h3>Scale AI across engineering teams, with control.</h3></a><a href="why-revolte-startups.html"><span class="a-lab">For startups</span><h3>Ship product faster with the team you have.</h3></a><a href="why-revolte-security.html"><span class="a-lab">For security leaders</span><h3>Governance, isolation and audit for AI agents.</h3></a></div></div></section>
-<section class="close pg-close"><div aria-hidden="true" class="x-ph" style="background-image:url(assets/img/why-revolte.jpg)"></div><div aria-hidden="true" class="x-wash"></div>
+<section class="close pg-close"><div aria-hidden="true" class="x-ph" style="background-image:url(assets/img/tx-why-revolte.jpg)"></div><div aria-hidden="true" class="x-wash"></div>
 <div class="wrap">
 <h2 class="rv">Run your first workflow on the free plan<span class="fs">.</span></h2>
 <div class="pg-ctas pg-ctas--c rv"><a class="btn btn-white" href="#">Start free <svg aria-hidden="true" class="ic" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" viewbox="0 0 24 24"><path d="M5 12h14"></path> <path d="m12 5 7 7-7 7"></path></svg></a><a class="btn btn-ghost" href="https://docs.revolte.ai/">Read the docs </a></div>
@@ -153,6 +154,7 @@
 <script src="js/site.js"></script>
 <script src="js/platform.js"></script>
 <script src="js/inner.js"></script>
+
 <script src="js/mobile.js"></script>
 </body>
 </html>
