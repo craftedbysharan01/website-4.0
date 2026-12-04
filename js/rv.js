@@ -10,7 +10,7 @@
     var w=+(narrow?f.dataset.mw:f.dataset.w)||1200, h=+(narrow?f.dataset.mh:f.dataset.h)||720;
     rv.classList.toggle('rv-m',!!narrow);
     rv.style.width=w+'px'; rv.style.height=h+'px';
-    var s=Math.min(1.25,cw/w);
+    var s=Math.min(1.1,cw/w);
     rv.style.transform='scale('+s+')';
     f.style.height=Math.round(h*s)+'px';
   }

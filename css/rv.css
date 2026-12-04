@@ -295,7 +295,7 @@ main.ax .a-sf .a-par span.a-d{background:rgba(74,222,128,.55)!important}
 @media (max-width:900px){.rvx-g3,.rvx-g2,.rvx-agents{grid-template-columns:1fr}}
 .rvx-agents .rvx-g2>.rv-card{min-height:0!important}
 /* wider product heroes */
-.x-stage.x-dk .wrap{max-width:1720px;padding-left:clamp(16px,2.4vw,40px);padding-right:clamp(16px,2.4vw,40px)}
+.x-stage.x-dk .wrap{max-width:1560px;padding-left:clamp(16px,5.2vw,96px);padding-right:clamp(16px,5.2vw,96px)}
 .rvx.rvx-tight{padding-top:clamp(40px,5vw,72px)}
 /* Pay for intelligence: narrow text column, cost-per-step breakdown */
 .rvx-econ{padding-top:clamp(110px,13vw,190px)!important;padding-bottom:clamp(110px,13vw,190px)!important}
