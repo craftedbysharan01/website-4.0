@@ -146,7 +146,6 @@ def build(name):
 <script src="js/vendor/gsap.min.js"></script>
 <script src="js/vendor/ScrollTrigger.min.js"></script>
 <script src="js/site.js"></script>
-<script src="js/menu.js"></script>
 {f'<script src="{script}"></script>' if script else ''}
 <script src="js/mobile.js"></script>
 </body>
