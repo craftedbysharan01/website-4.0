@@ -100,17 +100,17 @@
 <div class="rv-step"><svg class="i"><use href="#i-doc"></use></svg>auth/lockout.ts<span class="sp"></span><span class="rv-dim">new</span></div>
 <div class="rv-step"><svg class="i"><use href="#i-doc"></use></svg>auth/session.ts<span class="sp"></span><span class="rv-dim">edit</span></div>
 <div class="rv-step"><svg class="i rv-a"><use href="#i-alert"></use></svg>Risk: token expiry paths<span class="sp"></span></div>
-</div></div></div><div class="rvx-t"><small>Plan</small><h3>Before any code is written.</h3><div class="ex"><b>Held by</b>Tech lead or architect</div><p>The proposed approach, the files and services it will touch, and the risks the agent identified.</p></div></article>
+</div></div></div><div class="rvx-t"><h3>Before any code is written.</h3><div class="ex"><b>Held by</b>Tech lead or architect</div><p>The proposed approach, the files and services it will touch, and the risks the agent identified.</p></div></article>
 <article class="rvx-c"><div class="rvx-v"><div class="rvc"><div class="rv-card" style="padding:14px">
 <div class="rv-h" style="font-size:13.5px"><svg class="i"><use href="#i-pr"></use></svg>PR #334 · Merge to main</div>
 <div class="rv-stats" style="grid-template-columns:1fr 1fr;margin-top:12px"><div class="rv-stat"><span>Diff</span><b style="font-size:14px"><span class="rv-g">+284</span> <span class="rv-r">−91</span></b></div><div class="rv-stat"><span>Tests</span><b style="font-size:14px">40 passed</b></div><div class="rv-stat"><span>Done when</span><b style="font-size:14px">3 of 3 met</b></div><div class="rv-stat"><span>Gaps</span><b style="font-size:14px">None found</b></div></div>
-</div></div></div><div class="rvx-t"><small>Merge</small><h3>Before a change reaches the main branch.</h3><div class="ex"><b>Held by</b>Service owner, through your normal review</div><p>The diff, test results, what proves it's done and any gaps.</p></div></article>
+</div></div></div><div class="rvx-t"><h3>Before a change reaches the main branch.</h3><div class="ex"><b>Held by</b>Service owner, through your normal review</div><p>The diff, test results, what proves it's done and any gaps.</p></div></article>
 <article class="rvx-c"><div class="rvx-v"><div class="rvc"><div class="rv-card" style="padding:14px">
 <div class="rv-h" style="font-size:13.5px">Spring Boot 3.3 · Phase 2 of 4</div>
 <div class="rv-mu" style="display:flex;justify-content:space-between;margin:12px 0 6px;font-size:12px"><span>Phase 1 results</span><span><span class="rv-g">11 passed</span> · <span class="rv-r">1 failed</span></span></div>
 <div class="rv-bar" style="height:8px"><i style="width:91%;background:var(--rv-gr)"></i><i style="width:8%;background:var(--rv-rd)"></i></div>
 <div class="rv-mu" style="margin-top:12px;font-size:12px">Next phase: <span style="color:var(--rv-tx)">6 services</span> · no access to production data</div>
-</div></div></div><div class="rvx-t"><small>Rollout</small><h3>Before the next phase of an estate-wide change.</h3><div class="ex"><b>Held by</b>Head of Platform or Security lead</div><p>Results of the previous phase, failures, and the services in the next one.</p></div></article>
+</div></div></div><div class="rvx-t"><h3>Before the next phase of an estate-wide change.</h3><div class="ex"><b>Held by</b>Head of Platform or Security lead</div><p>Results of the previous phase, failures, and the services in the next one.</p></div></article>
 <article class="rvx-c"><div class="rvx-v"><div class="rvc"><div class="rv-card" style="padding:14px">
 <div class="rv-h" style="font-size:13.5px"><svg class="i"><use href="#i-server"></use></svg>Production action</div>
 <div class="rv-card" style="background:var(--rv-bg);padding:10px 12px;margin-top:12px;font-family:var(--mono);font-size:11.5px;line-height:1.7;color:var(--rv-mu)">
@@ -118,7 +118,7 @@
 <div><span class="rv-dim">effect</span>  absorbs month-end peak</div>
 <div><span class="rv-dim">rollback</span> scale back to 3</div>
 </div>
-</div></div></div><div class="rvx-t"><small>Production</small><h3>Before any action that affects production, if policy allows it at all.</h3><div class="ex"><b>Held by</b>A role outside the team making the change</div><p>The exact action, its expected effect, and the rollback that will be used if it fails.</p></div></article>
+</div></div></div><div class="rvx-t"><h3>Before any action that affects production, if policy allows it at all.</h3><div class="ex"><b>Held by</b>A role outside the team making the change</div><p>The exact action, its expected effect, and the rollback that will be used if it fails.</p></div></article>
 <article class="rvx-c"><div class="rvx-v"><div class="rvc"><div class="rv-card" style="padding:14px">
 <div class="rv-h" style="font-size:13.5px">Exception requested <span class="rv-pill s-wait">Waiting</span></div>
 <div style="display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin-top:12px;font-size:12.5px">
@@ -127,7 +127,7 @@
 <span class="rv-dim">For</span><span>This run only · 2 hours</span>
 </div>
 <div class="rv-dim" style="margin-top:12px;font-size:12px">If declined, the run stops.</div>
-</div></div></div><div class="rvx-t"><small>Exception</small><h3>When a run wants to go beyond its declared scope.</h3><div class="ex"><b>Held by</b>Security or the workflow owner</div><p>What extra access is requested, why, and for how long. Otherwise, the run stops.</p></div></article>
+</div></div></div><div class="rvx-t"><h3>When a run wants to go beyond its declared scope.</h3><div class="ex"><b>Held by</b>Security or the workflow owner</div><p>What extra access is requested, why, and for how long. Otherwise, the run stops.</p></div></article>
 </div></div></section>
 <section class="pg-sec dark"><div aria-hidden="true" class="x-ph" style="background-image:url(assets/img/tx-delivery-intelligence.jpg)"></div><div aria-hidden="true" class="x-wash"></div><div class="wrap">
 <div class="pg-h2"><div><span class="mono pg-eb">Done means proven</span><h2>Work closes on evidence, not assumptions.</h2></div></div>

@@ -56,7 +56,7 @@
   <div class="rv-node"><header><span class="k k-tr"><svg class="i"><use href="#i-play"/></svg></span>Trigger<span class="dots">···</span></header>
   <div class="in"><div class="t"><span class="rv-ic"><svg class="i"><use href="#i-jira"/></svg></span><div><b>Jira trigger</b><span>When a ticket changes status</span></div></div>
   <dl><dt>Project</dt><dd>Customer banking</dd><dt>Status</dt><dd>Ready for dev</dd></dl></div></div>
-</div></div><div class="rvx-t"><small>Block 1</small><h3>Trigger</h3><p>Starts a run from a ticket, an alert, a schedule or a manual request</p><div class="ex"><b>Example</b>A Jira story moves to Ready</div></div></article>
+</div></div><div class="rvx-t"><h3>Trigger</h3><p>Starts a run from a ticket, an alert, a schedule or a manual request</p></div></article>
 
 <article class="rvx-c"><div class="rvx-v"><div class="rvc" style="display:grid;gap:8px">
   <div class="rv-node"><header><span class="k k-ag"><svg class="i"><use href="#i-bot"/></svg></span>Agent<span class="dots">···</span></header>
@@ -64,32 +64,32 @@
   <dl><dt>Model</dt><dd>Sonnet 5</dd><dt>Effort</dt><dd>Medium</dd></dl></div></div>
   <div class="rv-card" style="padding:6px;margin:-4px 16px 0;box-shadow:0 20px 40px rgba(0,0,0,.5)"><div class="rv-cap" style="padding:4px 8px">Effort</div>
   <div class="rv-nav">Low</div><div class="rv-nav on">Medium<svg class="i" style="margin-left:auto"><use href="#i-check"/></svg></div><div class="rv-nav">High</div></div>
-</div></div><div class="rvx-t"><small>Block 2</small><h3>Agent</h3><p>Reasons and acts: plans, writes code, reviews, analyses. Each agent step names its own model.</p><div class="ex"><b>Example</b>Implement the change and write tests</div></div></article>
+</div></div><div class="rvx-t"><h3>Agent</h3><p>Reasons and acts: plans, writes code, reviews, analyses. Each agent step names its own model.</p></div></article>
 
 <article class="rvx-c"><div class="rvx-v"><div class="rvc">
   <div class="rv-node"><header><span class="k k-ac"><svg class="i"><use href="#i-zap"/></svg></span>Action<span class="dots">···</span></header>
   <div class="in"><div class="t"><span class="rv-ic"><svg class="i"><use href="#i-term"/></svg></span><div><b>Build and test</b><span>Runs a script</span></div></div>
   <dl><dt>Command</dt><dd class="rv-mono" style="font-size:11px">npm run build &amp;&amp; npm test</dd><dt>On failure</dt><dd>Stop</dd><dt>Timeout</dt><dd>10 min</dd></dl></div></div>
-</div></div><div class="rvx-t"><small>Block 3</small><h3>Action</h3><p>Runs a deterministic step with no model involved, so it's fast, cheap and predictable</p><div class="ex"><b>Example</b>Run the test suite, open a pull request</div></div></article>
+</div></div><div class="rvx-t"><h3>Action</h3><p>Runs a deterministic step with no model involved, so it's fast, cheap and predictable</p></div></article>
 
 <article class="rvx-c"><div class="rvx-v"><div class="rvc">
   <div class="rv-node"><header><span class="k k-co"><svg class="i"><use href="#i-split"/></svg></span>Condition<span class="dots">···</span></header>
   <div class="in"><div class="t"><span class="rv-ic"><svg class="i"><use href="#i-split"/></svg></span><div><b>If / else</b><span>Did the QA checks pass?</span></div></div>
   <dl><dt>If</dt><dd>QA passed</dd><dt>Else</dt><dd>Back to Developer</dd></dl></div></div>
-</div></div><div class="rvx-t"><small>Block 4</small><h3>Condition</h3><p>Routes the run based on a result</p><div class="ex"><b>Example</b>If tests fail, go back and fix</div></div></article>
+</div></div><div class="rvx-t"><h3>Condition</h3><p>Routes the run based on a result</p></div></article>
 
 <article class="rvx-c"><div class="rvx-v"><div class="rvc"><div class="rv-card" style="padding:8px">
   <div class="rv-st"><span class="d x"><svg class="i"><use href="#i-x"/></svg></span><b>If / else condition</b><em class="rv-r">Routed back</em><small>Attempt 1 · checks failed</small></div>
   <div class="rv-st"><span class="d"><svg class="i"><use href="#i-check"/></svg></span><b>Developer agent</b><em>48s</em><small>Attempt 2</small></div>
   <div class="rv-st"><span class="d"><svg class="i"><use href="#i-check"/></svg></span><b>If / else condition</b><em>Passed</em><small>Attempt 2</small></div>
   <div style="display:flex;justify-content:center;padding:8px 0 2px"><span class="rv-pill s-plain" style="gap:6px;padding:4px 10px;border:1px solid var(--rv-hl2);background:#0f0f10"><svg class="i" style="width:12px;height:12px"><use href="#i-repeat"/></svg>Else: retry, up to 3 times</span></div>
-</div></div></div><div class="rvx-t"><small>Block 5</small><h3>Loop</h3><p>Repeats a step with a fixed retry limit, so a run never loops forever</p><div class="ex"><b>Example</b>Fix and retest, up to 3 times</div></div></article>
+</div></div></div><div class="rvx-t"><h3>Loop</h3><p>Repeats a step with a fixed retry limit, so a run never loops forever</p></div></article>
 
 <article class="rvx-c"><div class="rvx-v"><div class="rvc"><div class="rv-card" style="padding:14px">
   <div class="rv-h" style="font-size:14px">Approval gate <span class="rv-pill s-wait">Waiting for you</span></div>
   <div class="rv-stats" style="grid-template-columns:1fr 1fr;margin:12px 0"><div class="rv-stat"><span>Tests</span><b style="font-size:14px">40 passed</b></div><div class="rv-stat"><span>Security scan</span><b style="font-size:14px">No high or critical</b></div></div>
   <div style="display:flex;gap:8px"><span class="rv-btn pri">Approve and continue</span><span class="rv-btn">Reject with a note</span></div>
-</div></div></div><div class="rvx-t"><small>Block 6</small><h3>Approval</h3><p>Pauses the run until a named person approves</p><div class="ex"><b>Example</b>Tech lead approves the plan</div></div></article>
+</div></div></div><div class="rvx-t"><h3>Approval</h3><p>Pauses the run until a named person approves</p></div></article>
 
 </div>
 <p class="rvx-note">Every workflow also declares what it must produce and how it ends, so even a stopped run leaves a clear record of what happened.</p>
