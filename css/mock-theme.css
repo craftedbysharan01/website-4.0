@@ -1,0 +1,169 @@
+/* Revolte look for the sitemap pages (pricing, enterprise, trust, resources, workflows library, glossary terms…).
+   Loaded after the scoped component rules in css/mock.css. */
+.mk{--mut:#6b6b66;--g1:#f6f6f3;--g2:#efefeb;--hair:rgba(17,17,16,.1);--dhair:rgba(255,255,255,.12);--dmut:rgba(247,246,243,.62);--lime:#fff;--amber:#e8b44a;--r:6px}
+.mk .wrap>h2{max-width:22ch}
+.mk h3{font-family:var(--body)}
+.mk.dark{--mut:var(--dmut);--hair:var(--dhair);--g1:rgba(255,255,255,.04)}
+
+/* no small chip labels above card titles, anywhere */
+.mk .cardx>.k,.mk .rc>.k,.mk .tile>.k,.mk .ucd>.k,.mk .ig>.k:first-child,.mk .oc>.b,.mk .flow .st>.k,.mk .panel>.pk{display:none}
+
+/* cards: quiet, 6px, lift on hover */
+.mk .cardgrid{gap:14px;margin-top:0}
+.mk .cardx,.mk .rc,.mk .tile,.mk .ucd,.mk .ig,.mk .pc,.mk .sp2,.mk .pre,.mk .pq,.mk .pnum,.mk .uc{border-radius:var(--r);border-color:var(--hair);background:#fff;transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s,border-color .25s}
+.mk.pg-paper .cardx,.mk.pg-paper .rc,.mk.pg-paper .tile,.mk.pg-paper .ucd{background:#fff}
+.mk .cardx{padding:26px 26px 24px;display:flex;flex-direction:column}
+.mk .cardx h3,.mk .rc h3,.mk .tile h3,.mk .ucd h3{margin-top:0;font-size:19px;font-weight:500;letter-spacing:-.01em;line-height:1.3}
+.mk .cardx p,.mk .rc p,.mk .tile p{font-size:14.5px;line-height:1.6;margin-top:10px}
+.mk a.cardx:hover,.mk a.rc:hover,.mk a.tile:hover,.mk a.ucd:hover{border-color:rgba(17,17,16,.28);transform:translateY(-3px);box-shadow:0 24px 40px -28px rgba(17,17,16,.35)}
+.mk a.cardx::after,.mk a.rc::after,.mk a.tile::after,.mk a.ucd::after{content:"→";margin-top:auto;padding-top:18px;font-size:15px;color:var(--ink);opacity:.5;transition:transform .3s,opacity .3s}
+.mk a.cardx:hover::after,.mk a.rc:hover::after,.mk a.tile:hover::after,.mk a.ucd:hover::after{opacity:1;transform:translateX(4px)}
+.mk .cardx .mt,.mk .tile .mt{margin-top:auto;padding-top:14px;font-size:10.5px}
+.mk .cardx .mt b,.mk .tile .mt b,.mk .ucd .ct b{color:var(--ink);font-weight:500}
+.mk .cardx ul{list-style:none!important;margin:16px 0 0!important;padding:0;color:var(--mut)}
+.mk .cardx ul li{position:relative;padding:8px 0 8px 18px;border-top:1px solid var(--hair);font-size:14px}
+.mk .cardx ul li::before{content:"";position:absolute;left:2px;top:15px;width:6px;height:6px;border-radius:2px;background:var(--red)}
+.mk .cardx .btn{margin-top:20px!important;align-self:flex-start}
+.mk .cardx .v{font:300 30px/1.1 var(--head)!important;letter-spacing:-.02em;margin-top:18px!important;color:var(--ink)}
+
+/* dark chapters: glass cards on the photo */
+.mk.dark .cardx,.mk.dark .rc,.mk.dark .tile,.mk.dark .ucd,.mk.dark .pc,.mk.dark .panel,.mk.dark .ig{background:rgba(14,15,17,.55);border-color:rgba(255,255,255,.12);color:#fff;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.mk.dark .cardx p,.mk.dark .rc p,.mk.dark .tile p{color:rgba(247,246,243,.72)}
+.mk.dark a.cardx::after,.mk.dark a.rc::after{color:#fff}
+.mk.dark .cardx ul li{border-color:rgba(255,255,255,.1);color:rgba(247,246,243,.75)}
+
+/* numbered outcome grid: open hairline grid with large index numbers */
+.mk .outc{margin-top:0;border-color:var(--hair);counter-reset:oc}
+.mk .oc{position:relative;padding:34px 34px 34px 92px;border-color:var(--hair);counter-increment:oc}
+.mk .oc::before{content:counter(oc,decimal-leading-zero);position:absolute;left:34px;top:32px;font:300 28px/1 var(--head);color:var(--red);letter-spacing:-.02em}
+.mk .oc h3{margin-top:0;font-size:19px}
+.mk.dark .oc{border-color:rgba(255,255,255,.12)}
+
+/* definition band */
+.mk.mk-defn{padding:clamp(56px,6vw,88px) 0}
+.mk.mk-defn h2{font:500 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin:0 0 18px!important;max-width:none}
+.mk.mk-defn p{font:300 clamp(22px,2.2vw,30px)/1.38 var(--head);letter-spacing:-.015em;color:rgba(17,17,16,.55);max-width:46ch}
+.mk.mk-defn p b{color:var(--ink);font-weight:300}
+.mk.mk-defn p a{color:var(--ink);text-decoration:underline;text-underline-offset:4px;text-decoration-color:rgba(17,17,16,.25)}
+
+/* stat strip under a hero */
+.mk.mk-logos{padding:0!important;background:#fff;border-bottom:1px solid var(--hair)}
+.mk.mk-logos .cardgrid{margin:0!important;border-left:0!important}
+.mk.mk-logos .cardgrid>div{padding:30px 28px!important;border-right:1px solid var(--hair)!important}
+.mk.mk-logos .cardgrid>div:last-child{border-right:0!important}
+.mk.mk-logos .cardgrid>div>div:last-child{font:300 30px/1.1 var(--head)!important;letter-spacing:-.02em;margin-top:10px!important}
+.mk .lr span{font-family:var(--head)}
+
+/* terms / definition lists */
+.mk .terms,.mk .gg{margin-top:0;border-color:var(--hair)}
+.mk .tm,.mk .gt{padding:28px 30px;border-color:var(--hair)}
+.mk .tm dt,.mk .gt dt{font-size:17px;font-weight:500}
+.mk .tm dd,.mk .gt dd{font-size:14.5px;line-height:1.6}
+.mk .gt .sa a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+
+/* in / out of scope, steps, previews */
+.mk .scope{margin-top:0;gap:16px}
+.mk .sp2 .h{font-size:11px;letter-spacing:.14em;padding:16px 22px}
+.mk .sp2.inn .h,.mk .sp2.ex .h{color:#1f6b45;background:#f1f8f3}
+.mk .sp2.out .h{color:#b3261e;background:#fdf2f1}
+.mk .sp2.ap .h{color:#1f3f9a;background:#eff3ff}
+.mk .sp2 li{font-size:15px;padding:13px 0 13px 24px}
+.mk .pre{border-radius:var(--r);padding:28px 30px;background:var(--g1)}
+.mk .pre ol{gap:22px}
+.mk .pre li b{font-size:15px;margin-bottom:4px}
+
+/* explaining window: workflow strip (black, macOS controls) */
+.mk .strip{border-radius:10px;background:#0b0b0c;border-color:rgba(255,255,255,.1);box-shadow:0 40px 80px -40px rgba(0,0,0,.6)}
+.mk .sbar{position:relative;padding:12px 16px 12px 78px;border-color:rgba(255,255,255,.08)}
+.mk .sbar::before{content:"";position:absolute;left:16px;top:50%;width:10px;height:10px;margin-top:-5px;border-radius:50%;background:#ff5f57;box-shadow:16px 0 0 #febc2e,32px 0 0 #28c840}
+.mk .sbar .lp,.mk .chip .lp{display:none}
+.mk .chip{border-radius:8px;background:#141416;border-color:rgba(255,255,255,.1);padding:10px 12px}
+.mk .srow{padding:26px 18px}
+
+/* workflow blocks in dark chapters */
+.mk .wfb .wh h3{font-family:var(--head);font-weight:300}
+.mk .wfb .wh .k{display:none}
+.mk .wfb .out span{border-radius:5px}
+
+/* persona split */
+.mk .split h2{font-size:clamp(30px,3vw,44px);line-height:1.1;letter-spacing:-.02em;margin-top:0}
+.mk .pc{padding:22px 24px}
+.mk .pc .who{color:var(--mut);letter-spacing:.12em;text-transform:uppercase;font-size:10.5px}
+
+/* band (dark KPI chapter) */
+.mk.mk-band .inner{text-align:left}
+.mk.mk-band h2{font-size:clamp(34px,3.6vw,52px);line-height:1.08;margin:0 0 12px!important;max-width:18ch}
+.mk .kpis{justify-content:flex-start;gap:0;margin-top:48px;border-top:1px solid rgba(255,255,255,.14)}
+.mk .kpi{flex:1 1 200px;padding:26px 28px 0 0}
+.mk .kpi .v{font:300 clamp(30px,3vw,42px)/1 var(--head);color:#fff;letter-spacing:-.02em}
+.mk .kpi .k{color:rgba(247,246,243,.62)}
+
+/* next step: one big link card */
+.mk.mk-ns{padding:clamp(56px,6vw,88px) 0}
+.mk.mk-ns .pg-eb{margin-bottom:16px}
+.mk .ns a.nsb,.mk.mk-ns a.nsb{display:flex;align-items:center;justify-content:space-between;gap:24px;border:1px solid var(--hair);border-radius:var(--r);padding:34px 38px;background:#0b0b0c;color:#fff;text-decoration:none;transition:transform .4s cubic-bezier(.2,.7,.2,1),box-shadow .4s}
+.mk.mk-ns a.nsb:hover{transform:translateY(-3px);box-shadow:0 30px 60px -30px rgba(0,0,0,.6)}
+.mk.mk-ns a.nsb h2{font:300 clamp(26px,2.6vw,36px)/1.15 var(--head);letter-spacing:-.02em;color:#fff;margin:0!important;max-width:none}
+.mk.mk-ns a.nsb p{color:rgba(247,246,243,.65);margin-top:8px;font-size:15px}
+.mk.mk-ns a.nsb .ar{font-size:26px;color:#fff;transition:transform .3s}
+.mk.mk-ns a.nsb:hover .ar{transform:translateX(6px)}
+
+/* related */
+.mk .rg{margin-top:0;gap:14px}
+.mk.mk-rel .pg-eb+h2{margin-bottom:40px}
+
+/* tables */
+.mk table.cmp{margin-top:0;font-size:15px;border-top:1px solid var(--hair)}
+.mk table.cmp th,.mk table.cmp td{padding:16px 18px;border-color:var(--hair)}
+.mk table.cmp thead th{background:transparent!important;color:var(--ink);font-size:11px;letter-spacing:.12em}
+.mk table.cmp tbody th{background:transparent!important}
+.mk table.cmp tbody tr:hover td,.mk table.cmp tbody tr:hover th{background:var(--g1)!important}
+.mk .tscroll{border:1px solid var(--hair);border-radius:var(--r);overflow-x:auto}
+
+/* forms */
+.mk form.f{gap:18px;margin-top:0;padding:34px;border:1px solid var(--hair);border-radius:var(--r);background:#fff;max-width:620px}
+.mk form.f label{font-size:10.5px;letter-spacing:.12em}
+.mk form.f input,.mk form.f select,.mk form.f textarea{border-radius:6px;padding:13px 14px;border-color:rgba(17,17,16,.16);transition:border-color .2s,box-shadow .2s}
+.mk form.f input:focus,.mk form.f select:focus,.mk form.f textarea:focus{outline:0;border-color:var(--ink);box-shadow:0 0 0 4px rgba(17,17,16,.06)}
+.mk form.f .btn{justify-self:start}
+
+/* tiles, use-case cards, integration groups */
+.mk .tiles,.mk .ucard,.mk .intg{margin-top:0}
+.mk .ucd{padding:30px 32px;display:flex;flex-direction:column}
+.mk .ucd h3{font-size:24px;font-family:var(--head);font-weight:300;letter-spacing:-.02em}
+.mk .ucd .wl span{border-radius:5px}
+.mk .ig ul{margin-top:0}
+.mk .ig li{font-size:14.5px;padding:9px 0}
+
+/* proof */
+.mk .pq blockquote{font-family:var(--head);font-weight:300}
+.mk .pq .qm{display:none}
+
+/* prose pages (legal, about) */
+.mk .prose{max-width:72ch}
+.mk .prose h2{font-size:26px;margin:44px 0 12px}
+.mk .prose p,.mk .prose li{font-size:16px;line-height:1.7;color:#3a3a37}
+
+/* hero title for these pages */
+.mkp .pg-hero .mk-h1{max-width:20ch}
+
+@media(max-width:900px){
+ .mk .oc{padding:26px 22px 26px 70px}.mk .oc::before{left:22px;top:26px;font-size:22px}
+ .mk.mk-ns a.nsb{padding:24px}
+ .mk.mk-logos .cardgrid>div{border-right:0!important;border-bottom:1px solid var(--hair)}
+ .mk form.f{padding:22px}
+}
+
+.mk .cardx .v,.mk.mk-logos .cardgrid>div>div{text-transform:none!important}
+.mk.mk-logos .cardgrid>div>div:first-child{text-transform:uppercase!important}
+.mk .mk-post{cursor:default}
+
+.mk .flow{max-width:100%}.mk .flow .st{min-width:0;border-radius:var(--r)}
+.mk .prose{max-width:min(72ch,100%);overflow-wrap:anywhere}
+.mk .mkqs{border-top:1px solid var(--hair);margin-top:8px}
+.mk details.mkq{border-bottom:1px solid var(--hair)}
+.mk details.mkq summary{padding:24px 0;font-size:19px;font-weight:500;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:20px}
+.mk details.mkq summary::-webkit-details-marker{display:none}
+.mk details.mkq summary::after{content:"+";font:300 22px/1 var(--head);color:var(--mut);transition:transform .3s}
+.mk details.mkq[open] summary::after{transform:rotate(45deg)}
+.mk details.mkq p{margin:0 0 24px;font-size:16px;line-height:1.65;color:var(--mut);max-width:72ch}
