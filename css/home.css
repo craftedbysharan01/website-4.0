@@ -2454,3 +2454,8 @@ main .hero .bg.p-sand{bottom:0!important}
 .hero .prompt .pin,.hero .prompt .pin:focus{outline:0!important;box-shadow:none!important;border:0!important}
 @media (max-width:700px){.hero .prompt,.hero .prompt:focus-within{padding:16px 12px 12px 16px!important}}
 .hero .bg .hfield{filter:blur(18px);transform:scale(1.08)}
+/* r206: hero chips without stroke, all icons white */
+.hero .chips .chip,.hero .chips .chip:hover{box-shadow:none!important;border:0!important;outline:0}
+.hero .chips .chip .ic{color:#fff!important;opacity:1!important}
+.hero .chips .chip .si{filter:brightness(0) invert(1)!important;opacity:1!important}
+.hero .chips .chip svg.ic,.hero .chips .chip svg.ic *{color:#fff!important;stroke:#fff!important}
