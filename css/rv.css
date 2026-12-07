@@ -896,3 +896,31 @@ main.ax .a-sf>.a-sfh.x-tl-only{padding:11px 16px;min-height:0}
 .dw-c .dw-t h3{font:400 clamp(21px,1.8vw,25px) var(--head)!important;letter-spacing:-.025em!important;color:#fff;margin:0 0 8px}
 .dw-c .dw-t p{color:rgba(255,255,255,.62);font-size:15px;line-height:1.5;margin:0;max-width:46ch}
 .dw-c.is-play .dw-btn{opacity:0;transform:scale(.96)}
+/* Versioned like code: homepage value-prop layout */
+.tl-vp{display:grid;grid-template-columns:repeat(3,1fr);gap:48px;margin-top:96px}
+.tl-vic{display:grid;place-items:center;width:40px;height:40px;border-radius:6px;background:#fff;box-shadow:0 0 0 1px rgba(17,17,16,.1),0 6px 14px -8px rgba(40,20,10,.25);color:#111110}
+.tl-vic svg{width:20px;height:20px;stroke-width:1.6}
+.tl-vi h3{font:400 24px/1.15 var(--head);letter-spacing:-.02em;margin:20px 0 10px;color:#111110}
+.tl-vi p{margin:0;font-size:15px;line-height:1.55;color:#6f6f69;max-width:32ch}
+@media (max-width:900px){.tl-vp{grid-template-columns:1fr;gap:28px;margin-top:64px}}
+
+/* Workflows: prompt / script / workflow table in the Platform table style */
+.a-scroll:has(.a-ck){background:none!important;box-shadow:none!important;border-radius:0!important}
+.a-ck{width:100%;border-collapse:collapse!important;table-layout:fixed;background:none!important;box-shadow:none!important;border-radius:0!important}
+.a-ck thead th{padding:0 24px 16px 0!important;text-align:left!important;font:500 11px var(--mono)!important;letter-spacing:.07em!important;text-transform:uppercase;color:#7a7a74!important;background:none!important;border:0!important;border-bottom:1px solid rgba(17,17,16,.12)!important;border-radius:0!important}
+.a-ck thead th:first-child{width:26%}
+.a-ck tbody td{padding:24px 24px 24px 0!important;vertical-align:middle!important;background:none!important;border:0!important;border-bottom:1px solid rgba(17,17,16,.08)!important;border-radius:0!important;font-size:15px!important;line-height:1.4;color:#8a8a84!important;box-shadow:none!important}
+.a-ck tbody td:first-child{font:300 clamp(19px,1.6vw,22px)/1.2 var(--head)!important;letter-spacing:-.02em!important;color:#111110!important}
+.a-ck tbody td.a-y{color:#111110!important;font-weight:400!important}
+.a-ck .a-no,.a-ck .a-ok{display:inline-block;width:18px;height:18px;margin-right:10px;vertical-align:-4px;border-radius:50%;font-size:0!important;color:transparent!important;padding:0!important;line-height:0}
+.a-ck .a-no{background:rgba(17,17,16,.06) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M6.2 6.2l5.6 5.6M11.8 6.2l-5.6 5.6' stroke='%239a9a94' stroke-width='1.4' stroke-linecap='round'/%3E%3C/svg%3E") center/18px no-repeat!important}
+.a-ck .a-ok{background:#3fb950 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M5.4 9.2l2.4 2.4 4.8-5' fill='none' stroke='%23fff' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/18px no-repeat!important}
+@media (max-width:760px){.a-ck thead th,.a-ck tbody td{padding:10px 0!important}.a-ck tbody tr{border-bottom:1px solid rgba(17,17,16,.1)}.a-ck tbody td{border:0!important}.a-ck tbody td:first-child{padding-top:20px!important}}
+/* table sits on a dark photo section */
+.a-ck tbody td{display:table-cell!important;color:rgba(247,246,243,.55)!important;border-bottom-color:rgba(255,255,255,.1)!important}
+.a-ck thead th{color:rgba(247,246,243,.5)!important;border-bottom-color:rgba(255,255,255,.16)!important}
+.a-ck tbody td:first-child,.a-ck tbody td.a-y{color:#f7f6f3!important}
+.a-ck .a-no{background-color:rgba(255,255,255,.1)!important}
+.a-ck td>*{vertical-align:-4px}
+@media (max-width:760px){.a-ck tbody td{display:block!important}.a-ck tbody tr{border-bottom-color:rgba(255,255,255,.12)}}
+.a-ck .a-no,.a-ck .a-ok{overflow:hidden;vertical-align:-4px!important}
