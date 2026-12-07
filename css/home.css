@@ -2409,3 +2409,8 @@ main .hero .bg.p-sand{bottom:0!important}
 .hero{padding-bottom:110px!important}
 .hero .bg .fade{height:100px!important}
 .nav.ondark .links>li>a,.nav.ondark .links>li>button,.nav.ondark .top{color:rgba(255,255,255,.86)}
+/* Menu card r3: plain black with a dot grid; no window controls, no title-bar line, no side fades */
+.mfeat.mfx{background:#0b0b0c radial-gradient(circle,rgba(255,255,255,.09) 1px,transparent 1.3px) 0 0/14px 14px!important}
+.mfeat.mfx::before{display:none!important}
+.mx a.mfeat.mfx::after,.mfeat.mfx::after{display:none!important}
+.mfeat.mfx .mfp.mflow{-webkit-mask-image:none!important;mask-image:none!important;margin-top:28px!important}
