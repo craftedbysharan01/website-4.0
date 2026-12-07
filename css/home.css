@@ -2345,3 +2345,16 @@ section.pov{padding-top:120px!important}
 .mfeat.mfx .mft span .ic{width:14px;height:14px;transition:transform .25s cubic-bezier(.2,.7,.2,1)}
 .mfeat.mfx:hover .mft span{background:#ecebe7}
 .mfeat.mfx:hover .mft span .ic{transform:translateX(3px)}
+/* Homepage hero background: cool silver mist with a faint AI-network constellation (replaces the sand/orange wash) */
+.hero .bg.p-sand::before{background:
+  radial-gradient(55% 65% at 6% 50%,#b8c6d4 0,transparent 70%),
+  radial-gradient(48% 60% at 94% 58%,#cbc4dc 0,transparent 70%),
+  radial-gradient(40% 35% at 50% 38%,#ffffff 0,transparent 80%),
+  radial-gradient(70% 50% at 50% 104%,#dfe3e8 0,transparent 75%),
+  linear-gradient(180deg,#f4f4f3 0,#eceef0 55%,#e6e8eb 100%)!important}
+.hero .bg.p-sand::after{background-image:radial-gradient(circle,rgba(17,17,16,.55) 1px,transparent 1.4px)!important;opacity:.12!important}
+.hero>.wrap{position:relative}
+.hero>.wrap::before{content:"";position:absolute;left:50%;top:-90px;width:min(1700px,150vw);height:720px;transform:translateX(-50%);z-index:-1;pointer-events:none;opacity:.1;
+  background:url(../assets/img/nn-constellation-ink.png) 50% 34%/auto 100% no-repeat;
+  -webkit-mask-image:radial-gradient(58% 46% at 50% 36%,#000 38%,transparent 100%);mask-image:radial-gradient(58% 46% at 50% 36%,#000 38%,transparent 100%)}
+@media (max-width:760px){.hero>.wrap::before{top:-40px;height:620px;opacity:.09}}

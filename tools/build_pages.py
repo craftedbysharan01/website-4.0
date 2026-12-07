@@ -252,6 +252,8 @@ def build(name):
     body = body.replace('{{AR}}', AR).replace('{{LOGOS}}', logos)
     body = re.sub(r'\{\{Q\|(.+?)\|(.+?)\}\}', lambda m: faq_item(m.group(1), m.group(2)), body)
     body = section_heads(body)
+    if name.startswith('solutions'):
+        body = body.replace('<main class="', '<main class="x-nn ', 1)
     body = ui_overrides(body, name)
     body = v4(body, name, meta.get('photo'))
     script = meta.get('script')

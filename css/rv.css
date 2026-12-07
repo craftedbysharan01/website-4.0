@@ -429,3 +429,15 @@ main.ax .a-sf>.a-sfh.x-tl-only{padding:11px 16px;min-height:0}
 .xc-back span{left:50%;transform:translateX(-50%);bottom:-4px;background:transparent}
 @media (max-width:900px){.xc-v{height:auto;padding-bottom:0!important}}
 .xc-m{margin-top:auto!important;padding-top:14px}
+
+/* ---------- AI-network patterns (Solutions pages) ---------- */
+.x-nn .pg-hero::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.17;
+  background:url(../assets/img/nn-constellation-white.png) 92% 50%/auto 118% no-repeat;
+  -webkit-mask-image:linear-gradient(90deg,transparent 18%,#000 62%);mask-image:linear-gradient(90deg,transparent 18%,#000 62%)}
+.x-nn .pg-sec.dark{position:relative;isolation:isolate}
+.x-nn .pg-sec.dark::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.08;
+  background:url(../assets/img/nn-layers-white.svg) 50% 50%/min(1500px,140%) auto no-repeat}
+.x-nn section.close{position:relative;isolation:isolate}
+.x-nn section.close::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.16;
+  background:url(../assets/img/nn-constellation-white.png) 50% 50%/auto 140% no-repeat}
+@media (max-width:760px){.x-nn .pg-hero::after{background-position:70% 40%;background-size:auto 80%;-webkit-mask-image:none;mask-image:none;opacity:.14}}
