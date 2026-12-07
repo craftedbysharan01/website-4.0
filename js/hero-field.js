@@ -16,14 +16,15 @@
   ' vec2 w=vec2(fbm(p+3.2*q+vec2(1.7,9.2)+.6*s),fbm(p+3.2*q+vec2(8.3,2.8)-.5*s));',
   ' float f=fbm(p+3.6*w);',
   ' float v=fract(f*1.5+q.x*.7+uv.x*.55-uv.y*.25+t*.010);',
-  ' vec3 P0=vec3(.45,.27,.80),P1=vec3(.90,.45,.70),P2=vec3(.98,.58,.38),P3=vec3(.99,.86,.58),P4=vec3(.30,.42,.90);',
+  ' vec3 P0=vec3(.30,.21,.52),P1=vec3(.58,.34,.50),P2=vec3(.68,.43,.36),P3=vec3(.76,.66,.54),P4=vec3(.24,.30,.56);',
   ' vec3 col=P0;',
   ' col=mix(col,P1,smoothstep(.22,.36,v));',
   ' col=mix(col,P2,smoothstep(.42,.54,v));',
   ' col=mix(col,P3,smoothstep(.58,.66,v));',
   ' col=mix(col,P4,smoothstep(.70,.82,v));',
   ' col=mix(col,P0,smoothstep(.88,1.,v));',
-  ' col=mix(col,vec3(.98,.96,.98),smoothstep(.5,.0,length((uv-vec2(.02,.06))*vec2(1.,1.4)))*.7);',
+  ' col=mix(col,vec3(.86,.82,.88),smoothstep(.5,.0,length((uv-vec2(.02,.06))*vec2(1.,1.4)))*.4);',
+  ' col=mix(vec3(dot(col,vec3(.3,.59,.11))),col,.82);',
   ' col=mix(col,col*.82,smoothstep(.55,.0,length((uv-vec2(.5,.68))*vec2(1.,1.8)))*.6);',
 ' gl_FragColor=vec4(col,1.);}'].join('\n');
   function sh(ty,src){var s=gl.createShader(ty);gl.shaderSource(s,src);gl.compileShader(s);return s}
