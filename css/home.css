@@ -2462,3 +2462,10 @@ main .hero .bg.p-sand{bottom:0!important}
 /* r207: no fade band; the colour field itself dissolves into the page, starting below the logos */
 .hero .bg .fade{display:none!important}
 main .hero .bg.p-sand{bottom:-360px!important;-webkit-mask-image:linear-gradient(180deg,#000 0,#000 62%,rgba(0,0,0,.55) 78%,rgba(0,0,0,.18) 90%,transparent 100%);mask-image:linear-gradient(180deg,#000 0,#000 62%,rgba(0,0,0,.55) 78%,rgba(0,0,0,.18) 90%,transparent 100%)}
+/* r208: menu workflow shows one node at a time, larger */
+.mfeat.mfx{min-height:372px}
+.mfeat.mfx .mfp.mflow{height:200px!important;margin-top:24px!important}
+.mfeat.mfx .mfv{left:0!important;top:8px!important;height:185px!important;animation:mfone 16s cubic-bezier(.65,0,.35,1) infinite!important}
+.mfeat.mfx .mfp.mflow .mfv svg{height:185px!important}
+@keyframes mfone{0%,14%{transform:translateX(22px);opacity:1}20%,34%{transform:translateX(-240px)}40%,54%{transform:translateX(-503px)}60%,74%{transform:translateX(-765px)}80%,92%{transform:translateX(-1028px);opacity:1}96%{transform:translateX(-1028px);opacity:0}97%{transform:translateX(22px);opacity:0}100%{transform:translateX(22px);opacity:1}}
+@media (prefers-reduced-motion:reduce){.mfeat.mfx .mfv{animation:none!important;transform:translateX(22px)}}
