@@ -2522,3 +2522,4 @@ main .hero .bg.p-sand{bottom:-360px!important;-webkit-mask-image:linear-gradient
 .m2 .mfeat.mfx .mft em{margin-bottom:8px}
 .m2 .mfeat.mfx .mft span{margin-top:14px!important}
 }
+@media (min-width:1101px){.mfeat.mfx .mfp.mflow{margin-top:26px!important}.mfeat.mfx .mfv path[stroke-dasharray],.mfeat.mfx .mfv circle[cx="430.2"],.mfeat.mfx .mfv circle[cx="999"]{display:none}.mfeat.mfx .mfv circle[r="3.3"]{fill:none!important}}
