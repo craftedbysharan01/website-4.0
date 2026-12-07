@@ -32,19 +32,7 @@ NAV = {
     'solutions-run-and-operate': ['Run & operate', 'Run and operate'],
     'solutions-one-off-assessments': ['Architecture & code reviews', 'One-off assessments'],
     'workflows': ['Workflows', 'Workflow library'],
-    'why-revolte': ['Engineering leaders'],
-    'enterprise': ['Enterprise'],
-    'pricing': ['Pricing'],
-    'guides': ['Guides'],
-    'customers': ['Customers', 'Customer stories'],
-    'blog': ['Blog', 'Flagship series'],
-    'changelog': ['Changelog'],
-    'trust-center': ['Trust Center'],
-    'manifesto': ['Manifesto'],
-    'about': ['About'],
-    'contact': ['Contact', 'Careers'],
-    'privacy': ['Privacy'],
-    'terms': ['Terms'],
+    'why-revolte': ['Enterprise', 'Engineering leaders'],
     'why-revolte-developers': ['Developers', 'Engineers and QE'],
     'why-revolte-security': ['Security teams', 'Security and compliance'],
     'roles-platform-engineers': ['Platform teams'],
@@ -80,12 +68,6 @@ def link(fragment, label, href):
 
 def wire(header, footer):
     header = header.replace('class="logo" href="#"', 'class="logo" href="index.html"', 1)
-    # Enterprise used to lead to the leaders page; Manifesto used to lead to the platform overview
-    for frag in ('header', 'footer'):
-        pass
-    header = re.sub(r'href="why-revolte\.html"(>\s*Enterprise\s*<)', r'href="enterprise.html"\1', header)
-    footer = re.sub(r'href="why-revolte\.html"(>\s*Enterprise\s*<)', r'href="enterprise.html"\1', footer)
-    header = re.sub(r'<a([^>]*?)href="platform\.html"([^>]*)>(\s*(?:<[^>]+>\s*)*Manifesto)', r'<a\1href="manifesto.html"\2>\3', header)
     footer = footer.replace('href="#">Overview<', f'href="{PAGES["platform"]}">Overview<', 1)
     # The Platform mega menu's feature card leads to the platform overview.
     header = header.replace('<a class="mfeat" href="#">', f'<a class="mfeat" href="{PAGES["platform"]}">', 1)
@@ -261,19 +243,12 @@ def v4(body, name, photo=None):
     return str(soup)
 
 
-_CH = None
-
-
 def build(name):
     src = (ROOT / 'src' / f'{name}.html').read_text()
     meta = dict(re.findall(r'^(\w+):[ \t]*(.*)$', src[:src.index('-->')], re.M))
     body = src[src.index('-->') + 3:].strip()
-    global _CH
-    if _CH is None:
-        h, f, lg = chrome()
-        h, f = wire(h, f)
-        _CH = (h, f, lg)
-    header, footer, logos = _CH
+    header, footer, logos = chrome()
+    header, footer = wire(header, footer)
     body = body.replace('{{AR}}', AR).replace('{{LOGOS}}', logos)
     body = re.sub(r'\{\{Q\|(.+?)\|(.+?)\}\}', lambda m: faq_item(m.group(1), m.group(2)), body)
     body = section_heads(body)
