@@ -2453,3 +2453,4 @@ main .hero .bg.p-sand{bottom:0!important}
 .hero .prompt .pinw{background:none!important;border-radius:0;padding:0!important;box-shadow:none!important}
 .hero .prompt .pin,.hero .prompt .pin:focus{outline:0!important;box-shadow:none!important;border:0!important}
 @media (max-width:700px){.hero .prompt,.hero .prompt:focus-within{padding:16px 12px 12px 16px!important}}
+.hero .bg .hfield{filter:blur(18px);transform:scale(1.08)}
