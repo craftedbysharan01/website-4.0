@@ -121,14 +121,14 @@
 <div class="dw">
 <article class="dw-c" tabindex="0"><div class="dw-v g1"><div class="dw-noise"></div><div class="dw-ui dw-tpl"><div class="dw-hd"><svg class="dw-i" aria-hidden="true"><use href="#i-refresh"></use></svg><div><b>Framework upgrade</b><small>Template · 6 steps</small></div></div>
 <div class="dw-sel"><svg class="dw-i" aria-hidden="true"><use href="#i-gh"></use></svg>customer-banking-api</div>
-<div class="dw-act"><span class="dw-btn">Run now</span><span class="dw-run"><i><u></u></i><em class="dw-s1">Step 2 of 6 · upgrading</em><em class="dw-s2"><svg class="dw-i" aria-hidden="true"><use href="#i-check"></use></svg>Pull request opened</em></span></div></div></div><h3><span>1.</span> Use a template</h3><p>Run a proven workflow. Pick a template from the library, such as framework upgrades or flaky test triage, point it at your repository and run it.</p></article>
+<div class="dw-act"><span class="dw-btn">Run now</span><span class="dw-run"><i><u></u></i><em class="dw-s1">Step 2 of 6 · upgrading</em><em class="dw-s2"><svg class="dw-i" aria-hidden="true"><use href="#i-check"></use></svg>Pull request opened</em></span></div></div></div><div class="rvx-t dw-t"><h3>Use a template</h3><p>Run a proven workflow. Pick a template from the library, such as framework upgrades or flaky test triage, point it at your repository and run it.</p></div></article>
 <article class="dw-c" tabindex="0"><div class="dw-v g2"><div class="dw-noise"></div><div class="dw-ui dw-cus"><div class="dw-hd"><svg class="dw-i" aria-hidden="true"><use href="#i-bot"></use></svg><div><b>Reviewer</b><small>Agent · your review standards</small></div><span class="dw-tag">Custom</span></div>
 <div class="dw-kv"><span>Model</span><b><em class="dw-a">Sonnet 5</em><em class="dw-b">Opus 5.5</em></b></div>
 <div class="dw-kv"><span>Effort</span><b><em class="dw-a">Medium</em><em class="dw-b">High</em></b></div>
-<div class="dw-add"><svg class="dw-i" aria-hidden="true"><use href="#i-usercheck"></use></svg>Approval gate<span>Added</span></div></div></div><h3><span>2.</span> Customise</h3><p>Shape it to your process. Fork a template in Workflow Studio, then change the steps, models, approvals and checks to fit your team.</p></article>
+<div class="dw-add"><svg class="dw-i" aria-hidden="true"><use href="#i-usercheck"></use></svg>Approval gate<span>Added</span></div></div></div><div class="rvx-t dw-t"><h3>Customise</h3><p>Shape it to your process. Fork a template in Workflow Studio, then change the steps, models, approvals and checks to fit your team.</p></div></article>
 <article class="dw-c" tabindex="0"><div class="dw-v g3"><div class="dw-noise"></div><div class="dw-ui dw-scr"><div class="dw-n dw-n1"><svg class="dw-i" aria-hidden="true"><use href="#i-play"></use></svg><div><b>Trigger</b><small>Every Friday, 18:00</small></div></div><i class="dw-w dw-w1"></i>
 <div class="dw-n dw-n2"><svg class="dw-i" aria-hidden="true"><use href="#i-bot"></use></svg><div><b>Agent</b><small>Release checklist</small></div></div><i class="dw-w dw-w2"></i>
-<div class="dw-n dw-n3"><svg class="dw-i" aria-hidden="true"><use href="#i-usercheck"></use></svg><div><b>Approval</b><small>Release manager</small></div></div></div></div><h3><span>3.</span> Build from scratch</h3><p>Model a process of your own. Use the same building blocks on a blank canvas for work no template covers, such as your release checklist.</p></article>
+<div class="dw-n dw-n3"><svg class="dw-i" aria-hidden="true"><use href="#i-usercheck"></use></svg><div><b>Approval</b><small>Release manager</small></div></div></div></div><div class="rvx-t dw-t"><h3>Build from scratch</h3><p>Model a process of your own. Use the same building blocks on a blank canvas for work no template covers, such as your release checklist.</p></div></article>
 </div></div></div></section>
 <section class="pg-sec dark rvx-econ"><div aria-hidden="true" class="x-ph" style="background-image:url(assets/img/tx-context-studio.jpg)"></div><div aria-hidden="true" class="x-wash"></div><div class="wrap">
 <div class="rvx-econ-g">
@@ -286,6 +286,8 @@
 <script src="js/rv.js"></script>
 <script src="js/tlib.js" defer></script>
 <script src="js/mobile.js"></script>
-<script>(function(){if(window.matchMedia('(hover:hover)').matches||!('IntersectionObserver' in window))return;var io=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle('is-play',e.intersectionRatio>.6)})},{threshold:[0,.6,1]});document.querySelectorAll('.dw-c').forEach(function(c){io.observe(c)})})();</script>
+<script>(function(){var w=document.querySelector('.dw');if(!w)return;var cs=[].slice.call(w.querySelectorAll('.dw-c'));if(matchMedia('(prefers-reduced-motion: reduce)').matches){cs.forEach(function(c){c.classList.add('is-play')});return}
+var vis=false,t=null;function cycle(){clearTimeout(t);if(!vis){cs.forEach(function(c){c.classList.remove('is-play')});return}cs.forEach(function(c){c.classList.add('is-play')});t=setTimeout(function(){cs.forEach(function(c){c.classList.remove('is-play')});t=setTimeout(cycle,900)},3600)}
+if('IntersectionObserver' in window){new IntersectionObserver(function(e){var v=e[0].isIntersecting;if(v!==vis){vis=v;cycle()}},{threshold:.4}).observe(w)}else{vis=true;cycle()}})();</script>
 </body>
 </html>

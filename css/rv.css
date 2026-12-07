@@ -732,19 +732,19 @@ main.ax .a-sf>.a-sfh.x-tl-only{padding:11px 16px;min-height:0}
 .dw-w{display:block;width:1px;height:16px;background:rgba(255,255,255,.45);transform:scaleY(0);transform-origin:top;transition:transform .25s}
 .dw-n2,.dw-n3{opacity:0;transform:translateY(6px)}
 /* hover / focus / in-view on touch */
-.dw-c:hover .dw-btn,.dw-c:focus-within .dw-btn,.dw-c.is-play .dw-btn{opacity:0;transform:scale(.96)}
-.dw-c:hover .dw-run,.dw-c:focus-within .dw-run,.dw-c.is-play .dw-run{opacity:1;transition-delay:.15s}
-.dw-c:hover .dw-run u,.dw-c:focus-within .dw-run u,.dw-c.is-play .dw-run u{transform:scaleX(1);transition:transform 1.6s .3s cubic-bezier(.4,0,.2,1)}
-.dw-c:hover .dw-s1,.dw-c:focus-within .dw-s1,.dw-c.is-play .dw-s1{opacity:0;transition-delay:1.9s}
-.dw-c:hover .dw-s2,.dw-c:focus-within .dw-s2,.dw-c.is-play .dw-s2{opacity:1;transition-delay:1.95s}
-.dw-c:hover .dw-a,.dw-c:focus-within .dw-a,.dw-c.is-play .dw-a{transform:translateY(-100%);opacity:0}
-.dw-c:hover .dw-b,.dw-c:focus-within .dw-b,.dw-c.is-play .dw-b{transform:none;opacity:1}
-.dw-c:hover .dw-kv:nth-of-type(3) em,.dw-c:focus-within .dw-kv:nth-of-type(3) em,.dw-c.is-play .dw-kv:nth-of-type(3) em{transition-delay:.3s}
-.dw-c:hover .dw-add,.dw-c:focus-within .dw-add,.dw-c.is-play .dw-add{opacity:1;transform:none;transition-delay:.7s}
-.dw-c:hover .dw-w1,.dw-c:focus-within .dw-w1,.dw-c.is-play .dw-w1{transform:scaleY(1);transition-delay:.1s}
-.dw-c:hover .dw-n2,.dw-c:focus-within .dw-n2,.dw-c.is-play .dw-n2{opacity:1;transform:none;transition-delay:.35s}
-.dw-c:hover .dw-w2,.dw-c:focus-within .dw-w2,.dw-c.is-play .dw-w2{transform:scaleY(1);transition-delay:.75s}
-.dw-c:hover .dw-n3,.dw-c:focus-within .dw-n3,.dw-c.is-play .dw-n3{opacity:1;transform:none;transition-delay:1s}
+.dw-c.is-play .dw-btn{opacity:0;transform:scale(.96)}
+.dw-c.is-play .dw-run{opacity:1;transition-delay:.15s}
+.dw-c.is-play .dw-run u{transform:scaleX(1);transition:transform 1.6s .3s cubic-bezier(.4,0,.2,1)}
+.dw-c.is-play .dw-s1{opacity:0;transition-delay:1.9s}
+.dw-c.is-play .dw-s2{opacity:1;transition-delay:1.95s}
+.dw-c.is-play .dw-a{transform:translateY(-100%);opacity:0}
+.dw-c.is-play .dw-b{transform:none;opacity:1}
+.dw-c.is-play .dw-kv:nth-of-type(3) em{transition-delay:.3s}
+.dw-c.is-play .dw-add{opacity:1;transform:none;transition-delay:.7s}
+.dw-c.is-play .dw-w1{transform:scaleY(1);transition-delay:.1s}
+.dw-c.is-play .dw-n2{opacity:1;transform:none;transition-delay:.35s}
+.dw-c.is-play .dw-w2{transform:scaleY(1);transition-delay:.75s}
+.dw-c.is-play .dw-n3{opacity:1;transform:none;transition-delay:1s}
 @media (prefers-reduced-motion:reduce){.dw *{transition-duration:0s!important;transition-delay:0s!important}}
 @media (max-width:900px){.dw{grid-template-columns:1fr;gap:36px}.dw-ui{width:min(80%,320px)}}
 .dw-act{height:38px}.dw-run{justify-content:flex-start;padding-top:6px}
@@ -886,3 +886,13 @@ main.ax .a-sf>.a-sfh.x-tl-only{padding:11px 16px;min-height:0}
 @media (min-width:901px){.xw{column-gap:96px;margin-top:96px}.xw-c+.xw-c::before{left:-48px}}
 @media (min-width:901px){.xw{column-gap:112px;margin-top:160px}.xw-c+.xw-c::before{left:-56px}}
 @media (min-width:1101px){.xw{column-gap:104px}.xw-c+.xw-c::before{left:-52px}.xw-c h3{font-size:22px;white-space:nowrap}}@media (min-width:901px) and (max-width:1100px){.xw{column-gap:64px}.xw-c+.xw-c::before{left:-32px}}
+/* Three ways to start, round 2: hero gradient photos, taller tiles, shared card text style, all animate together */
+.dw-v{aspect-ratio:1/1.1!important;background-size:cover!important;background-position:center!important}
+.dw-v.g1{background:url(../assets/dw/g1.jpg) center/cover no-repeat!important}
+.dw-v.g2{background:url(../assets/dw/g2.jpg) center/cover no-repeat!important}
+.dw-v.g3{background:url(../assets/dw/g3.jpg) center/cover no-repeat!important}
+.dw-noise{display:none}
+.dw-c .dw-t{padding:24px 0 0}
+.dw-c .dw-t h3{font:400 clamp(21px,1.8vw,25px) var(--head)!important;letter-spacing:-.025em!important;color:#fff;margin:0 0 8px}
+.dw-c .dw-t p{color:rgba(255,255,255,.62);font-size:15px;line-height:1.5;margin:0;max-width:46ch}
+.dw-c.is-play .dw-btn{opacity:0;transform:scale(.96)}
