@@ -2469,3 +2469,10 @@ main .hero .bg.p-sand{bottom:-360px!important;-webkit-mask-image:linear-gradient
 .mfeat.mfx .mfp.mflow .mfv svg{height:185px!important}
 @keyframes mfone{0%,14%{transform:translateX(22px);opacity:1}20%,34%{transform:translateX(-240px)}40%,54%{transform:translateX(-503px)}60%,74%{transform:translateX(-765px)}80%,92%{transform:translateX(-1028px);opacity:1}96%{transform:translateX(-1028px);opacity:0}97%{transform:translateX(22px);opacity:0}100%{transform:translateX(22px);opacity:1}}
 @media (prefers-reduced-motion:reduce){.mfeat.mfx .mfv{animation:none!important;transform:translateX(22px)}}
+
+/* Hero fills the screen at every aspect ratio; the customer logos stay pinned to its bottom edge (2026-12-07) */
+@media (min-width:761px){
+.hero{min-height:100vh;min-height:100svh;display:flex!important;flex-direction:column;box-sizing:border-box;padding-bottom:44px!important}
+.hero>.wrap{flex:1 0 auto;display:flex;flex-direction:column;width:100%}
+.hero>.wrap>.trust{margin-top:auto!important;padding-top:56px}
+}
