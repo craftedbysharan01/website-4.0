@@ -883,3 +883,4 @@ main.ax .a-sf>.a-sfh.x-tl-only{padding:11px 16px;min-height:0}
 .xw-c p{max-width:none}
 @media (max-width:900px){.xw{column-gap:48px}.xw-c+.xw-c::before{left:-24px}.xw-c:nth-child(3)::before{display:none}}
 @media (max-width:560px){.xw-c::before{display:none}.xw-c{padding:28px 0!important;border-top:1px solid rgba(255,255,255,.08)}}
+@media (min-width:901px){.xw{column-gap:96px;margin-top:96px}.xw-c+.xw-c::before{left:-48px}}
