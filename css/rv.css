@@ -592,3 +592,9 @@ main.ax .a-sf>.a-sfh.x-tl-only{padding:11px 16px;min-height:0}
 .rt-ph{position:absolute;inset:0;background:center/cover no-repeat}
 .rt-v.rt-flip .rt-ph{transform:scaleX(-1)}
 .a-tabset.rt .i{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;color:inherit}.rt-ic{color:var(--rt-tx)}
+/* journey on dark: keep the sticky screen, plain dark background (Dec 7) */
+.pg-sec.dark.x-jr{overflow:clip;background:#0e0f11}
+.pg-sec.dark.x-jr::before,.x-nn .pg-sec.dark.x-jr::after{display:none!important;background:none!important}
+.x-jr .x-recw>.x-ph{display:none!important}
+.x-jr .x-recw.x-plate{background:#0e0f11!important;box-shadow:none!important}
+.x-jr .x-recw.x-plate::before,.x-jr .x-recw.x-plate::after{display:none!important}
