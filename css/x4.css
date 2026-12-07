@@ -389,3 +389,8 @@ button.x-tile:active{transform:scale(.98)}
 .ax .a-soon{display:inline-block;margin-left:6px;padding:2px 6px;border-radius:4px;font:400 10px var(--mono,monospace);letter-spacing:.06em;text-transform:uppercase;background:rgba(0,0,0,.06);color:inherit;opacity:.75}
 .ax .a-pri,.pg-hero .btn.a-pri{background:#fff!important;color:#0d0d0e!important;border-color:#fff!important}
 .ax .a-ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+
+/* 2026-12-07: no dot in front of eyebrow labels; journey step numbers are plain orange numerals, no circle */
+.pg .pg-eb::before,.x .x-eb::before,.pg-hero h1.x-h1eb::before{display:none!important;content:none!important}
+.x-step>.mono i,.x-step.is-on>.mono i{display:inline!important;width:auto!important;height:auto!important;border-radius:0!important;box-shadow:none!important;color:var(--red)!important;font-size:11px;margin-right:10px}
+.x-step:not(.is-on)>.mono i{opacity:.55}

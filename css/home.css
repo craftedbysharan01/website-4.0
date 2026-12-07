@@ -2508,3 +2508,17 @@ main .hero .bg.p-sand{bottom:-360px!important;-webkit-mask-image:linear-gradient
 .mfdup{display:none}
 @media (min-width:1101px){.mfeat.mfx .mfdup{display:block}}
 @media (prefers-reduced-motion:reduce){.mfeat.mfx .mfv{animation:none!important}}
+
+/* Solutions menu card (2026-12-07): wider, same height, one background (stage chips sit straight on the card image) */
+@media (min-width:1101px){
+.m2{margin-left:-470px}
+.m2 .mg.mx{width:1000px;grid-template-columns:1fr 360px}
+.m2 .mfeat.mfx .mfp{min-height:0!important;flex:0 0 auto!important;aspect-ratio:auto!important;background:none!important;box-shadow:none!important;border:0!important;height:auto!important;margin:22px 0 0!important;padding:0!important;display:block!important}
+.m2 .mfeat.mfx .mfp::before,.m2 .mfeat.mfx .mfp::after{display:none!important}
+.m2 .mstack{max-width:none!important;justify-content:flex-start!important;gap:7px!important}
+.m2 .mfeat.mfx .mft b{font-size:21px!important;white-space:nowrap}
+.m2 .mfeat.mfx{padding-bottom:20px!important}
+.m2 .mfeat.mfx .mft{margin-top:auto!important;position:relative!important;inset:auto!important}
+.m2 .mfeat.mfx .mft em{margin-bottom:8px}
+.m2 .mfeat.mfx .mft span{margin-top:14px!important}
+}
