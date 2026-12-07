@@ -32,7 +32,7 @@
 <div aria-label="Revolte Workflow Studio: a Jira trigger, Developer and Reviewer agents, build and test, an approval gate, a draft pull request and a Jira update, wired as one workflow." class="rv-fit" data-h="656" data-mh="1180" data-mw="560" data-w="1300" role="img">
 <div class="rvp rv-studio">
 <div class="rv-top" style="height:56px;padding:0 16px">
-<svg class="i"><use href="#i-arrow" transform="rotate(180 12 12)"></use></svg>
+<span class="rv-back" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></span>
 <div style="margin-left:8px"><b style="display:block;font-size:15px">Autonomous Jira development</b><span class="rv-dim" style="font-size:12px">Draft · based on version 4</span></div>
 <span class="sp"></span>
 <span class="rv-tabs rv-hide-m" style="position:absolute;left:50%;transform:translateX(-50%)"><i class="on">Workspace</i><i>Published</i></span>
@@ -118,30 +118,18 @@
 <section class="pg-sec rvx rvx-tight"><div class="wrap">
 <span class="mono pg-eb">Three ways to start</span>
 <h2>Start from where your team already is.</h2>
-<div class="rvx-grid c3">
-<article class="rvx-c"><div class="rvx-v"><div class="rvc"><div class="rv-card" style="padding:14px">
-<div style="display:flex;align-items:center;gap:10px"><span class="rv-ic lg"><svg class="i"><use href="#i-refresh"></use></svg></span><div><b style="font-weight:500;display:block">Framework upgrade</b><span class="rv-dim" style="font-size:12px">Template · 6 steps</span></div></div>
-<div class="rv-dim" style="margin:14px 0 6px">Run against</div>
-<div class="rv-in" style="color:var(--rv-tx);justify-content:space-between"><span style="display:flex;gap:8px;align-items:center"><svg class="i"><use href="#i-gh"></use></svg>customer-banking-api</span><svg class="i"><use href="#i-chev"></use></svg></div>
-<div style="display:flex;justify-content:flex-end;margin-top:12px"><span class="rv-btn pri"><svg class="i"><use href="#i-play"></use></svg>Run now</span></div>
-</div></div></div><div class="rvx-t rvx-t2"><h3>Use a template</h3><p>Run a proven workflow. Pick a template from the library, such as framework upgrades or flaky test triage, point it at your repository and run it.</p></div></article>
-<article class="rvx-c"><div class="rvx-v"><div class="rvc" style="display:grid;gap:8px">
-<div class="rv-node"><header><span class="k k-ag"><svg class="i"><use href="#i-bot"></use></svg></span>Agent<span class="rv-pill s-run s-plain" style="margin-left:auto">Custom</span></header>
-<div class="in"><div class="t"><span class="rv-ic"><svg class="i"><use href="#i-eye"></use></svg></span><div><b>Reviewer</b><span>Your review standards</span></div></div>
-<dl><dt>Model</dt><dd>Opus 5.5 <span class="rv-dim">(was Sonnet 5)</span></dd><dt>Effort</dt><dd>High</dd></dl></div></div>
-<div class="rv-node" style="margin:0 18px"><header><span class="k k-ap"><svg class="i"><use href="#i-usercheck"></use></svg></span>Approval<span class="rv-pill s-ok" style="margin-left:auto">Added</span></header>
-<div class="in" style="padding:8px 10px"><dl><dt>Approver</dt><dd>Payments tech lead</dd></dl></div></div>
-</div></div><div class="rvx-t rvx-t2"><h3>Customise</h3><p>Shape it to your process. Fork a template in Workflow Studio, then change the steps, models, approvals and checks to fit your team.</p></div></article>
-<article class="rvx-c"><div class="rvx-v"><div class="rvc"><div class="rv-canvas rv-nodots" style="border:1px solid var(--rv-hl);border-radius:12px;padding:16px;display:flex;flex-direction:column;align-items:center;gap:0">
-<div class="rv-node" style="position:relative;width:220px"><header><span class="k k-tr"><svg class="i"><use href="#i-play"></use></svg></span>Trigger<span class="dots">···</span></header>
-<div class="in" style="padding:8px 10px"><div class="t" style="padding:0;margin:0;border:0"><span class="rv-ic"><svg class="i"><use href="#i-clock"></use></svg></span><div><b>Every Friday, 18:00</b><span>Release checklist</span></div></div></div></div>
-<span style="width:1px;height:14px;background:#4e4e4e"></span>
-<div class="rv-card" style="width:220px;padding:5px;box-shadow:0 16px 36px rgba(0,0,0,.5)"><div class="rv-cap" style="padding:4px 8px">Add a node</div>
-<div class="rv-nav on"><span class="k-ag" style="display:flex"><svg class="i"><use href="#i-bot"></use></svg></span>Agent</div>
-<div class="rv-nav"><span class="k-ac" style="display:flex"><svg class="i"><use href="#i-zap"></use></svg></span>Action</div>
-<div class="rv-nav"><span class="k-co" style="display:flex"><svg class="i"><use href="#i-split"></use></svg></span>Condition</div></div>
-</div></div></div><div class="rvx-t rvx-t2"><h3>Build from scratch</h3><p>Model a process of your own. Use the same building blocks on a blank canvas for work no template covers, such as your release checklist.</p></div></article>
-</div></div></section>
+<div class="dw">
+<article class="dw-c" tabindex="0"><div class="dw-v g1"><div class="dw-noise"></div><div class="dw-ui dw-tpl"><div class="dw-hd"><svg class="dw-i" aria-hidden="true"><use href="#i-refresh"></use></svg><div><b>Framework upgrade</b><small>Template · 6 steps</small></div></div>
+<div class="dw-sel"><svg class="dw-i" aria-hidden="true"><use href="#i-gh"></use></svg>customer-banking-api</div>
+<div class="dw-act"><span class="dw-btn">Run now</span><span class="dw-run"><i><u></u></i><em class="dw-s1">Step 2 of 6 · upgrading</em><em class="dw-s2"><svg class="dw-i" aria-hidden="true"><use href="#i-check"></use></svg>Pull request opened</em></span></div></div></div><h3><span>1.</span> Use a template</h3><p>Run a proven workflow. Pick a template from the library, such as framework upgrades or flaky test triage, point it at your repository and run it.</p></article>
+<article class="dw-c" tabindex="0"><div class="dw-v g2"><div class="dw-noise"></div><div class="dw-ui dw-cus"><div class="dw-hd"><svg class="dw-i" aria-hidden="true"><use href="#i-bot"></use></svg><div><b>Reviewer</b><small>Agent · your review standards</small></div><span class="dw-tag">Custom</span></div>
+<div class="dw-kv"><span>Model</span><b><em class="dw-a">Sonnet 5</em><em class="dw-b">Opus 5.5</em></b></div>
+<div class="dw-kv"><span>Effort</span><b><em class="dw-a">Medium</em><em class="dw-b">High</em></b></div>
+<div class="dw-add"><svg class="dw-i" aria-hidden="true"><use href="#i-usercheck"></use></svg>Approval gate<span>Added</span></div></div></div><h3><span>2.</span> Customise</h3><p>Shape it to your process. Fork a template in Workflow Studio, then change the steps, models, approvals and checks to fit your team.</p></article>
+<article class="dw-c" tabindex="0"><div class="dw-v g3"><div class="dw-noise"></div><div class="dw-ui dw-scr"><div class="dw-n dw-n1"><svg class="dw-i" aria-hidden="true"><use href="#i-play"></use></svg><div><b>Trigger</b><small>Every Friday, 18:00</small></div></div><i class="dw-w dw-w1"></i>
+<div class="dw-n dw-n2"><svg class="dw-i" aria-hidden="true"><use href="#i-bot"></use></svg><div><b>Agent</b><small>Release checklist</small></div></div><i class="dw-w dw-w2"></i>
+<div class="dw-n dw-n3"><svg class="dw-i" aria-hidden="true"><use href="#i-usercheck"></use></svg><div><b>Approval</b><small>Release manager</small></div></div></div></div><h3><span>3.</span> Build from scratch</h3><p>Model a process of your own. Use the same building blocks on a blank canvas for work no template covers, such as your release checklist.</p></article>
+</div></div></div></section>
 <section class="pg-sec dark rvx-econ"><div aria-hidden="true" class="x-ph" style="background-image:url(assets/img/tx-context-studio.jpg)"></div><div aria-hidden="true" class="x-wash"></div><div class="wrap">
 <div class="rvx-econ-g">
 <div class="rvx-econ-l">
@@ -312,5 +300,6 @@
 <script src="js/inner.js"></script>
 <script src="js/rv.js"></script>
 <script src="js/mobile.js"></script>
+<script>(function(){if(window.matchMedia('(hover:hover)').matches||!('IntersectionObserver' in window))return;var io=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle('is-play',e.intersectionRatio>.6)})},{threshold:[0,.6,1]});document.querySelectorAll('.dw-c').forEach(function(c){io.observe(c)})})();</script>
 </body>
 </html>
