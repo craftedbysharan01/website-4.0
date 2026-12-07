@@ -485,3 +485,17 @@ main.ax .a-sf>.a-sfh.x-tl-only{padding:11px 16px;min-height:0}
 .xp-m{margin-top:auto!important;padding-top:14px}
 .xp-back{margin-top:22px;margin-bottom:24px}.xp-back svg{overflow:visible}
 .xp-back span{bottom:-26px;left:40%}
+/* Do it once: line runs edge to edge with a looping streak (as on the homepage), no arrows or metrics */
+.x-loop{overflow:hidden}
+.xp-s+.xp-s .xp-k::before{display:none!important}
+.xp-line{left:-100vw!important;right:-100vw!important;overflow:visible!important;background:rgba(255,255,255,.16)}
+.xp-line i{animation:none!important;display:none}
+.xp-line::after{content:"";position:absolute;top:-1px;height:3px;width:220px;left:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.95),transparent);filter:blur(.5px);animation:xpFlow 4.2s cubic-bezier(.4,0,.2,1) infinite}
+@keyframes xpFlow{from{transform:translateX(calc(100vw - 220px))}to{transform:translateX(calc(200vw + 220px))}}
+.xp{padding-bottom:8px}
+@media (prefers-reduced-motion:reduce){.xp-line::after{animation:none}}
+@media (max-width:760px){.xp-line{left:4px!important;right:auto!important;top:-100vh!important;bottom:-100vh!important}.xp-line::after{width:3px;height:160px;left:-1px;top:0;background:linear-gradient(transparent,rgba(255,255,255,.95),transparent);animation:xpFlowV 4.2s cubic-bezier(.4,0,.2,1) infinite}@keyframes xpFlowV{from{transform:translateY(calc(100vh - 160px))}to{transform:translateY(calc(200vh + 160px))}}}
+@media (min-width:761px){.xp-line{left:50%!important;right:auto!important;width:100vw;margin-left:-50vw}
+@keyframes xpFlow2{0%{transform:translateX(-220px);opacity:0}10%{opacity:1}90%{opacity:1}100%{transform:translateX(100vw);opacity:0}}
+.xp-line::after{animation-name:xpFlow2!important}}
+@media (max-width:760px){.xp-line{top:6px!important;bottom:0!important;overflow:hidden!important}.xp-line::after{animation-name:xpFlowV2!important}@keyframes xpFlowV2{0%{transform:translateY(-160px)}100%{transform:translateY(900px)}}}
