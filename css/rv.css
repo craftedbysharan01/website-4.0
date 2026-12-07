@@ -937,3 +937,6 @@ main.ax .a-sf>.a-sfh.x-tl-only{padding:11px 16px;min-height:0}
 .tl-c{background:#f5f4f1!important;box-shadow:none!important}
 .tl-c:hover{background:#efeee9!important;box-shadow:none!important}
 .tl-ic,.tl-tools b{box-shadow:none!important}
+.rvx-eq .eq-ic{display:grid;place-items:center;width:32px;height:32px;margin-bottom:14px;border-radius:6px;background:rgba(255,255,255,.07);color:#f7f6f3}
+.rvx-eq .eq-ic svg{width:17px;height:17px}
+.rvx-eq .on .eq-ic{background:#111110;color:#f7f6f3}
