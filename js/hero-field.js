@@ -1,4 +1,4 @@
-/* Hero colour field: slow domain-warped fluid, purple base with an accent that walks orange, red, pale peach and rose (two at a time), light and dark pools for depth, rendered in WebGL at reduced resolution. Always moving, very slowly. */
+/* Hero colour field: slow domain-warped fluid. Only two hues at a time: purple always, plus one warm accent that drifts orange, coral, peach. Depth comes from lighter mist pools, never from darkening. */
 (function(){
   var bg=document.querySelector('.hero .bg');if(!bg)return;
   var c=document.createElement('canvas');c.className='hfield';c.setAttribute('aria-hidden','true');bg.insertBefore(c,bg.firstChild);
@@ -11,20 +11,18 @@
   'float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}',
   'float fbm(vec2 p){float v=0.,a=.5;mat2 m=mat2(1.6,1.2,-1.2,1.6);for(int i=0;i<3;i++){v+=a*n(p);p=m*p;a*=.5;}return v;}',
   'void main(){vec2 uv=gl_FragCoord.xy/r;vec2 p=(gl_FragCoord.xy-.5*r)/r.y*.8;',
-  ' float s=t*.018;',
+  ' float s=t*.012;',
   ' vec2 q=vec2(fbm(p+vec2(0.,s)),fbm(p+vec2(5.2,1.3)-s));',
   ' vec2 w=vec2(fbm(p+3.2*q+vec2(1.7,9.2)+.6*s),fbm(p+3.2*q+vec2(8.3,2.8)-.5*s));',
   ' float f=fbm(p+3.6*w);',
-  ' vec3 plum=vec3(.24,.10,.36), violet=vec3(.50,.27,.78), lilac=vec3(.70,.54,.88), mist=vec3(.98,.95,.96);',
-  ' vec3 orange=vec3(.98,.55,.30), red=vec3(.88,.30,.36), pale=vec3(.99,.84,.74), rose=vec3(.93,.48,.62);',
-  ' float ph=t*.045; float k=mod(ph,4.); float e=smoothstep(0.,1.,fract(ph));',
-  ' vec3 a0=k<1.?orange:k<2.?red:k<3.?pale:rose; vec3 a1=k<1.?red:k<2.?pale:k<3.?rose:orange;',
+  ' vec3 violet=vec3(.62,.40,.88), lilac=vec3(.80,.68,.95), mist=vec3(.99,.97,.98);',
+  ' vec3 orange=vec3(.99,.66,.42), coral=vec3(.97,.52,.47), peach=vec3(.99,.80,.66);',
+  ' float ph=t*.022; float k=mod(ph,3.); float e=smoothstep(0.,1.,fract(ph));',
+  ' vec3 a0=k<1.?orange:k<2.?coral:peach; vec3 a1=k<1.?coral:k<2.?peach:orange;',
   ' vec3 acc=mix(a0,a1,e);',
-  ' vec3 col=mix(lilac,violet,smoothstep(.3,.7,f));',
-  ' col=mix(col,acc,smoothstep(.35,.95,length(q))*.92);',
-  ' col=mix(col,plum,smoothstep(.5,.85,w.x)*.8);',
-  ' col=mix(col,mix(acc,pale,.5),smoothstep(.62,.95,w.y)*.45);',
-  ' col*=.78+.4*smoothstep(.25,.85,f*1.1);',
+  ' vec3 col=mix(lilac,violet,smoothstep(.3,.75,f));',
+  ' col=mix(col,acc,smoothstep(.4,.95,length(q))*.8);',
+  ' col=mix(col,mix(col,mist,.55),smoothstep(.55,.9,w.x)*.7);',
   ' col=mix(col,mist,smoothstep(.55,.0,length((uv-vec2(.02,.08))*vec2(1.,1.4)))*.8);',
   ' col=mix(col,mist,smoothstep(.72,1.,f*w.y*1.7)*.5);',
 ' gl_FragColor=vec4(col,1.);}'].join('\n');
