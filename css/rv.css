@@ -860,3 +860,18 @@ main.ax .a-sf>.a-sfh.x-tl-only{padding:11px 16px;min-height:0}
 .xo-s.is-on .xo-n{color:#f7f6f3!important}
 @media (max-width:900px){.xo-v{padding:0!important}.xo-p{height:280px}}
 .xo-files b{color:#8b8b90!important}
+/* Why it compounds: four columns, line illustrations (Dec 7, Partha's reference) */
+.xw{list-style:none;margin:72px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr)}
+.xw-c{position:relative;padding:0 28px 8px;border-left:1px solid rgba(255,255,255,.14)}
+.xw-c:first-child{border-left:0;padding-left:0}
+.xw-n{display:block;font:500 11px var(--mono);letter-spacing:.06em;color:rgba(247,246,243,.6)}
+.xw-a{display:block;width:140px;height:120px;margin:36px 0 40px;fill:none;stroke:#f7f6f3;stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round}
+.xw-a *{stroke-dasharray:var(--l,400);stroke-dashoffset:0;transition:stroke-dashoffset 1.6s cubic-bezier(.4,0,.2,1)}
+.xw-a [stroke-dasharray="2 4"]{stroke-dasharray:2 4!important;transition:opacity .6s 1s;opacity:1}
+.xw.is-wait .xw-a *{stroke-dashoffset:var(--l,400)}.xw.is-wait .xw-a [stroke-dasharray="2 4"]{opacity:0}
+.xw-c:nth-child(2) .xw-a *{transition-delay:.15s}.xw-c:nth-child(3) .xw-a *{transition-delay:.3s}.xw-c:nth-child(4) .xw-a *{transition-delay:.45s}
+.xw-c h3{margin:0;font:400 24px/1.2 var(--body);letter-spacing:-.015em;color:#f7f6f3}
+.xw-c p{margin:12px 0 0;max-width:240px;font-size:14.5px;line-height:1.5;color:rgba(247,246,243,.62)}
+@media (prefers-reduced-motion:reduce){.xw.is-wait .xw-a *{stroke-dashoffset:0}.xw.is-wait .xw-a [stroke-dasharray="2 4"]{opacity:1}}
+@media (max-width:900px){.xw{grid-template-columns:1fr 1fr;row-gap:48px;margin-top:48px}.xw-c:nth-child(3){border-left:0;padding-left:0}}
+@media (max-width:560px){.xw{grid-template-columns:1fr;row-gap:0}.xw-c{border-left:0;padding:28px 0;border-top:1px solid rgba(255,255,255,.14)}.xw-a{margin:20px 0 24px;width:112px;height:96px}}
