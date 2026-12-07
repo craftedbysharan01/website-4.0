@@ -14,6 +14,7 @@
 <link rel="stylesheet" href="css/parts.css">
 <link rel="stylesheet" href="css/x4.css">
 <link rel="stylesheet" href="css/rv.css">
+<link rel="stylesheet" href="css/stage.css">
 </head>
 <body class="inner">
 <a class="skip" href="#main">Skip to content</a>
@@ -103,14 +104,76 @@
 <div class="x-recw x-plate"><div aria-hidden="true" class="x-ph" style="background-image:url(assets/img/tx-platform.jpg)"></div><div aria-hidden="true" class="x-rec" id="rec">
 <div class="x-rec__h"><span aria-hidden="true" class="x-tl"><i></i><i></i><i></i></span><span class="x-rec__id">PAY-412</span><span class="x-rec__w">Story to pull request</span><span class="x-rec__s" id="recs">Started</span></div>
 <div class="x-rec__p"><i></i><i></i><i></i><i></i><i></i><i></i></div>
-<ol class="x-rec__r">
-<li><i></i><span>Trigger</span><p>PAY-412 moves to Ready in Jira</p></li>
-<li><i></i><span>Context</span><p>Service structure, decisions, owner, incidents</p></li>
-<li><i></i><span>Run</span><p>Sandbox scoped to this service</p></li>
-<li><i></i><span>Approve</span><p>Tech lead approves the plan, then the merge</p></li>
-<li><i></i><span>Deliver</span><p>Pull request with test results and open gaps</p></li>
-<li><i></i><span>Measure</span><p>Outcome, cycle time and cost recorded</p></li>
-</ol>
+<ol class="x-sg"><li><b>01</b>Trigger</li><li><b>02</b>Context</li><li><b>03</b>Run</li><li><b>04</b>Approve</li><li><b>05</b>Deliver</li><li><b>06</b>Measure</li></ol>
+<div class="x-sv">
+<div class="x-st js1">
+<div class="js1-b">
+<div class="js1-c"><b>In progress<em>3</em></b><i class="js1-g"><u></u><u></u></i><i class="js1-g"><u></u><u></u></i><i class="js1-g js1-gap"></i></div>
+<div class="js1-c"><b>Ready<em class="js1-n"><span>0</span><span>1</span></em></b><i class="js1-g js1-gap"></i><i class="js1-g"><u></u><u></u></i></div>
+<div class="js1-k"><div class="js1-kt"><span class="js1-id">PAY-412</span><span class="js1-ty">Story</span></div><p>Partial refunds for card payments</p><div class="js1-kf"><span class="js1-tag">payments</span><span class="js1-av">MR</span></div></div>
+</div>
+<div class="js1-w"><span>webhook</span><i></i><span class="js1-rv">Revolte</span></div>
+<div class="js1-l">
+<p><time>12:04:31</time><b class="c-b">jira</b>issue.updated PAY-412 status <em>Ready</em></p>
+<p><time>12:04:31</time><b class="c-p">match</b>workflow "Story to pull request"</p>
+<p><time>12:04:32</time><b class="c-m">run</b>#2841 started, no prompt written</p>
+</div>
+</div>
+<div class="x-st js2">
+<svg class="js2-svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M50 46 C35 46 30 20 19 20"/><path d="M50 46 C65 46 70 20 81 20"/><path d="M50 46 C35 46 30 72 19 72"/><path d="M50 46 C65 46 70 72 81 72"/></svg>
+<div class="js2-hub"><i></i>payments-service<small>Context Studio</small></div>
+<div class="js2-n n1"><span>Structure</span><b>14 modules · 3 APIs</b><em>src/refunds · src/ledger</em></div>
+<div class="js2-n n2"><span>Decisions</span><b>ADR-017 · ADR-022</b><em>Idempotent refunds</em></div>
+<div class="js2-n n3"><span>Owner</span><b><i class="js2-av">MR</i>Payments team</b><em>Reviewer on every merge</em></div>
+<div class="js2-n n4"><span>Incidents</span><b>INC-311 · INC-298</b><em>Double refund, Mar 14</em></div>
+<div class="js2-pk"><span>Context pack</span><i><u></u></i><b>4 sources · 18.4k tokens</b></div>
+</div>
+<div class="x-st js3">
+<div class="js3-t">
+<p class="js3-d">payments-service</p>
+<p class="js3-f">src/refunds/</p>
+<p class="js3-f js3-i js3-mo">handler.ts<em>M</em></p>
+<p class="js3-f js3-i">policy.ts</p>
+<p class="js3-f">tests/</p>
+<p class="js3-f js3-i js3-ad">refunds.test.ts<em>A</em></p>
+<p class="js3-x">billing-service<i></i></p>
+<p class="js3-x">auth-service<i></i></p>
+<p class="js3-x">infra/prod<i></i></p>
+</div>
+<div class="js3-c">
+<p><b>$</b> revolte plan</p>
+<p class="js3-o"><em class="c-m">✓</em> 3 steps · touches src/refunds</p>
+<p><b>$</b> edit handler.ts <span class="c-m">+86</span> <span class="c-r">−9</span></p>
+<p><b>$</b> edit refunds.test.ts <span class="c-m">+42</span></p>
+<p><b>$</b> npm test</p>
+<p class="js3-o js3-bar"><i><u></u></i>142 passed</p>
+<p><b>$</b> revolte verify</p>
+<p class="js3-o"><em class="c-m">✓</em> coverage 91% on src/refunds</p>
+<p class="js3-o"><em class="c-m">✓</em> no files outside scope touched</p>
+</div>
+<div class="js3-s"><span><i class="js3-live"></i>3 agents running</span><span>scope · payments-service</span><span>egress · blocked</span></div>
+</div>
+<div class="x-st js4">
+<div class="js4-h"><span class="js4-ic"></span><div><b>Plan ready for review</b><small>Run #2841 paused at gate 1 of 2</small></div></div>
+<ol class="js4-p"><li>Add partial amount to the refund request</li><li>Guard against double refunds (ADR-017)</li><li>Cover 6 new cases in refunds.test.ts</li></ol>
+<div class="js4-a"><span class="js4-av">TL</span><div><b>Tech lead</b><small>Payments</small></div><span class="js4-btn js4-rc">Request changes</span><span class="js4-btn js4-ok"><em>Approve</em><em>Approved ✓</em></span></div>
+<div class="js4-g"><p class="js4-g1"><i></i>Plan<span>approved 12:09</span></p><p class="js4-g2"><i></i>Merge<span>waiting</span></p><p class="js4-rec">Decision recorded · audit A-5531</p></div>
+</div>
+<div class="x-st js5">
+<div class="js5-h"><span class="js5-st">Open</span><div><b>Partial refunds for card payments <em>#1287</em></b><small><code>revolte/pay-412</code> → <code>main</code></small></div></div>
+<div class="js5-df"><span>4 files changed</span><i><u style="flex:128"></u><u style="flex:9"></u><u style="flex:30"></u></i><b class="c-m">+128</b><b class="c-r">−9</b></div>
+<ul class="js5-ck"><li>Unit tests<span>142 / 142</span></li><li>Integration<span>18 / 18</span></li><li>Lint and types<span>clean</span></li><li>Security scan<span>0 findings</span></li></ul>
+<div class="js5-gap"><b>1 open gap</b>Load test not run in the sandbox</div>
+<div class="js5-j"><span class="js5-jl">Jira</span>PAY-412<span class="js5-arr"></span><b>In review</b><small>updated automatically</small></div>
+</div>
+<div class="x-st js6">
+<div class="js6-k"><div><span>Outcome</span><b class="c-m">Merged</b><small>verified PR</small></div><div><span>Cycle time</span><b>6h 12m</b><small>team median 2.4 d</small></div><div><span>Cost</span><b>$3.84</b><small>tokens and compute</small></div></div>
+<div class="js6-ch"><div class="js6-cl"><span>Story to pull request · Payments team</span><span>cycle time, last 8 runs</span></div>
+<div class="js6-bars"><i style="--h:82%"></i><i style="--h:64%"></i><i style="--h:90%"></i><i style="--h:58%"></i><i style="--h:47%"></i><i style="--h:52%"></i><i style="--h:38%"></i><i class="js6-now" style="--h:22%"><em>#2841</em></i></div></div>
+</div>
+</div>
+<div class="x-scap"><p>PAY-412 moves to Ready in Jira</p><p>Service structure, decisions, owner, incidents</p><p>Sandbox scoped to this service</p><p>Tech lead approves the plan, then the merge</p><p>Pull request with test results and open gaps</p><p>Outcome, cycle time and cost recorded</p></div>
+
 </div></div>
 </div>
 </div>

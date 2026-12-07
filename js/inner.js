@@ -52,6 +52,7 @@ function set(i){if(i===cur)return;cur=i;
   steps.forEach(function(s,k){s.classList.toggle('is-on',k===i)});
   rows.forEach(function(r,k){r.classList.toggle('is-done',k<i);r.classList.toggle('is-on',k===i)});
   bars.forEach(function(b,k){b.classList.toggle('is-done',k<i);b.classList.toggle('is-on',k===i)});
+  $$('.x-st,.x-sg li,.x-scap p',rec).forEach(function(e){var k=[].indexOf.call(e.parentNode.children,e);e.classList.toggle('is-on',k===i);e.classList.toggle('is-done',k<i)});
   stat.textContent=S[i];stat.style.color=i===3?'#f0b35c':''}
 set(0);
 strip(list,steps,function(i){if(phone.matches)set(i)});
