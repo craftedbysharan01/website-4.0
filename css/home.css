@@ -2368,29 +2368,44 @@ section.pov{padding-top:120px!important}
 .mx a.mfeat.mfx::after,.mfeat.mfx::after{opacity:1!important;transform:none!important}
 .mfeat.mfx .mft b{align-self:flex-start!important;text-align:left!important}
 .mx a.mfeat.mfx::after{-webkit-mask:none!important;mask:none!important;background:#ff5f57!important;width:9px!important;height:9px!important;left:18px!important;top:15px!important;right:auto!important;bottom:auto!important;border-radius:50%!important;box-shadow:15px 0 0 #febc2e,30px 0 0 #28c840!important}
-/* r200: hero background = slowly drifting colour field (never stops); prompt = input + send arrow only */
-.hero .bg.p-sand{background:#e6ebec!important;overflow:hidden}
+/* r201: hero = dark, slowly drifting colour field (refs: sage glass, teal, deep blue glow, blue/peach fluid); glass prompt at the old height */
+.hero{isolation:isolate;padding-bottom:40px!important}
+.hero .bg.p-sand,.hero .bg{inset:0!important;bottom:0!important;background:#0b1418!important;overflow:hidden}
 .hero .bg.p-sand::before{background:none!important;opacity:0!important}
-.hero .bg.p-sand::after{opacity:.07!important}
-.hero .bg .flo{position:absolute;display:block;pointer-events:none;border-radius:50%;filter:blur(70px);will-change:transform;opacity:.9}
-.hero .bg .f1{width:62vw;height:62vw;left:-14vw;top:-22vw;background:radial-gradient(closest-side,#8fb2b4,rgba(143,178,180,0));animation:flo1 48s ease-in-out infinite alternate}
-.hero .bg .f2{width:58vw;height:58vw;right:-16vw;top:-10vw;background:radial-gradient(closest-side,#9aaac9,rgba(154,170,201,0));animation:flo2 62s ease-in-out infinite alternate}
-.hero .bg .f3{width:54vw;height:40vw;left:22vw;top:18vw;background:radial-gradient(closest-side,#eccab4,rgba(236,202,180,0));opacity:.7;animation:flo3 55s ease-in-out infinite alternate}
+.hero .bg.p-sand::after{background-image:radial-gradient(circle,rgba(255,255,255,.7) 1px,transparent 1.4px)!important;opacity:.05!important}
+.hero .bg .fade{height:160px!important;background:linear-gradient(180deg,rgba(255,255,255,0),#fff)!important;z-index:2}
+.hero .bg .flo{position:absolute;display:block;pointer-events:none;border-radius:50%;filter:blur(80px);will-change:transform}
+.hero .bg .f1{width:70vw;height:70vw;left:-18vw;top:-26vw;background:radial-gradient(closest-side,#2f7a80,rgba(47,122,128,.4) 55%,rgba(47,122,128,0));animation:flo1 46s ease-in-out infinite alternate}
+.hero .bg .f2{width:64vw;height:64vw;right:-18vw;top:-8vw;background:radial-gradient(closest-side,#2c56a6,rgba(44,86,166,.4) 55%,rgba(44,86,166,0));animation:flo2 60s ease-in-out infinite alternate}
+.hero .bg .f3{width:56vw;height:42vw;left:20vw;top:22vw;background:radial-gradient(closest-side,#d99a80,rgba(217,154,128,.3) 55%,rgba(217,154,128,0));opacity:.55;animation:flo3 54s ease-in-out infinite alternate}
+.hero .bg .f4{width:52vw;height:52vw;left:-10vw;top:20vw;background:radial-gradient(closest-side,#6f8f73,rgba(111,143,115,.35) 55%,rgba(111,143,115,0));opacity:.8;animation:flo2 70s ease-in-out infinite alternate-reverse}
 @keyframes flo1{0%{transform:translate3d(0,0,0) scale(1)}33%{transform:translate3d(14vw,8vw,0) scale(1.12)}66%{transform:translate3d(6vw,16vw,0) scale(.94)}100%{transform:translate3d(22vw,4vw,0) scale(1.06)}}
 @keyframes flo2{0%{transform:translate3d(0,0,0) scale(1)}33%{transform:translate3d(-16vw,10vw,0) scale(.92)}66%{transform:translate3d(-8vw,-4vw,0) scale(1.1)}100%{transform:translate3d(-22vw,12vw,0) scale(1)}}
 @keyframes flo3{0%{transform:translate3d(0,0,0) scale(1)}33%{transform:translate3d(-14vw,-6vw,0) scale(1.15)}66%{transform:translate3d(12vw,-10vw,0) scale(.9)}100%{transform:translate3d(-6vw,-14vw,0) scale(1.05)}}
-.hero .prompt{display:flex!important;align-items:center;gap:12px;width:min(760px,100%);padding:10px 10px 10px 22px!important;min-height:0!important;border-radius:10px!important;
-  background:rgba(255,255,255,.72)!important;-webkit-backdrop-filter:blur(18px) saturate(1.3);backdrop-filter:blur(18px) saturate(1.3);
-  box-shadow:inset 0 0 0 1px rgba(255,255,255,.85),0 24px 50px -24px rgba(30,50,70,.35),0 1px 3px rgba(20,30,40,.08)!important}
-.hero .prompt:focus-within{box-shadow:inset 0 0 0 1px #fff,0 0 0 5px rgba(255,255,255,.45),0 24px 50px -24px rgba(30,50,70,.4)!important}
-.hero .prompt .pinw{flex:1;min-width:0;padding:0!important}
-.hero .prompt .pin{min-height:28px!important;height:28px!important;padding:0!important;font-size:17px!important;line-height:28px!important;white-space:nowrap;overflow:hidden}
-.hero .prompt .psend{flex:none;width:46px;height:46px;padding:0!important;display:inline-flex!important;align-items:center;justify-content:center;border-radius:8px!important}
+.hero>.wrap::before{background-image:url(../assets/img/nn-constellation-white.png)!important;opacity:.07!important}
+.hero h1,.hero h1 *{color:#fff!important}
+/* glass prompt: same footprint as before (text top, send bottom-right) */
+.hero .prompt{position:relative;display:flex!important;flex-direction:column;justify-content:space-between;width:min(828px,100%);min-height:170px!important;padding:22px 16px 16px 22px!important;border-radius:12px!important;color:#fff;
+  background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,.06))!important;-webkit-backdrop-filter:blur(26px) saturate(1.4);backdrop-filter:blur(26px) saturate(1.4);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.22),inset 0 1px 0 rgba(255,255,255,.35),0 0 40px -6px rgba(120,180,255,.22),0 30px 60px -24px rgba(0,0,0,.55)!important}
+.hero .prompt:focus-within{box-shadow:inset 0 0 0 1px rgba(255,255,255,.4),inset 0 1px 0 rgba(255,255,255,.45),0 0 50px -4px rgba(120,180,255,.35),0 30px 60px -24px rgba(0,0,0,.55)!important}
+.hero .prompt .pinw{padding:0!important}
+.hero .prompt .pin{color:#fff!important;caret-color:#fff!important;min-height:56px!important;height:56px!important;padding:0!important;font-size:18px!important;line-height:1.55!important}
+.hero .prompt .pin::placeholder{color:rgba(255,255,255,.6)!important}
+.hero .prompt .pin::selection{background:rgba(255,255,255,.25)}
+.hero .prompt .psend{align-self:flex-end;flex:none;width:46px;height:46px;padding:0!important;display:inline-flex!important;align-items:center;justify-content:center;border-radius:8px!important}
 .hero .prompt .psend .ic{width:20px;height:20px;margin:0}
-@media (max-width:700px){.hero .prompt{padding:8px 8px 8px 16px!important}.hero .prompt .pin{font-size:16px!important}.hero .prompt .psend{width:42px;height:42px}
- .hero .bg .flo{filter:blur(50px)}.hero .bg .f1{width:110vw;height:110vw}.hero .bg .f2{width:100vw;height:100vw}.hero .bg .f3{width:100vw;height:80vw;top:40vw}}
+/* chips and logos on the dark field */
+.hero .chips .chip{background:rgba(255,255,255,.09)!important;color:rgba(255,255,255,.88)!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.16)!important;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.hero .chips .chip:hover{background:rgba(255,255,255,.16)!important}
+.hero .chips .chip .ic{color:rgba(255,255,255,.7)}
+.hero .chips .chip .si{filter:brightness(0) invert(1);opacity:.85}
+.hero .trust{position:relative;z-index:3}
+.hero .trust svg,.hero .trust img{filter:brightness(0) invert(1);opacity:.78}
+@media (max-width:700px){.hero .prompt{min-height:150px!important;padding:16px 12px 12px 16px!important}.hero .prompt .pin{font-size:16px!important}.hero .prompt .psend{width:42px;height:42px}
+ .hero .bg .flo{filter:blur(56px)}.hero .bg .f1{width:120vw;height:120vw}.hero .bg .f2{width:110vw;height:110vw}.hero .bg .f3{width:100vw;height:80vw;top:60vw}.hero .bg .f4{width:100vw;height:100vw;top:70vw}}
 @media (prefers-reduced-motion:reduce){.hero .bg .flo{animation-duration:180s}}
-.hero .bg .f1{background:radial-gradient(closest-side,#74a3a7,rgba(116,163,167,.35) 55%,rgba(116,163,167,0))}
-.hero .bg .f2{background:radial-gradient(closest-side,#8194c4,rgba(129,148,196,.35) 55%,rgba(129,148,196,0))}
-.hero .bg .f3{background:radial-gradient(closest-side,#f0bf9f,rgba(240,191,159,.3) 55%,rgba(240,191,159,0));opacity:.78}
-.hero .bg .flo{filter:blur(90px)}
+main .hero .bg.p-sand{bottom:0!important}
+.hero{padding-bottom:110px!important}
+.hero .bg .fade{height:100px!important}
+.nav.ondark .links>li>a,.nav.ondark .links>li>button,.nav.ondark .top{color:rgba(255,255,255,.86)}
