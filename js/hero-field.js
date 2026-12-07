@@ -15,20 +15,15 @@
   ' vec2 q=vec2(fbm(p+vec2(0.,s)),fbm(p+vec2(5.2,1.3)-s));',
   ' vec2 w=vec2(fbm(p+3.2*q+vec2(1.7,9.2)+.6*s),fbm(p+3.2*q+vec2(8.3,2.8)-.5*s));',
   ' float f=fbm(p+3.6*w);',
-  ' vec3 ink=vec3(.012,.020,.032);',
-  ' vec3 deep=vec3(.020,.075,.140);',
-  ' vec3 teal=vec3(.055,.250,.300);',
-  ' vec3 blue=vec3(.110,.300,.620);',
-  ' vec3 peach=vec3(.880,.600,.500);',
-  ' vec3 col=mix(ink,deep,smoothstep(.15,.55,f));',
-  ' col=mix(col,teal,smoothstep(.35,.85,length(q))*.75);',
-  ' col=mix(col,blue,smoothstep(.5,.9,w.x)*.85);',
-  ' col=mix(col,peach,smoothstep(.62,.95,f*w.y*1.7)*.6);',
-  ' col+=vec3(.10,.16,.24)*smoothstep(.55,0.,length((uv-vec2(.5,.5))*vec2(1.,1.6)))*.55;',
-  ' col*=mix(.55,1.05,smoothstep(1.25,.15,length((uv-vec2(.5,.62))*vec2(1.,1.25))));',  /* vignette, darker at edges and bottom */
-  ' col*=mix(.55,1.,smoothstep(0.,.35,uv.y));',
-  ' col+=(h(gl_FragCoord.xy+fract(t)*17.)-.5)*.035;',                                     /* fine film grain */
-  ' gl_FragColor=vec4(col,1.);}'].join('\n');
+  ' vec3 violet=vec3(.47,.26,.78), indigo=vec3(.20,.22,.68), pink=vec3(.93,.50,.66), coral=vec3(.96,.62,.60), mist=vec3(.97,.94,.97), lilac=vec3(.66,.50,.86);',
+  ' vec3 col=mix(lilac,violet,smoothstep(.3,.7,f));',
+  ' col=mix(col,pink,smoothstep(.45,1.0,length(q))*.9);',
+  ' col=mix(col,indigo,smoothstep(.5,.85,w.x)*.9);',
+  ' col=mix(col,coral,smoothstep(.6,.95,w.y)*.5);',
+  ' col=mix(col,mist,smoothstep(.55,.0,length((uv-vec2(.02,.08))*vec2(1.,1.4)))*.85);',
+  ' col=mix(col,mist,smoothstep(.7,1.,f*w.y*1.7)*.6);',
+' col+=(h(gl_FragCoord.xy+fract(t)*17.)-.5)*.11;',
+' gl_FragColor=vec4(col,1.);}'].join('\n');
   function sh(ty,src){var s=gl.createShader(ty);gl.shaderSource(s,src);gl.compileShader(s);return s}
   var pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,vs));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,fs));gl.linkProgram(pr);
   if(!gl.getProgramParameter(pr,gl.LINK_STATUS)){bg.classList.add('nogl');c.remove();return}
