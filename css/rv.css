@@ -876,3 +876,10 @@ main.ax .a-sf>.a-sfh.x-tl-only{padding:11px 16px;min-height:0}
 @media (max-width:900px){.xw{grid-template-columns:1fr 1fr;row-gap:48px;margin-top:48px}.xw-c:nth-child(3){border-left:0;padding-left:0}}
 @media (max-width:560px){.xw{grid-template-columns:1fr;row-gap:0}.xw-c{border-left:0;padding:28px 0;border-top:1px solid rgba(255,255,255,.14)}.xw-a{margin:20px 0 24px;width:112px;height:96px}}
 .xw-a circle{fill:#1d1a2e}
+.xw-a circle,.xw-a path{fill:none!important}
+.xw{column-gap:64px}
+.xw-c,.xw-c:first-child{padding:0!important;border-left:0!important}
+.xw-c+.xw-c::before{content:"";position:absolute;left:-32px;top:0;bottom:0;width:1px;background:rgba(255,255,255,.08)}
+.xw-c p{max-width:none}
+@media (max-width:900px){.xw{column-gap:48px}.xw-c+.xw-c::before{left:-24px}.xw-c:nth-child(3)::before{display:none}}
+@media (max-width:560px){.xw-c::before{display:none}.xw-c{padding:28px 0!important;border-top:1px solid rgba(255,255,255,.08)}}
