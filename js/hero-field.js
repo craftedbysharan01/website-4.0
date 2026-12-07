@@ -1,4 +1,4 @@
-/* Hero colour field: slow domain-warped fluid, rendered in WebGL at reduced resolution. Always moving, very slowly. */
+/* Hero colour field: slow domain-warped fluid, purple base with an accent that walks orange, red, pale peach and rose (two at a time), light and dark pools for depth, rendered in WebGL at reduced resolution. Always moving, very slowly. */
 (function(){
   var bg=document.querySelector('.hero .bg');if(!bg)return;
   var c=document.createElement('canvas');c.className='hfield';c.setAttribute('aria-hidden','true');bg.insertBefore(c,bg.firstChild);
@@ -15,13 +15,18 @@
   ' vec2 q=vec2(fbm(p+vec2(0.,s)),fbm(p+vec2(5.2,1.3)-s));',
   ' vec2 w=vec2(fbm(p+3.2*q+vec2(1.7,9.2)+.6*s),fbm(p+3.2*q+vec2(8.3,2.8)-.5*s));',
   ' float f=fbm(p+3.6*w);',
-  ' vec3 violet=vec3(.47,.26,.78), indigo=vec3(.20,.22,.68), pink=vec3(.93,.50,.66), coral=vec3(.96,.62,.60), mist=vec3(.97,.94,.97), lilac=vec3(.66,.50,.86);',
+  ' vec3 plum=vec3(.24,.10,.36), violet=vec3(.50,.27,.78), lilac=vec3(.70,.54,.88), mist=vec3(.98,.95,.96);',
+  ' vec3 orange=vec3(.98,.55,.30), red=vec3(.88,.30,.36), pale=vec3(.99,.84,.74), rose=vec3(.93,.48,.62);',
+  ' float ph=t*.045; float k=mod(ph,4.); float e=smoothstep(0.,1.,fract(ph));',
+  ' vec3 a0=k<1.?orange:k<2.?red:k<3.?pale:rose; vec3 a1=k<1.?red:k<2.?pale:k<3.?rose:orange;',
+  ' vec3 acc=mix(a0,a1,e);',
   ' vec3 col=mix(lilac,violet,smoothstep(.3,.7,f));',
-  ' col=mix(col,pink,smoothstep(.45,1.0,length(q))*.9);',
-  ' col=mix(col,indigo,smoothstep(.5,.85,w.x)*.9);',
-  ' col=mix(col,coral,smoothstep(.6,.95,w.y)*.5);',
-  ' col=mix(col,mist,smoothstep(.55,.0,length((uv-vec2(.02,.08))*vec2(1.,1.4)))*.85);',
-  ' col=mix(col,mist,smoothstep(.7,1.,f*w.y*1.7)*.6);',
+  ' col=mix(col,acc,smoothstep(.35,.95,length(q))*.92);',
+  ' col=mix(col,plum,smoothstep(.5,.85,w.x)*.8);',
+  ' col=mix(col,mix(acc,pale,.5),smoothstep(.62,.95,w.y)*.45);',
+  ' col*=.78+.4*smoothstep(.25,.85,f*1.1);',
+  ' col=mix(col,mist,smoothstep(.55,.0,length((uv-vec2(.02,.08))*vec2(1.,1.4)))*.8);',
+  ' col=mix(col,mist,smoothstep(.72,1.,f*w.y*1.7)*.5);',
 ' gl_FragColor=vec4(col,1.);}'].join('\n');
   function sh(ty,src){var s=gl.createShader(ty);gl.shaderSource(s,src);gl.compileShader(s);return s}
   var pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,vs));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,fs));gl.linkProgram(pr);
