@@ -855,3 +855,8 @@ main.ax .a-sf>.a-sfh.x-tl-only{padding:11px 16px;min-height:0}
 @media (max-width:900px){.xo{grid-template-columns:1fr;gap:28px;margin-top:40px}.xo-p{order:-1;aspect-ratio:auto;height:380px}.xo-v{padding:24px}.xo-s h3{font-size:19px}}
 @media (max-width:900px){.xo-p{height:320px}}
 .pg-sec:has(.xc){padding-bottom:96px!important}.pg-sec:has(.xc)+.pg-faq{padding-top:48px!important}@media (max-width:760px){.pg-sec:has(.xc){padding-bottom:64px!important}.pg-sec:has(.xc)+.pg-faq{padding-top:32px!important}}
+.xo-p{background:none!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border-radius:0!important;overflow:visible!important}
+.xo-v{padding:0 0 0 24px!important}
+.xo-s.is-on .xo-n{color:#f7f6f3!important}
+@media (max-width:900px){.xo-v{padding:0!important}.xo-p{height:280px}}
+.xo-files b{color:#8b8b90!important}
