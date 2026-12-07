@@ -2476,3 +2476,19 @@ main .hero .bg.p-sand{bottom:-360px!important;-webkit-mask-image:linear-gradient
 .hero>.wrap{flex:1 0 auto;display:flex;flex-direction:column;width:100%}
 .hero>.wrap>.trust{margin-top:auto!important;padding-top:56px}
 }
+
+/* Platform mega menu (2026-12-07): wider panel and columns; the overview card is wider, as tall as the link columns, and reads as a page link */
+@media (min-width:1101px){
+.m1{margin-left:-450px}
+.m1 .mg.mx{width:1160px;grid-template-columns:1fr 430px}
+.m1 .mcols{column-gap:40px}
+.mfeat.mfx{min-height:0!important;align-self:start;height:306px;display:flex!important;flex-direction:column;justify-content:space-between}
+.mfeat.mfx .mfp.mflow{height:118px!important;margin-top:12px!important;flex:none}
+.mfeat.mfx .mfv{height:112px!important;top:4px!important}
+.mfeat.mfx .mfp.mflow .mfv svg{height:112px!important}
+.mfeat.mfx .mft{gap:0!important}
+.mfeat.mfx .mft .mfk{font:400 10.5px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.6);font-style:normal;margin-bottom:8px;display:block}
+.mfeat.mfx .mft .mfd{display:block!important;font:400 14px/1.4 var(--body)!important;text-transform:none!important;letter-spacing:0!important;font-style:normal;color:rgba(255,255,255,.74)!important;margin:6px 0 14px!important;max-width:36ch}
+}
+@media (max-width:1100px){.mfeat.mfx .mft .mfk,.mfeat.mfx .mft .mfd{display:none}}
+@media (min-width:1101px) and (max-width:1199px){.m1{margin-left:-400px}.m1 .mg.mx{width:1040px;grid-template-columns:1fr 380px}}
