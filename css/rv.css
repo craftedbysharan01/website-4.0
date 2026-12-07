@@ -875,3 +875,4 @@ main.ax .a-sf>.a-sfh.x-tl-only{padding:11px 16px;min-height:0}
 @media (prefers-reduced-motion:reduce){.xw.is-wait .xw-a *{stroke-dashoffset:0}.xw.is-wait .xw-a [stroke-dasharray="2 4"]{opacity:1}}
 @media (max-width:900px){.xw{grid-template-columns:1fr 1fr;row-gap:48px;margin-top:48px}.xw-c:nth-child(3){border-left:0;padding-left:0}}
 @media (max-width:560px){.xw{grid-template-columns:1fr;row-gap:0}.xw-c{border-left:0;padding:28px 0;border-top:1px solid rgba(255,255,255,.14)}.xw-a{margin:20px 0 24px;width:112px;height:96px}}
+.xw-a circle{fill:#1d1a2e}
