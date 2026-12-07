@@ -760,9 +760,9 @@ main.ax .a-sf>.a-sfh.x-tl-only{padding:11px 16px;min-height:0}
 @media (hover:hover){.xc-t tbody tr:hover th,.xc-t tbody tr:hover td:not(.x-us),.xc-t tbody tr:hover .x-us{background:none!important}}
 .xc-t tbody th,.xc-t tbody td,.xc-t thead th{line-height:1.4}
 @media (max-width:760px){.xc-t tbody tr{background:none!important;box-shadow:none!important;border-radius:0!important;border-bottom:1px solid rgba(17,17,16,.1)}.xc-t tbody{gap:0}.xc-t tbody th,.xc-t tbody td{border:0!important;padding:10px 0!important}.xc-t tbody td:not(.x-us),.xc-t tbody .x-us{padding-left:30px!important}.xc-t tbody th{padding-top:20px!important}.xc-t tbody .x-us{padding-bottom:20px!important}}
-@media (min-width:761px){.xc-t thead th:not(:first-child){text-align:center!important;padding-right:0!important}
-.xc-t tbody td:not(.x-us),.xc-t tbody .x-us{text-align:center!important;padding:24px 12px!important}
-.xc-t tbody td:not(.x-us)::before,.xc-t tbody .x-us::before{position:static!important;display:inline-block;vertical-align:-4px;margin:0 10px 0 0!important}}
+@media (min-width:761px){.xc-t thead th{text-align:left!important;padding:0 24px 16px 0!important}
+.xc-t tbody td:not(.x-us),.xc-t tbody .x-us{text-align:left!important;padding:24px 24px 24px 30px!important}
+.xc-t tbody td:not(.x-us)::before,.xc-t tbody .x-us::before{left:0!important}}
 /* Workflows: template library, homepage tab layout on white (Dec 7) */
 .tl-sec{background:#fff}
 .tl-head{display:grid;grid-template-columns:1.1fr 1fr;gap:48px;align-items:end}
