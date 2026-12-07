@@ -1,23 +1,23 @@
-/* Hero: a faint neural network drifting over the colour field. Nodes link when near, signals run along the links. */
+/* Hero: faint field of digits over the colour, in drifting patches that keep repopulating, like a data texture */
 (function(){
   var bg=document.querySelector('.hero .bg');if(!bg)return;
   var c=document.createElement('canvas');c.className='hascii';c.setAttribute('aria-hidden','true');bg.appendChild(c);
-  var x=c.getContext('2d'),W,H,dpr=Math.min(2,devicePixelRatio||1),N=[],P=[],R=150;
-  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,vis=true,lt=performance.now();
+  var x=c.getContext('2d'),W,H,dpr=Math.min(2,devicePixelRatio||1),CW=11,CH=15,cols,rows,grid=[];
+  var A='0123456789';
+  function h(i,j){var s=Math.sin(i*127.1+j*311.7)*43758.5453;return s-Math.floor(s)}
+  function n(px,py){var i=Math.floor(px),j=Math.floor(py),fx=px-i,fy=py-j;fx=fx*fx*(3-2*fx);fy=fy*fy*(3-2*fy);
+    var a=h(i,j),b=h(i+1,j),c2=h(i,j+1),d=h(i+1,j+1);return a+(b-a)*fx+(c2-a)*fy+(a-b-c2+d)*fx*fy}
   function size(){W=c.clientWidth;H=c.clientHeight;c.width=W*dpr;c.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0);
-    var n=Math.round(Math.min(110,W*H/14000));N=[];P=[];
-    for(var i=0;i<n;i++){var a=Math.random()*6.283,v=14+Math.random()*22;N.push({x:Math.random()*W,y:Math.random()*H,vx:Math.cos(a)*v,vy:Math.sin(a)*v,r:Math.random()<.18?2.2:1.3})}}
-  function draw(now){requestAnimationFrame(draw);if(!vis)return;var dt=Math.min(.05,(now-lt)/1000)*(reduce?.15:1);lt=now;
-    x.clearRect(0,0,W,H);var i,j,a,b,dx,dy,d;
-    for(i=0;i<N.length;i++){a=N[i];a.x+=a.vx*dt;a.y+=a.vy*dt;if(a.x<-20)a.x=W+20;if(a.x>W+20)a.x=-20;if(a.y<-20)a.y=H+20;if(a.y>H+20)a.y=-20}
-    x.lineWidth=.7;
-    for(i=0;i<N.length;i++)for(j=i+1;j<N.length;j++){a=N[i];b=N[j];dx=a.x-b.x;dy=a.y-b.y;d=dx*dx+dy*dy;if(d>R*R)continue;d=Math.sqrt(d);
-      x.strokeStyle='rgba(255,255,255,'+((1-d/R)*.32).toFixed(3)+')';x.beginPath();x.moveTo(a.x,a.y);x.lineTo(b.x,b.y);x.stroke();
-      if(!reduce&&P.length<26&&Math.random()<.0009)P.push({a:i,b:j,t:0,s:1.1+Math.random()*1.2})}
-    for(i=P.length-1;i>=0;i--){var p=P[i];a=N[p.a];b=N[p.b];dx=a.x-b.x;dy=a.y-b.y;if(dx*dx+dy*dy>R*R||(p.t+=p.s*dt)>=1){P.splice(i,1);continue}
-      var px=a.x+(b.x-a.x)*p.t,py=a.y+(b.y-a.y)*p.t;x.fillStyle='rgba(255,255,255,.85)';x.beginPath();x.arc(px,py,1.6,0,6.283);x.fill();
-      x.fillStyle='rgba(255,255,255,.18)';x.beginPath();x.arc(px,py,5,0,6.283);x.fill()}
-    for(i=0;i<N.length;i++){a=N[i];x.fillStyle='rgba(255,255,255,'+(a.r>2?.75:.5)+')';x.beginPath();x.arc(a.x,a.y,a.r,0,6.283);x.fill()}}
+    cols=Math.ceil(W/CW);rows=Math.ceil(H/CH);grid=[];for(var k=0;k<cols*rows;k++)grid.push(A[(Math.random()*A.length)|0])}
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,vis=true,last=0,t0=performance.now();
+  function draw(now){requestAnimationFrame(draw);if(!vis||now-last<60)return;last=now;
+    var t=(now-t0)/1000*(reduce?.1:1);x.clearRect(0,0,W,H);x.font='500 10px ui-monospace,SFMono-Regular,Menlo,monospace';x.textBaseline='top';
+    for(var j=0;j<rows;j++)for(var i=0;i<cols;i++){
+      var v=n(i*.07+t*.07,j*.09-t*.04)*.65+n(i*.21-t*.1,j*.23)*.35;
+      if(v<.7)continue;var a=Math.min(1,(v-.7)/.12);
+      if(h(i,j+Math.floor(t*1.4))>.5)continue;
+      var k=j*cols+i;if(Math.random()<.03)grid[k]=A[(Math.random()*A.length)|0];
+      x.fillStyle='rgba(255,255,255,'+(a*.42).toFixed(3)+')';x.fillText(grid[k],i*CW,j*CH)}}
   if('IntersectionObserver' in window)new IntersectionObserver(function(e){vis=e[0].isIntersecting}).observe(bg);
   addEventListener('resize',size);size();requestAnimationFrame(draw);
 })();
