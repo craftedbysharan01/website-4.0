@@ -441,3 +441,10 @@ main.ax .a-sf>.a-sfh.x-tl-only{padding:11px 16px;min-height:0}
 .x-nn section.close::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.16;
   background:url(../assets/img/nn-constellation-white.png) 50% 50%/auto 140% no-repeat}
 @media (max-width:760px){.x-nn .pg-hero::after{background-position:70% 40%;background-size:auto 80%;-webkit-mask-image:none;mask-image:none;opacity:.14}}
+.rv-ic,span.rv-ic{display:grid!important;place-items:center!important;padding:0!important}.rv-ic>svg{margin:0!important;display:block}
+/* window chrome on the Platform hero screens */
+.x-wbar{position:relative;z-index:2;display:flex;align-items:center;height:40px;padding:0 16px;border-radius:16px 16px 0 0;background:#161618;box-shadow:0 0 0 1px rgba(255,255,255,.11),inset 0 1px 0 rgba(255,255,255,.09);border-bottom:1px solid rgba(255,255,255,.07)}
+.x-wbar .x-tl{gap:8px}.x-wbar .x-tl i{width:12px;height:12px}
+.x-wurl{position:absolute;left:50%;transform:translateX(-50%);max-width:46%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:5px 14px;border-radius:6px;background:#0e0e0f;box-shadow:inset 0 0 0 1px rgba(255,255,255,.07);font-family:var(--mono,ui-monospace,monospace);font-size:11px;letter-spacing:.02em;color:#8a8a90}
+.x-wbar+.rv-fit,.x-wbar+.rv-fit .rvp,.x-wbar+.rv-fit::after{border-radius:0!important}
+@media (max-width:760px){.x-wbar{height:30px;padding:0 11px;border-radius:12px 12px 0 0}.x-wbar .x-tl{gap:6px}.x-wbar .x-tl i{width:9px;height:9px}.x-wurl{font-size:9px;padding:3px 9px;max-width:56%}}
