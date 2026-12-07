@@ -924,3 +924,16 @@ main.ax .a-sf>.a-sfh.x-tl-only{padding:11px 16px;min-height:0}
 .a-ck td>*{vertical-align:-4px}
 @media (max-width:760px){.a-ck tbody td{display:block!important}.a-ck tbody tr{border-bottom-color:rgba(255,255,255,.12)}}
 .a-ck .a-no,.a-ck .a-ok{overflow:hidden;vertical-align:-4px!important}
+/* Context Studio hero screen: airier table rows to fill the screen */
+.rv-fit[aria-label^="Revolte Context:"] .rv-tbl tbody td{padding-top:17px!important;padding-bottom:17px!important}
+.rv-fit[aria-label^="Revolte Context:"] .rv-tbl thead th{padding-top:14px!important;padding-bottom:14px!important}
+.rv-fit[aria-label^="Revolte Context:"] .rv-body{gap:22px!important}
+/* Three ways to start: solid black floating cards */
+.dw-tpl,.dw-cus,.dw-n{background:#111113!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08),0 24px 48px -20px rgba(0,0,0,.6)!important}
+.dw-sel,.dw-add{background:#1b1b1e!important}
+/* Template tabs: brand orange underline */
+.tl-tabs button[aria-selected="true"]{box-shadow:inset 0 -2px 0 #FF473A!important}
+/* Template cards: very light gray, no stroke */
+.tl-c{background:#f5f4f1!important;box-shadow:none!important}
+.tl-c:hover{background:#efeee9!important;box-shadow:none!important}
+.tl-ic,.tl-tools b{box-shadow:none!important}
