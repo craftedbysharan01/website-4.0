@@ -1402,3 +1402,8 @@ main.ax .a-sf>.a-sfh.x-tl-only{padding:11px 16px;min-height:0}
 /* one spacing token: title to description */
 :root{--rv-t2d:20px}
 .ax section h2+.pg-lede,.ax section h2+p.lede,.ax section .pg-h2+.pg-lede{margin-top:var(--rv-t2d)!important}
+/* workflow panel = Workflow Studio canvas (dark grey, dotted) — Partha asked for it explicitly */
+.ax .rvw-sec .a-tabset>.a-tp.a-on{background:#0b0b0c radial-gradient(rgba(255,255,255,.11) 1px,transparent 1px) 0 0/14px 14px!important;border:1px solid rgba(255,255,255,.08)}
+.rvw-sec .rvw-what{color:rgba(255,255,255,.8)!important}
+.rvw-sec .rvw-n:not(:nth-child(4n))::after{background:rgba(255,255,255,.35)!important}
+.rvw-sec .rvw-n .rv-node{box-shadow:none!important}
