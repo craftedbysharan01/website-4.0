@@ -259,6 +259,8 @@ def build(name):
     script = meta.get('script')
     # Pages on the v3 system name their stylesheet; older pages keep the pg-/a- sheets.
     sheets = [meta['css']] if meta.get('css') else [meta.get('parts', 'css/parts.css'), 'css/x4.css', 'css/rv.css']
+    if meta.get('extra'):
+        sheets.append(meta['extra'])
     styles = '\n'.join(f'<link rel="stylesheet" href="{h}">' for h in sheets)
     out = f'''<!doctype html>
 <html lang="en">
