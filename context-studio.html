@@ -65,40 +65,42 @@
 </div></div></div></div>
 </div>
 </div></div></div></div>
-<section class="pg-sec pg-paper"><div class="wrap">
-<div class="a-prob">
-<div>
+<section class="pg-sec rvx cs-prob"><div class="wrap">
 <span class="mono pg-eb">The problem</span>
 <h2>Your agents are only as good as what they're told.</h2>
 <p class="pg-lede">Today, the context that makes AI output fit your system lives in senior engineers' heads, scattered wikis and prompts pasted from one chat to the next. Nobody owns it, nobody reviews it, and nobody notices when it goes out of date.</p>
-</div>
-<ul class="a-plist">
-<li><b>Explained again, every time</b><span>Engineers re-brief agents on the same conventions in every session.</span></li>
-<li><b>Different on every team</b><span>Each team's agents follow a different version of your standards.</span></li>
-<li><b>Silently out of date</b><span>Old decisions keep shaping new code long after they were replaced.</span></li>
-</ul>
-</div>
+<div class="rvx-grid c3"><article class="rvx-c"><div class="rvx-v"><div class="rvc"><div class="rv-card" style="padding:6px">
+<div class="rv-cap" style="padding:6px 8px">Three sessions, one convention</div>
+<div class="rv-nav"><svg class="i"><use href="#i-play"></use></svg><span style="color:var(--rv-tx)">Mon · Use the Money type, never floats</span></div>
+<div class="rv-nav"><svg class="i"><use href="#i-play"></use></svg><span style="color:var(--rv-tx)">Tue · Use the Money type, never floats</span></div>
+<div class="rv-nav"><svg class="i"><use href="#i-play"></use></svg><span style="color:var(--rv-tx)">Thu · Use the Money type, never floats</span><span class="rv-pill s-wait" style="margin-left:auto">Again</span></div>
+</div></div></div><div class="rvx-t"><h3>Explained again, every time</h3><p>Engineers re-brief agents on the same conventions in every session.</p></div></article><article class="rvx-c"><div class="rvx-v"><div class="rvc"><div class="rv-card" style="padding:6px">
+<div class="rv-cap" style="padding:6px 8px">Same rule, three answers</div>
+<div class="rv-nav"><svg class="i"><use href="#i-folder"></use></svg><span style="color:var(--rv-tx)">Payments</span><span class="rv-dim" style="margin-left:auto;font-size:12px">Money type</span></div>
+<div class="rv-nav"><svg class="i"><use href="#i-folder"></use></svg><span style="color:var(--rv-tx)">Checkout</span><span class="rv-dim" style="margin-left:auto;font-size:12px">Decimal, 2 places</span></div>
+<div class="rv-nav"><svg class="i"><use href="#i-folder"></use></svg><span style="color:var(--rv-tx)">Reporting</span><span class="rv-dim" style="margin-left:auto;font-size:12px">Floats are fine</span></div>
+</div></div></div><div class="rvx-t"><h3>Different on every team</h3><p>Each team's agents follow a different version of your standards.</p></div></article><article class="rvx-c"><div class="rvx-v"><div class="rvc"><div class="rv-card" style="padding:6px">
+<div class="rv-cap" style="padding:6px 8px">What the agent read</div>
+<div class="rv-nav"><svg class="i"><use href="#i-doc"></use></svg><span style="color:var(--rv-tx);text-decoration:line-through;text-decoration-color:rgba(255,255,255,.4)">ADR-019 · Retry on any error</span><span class="rv-pill s-wait" style="margin-left:auto">Replaced</span></div>
+<div class="rv-nav"><svg class="i"><use href="#i-doc"></use></svg><span style="color:var(--rv-tx)">ADR-042 · Scope writes by tenant</span><span class="rv-pill s-ok" style="margin-left:auto">Current</span></div>
+<div class="rv-nav"><svg class="i"><use href="#i-code"></use></svg><span class="rv-dim">New code follows ADR-019</span><span class="rv-pill s-plain" style="margin-left:auto">4 PRs</span></div>
+</div></div></div><div class="rvx-t"><h3>Silently out of date</h3><p>Old decisions keep shaping new code long after they were replaced.</p></div></article></div>
 </div></section>
 <section class="pg-sec rvx"><div class="wrap">
 <span class="mono pg-eb">Four levels of context</span>
 <h2>Set context once, at the level it belongs.</h2>
 <p class="pg-lede">Some context applies to everything you build. Some applies to one team, one repository or one workflow. Context Studio manages each at its own level, and every run automatically gets the right combination.</p>
-<div class="rvx-grid">
-<article class="rvx-c"><div class="rvx-v"><div class="rvc"><div class="rv-card" style="padding:6px 6px 2px">
+<div class="a-tabset lv-set"><div aria-label="Levels of context" class="a-tabs" role="tablist"><button aria-selected="true" role="tab">Organisation</button><button aria-selected="false" role="tab">Team</button><button aria-selected="false" role="tab">Repository</button><button aria-selected="false" role="tab">Workflow</button></div><div class="a-tp lv-p a-on" role="tabpanel"><div class="lv-l"><span class="mono lv-k">Level 1 of 4</span><h3>The rules everyone builds by</h3><p class="lv-d">Set once by your architecture, security or platform leads. Applies to every team, repository and run.</p><p class="lv-s">Security policies · Compliance rules · Coding standards · Approved libraries · Engineering glossary</p><dl class="lv-m"><div><dt>Managed by</dt><dd>Architecture, security and platform leads</dd></div><div><dt>Kept current by</dt><dd>Owners, with changes reviewed before they apply</dd></div><div><dt>Example</dt><dd>"Never log card data, in any service, in any workflow."</dd></div></dl></div><div class="lv-v"><div class="rvc"><div class="rvc"><div class="rv-card" style="padding:6px 6px 2px">
 <div class="rv-cap" style="padding:6px 8px">Organisation · applies to every run</div>
 <div class="rv-nav"><svg class="i"><use href="#i-shield"></use></svg><span style="color:var(--rv-tx)">Security policies</span><span class="rv-pill s-ok" style="margin-left:auto">Active</span></div>
 <div class="rv-nav"><svg class="i"><use href="#i-doc"></use></svg><span style="color:var(--rv-tx)">Compliance rules</span><span class="rv-pill s-ok" style="margin-left:auto">Active</span></div>
 <div class="rv-nav"><svg class="i"><use href="#i-code"></use></svg><span style="color:var(--rv-tx)">Coding standards</span><span class="rv-pill s-ok" style="margin-left:auto">Active</span></div>
 <div class="rv-nav"><svg class="i"><use href="#i-box"></use></svg><span style="color:var(--rv-tx)">Approved libraries</span><span class="rv-pill s-wait" style="margin-left:auto">1 change in review</span></div>
-</div></div></div><div class="rvx-t"><h3>The rules everyone builds by</h3><p>Set once by your architecture, security or platform leads. Applies to every team, repository and run.</p><p class="rv-sub2">Security policies · Compliance rules · Coding standards · Approved libraries · Engineering glossary</p>
-<div class="ex"><b>Managed by</b>Architecture, security and platform leads</div><div class="ex"><b>Kept current by</b>Owners, with changes reviewed before they apply</div><div class="ex"><b>Example</b>"Never log card data, in any service, in any workflow."</div></div></article>
-<article class="rvx-c"><div class="rvx-v"><div class="rvc"><div class="rv-card" style="padding:12px">
+</div></div></div></div></div><div class="a-tp lv-p" role="tabpanel"><div class="lv-l"><span class="mono lv-k">Level 2 of 4</span><h3>How each team works</h3><p class="lv-d">Each team adds its own conventions and domain knowledge on top of the organisation's rules, without editing them.</p><p class="lv-s">Domain conventions · Team decisions · Service ownership · Runbooks · Domain terms</p><dl class="lv-m"><div><dt>Managed by</dt><dd>Team leads and senior engineers</dd></div><div><dt>Kept current by</dt><dd>The team, with suggestions from its own runs</dd></div><div><dt>Example</dt><dd>"In Payments, all amounts use the Money type, never floats."</dd></div></dl></div><div class="lv-v"><div class="rvc"><div class="rvc"><div class="rv-card" style="padding:12px">
 <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px"><span class="rv-ic"><svg class="i"><use href="#i-doc"></use></svg></span><b style="font-weight:500">Payments conventions</b><span class="rv-pill s-plain" style="margin-left:auto">Team · Payments</span></div>
 <div class="rv-card" style="background:var(--rv-bg);padding:10px 12px;font-size:12.5px;line-height:1.55;color:var(--rv-mu)"><span class="rv-tx" style="color:var(--rv-tx)">Money.</span> All amounts use the <span class="rv-mono" style="color:var(--rv-tx);font-size:11.5px">Money</span> type, never floats.<br/><span style="color:var(--rv-tx)">Ownership.</span> payments-api, ledger-service: Payments.<br/><span style="color:var(--rv-tx)">Runbook.</span> payments-api-runbook.md</div>
 <div class="rv-dim" style="display:flex;align-items:center;gap:8px;margin-top:10px;font-size:12px"><svg class="i" style="width:13px"><use href="#i-sparkle"></use></svg>2 suggestions from this team's runs</div>
-</div></div></div><div class="rvx-t"><h3>How each team works</h3><p>Each team adds its own conventions and domain knowledge on top of the organisation's rules, without editing them.</p><p class="rv-sub2">Domain conventions · Team decisions · Service ownership · Runbooks · Domain terms</p>
-<div class="ex"><b>Managed by</b>Team leads and senior engineers</div><div class="ex"><b>Kept current by</b>The team, with suggestions from its own runs</div><div class="ex"><b>Example</b>"In Payments, all amounts use the Money type, never floats."</div></div></article>
-<article class="rvx-c"><div class="rvx-v"><div class="rvc"><div class="rv-card" style="padding:6px">
+</div></div></div></div></div><div class="a-tp lv-p" role="tabpanel"><div class="lv-l"><span class="mono lv-k">Level 3 of 4</span><h3>What the code itself says</h3><p class="lv-d">Mapped from your repositories and refreshed as they change, so this level largely maintains itself.</p><p class="lv-s">Code graph · Dependencies · Architecture decisions · Test conventions · Change and incident history</p><dl class="lv-m"><div><dt>Managed by</dt><dd>Mostly automatic, with repository owners adding decisions</dd></div><div><dt>Kept current by</dt><dd>Refreshes as code changes</dd></div><div><dt>Example</dt><dd>"ADR-042: every write in payments-api is scoped by tenant."</dd></div></dl></div><div class="lv-v"><div class="rvc"><div class="rvc"><div class="rv-card" style="padding:6px">
 <div style="display:flex;align-items:center;gap:8px;padding:8px"><svg class="i"><use href="#i-gh"></use></svg><b style="font-weight:500">payments-api</b><span class="rv-dim" style="margin-left:auto;font-size:12px;display:flex;gap:5px;align-items:center"><svg class="i" style="width:12px"><use href="#i-refresh"></use></svg>Refreshed 12 min ago</span></div>
 <table class="rv-tbl"><tbody>
 <tr><td>Code graph</td><td class="num">1,842 symbols</td></tr>
@@ -106,18 +108,14 @@
 <tr><td>Architecture decisions</td><td class="num">ADR-001 to ADR-042</td></tr>
 <tr><td>Test conventions</td><td class="num">Vitest · 88% coverage</td></tr>
 </tbody></table>
-</div></div></div><div class="rvx-t"><h3>What the code itself says</h3><p>Mapped from your repositories and refreshed as they change, so this level largely maintains itself.</p><p class="rv-sub2">Code graph · Dependencies · Architecture decisions · Test conventions · Change and incident history</p>
-<div class="ex"><b>Managed by</b>Mostly automatic, with repository owners adding decisions</div><div class="ex"><b>Kept current by</b>Refreshes as code changes</div><div class="ex"><b>Example</b>"ADR-042: every write in payments-api is scoped by tenant."</div></div></article>
-<article class="rvx-c"><div class="rvx-v"><div class="rvc"><div class="rv-card" style="padding:12px;font-family:var(--mono);font-size:11.5px;line-height:1.7;color:var(--rv-mu)">
+</div></div></div></div></div><div class="a-tp lv-p" role="tabpanel"><div class="lv-l"><span class="mono lv-k">Level 4 of 4</span><h3>What this job needs</h3><p class="lv-d">The context a single workflow requires to do its job well, declared by the workflow's owner.</p><p class="lv-s">Required context · Task instructions · Ticket and design inputs · Output expectations · Run memory</p><dl class="lv-m"><div><dt>Managed by</dt><dd>The workflow's owner</dd></div><div><dt>Kept current by</dt><dd>Versioned with the workflow</dd></div><div><dt>Example</dt><dd>"Story to PR needs acceptance criteria and the linked Figma frame before it starts."</dd></div></dl></div><div class="lv-v"><div class="rvc"><div class="rvc"><div class="rv-card" style="padding:12px;font-family:var(--mono);font-size:11.5px;line-height:1.7;color:var(--rv-mu)">
 <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;font-family:var(--body);font-size:12.5px"><svg class="i"><use href="#i-doc"></use></svg><span style="color:var(--rv-tx)">story-to-pr.context.yaml</span><span class="rv-pill s-ok" style="margin-left:auto">Valid</span></div>
 <div><span class="rv-b">requires</span>:</div>
 <div>  - acceptance_criteria</div>
 <div>  - figma_frame <span class="rv-dim"># linked design</span></div>
 <div><span class="rv-b">output</span>: draft_pull_request</div>
 <div><span class="rv-b">memory</span>: per_run</div>
-</div></div></div><div class="rvx-t"><h3>What this job needs</h3><p>The context a single workflow requires to do its job well, declared by the workflow's owner.</p><p class="rv-sub2">Required context · Task instructions · Ticket and design inputs · Output expectations · Run memory</p>
-<div class="ex"><b>Managed by</b>The workflow's owner</div><div class="ex"><b>Kept current by</b>Versioned with the workflow</div><div class="ex"><b>Example</b>"Story to PR needs acceptance criteria and the linked Figma frame before it starts."</div></div></article>
-</div>
+</div></div></div></div></div></div>
 <div aria-label="Org, rules everyone builds by, plus Team, how this team works, plus Repo, what the code says, plus Flow, what this job needs, equals effective context for this run." class="rvx-eq" role="img">
 <div><span class="eq-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4M10 10h4M10 14h4M10 18h4"/></svg></span><b>Org</b><span>Rules everyone builds by</span></div><i>+</i>
 <div><span class="eq-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><b>Team</b><span>How this team works</span></div><i>+</i>
@@ -131,7 +129,7 @@
 <div><h3>See exactly what a run used</h3><p>Every run shows its effective context, item by item, with the level each one came from.</p></div>
 </div>
 </div></section>
-<section class="pg-sec pg-paper" id="cs-proof"><div class="wrap">
+<section class="pg-sec dark cs-proof2" id="cs-proof"><div aria-hidden="true" class="x-ph" style="background-image:url(assets/img/tx-context-studio.jpg)"></div><div aria-hidden="true" class="x-wash"></div><div class="wrap">
 <div class="pg-h2"><div><span class="mono pg-eb">The difference it makes</span><h2>Same task. One agent has your context.</h2></div></div>
 <div aria-label="Example tasks" class="a-tabs" id="cst" role="tablist"></div>
 <div id="csp" role="tabpanel"></div>

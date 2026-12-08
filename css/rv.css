@@ -1071,3 +1071,52 @@ main.ax .a-sf>.a-sfh.x-tl-only{padding:11px 16px;min-height:0}
 .rvq-econ-f b{font-size:28px}
 .rvq-econ-f em{font-size:13px}
 @media (min-width:1101px){.rvx-econ-r{width:1020px}.rvx-econ-g{grid-template-columns:minmax(0,600px) minmax(0,1fr)}.rvx-econ-l .pg-lede{max-width:50ch}}
+/* Four levels of context: tabs */
+.lv-set{margin-top:clamp(40px,5vw,64px)}
+.lv-set>.a-tabs{display:flex!important;gap:36px;padding:0!important;margin:0!important;background:none!important;border:0!important;border-bottom:1px solid rgba(255,255,255,.14)!important;border-radius:0!important;box-shadow:none!important;overflow-x:auto}
+.lv-set>.a-tabs button{flex:none;background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding:0 0 16px!important;margin:0;min-height:0;color:rgba(255,255,255,.55);font:400 17px var(--body);cursor:pointer}
+.lv-set>.a-tabs button[aria-selected="true"]{color:#fff;box-shadow:inset 0 -2px 0 #FF473A!important}
+.lv-p{display:none;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(32px,5vw,80px);align-items:stretch;padding:44px 0 0}
+.lv-p.a-on{display:grid}
+.lv-k{color:rgba(255,255,255,.45)}
+.lv-l h3{margin:16px 0 14px;font:300 clamp(30px,3vw,42px)/1.08 var(--head);letter-spacing:-.03em;color:#fff;max-width:14ch}
+.lv-d{margin:0;color:rgba(255,255,255,.7);font-size:17px;line-height:1.6;max-width:44ch}
+.lv-s{margin:14px 0 0;color:rgba(255,255,255,.42);font-size:14px;line-height:1.6;max-width:50ch}
+.lv-m{margin:36px 0 0;display:grid}
+.lv-m>div{display:grid;grid-template-columns:150px 1fr;gap:16px;padding:16px 0;border-top:1px solid rgba(255,255,255,.1)}
+.lv-m dt{font:400 11px/1.7 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.45)}
+.lv-m dd{margin:0;color:rgba(255,255,255,.85);font-size:15px;line-height:1.55}
+.lv-v{position:relative;display:grid;place-items:center;min-height:440px;padding:40px;border-radius:8px;background:#141416;box-shadow:inset 0 0 0 1px rgba(255,255,255,.07);overflow:hidden}
+.lv-v>.rvc{width:100%;max-width:440px;zoom:1.12}
+@media (max-width:900px){.lv-p.a-on{grid-template-columns:1fr}.lv-v{min-height:0;padding:28px 20px}.lv-m>div{grid-template-columns:1fr;gap:4px}.lv-set>.a-tabs{gap:24px}}
+.ax .lv-set>.lv-p.a-on{display:grid!important;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);padding:44px 0 0!important}
+.ax .lv-set>.lv-p:not(.a-on){display:none!important}
+.ax .lv-set>.a-tabs button{color:rgba(255,255,255,.55)!important;background:none!important}
+.ax .lv-set>.a-tabs button[aria-selected="true"]{color:#fff!important}
+.ax .lv-set,.ax .lv-set>.a-tabs{background:none!important;border-color:transparent;border-radius:0;box-shadow:none}
+.ax .lv-set>.a-tabs{border-bottom:1px solid rgba(255,255,255,.14)!important;padding:0!important}
+.ax .lv-set>.a-tabs::before{display:none!important}
+@media (max-width:900px){.ax .lv-set>.lv-p.a-on{grid-template-columns:1fr}}
+.lv-set+.rvx-eq{margin-top:56px}
+/* Context Studio: problem section spacing, proof section on a photo with tabs */
+.cs-prob{padding-top:clamp(96px,11vw,150px);padding-bottom:clamp(96px,11vw,150px)}
+.cs-proof2{padding-top:clamp(110px,12vw,170px)!important;padding-bottom:clamp(110px,12vw,170px)!important}
+.cs-proof2 h2{color:#f7f6f3}
+.ax .cs-proof2 .a-tabs{display:flex!important;gap:36px;padding:0!important;background:none!important;border:0!important;border-bottom:1px solid rgba(255,255,255,.2)!important;border-radius:0!important;box-shadow:none!important;margin-top:56px!important;overflow-x:auto}
+.ax .cs-proof2 .a-tabs button{flex:none;background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding:0 0 16px!important;min-height:0;color:rgba(255,255,255,.6)!important;font:400 17px var(--body)}
+.ax .cs-proof2 .a-tabs button[aria-selected="true"]{color:#fff!important;box-shadow:inset 0 -2px 0 #FF473A!important}
+.ax .cs-proof2 .a-task{margin-top:32px;padding:16px 20px;border-radius:8px;background:#111113;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);color:#f2f1ee;font:400 14.5px var(--mono)}
+.ax .cs-proof2 .a-vs2{gap:16px;margin-top:16px}
+.ax .cs-proof2 .a-vs2>div{border:0;border-radius:8px;padding:34px 36px;background:#111113;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);color:#f2f1ee}
+.ax .cs-proof2 .a-vs2>div:last-child{background:#f7f6f3;color:#111110;box-shadow:0 40px 80px -40px rgba(0,0,0,.7)}
+.ax .cs-proof2 .a-vs2 .a-lab{color:rgba(255,255,255,.5)}
+.ax .cs-proof2 .a-vs2 .a-lab.a-us{color:#55554f}
+.ax .cs-proof2 .a-vs2 h3{margin:14px 0 0;font:300 clamp(26px,2.4vw,34px)/1.1 var(--head);letter-spacing:-.03em}
+.ax .cs-proof2 .a-vs2 ul{list-style:none;padding:0;margin:28px 0 0}
+.ax .cs-proof2 .a-vs2 li{position:relative;margin:0;padding:16px 0 16px 34px;border-top:1px solid rgba(255,255,255,.1);font-size:16px;line-height:1.5;color:rgba(255,255,255,.72)}
+.ax .cs-proof2 .a-vs2>div:last-child li{border-top-color:rgba(17,17,16,.12);color:#1d1d1b}
+.ax .cs-proof2 .a-vs2 li::before{content:"";position:absolute;left:0;top:18px;width:20px;height:20px;border-radius:50%;background:#3a3a3e no-repeat center/11px url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round'><path d='M6 6l12 12M18 6L6 18'/></svg>")}
+.ax .cs-proof2 .a-vs2>div:last-child li::before{background:#3fb950 no-repeat center/11px url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'><path d='M5 12.5l4.5 4.5L19 7.5'/></svg>")}
+.ax .cs-proof2 .a-vs2>div:last-child h3{color:#111110}
+.cs-prob .rvx-v>.rvc{zoom:1}
+.cs-prob .rv-nav span:first-of-type{white-space:nowrap}
