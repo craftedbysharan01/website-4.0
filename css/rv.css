@@ -1563,3 +1563,4 @@ main.ax .a-sf>.a-sfh.x-tl-only{padding:11px 16px;min-height:0}
 /* list column matches the photo stage height; open level takes the extra space */
 @media (min-width:1001px){.lv2{align-items:stretch!important}.lv2-list{align-self:stretch!important;justify-content:flex-start!important}.lv2-list>li.lv2-i.on{flex:1 1 auto!important}.lv2-stage{min-height:480px!important}}
 @media (min-width:1001px){.lv2-hd .rvx-3 p{font-size:14px!important}}
+@media (min-width:1001px){.lv2-hd .rvx-3>div:first-child{border-left:0!important;padding-left:0!important}.lv2-hd .rvx-3>div:first-child::before{display:none!important}}
