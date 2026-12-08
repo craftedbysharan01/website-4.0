@@ -1407,3 +1407,28 @@ main.ax .a-sf>.a-sfh.x-tl-only{padding:11px 16px;min-height:0}
 .rvw-sec .rvw-what{color:rgba(255,255,255,.8)!important}
 .rvw-sec .rvw-n:not(:nth-child(4n))::after{background:rgba(255,255,255,.35)!important}
 .rvw-sec .rvw-n .rv-node{box-shadow:none!important}
+/* Explore a workflow: lighter nodes, snake layout so 4 connects to 5, summary top-left */
+.ax .rvw-sec .a-tabset>.a-tp.a-on{border:0!important;justify-content:flex-start!important;padding:28px 36px 48px!important}
+.rvw-sec .rvw-what{text-align:left!important;margin:0 0 auto!important;font:400 13px/1.5 var(--body)!important;color:rgba(255,255,255,.5)!important;white-space:normal!important;max-width:60ch!important}
+.rvw-sec .rvw{margin:auto!important;width:min(1080px,100%)!important;padding-top:40px!important}
+.rvw-sec .rvw-n .rv-node dl{display:none}
+.rvw-sec .rvw-n .rv-node .t{border-bottom:0;margin:0;padding:0}
+.rvw-sec .rvw-track{gap:72px 40px!important}
+.rvw-sec .rvw-n:nth-child(5){grid-column:4;grid-row:2}.rvw-sec .rvw-n:nth-child(6){grid-column:3;grid-row:2}
+.rvw-sec .rvw-n:nth-child(7){grid-column:2;grid-row:2}.rvw-sec .rvw-n:nth-child(8){grid-column:1;grid-row:2}
+/* reset old connectors */
+.rvw-sec .rvw-track .rvw-n::after,.rvw-sec .rvw-track .rvw-n::before{content:none!important}
+.rvw-sec .rvw-track .rvw-n:not(:last-child)::after{content:""!important;display:block!important;position:absolute;background:rgba(255,255,255,.35)!important;z-index:0}
+.rvw-sec .rvw-track .rvw-n:not(:last-child)::before{content:""!important;display:block!important;position:absolute;width:7px;height:7px;border-radius:50%;background:#0b0b0c;border:1px solid rgba(255,255,255,.6);z-index:2}
+/* row 1 → right */
+.rvw-sec .rvw-track .rvw-n:nth-child(-n+3)::after{top:50%;right:-40px;left:auto;width:40px;height:1px;transform-origin:left}
+.rvw-sec .rvw-track .rvw-n:nth-child(-n+3)::before{top:calc(50% - 4px);right:-4px;left:auto}
+/* 4 → down to 5 */
+.rvw-sec .rvw-track .rvw-n:nth-child(4)::after{left:50%;right:auto;top:100%;width:1px;height:72px;transform-origin:top}
+.rvw-sec .rvw-track .rvw-n:nth-child(4)::before{left:calc(50% - 4px);right:auto;top:calc(100% - 4px)}
+/* row 2 → left */
+.rvw-sec .rvw-track .rvw-n:nth-child(n+5)::after{top:50%;left:-40px;right:auto;width:40px;height:1px;transform-origin:right}
+.rvw-sec .rvw-track .rvw-n:nth-child(n+5)::before{top:calc(50% - 4px);left:-4px;right:auto}
+.rvw-sec .rvw-vis .rvw-play .rvw-n:nth-child(4)::after{animation-name:rvwLineY}
+@keyframes rvwLineY{from{opacity:0;transform:scaleY(0)}to{opacity:1;transform:scaleY(1)}}
+@media (max-width:900px){.rvw-sec .rvw-n:nth-child(n){grid-column:auto;grid-row:auto}.rvw-sec .rvw-track .rvw-n::after,.rvw-sec .rvw-track .rvw-n::before{display:none!important}.rvw-sec .rvw-track{gap:14px!important}}
