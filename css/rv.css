@@ -1682,3 +1682,5 @@ main.ax .a-sf>.a-sfh.x-tl-only{padding:11px 16px;min-height:0}
 #p-context-studio .a-plist{border-top:0!important}
 #p-context-studio .a-plist li:first-child{padding-top:0!important}
 #p-context-studio .a-plist li:last-child{border-bottom:0!important;padding-bottom:0!important}
+/* Managed like code: right container matches left column height (Dec 8) */
+@media(min-width:761px){#p-context-studio .cs-sfbox{align-self:stretch!important;height:auto}#p-context-studio .cs-sfbox+*,#p-context-studio .a-split:has(.cs-sfbox){align-items:stretch!important}}
