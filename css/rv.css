@@ -1432,3 +1432,4 @@ main.ax .a-sf>.a-sfh.x-tl-only{padding:11px 16px;min-height:0}
 .rvw-sec .rvw-vis .rvw-play .rvw-n:nth-child(4)::after{animation-name:rvwLineY}
 @keyframes rvwLineY{from{opacity:0;transform:scaleY(0)}to{opacity:1;transform:scaleY(1)}}
 @media (max-width:900px){.rvw-sec .rvw-n:nth-child(n){grid-column:auto;grid-row:auto}.rvw-sec .rvw-track .rvw-n::after,.rvw-sec .rvw-track .rvw-n::before{display:none!important}.rvw-sec .rvw-track{gap:14px!important}}
+.rvw-sec .rvw-ti{display:none!important}
