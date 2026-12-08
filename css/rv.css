@@ -1399,3 +1399,6 @@ main.ax .a-sf>.a-sfh.x-tl-only{padding:11px 16px;min-height:0}
 .rvw-sec .rvw-vis .rvw-play .rvw-n:nth-child(6)::after,.rvw-sec .rvw-vis .rvw-play .rvw-n:nth-child(6)::before{animation-delay:5.6s}
 .rvw-sec .rvw-vis .rvw-play .rvw-n:nth-child(7)::after,.rvw-sec .rvw-vis .rvw-play .rvw-n:nth-child(7)::before{animation-delay:6.6s}
 .rvw-sec .rvw-vis .rvw-play .rvw-n:nth-child(8)::after,.rvw-sec .rvw-vis .rvw-play .rvw-n:nth-child(8)::before{animation-delay:7.6s}
+/* one spacing token: title to description */
+:root{--rv-t2d:20px}
+.ax section h2+.pg-lede,.ax section h2+p.lede,.ax section .pg-h2+.pg-lede{margin-top:var(--rv-t2d)!important}
