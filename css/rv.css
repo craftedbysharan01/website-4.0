@@ -1365,7 +1365,7 @@ main.ax .a-sf>.a-sfh.x-tl-only{padding:11px 16px;min-height:0}
 .rvw-sec .rvw-n:not(:nth-child(4n))::after{background:rgba(255,255,255,.45)!important}
 .rvw-sec .rvw-n:not(:nth-child(4n))::before{content:"";display:block!important;position:absolute;right:-4px;top:calc(50% - 3px);width:7px;height:7px;border-radius:50%;background:#141416;border:1px solid rgba(255,255,255,.55);z-index:1;left:auto}
 .rvw-sec .rvw-n.t-lp{border-style:dashed!important}
-.ax .rvw-sec .a-tabset>.a-tp.a-on{background-image:url(../assets/img/rvw-light.jpg)!important}
+.ax .rvw-sec .a-tabset>.a-tp.a-on{background-image:url(../assets/img/rvw-light2.jpg)!important}
 .ax .rvw-sec .a-tabset>.a-tp.a-on::before{background:none!important}
 .rvw-sec .rvw-what{color:#111110!important}
 .rvw-sec .rvw-n:not(:nth-child(4n))::after{background:rgba(17,17,16,.45)!important}
