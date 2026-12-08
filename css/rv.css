@@ -1444,3 +1444,51 @@ main.ax .a-sf>.a-sfh.x-tl-only{padding:11px 16px;min-height:0}
 .rvw-sec .rvw-n .rv-node{height:auto!important}
 .rvw-sec .rvw-track{align-items:start}
 .rvw-sec .rvw-what{text-align:center!important;margin:0 auto!important;max-width:none!important}
+/* Context Studio: Four levels, list + photo stage layout */
+.lv2-hd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:48px;align-items:start}
+.lv2-hd .pg-lede{max-width:46ch}
+.lv2-hd .rvx-3{display:grid!important;grid-template-columns:repeat(3,1fr)!important;gap:0!important;margin:0!important;padding-top:8px}
+.lv2-hd .rvx-3>div{padding:0 24px!important;border:0!important;border-left:1px solid rgba(255,255,255,.1)!important;background:none!important;border-radius:0!important}
+.lv2-hd .rvx-3 h3{font:500 15px/1.35 var(--body)!important;color:#f7f6f3;margin:0 0 10px!important}
+.lv2-hd .rvx-3 p{font-size:14px!important;line-height:1.55;color:rgba(255,255,255,.55)!important;margin:0}
+.lv2{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:28px;margin-top:56px;padding:28px;border:1px solid rgba(255,255,255,.08);border-radius:8px;background:#0e0e0f}
+.lv2-list{list-style:none;margin:0;padding:0;align-self:end}
+.lv2-i{position:relative;border-top:1px solid rgba(255,255,255,.1)}
+.lv2-i::before{content:"";position:absolute;left:0;top:-1px;height:1px;width:0;background:#f7f6f3}
+.lv2-i.on::before{width:100%}
+.lv2-vis .lv2-i.run::before{width:0;animation:lv2Load 9s linear forwards}
+@keyframes lv2Load{to{width:100%}}
+.lv2-i button{display:flex;align-items:center;gap:14px;width:100%;padding:22px 0;background:none;border:0;color:rgba(255,255,255,.6);font:400 18px var(--body);text-align:left;cursor:pointer}
+.lv2-i button .mono{font-size:11px;color:rgba(255,255,255,.35)}
+.lv2-i.on button{color:#fff;padding-bottom:12px}
+.lv2-b{display:none;padding:0 0 24px 33px}
+.lv2-i.on .lv2-b{display:block}
+.lv2-b h3{margin:0 0 6px;font:500 15px var(--body);color:#f7f6f3}
+.lv2-b p{margin:0 0 10px;font-size:14.5px;line-height:1.55;color:rgba(255,255,255,.6)}
+.lv2-b .lv2-s{font-size:13px;color:rgba(255,255,255,.45)}
+.lv2-b dl{display:grid;gap:6px;margin:12px 0 0}
+.lv2-b dl>div{display:grid;grid-template-columns:120px 1fr;gap:12px;font-size:13px}
+.lv2-b dt{font:400 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:rgba(255,255,255,.4);padding-top:2px}
+.lv2-b dd{margin:0;color:rgba(255,255,255,.75)}
+.lv2-stage{position:relative;min-height:600px;border-radius:6px;overflow:hidden;display:grid;place-items:center}
+.lv2-ph{position:absolute;inset:0;background:#141416 url(../assets/img/tx-context-studio.jpg) center/cover}
+.lv2-ph::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 55%,rgba(14,14,15,.7))}
+.lv2-v{position:relative;grid-area:1/1;width:min(460px,86%);opacity:0;transform:translateY(10px);transition:opacity .4s,transform .4s;pointer-events:none}
+.lv2-v.on{opacity:1;transform:none;pointer-events:auto}
+.lv2-v .rvc{background:none!important;padding:0!important;border:0!important;box-shadow:none!important}
+.lv2-v .rv-card{background:#141416;border:1px solid rgba(255,255,255,.1);box-shadow:0 30px 60px -30px rgba(0,0,0,.8)}
+.lv2+.rvx-eq{margin-top:40px!important}
+@media (max-width:1000px){.lv2-hd,.lv2{grid-template-columns:1fr}.lv2-hd .rvx-3{grid-template-columns:1fr!important;gap:20px!important}.lv2-hd .rvx-3>div{border-left:0!important;padding:0!important}.lv2-stage{min-height:380px}.lv2-list{order:2}}
+.lv2-list,.lv2-list li,.lv2-b,.lv2-b dl,.lv2-b dl>div{background:none!important;background-image:none!important}
+.lv2-b dl.lv-m>div{padding:0!important;border:0!important;margin:0!important;min-height:0!important}
+.lv2-b dl.lv-m dd{font-size:13px!important;line-height:1.5}
+.lv2-list{align-self:stretch;display:flex;flex-direction:column;justify-content:flex-end}
+.lv2-hd .rvx-3,.lv2-hd .rvx-3>div{overflow:visible!important;height:auto!important;max-height:none!important;border-top:0!important;box-shadow:none!important}
+.lv2-hd .rvx-3{border:0!important}
+.lv2-stage{min-height:560px}
+.lv2-list{justify-content:center!important}
+.lv2-list>li{flex:0 0 auto!important;height:auto!important;min-height:0!important}
+.lv2-stage{min-height:520px!important}
+.lv2-hd{align-items:start}
+.lv2-list>li.lv2-i{padding:0!important}
+.lv2-list{justify-content:flex-end!important}
