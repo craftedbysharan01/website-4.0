@@ -1433,3 +1433,5 @@ main.ax .a-sf>.a-sfh.x-tl-only{padding:11px 16px;min-height:0}
 @keyframes rvwLineY{from{opacity:0;transform:scaleY(0)}to{opacity:1;transform:scaleY(1)}}
 @media (max-width:900px){.rvw-sec .rvw-n:nth-child(n){grid-column:auto;grid-row:auto}.rvw-sec .rvw-track .rvw-n::after,.rvw-sec .rvw-track .rvw-n::before{display:none!important}.rvw-sec .rvw-track{gap:14px!important}}
 .rvw-sec .rvw-ti{display:none!important}
+@media (min-width:901px){.ax .rvw-sec .a-tabset>.a-tp.a-on{min-height:0!important;padding:28px 36px 48px!important}}
+.rvw-sec .rvw{padding-top:36px!important;margin:0 auto!important}
