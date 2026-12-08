@@ -997,3 +997,11 @@ main.ax .a-sf>.a-sfh.x-tl-only{padding:11px 16px;min-height:0}
 .ts-ring{display:none!important}
 .ts-core{padding:30px 20px!important;gap:0!important;box-shadow:0 30px 60px -30px rgba(0,0,0,.6)!important}
 .ts-logo svg{width:112px!important}
+/* economics: wider text column, title on 2 lines, screen bleeds off the right */
+@media (min-width:1101px){
+.rvx-econ{overflow:hidden}
+.rvx-econ-g{grid-template-columns:minmax(0,600px) minmax(0,1fr);gap:72px}
+.rvx-econ-l h2{max-width:none}
+.rvx-econ-l .pg-lede{max-width:48ch}
+.rvx-econ-r{width:880px;max-width:none}
+}
