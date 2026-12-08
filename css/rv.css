@@ -1627,3 +1627,7 @@ main.ax .a-sf>.a-sfh.x-tl-only{padding:11px 16px;min-height:0}
 #p-context-studio .sc2 .sc-cv li{display:flex;align-items:center;gap:8px;white-space:nowrap}
 #p-context-studio .sc2 .a-lab{padding:0 4px}
 #p-context-studio .sc2 .a-sv,#p-context-studio .sc2 h3,#p-context-studio .sc2 p{padding:0 4px}
+/* Managed like code: UI cards in a grey container (Dec 8) */
+#p-context-studio .cs-sfbox{background:#f2f2f2;border:1px solid #e6e6e6;border-radius:8px;padding:40px;align-self:center;display:flex;flex-direction:column;justify-content:center}
+#p-context-studio .cs-sfbox .a-sf{box-shadow:none!important}
+@media(max-width:760px){#p-context-studio .cs-sfbox{padding:16px}}
