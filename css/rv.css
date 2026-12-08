@@ -1324,3 +1324,16 @@ main.ax .a-sf>.a-sfh.x-tl-only{padding:11px 16px;min-height:0}
 .ae2{margin-top:28px!important}
 .x-why-plain .a-ck tbody td:first-child{font-size:15px!important;font-weight:400!important;color:rgba(255,255,255,.8)!important}
 .x-why-plain .a-ck tbody td:first-child{font-family:var(--body)!important;letter-spacing:0!important}
+/* steps as Workflow Studio nodes */
+.rvw-sec .rvw-track{gap:28px 18px}
+.rvw-sec .rvw-n{padding:6px!important;gap:0!important;background:#141416!important;border:1px solid rgba(255,255,255,.12)!important;border-radius:8px!important;min-height:0}
+.rvw-sec .rvw-n:not(:nth-child(4n))::after{right:-19px;width:18px}
+.rvw-sec .rvw-n .rvw-k{padding:4px 6px 8px;font:400 12px var(--body)!important;letter-spacing:0!important;text-transform:none!important;color:rgba(255,255,255,.55)!important}
+.rvw-sec .rvw-k .dots{margin-left:auto;letter-spacing:1px;color:rgba(255,255,255,.3)}
+.rvw-sec .rvw-in{display:flex;gap:9px;align-items:flex-start;padding:10px;background:#1b1b1e;border:1px solid rgba(255,255,255,.08);border-radius:6px 6px 0 0;border-bottom:0;flex:1}
+.rvw-sec .rvw-ic{flex:none;display:grid;place-items:center;width:26px;height:26px;border-radius:6px;border:1px solid rgba(255,255,255,.1);background:#141416}
+.rvw-sec .rvw-ic .i{width:13px;height:13px;color:rgba(255,255,255,.75)}
+.rvw-sec .rvw-in .rvw-x{font:500 13px/1.35 var(--body)!important;color:#f7f6f3}
+.rvw-sec .rvw-m{display:flex;justify-content:space-between;align-items:center;padding:8px 10px;background:#1b1b1e;border:1px solid rgba(255,255,255,.08);border-top:1px solid rgba(255,255,255,.06);border-radius:0 0 6px 6px;font-size:11px;color:rgba(255,255,255,.45)}
+.rvw-sec .rvw-m .rvw-i{margin:0!important}
+.rvw-sec .rvw-n.t-ap{border:1px solid rgba(255,255,255,.4)!important;box-shadow:0 0 0 3px rgba(255,255,255,.06)}
