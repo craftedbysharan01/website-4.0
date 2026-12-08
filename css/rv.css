@@ -1573,3 +1573,5 @@ main.ax .a-sf>.a-sfh.x-tl-only{padding:11px 16px;min-height:0}
 .lv2-i::before{height:2px!important;bottom:-1.5px!important;background:#FF473A!important}
 .lv2-i.on:not(.run)::before{width:0}
 .lv2-i.on button .mono{color:#FF473A!important}
+.on-stage{background:url(../assets/dw/g2.jpg) center/cover no-repeat!important;box-shadow:none!important}
+.on-ln line{stroke:rgba(255,255,255,.55)!important}
