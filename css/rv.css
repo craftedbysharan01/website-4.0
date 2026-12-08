@@ -1323,3 +1323,4 @@ main.ax .a-sf>.a-sfh.x-tl-only{padding:11px 16px;min-height:0}
 @media (max-width:620px){.rvw-sec .rvw-io,.rvw-sec .rvw-io.end{flex-direction:row!important;align-items:flex-start!important;flex-wrap:wrap;text-align:left!important}}
 .ae2{margin-top:28px!important}
 .x-why-plain .a-ck tbody td:first-child{font-size:15px!important;font-weight:400!important;color:rgba(255,255,255,.8)!important}
+.x-why-plain .a-ck tbody td:first-child{font-family:var(--body)!important;letter-spacing:0!important}
