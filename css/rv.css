@@ -1526,3 +1526,13 @@ main.ax .a-sf>.a-sfh.x-tl-only{padding:11px 16px;min-height:0}
 .ax .cs-proof2.cs-light .a-vs2>div:first-child .a-lab{color:#8a4a45!important}
 .ax .cs-proof2.cs-light .a-vs2>div:first-child li{color:#3a3a37!important;border-top-color:rgba(255,71,58,.14)!important}
 .ax .cs-proof2.cs-light .a-vs2>div:first-child li::before{background-color:#e5534b!important}
+/* Four levels: no container, no top line, icon meta rows (Partha Dec 8) */
+.lv2{border:0!important;padding:0!important;background:none!important;border-radius:0!important}
+.lv2-i{border-top:0!important;border-bottom:1px solid rgba(255,255,255,.1)}
+.lv2-i::before{top:auto!important;bottom:-1px!important}
+.lv2-list>li.lv2-i:last-child{border-bottom:0}
+.lv2-meta{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:10px}
+.lv2-meta li{display:flex;align-items:flex-start;gap:10px;font-size:14px;line-height:1.45;color:rgba(255,255,255,.72)}
+.lv2-meta svg{flex:none;margin-top:2px;color:rgba(255,255,255,.45)}
+.lv2-meta li:last-child span{color:rgba(255,255,255,.55);font-style:italic}
+@media (min-width:1001px){.lv2-hd{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)!important}.lv2-hd .rvx-3 h3{white-space:nowrap;font-size:16px!important}}
