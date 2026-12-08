@@ -1055,3 +1055,19 @@ main.ax .a-sf>.a-sfh.x-tl-only{padding:11px 16px;min-height:0}
 .ag-win::after{content:"";position:absolute;left:0;right:0;bottom:0;height:120px;background:linear-gradient(180deg,rgba(12,12,13,0),#0c0c0d);pointer-events:none}
 @media (max-width:900px){.ag-win{grid-template-columns:1fr;height:640px}.ag-sb{display:none}.ag-st{grid-template-columns:1fr 1fr}.ag-st>div:nth-child(3){border-left:0}.ag-st>div:nth-child(n+3){border-top:1px solid rgba(255,255,255,.08)}}
 .ag-sk .ag-cv{transform:rotate(-90deg)}
+/* economics: plain numbers, breathing room, larger card */
+.rvx-princ{margin-top:44px}
+.rvx-princ li{grid-template-columns:34px 1fr;gap:4px 14px;padding:30px 0}
+.rvx-princ li::before{width:auto;height:auto;border:0;border-radius:0;display:block;place-items:unset;font:400 13px/1.6 var(--mono);color:rgba(255,255,255,.55)}
+.rvx-princ b{font-size:17px}
+.rvx-princ span{font-size:15.5px;line-height:1.6}
+.rvx-econ-l .pg-lede{font-size:18px;line-height:1.65}
+.rvx-econ-r{font-size:15.5px}
+.rvx-econ-r .rv-card{padding:10px 10px 0!important}
+.rvx-econ-r .rv-card>div:first-child{padding:20px 22px 16px!important}
+.rvx-econ-r .rv-card>div:first-child b{font-size:17px!important}
+.rvq-econ td{padding:19px 22px}.rvq-econ th{padding:14px 22px}
+.rvq-econ-f>div{padding:22px 26px}
+.rvq-econ-f b{font-size:28px}
+.rvq-econ-f em{font-size:13px}
+@media (min-width:1101px){.rvx-econ-r{width:1020px}.rvx-econ-g{grid-template-columns:minmax(0,600px) minmax(0,1fr)}.rvx-econ-l .pg-lede{max-width:50ch}}
