@@ -1871,3 +1871,43 @@ main .a-sf table:not(.rv-tbl) th:not(:last-child),main .a-sf table:not(.rv-tbl) 
 .lx-p4 .lx-top{padding:12px 13px;gap:6px}.lx-p3 .lx-top{padding:14px}
 @media(max-width:900px){.lx-x{transform:rotateX(58deg) rotateZ(-42deg) scale(.5)}}
 @media(max-width:900px){.lx-stage{height:400px}.lx-x{margin-top:150px!important;transform:rotateX(58deg) rotateZ(-42deg) scale(.44)!important}.lx-x .lx-p1{--z:80px}.lx-x .lx-p2{--z:155px}.lx-x .lx-p3{--z:225px}.lx-x .lx-p4{--z:290px}}
+/* ===== Platform overview 3D layer hero (.hx) ===== */
+.hx{position:relative;height:820vh;background:#0e0e0f;color:#f5f5f5}
+.hx-pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.hx-cv{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hx-hero{position:absolute;left:50%;top:clamp(110px,15vh,170px);transform:translate3d(-50%,0,0);width:min(980px,calc(100% - 40px));text-align:center;z-index:2;will-change:opacity,transform}
+.hx-hero .pg-eb{color:rgba(245,245,245,.55)}
+.hx h1{font-family:var(--head);font-weight:300;font-size:clamp(40px,5.2vw,80px);line-height:1;letter-spacing:-.045em;text-wrap:balance;color:#fff;margin:14px auto 0;max-width:16ch}
+.hx-hero .pg-lede{color:rgba(245,245,245,.62);max-width:60ch;margin:22px auto 0;font-size:17px;line-height:1.55}
+.hx-hero .pg-ctas{justify-content:center;margin-top:30px}
+.hx-cue{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:rgba(245,245,245,.4);z-index:2}
+.hx-head{position:absolute;left:50%;top:clamp(96px,12vh,140px);transform:translateX(-50%);text-align:center;z-index:2;opacity:0;width:calc(100% - 40px)}
+.hx-head .pg-eb{color:rgba(245,245,245,.55)}
+.hx-head h2{font-family:var(--head);font-weight:300;font-size:clamp(34px,4vw,60px);letter-spacing:-.04em;line-height:1;color:#fff;margin:12px 0 0}
+.hx-list{list-style:none;margin:0;padding:0}
+.hx-i{position:absolute;inset:0;pointer-events:none;opacity:0;z-index:2}
+.hx-l,.hx-r{position:absolute;top:50%;transform:translate3d(0,calc(-50% + var(--y,0px)),0)}
+.hx-l{left:clamp(24px,6vw,110px);width:min(330px,28vw);padding-left:20px;border-left:2px solid #FF473A}
+.hx-l .mono{display:block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:rgba(245,245,245,.5)}
+.hx-l h3{font-family:var(--head);font-weight:300;font-size:clamp(34px,3.6vw,56px);line-height:1;letter-spacing:-.04em;color:#fff;margin:12px 0 0}
+.hx-r{right:clamp(24px,6vw,110px);width:min(340px,28vw)}
+.hx-r b{display:block;font:500 15px/1.35 var(--body);color:#fff}
+.hx-r p{margin:10px 0 0;font-size:16px;line-height:1.55;color:rgba(245,245,245,.62)}
+.hx-prog{position:absolute;left:50%;bottom:30px;transform:translateX(-50%);display:flex;gap:6px;z-index:2;opacity:var(--prog,0);transition:opacity .4s}
+.hx-prog i{width:28px;height:2px;background:rgba(255,255,255,.18);transition:background .3s}
+.hx-prog i.on{background:#FF473A}
+.hx-nogl{height:auto}.hx-nogl .hx-pin{position:relative;height:auto;padding:150px 20px 80px}
+.hx-nogl .hx-cv,.hx-nogl .hx-cue,.hx-nogl .hx-prog{display:none}
+.hx-nogl .hx-hero,.hx-nogl .hx-head,.hx-nogl .hx-i,.hx-nogl .hx-l,.hx-nogl .hx-r{position:relative;inset:auto;left:auto;right:auto;top:auto;transform:none;opacity:1;width:auto;margin:0 auto 40px;max-width:720px}
+@media(max-width:760px){
+ .hx{height:760vh}
+ .hx-hero{top:96px}.hx h1{font-size:clamp(36px,10.5vw,46px)}.hx-hero .pg-lede{font-size:15px;margin-top:16px}.hx-hero .pg-ctas{margin-top:22px}
+ .hx-l{top:88px;left:20px;width:calc(100% - 40px);transform:translate3d(0,var(--y,0px),0)}
+ .hx-l h3{font-size:34px}
+ .hx-r{top:auto;bottom:64px;left:20px;right:20px;width:auto;transform:translate3d(0,var(--y,0px),0)}
+ .hx-r p{font-size:14.5px}
+ .hx-head{top:92px}
+}
+.hx-head h2{text-align:center;max-width:none;margin-inline:auto}
+@media(max-width:760px){.hx-l{top:auto;bottom:178px}.hx-l h3{font-size:32px;margin-top:8px}.hx-r{bottom:52px}.hx-r b{font-size:14px}.hx-r p{margin-top:6px}}
+@media(min-width:761px){.hx-l{width:min(330px,24vw)}.hx-r{width:min(340px,24vw)}.hx-l h3{font-size:clamp(30px,3.2vw,56px)}}
