@@ -38,7 +38,7 @@ body.inner{background:#0e0e0f!important}
 <div class="state-stage" id="stage"></div>
 </div></div>
 <script>
-const GROUPS=[['Hero',[['hero','Logo block (hero)',0],['unveil','Unveiling',.15]]],['Layer in focus',[['execute','Execute',.27],['govern','Govern and deploy',.41],['shape','Shape the work',.55],['do','Do the work',.69],['measure','Measure the work',.83]]],['End',[['all','All layers lit',.995]]]];
+const GROUPS=[['Hero',[['hero','Logo block (hero)',0],['unveil','Settling',.11]]],['Layer in focus',[['execute','Execute',.236],['govern','Govern and deploy',.388],['shape','Shape the work',.54],['do','Do the work',.692],['measure','Measure the work',.844]]],['End',[['all','All layers lit',.995]]]];
 const STATES=GROUPS.flatMap(g=>g[1]);
 const nav=document.querySelector('.state-switcher'),sel=document.querySelector('select');const ICON='<svg aria-hidden="true" viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v4a3 3 0 0 0 3 3h7"/><path d="m10 7 3 3-3 3"/></svg>';
 GROUPS.forEach(([gname,list],gi)=>{const g=document.createElement('div');g.className='state-switcher-group';g.setAttribute('role','group');g.setAttribute('aria-labelledby','sg'+gi);g.innerHTML=`<span class="state-switcher-heading" id="sg${gi}">${ICON}${gname}</span>`;const og=document.createElement('optgroup');og.label=gname;

@@ -72,12 +72,12 @@ function init() {
   const plates = [];
   glyphs.forEach((g, i) => {
     const grp = new THREE.Group();
-    const m = new THREE.Mesh(plateGeo, [topMat, sideMat]); grp.add(m);
+    const tm = topMat.clone(); const m = new THREE.Mesh(plateGeo, [tm, sideMat]); grp.add(m);
     const gm = new THREE.MeshStandardMaterial({ color: 0x000000, emissive: 0xffffff, emissiveIntensity: 0, roughness: 1, metalness: 0 });
     const gg = new THREE.ExtrudeGeometry(g(), { depth: 0.01, bevelEnabled: false, curveSegments: 20 });
     gg.rotateX(-Math.PI / 2); gg.scale(1.15, 1, 1.15);
     const gl = new THREE.Mesh(gg, gm); gl.position.y = H + 0.002; gl.rotation.y = Math.PI / 4; grp.add(gl);
-    stack.add(grp); plates.push({ grp, gm, glow: 0 });
+    stack.add(grp); plates.push({ grp, gm, tm, glow: 0, lit: 0 });
   });
 
   // Revolte mark, polished metal, sitting on the top plate
@@ -119,19 +119,21 @@ function init() {
   const mouse = { x: 0, y: 0, tx: 0, ty: 0 };
   addEventListener('pointermove', e => { mouse.tx = e.clientX / innerWidth - .5; mouse.ty = e.clientY / innerHeight - .5; }, { passive: true });
 
-  // phase map: 0-.16 hero → explode, .2-.9 five layers, .92-1 all lit
-  const L0 = 0.2, L1 = 0.9, SEG = (L1 - L0) / 5;
+  // phase map: 0-.07 hero, .07-.16 settle, .16-.92 five layers (stack opens at the active one), .93-1 all lit
+  const L0 = 0.16, L1 = 0.92, SEG = (L1 - L0) / 5;
   function layerFocus(p) {
     const f = (p - L0) / SEG; // continuous 0..5
     const i = cl(Math.floor(f), 0, 4), fr = f - Math.floor(f);
-    const c = f < 0 ? 0 : f >= 5 ? 4 : i + (i < 4 ? ss(.72, 1, fr) : 0);
+    const c = f < 0 ? 0 : f >= 5 ? 4 : i + (i < 4 ? ss(.7, 1, fr) : 0);
     return { f, i, c };
   }
 
   let visible = true;
   new IntersectionObserver(es => { visible = es[0].isIntersecting; }, { rootMargin: '100px' }).observe(sec);
 
-  const dir = new THREE.Vector3(), tgt = new THREE.Vector3(), clock = new THREE.Clock();
+  const lead = sec.querySelector('.hx-lead'), leadPath = lead.querySelector('path'), leadDot = lead.querySelector('circle');
+  const DARK = new THREE.Color(0x0c0d10), LIT = new THREE.Color(0x3b4048);
+  const dir = new THREE.Vector3(), tgt = new THREE.Vector3(), v = new THREE.Vector3(), clock = new THREE.Clock();
   function frame() {
     requestAnimationFrame(frame);
     const tp = target();
@@ -140,53 +142,62 @@ function init() {
     if (!visible) return;
     const t = clock.getElapsedTime();
 
-    const ex = ss(0.05, 0.19, p), end = ss(0.91, 0.985, p);
+    const settle = ss(0.05, L0, p), end = ss(0.93, 0.99, p);
     const { f, i: fi, c } = layerFocus(p);
-    const inLayers = p >= L0 - .02 && p < L1 + .01;
+    const inLayers = p >= L0 - .015 && p < L1 + .01;
+    const open = settle * (1 - end); // how far the stack opens at the active layer
 
-    // spacing: tight block → exploded
-    const gap = lerp(0.012, mobile ? 0.95 : 1.05, ex) * lerp(1, 0.78, end);
-    plates.forEach((pl, i) => {
-      pl.grp.position.y = i * (H + gap);
-      const on = inLayers && i === fi ? 1 : 0;
-      const tgtGlow = ex < .05 ? 0 : end > 0 ? lerp(.3, 2.4, end) : inLayers ? (on ? 3.2 : .22) : .5 * ex;
-      pl.glow = lerp(pl.glow, tgtGlow, .1);
+    // base spacing: a tight block in the hero, small even gaps after; the active layer pulls the stack apart
+    const g0 = lerp(0.012, 0.07, settle) + end * 0.3;
+    const OPEN_B = (mobile ? .6 : .8) * open, OPEN_A = (mobile ? .9 : 1.25) * open;
+    const yOf = j => j * (H + g0) + OPEN_B * cl(j - c + 1) + OPEN_A * cl(j - c);
+    plates.forEach((pl, j) => {
+      pl.grp.position.y = yOf(j);
+      const on = cl(1 - Math.abs(j - c)) * settle * (1 - end); // 1 at the active layer
+      pl.glow = lerp(pl.glow, settle < .05 ? 0 : lerp(lerp(.16, 3.2, on), 2.2, end), .12);
       pl.gm.emissiveIntensity = pl.glow;
-      const push = on ? ss(0, .25, f - Math.floor(f)) * (1 - ss(.75, 1, f - Math.floor(f))) : 0;
-      pl.grp.position.x = push * 0.18; pl.grp.position.z = push * 0.18;
+      pl.lit = lerp(pl.lit, Math.max(on, end * .5), .12);
+      pl.tm.color.copy(DARK).lerp(LIT, pl.lit);
+      pl.grp.position.x = pl.grp.position.z = on * 0.06; // active plate slides a touch toward you
     });
-    const topY = 4 * (H + gap) + H;
-    mark.position.y = topY + ex * (mobile ? 0.9 : 1.0);
+    mark.position.y = yOf(5) - g0 + .02;
 
-    // camera
-    const stackH = topY + .2 + ex;
-    const yFocus = c * (H + gap) + H * .5;
+    // camera: the whole tower stays in view; it only drifts a little toward the active layer
+    const towerH = yOf(5) + .25;
     const k = mobile ? Math.max(1, .69 / camera.aspect) : Math.max(1, 1.8 / camera.aspect);
-    let ty, dist;
-    // hero: block sits low and centred, under the headline
-    const heroTy = stackH * .5 + (mobile ? 4.6 : 2.7), heroD = 15 * k;
-    const layTy = yFocus - (mobile ? 1.7 : 0), layD = (mobile ? 13 : 11.5) * k;
-    const endTy = stackH * .55, endD = 21 * k;
-    const toLay = ss(0.1, L0, p);
-    ty = lerp(heroTy, layTy, toLay); dist = lerp(heroD, layD, toLay);
-    ty = lerp(ty, endTy, end); dist = lerp(dist, endD, end);
-    const az = Math.PI / 4 + mouse.x * .12 + Math.sin(t * .25) * .03, el = lerp(.5, .42, toLay) - mouse.y * .05;
+    const heroTy = towerH * .5 + (mobile ? 4.6 : 2.7), heroD = 15 * k;
+    const layTy = lerp(towerH * .5, yOf(c) + H * .5, .22) - (mobile ? 1.1 : 0), layD = (mobile ? 14.5 : 11.2) * k;
+    const ty = lerp(heroTy, layTy, settle), dist = lerp(heroD, layD, settle) * lerp(1, 1.08, end);
+    const az = Math.PI / 4 + mouse.x * .1 + Math.sin(t * .25) * .025, el = lerp(.5, .4, settle) - mouse.y * .04;
     dir.set(Math.cos(el) * Math.sin(az), Math.sin(el), Math.cos(el) * Math.cos(az));
     tgt.set(0, ty, 0);
     camera.position.copy(tgt).addScaledVector(dir, dist); camera.lookAt(tgt);
 
     composer.render();
 
-    // ---------- overlay text ----------
-    const hv = 1 - ss(0.02, 0.09, p);
+    // ---------- overlay ----------
+    const hv = 1 - ss(0.02, 0.08, p);
     hero.style.opacity = hv; hero.style.transform = `translate3d(-50%,${(1 - hv) * -40}px,0)`; hero.style.visibility = hv < .01 ? 'hidden' : '';
-    const hd = Math.max(ss(0.1, 0.14, p) * (1 - ss(0.18, 0.21, p)), end);
+    const hd = ss(0.09, 0.15, p);
     head.style.opacity = hd; head.style.visibility = hd < .01 ? 'hidden' : '';
+
+    // leader line from the active plate's right corner to its label
+    const ai = Math.round(c);
+    v.set(W / 2 - .3, yOf(ai) + H * .5, -W / 2 + .3).applyMatrix4(stack.matrixWorld).project(camera);
+    const sx = (v.x * .5 + .5) * vw, sy = (-v.y * .5 + .5) * vh;
+    sec.style.setProperty('--ly', `${sy}px`);
+    const lx2 = mobile ? sx : Math.max(sx + 120, vw - Math.min(380, vw * .26) - Math.max(24, vw * .06) - 24);
+    const lo = inLayers ? ss(-.02, .14, f - Math.floor(f) + (f >= 5 ? 1 : 0)) * (1 - ss(.82, .98, f - Math.floor(f))) : 0;
+    const len = Math.max(0, lx2 - sx - 28);
+    leadPath.setAttribute('d', `M${sx + 6} ${sy} l22 22 h${len * lo}`);
+    leadDot.setAttribute('cx', sx + 6); leadDot.setAttribute('cy', sy);
+    lead.style.opacity = mobile ? 0 : lo;
     items.forEach((el, i) => {
-      const local = f - i; // 0..1 while this layer is in focus
+      const local = f - i;
       const o = inLayers ? ss(-.02, .14, local) * (1 - ss(.82, .98, local)) : 0;
       el.style.opacity = o; el.style.visibility = o < .01 ? 'hidden' : '';
-      el.style.setProperty('--y', `${(1 - o) * (local < .5 ? 24 : -24)}px`);
+      el.style.setProperty('--y', `${(1 - o) * (local < .5 ? 16 : -16)}px`);
+      el.style.setProperty('--lx', `${lx2}px`);
       el.classList.toggle('on', o > .5);
     });
     dots.forEach((dd, i) => dd.classList.toggle('on', inLayers ? i <= fi : end > .5));
