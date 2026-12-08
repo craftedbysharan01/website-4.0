@@ -1358,3 +1358,10 @@ main.ax .a-sf>.a-sfh.x-tl-only{padding:11px 16px;min-height:0}
 @media (prefers-reduced-motion:reduce){.rvw-sec .rvw-n{animation:none!important}.ax .rvw-sec .a-tabs button.rvw-run::after{animation:none!important;width:100%}}
 /* tighter gap before Saved agents */
 .rvw-sec+.pg-sec.rvx{padding-top:clamp(40px,4vw,64px)!important}
+/* nodes sit straight on the panel, Figma 1051:22695 style */
+.rvw-sec .rvw-what{background:none!important;border:0!important;padding:0!important;margin:0 auto 28px!important;text-align:center;font:400 16px/1.5 var(--body)!important;letter-spacing:0!important;color:rgba(255,255,255,.85)!important;max-width:60ch!important}
+.rvw-sec .rvw{background:none!important;border:0!important;padding:0!important;width:min(1040px,100%)!important}
+.rvw-sec .rvw-n{background:#141416!important;border-color:rgba(255,255,255,.14)!important;box-shadow:0 20px 40px -24px rgba(0,0,0,.7)}
+.rvw-sec .rvw-n:not(:nth-child(4n))::after{background:rgba(255,255,255,.45)!important}
+.rvw-sec .rvw-n:not(:nth-child(4n))::before{content:"";display:block!important;position:absolute;right:-4px;top:calc(50% - 3px);width:7px;height:7px;border-radius:50%;background:#141416;border:1px solid rgba(255,255,255,.55);z-index:1;left:auto}
+.rvw-sec .rvw-n.t-lp{border-style:dashed!important}
