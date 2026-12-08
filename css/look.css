@@ -12,8 +12,8 @@
 .pg-hero::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background-image:radial-gradient(circle,rgba(255,255,255,.5) 1px,transparent 1.3px);background-size:6px 6px;opacity:.16;-webkit-mask-image:linear-gradient(110deg,transparent 40%,#000 100%);mask-image:linear-gradient(110deg,transparent 40%,#000 100%)}
 .pg-hero>.wrap{width:100%}
 .pg-hero h1{color:#fff}
-.pg-hero .pg-lede,.pg-hero--sub .pg-lede{color:rgba(247,246,243,.74)!important}
-.pg-hero .pg-hero__t>.mono,.pg-hero--sub .pg-hero__t>.pg-eb{color:rgba(247,246,243,.62)!important;display:inline-flex;align-items:center;gap:10px}
+.pg-hero .pg-lede,.pg-hero--sub .pg-lede{color:rgba(245,245,245,.74)!important}
+.pg-hero .pg-hero__t>.mono,.pg-hero--sub .pg-hero__t>.pg-eb{color:rgba(245,245,245,.62)!important;display:inline-flex;align-items:center;gap:10px}
 .pg-hero .pg-hero__t>.mono::before,.pg-hero--sub .pg-hero__t>.pg-eb::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--red);box-shadow:0 0 0 4px rgba(255,71,58,.18)}
 .pg-hero .btn-ink{background:#fff;color:var(--ink)}
 .pg-hero .btn-ghost{background:rgba(255,255,255,.12);color:#fff;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
@@ -21,12 +21,12 @@
 .pg-hero--sub{padding-bottom:112px}
 .pg-hero--wide{align-items:flex-end}
 .pg-hero--wide .pg-hero__v{margin-top:72px}
-.pg-hero .a-illu{color:rgba(247,246,243,.5)!important}
+.pg-hero .a-illu{color:rgba(245,245,245,.5)!important}
 
 /* ---------- product windows ---------- */
 .win,.pmap,.jr__panel,.ax .a-sf{position:relative;border-radius:10px!important;overflow:hidden}
 .ax .a-sf{box-shadow:0 1px 0 rgba(17,17,16,.04),0 30px 60px -36px rgba(17,17,16,.32);border-color:rgba(17,17,16,.09)!important}
-.ax .a-sfh{position:relative;align-items:center;min-height:42px;padding:10px 16px 10px 64px!important;background:linear-gradient(#FBFBF9,#F5F5F2);border-bottom-color:rgba(17,17,16,.07)!important;font-size:10.5px!important;letter-spacing:.07em}
+.ax .a-sfh{position:relative;align-items:center;min-height:42px;padding:10px 16px 10px 64px!important;background:linear-gradient(#fafafa,#f5f5f5);border-bottom-color:rgba(17,17,16,.07)!important;font-size:10.5px!important;letter-spacing:.07em}
 .ax .a-sfh::before,.jr__panel::before,.pmap::after{content:"";position:absolute;left:16px;top:50%;width:36px;height:8px;margin-top:-4px;background:radial-gradient(circle at 4px 4px,#D8D6D0 3.2px,transparent 3.7px),radial-gradient(circle at 18px 4px,#D8D6D0 3.2px,transparent 3.7px),radial-gradient(circle at 32px 4px,#D8D6D0 3.2px,transparent 3.7px)}
 .ax .dark .a-sf{background:#141416!important;box-shadow:0 30px 70px -40px rgba(0,0,0,.9),inset 0 0 0 1px rgba(255,255,255,.06);border-color:rgba(255,255,255,.08)!important}
 .ax .dark .a-sfh{background:linear-gradient(#1B1B1E,#161618);border-bottom-color:rgba(255,255,255,.07)!important;color:var(--dmut)}
@@ -45,13 +45,13 @@
 /* journey panel as a run window */
 .jr__panel{padding-top:64px!important;box-shadow:0 1px 0 rgba(17,17,16,.04),0 40px 80px -46px rgba(17,17,16,.35)!important}
 .jr__panel::before{top:20px;margin-top:0}
-.jr__panel::after{content:"";position:absolute;inset:0 0 auto;height:44px;border-bottom:1px solid rgba(17,17,16,.07);background:linear-gradient(#FBFBF9,#F5F5F2);z-index:0}
+.jr__panel::after{content:"";position:absolute;inset:0 0 auto;height:44px;border-bottom:1px solid rgba(17,17,16,.07);background:linear-gradient(#fafafa,#f5f5f5);z-index:0}
 .jr__panel>*{position:relative;z-index:1}
 .jr__panel::before{z-index:2}
 
 /* ---------- cards become UI components ---------- */
 .ax .a-ways>div,.ax .a-cards4>div,.ax .a-surf>div,.ax .a-scores>div,.ax .a-aud>div,.ax .a-inc>div,.ax .a-nextc a,.ax .a-vs2>div,.ax .a-exits>div,.ax .a-anat>div,.ax .a-dec>div,.ax .a-secgrid>div,.ax .a-resolve .a-rs{position:relative;border-radius:10px!important;padding-top:46px!important;overflow:hidden}
-.ax .a-ways>div::before,.ax .a-cards4>div::before,.ax .a-surf>div::before,.ax .a-scores>div::before,.ax .a-aud>div::before,.ax .a-inc>div::before,.ax .a-nextc a::before,.ax .a-vs2>div::before,.ax .a-exits>div::before,.ax .a-anat>div::before,.ax .a-dec>div::before,.ax .a-secgrid>div::before{content:"";position:absolute;inset:0 0 auto;height:30px;border-bottom:1px solid rgba(17,17,16,.06);background:radial-gradient(circle at 16px 15px,#DAD8D2 2.6px,transparent 3px),radial-gradient(circle at 27px 15px,#DAD8D2 2.6px,transparent 3px),radial-gradient(circle at 38px 15px,#DAD8D2 2.6px,transparent 3px),linear-gradient(#FBFBF9,#F6F6F3)}
+.ax .a-ways>div::before,.ax .a-cards4>div::before,.ax .a-surf>div::before,.ax .a-scores>div::before,.ax .a-aud>div::before,.ax .a-inc>div::before,.ax .a-nextc a::before,.ax .a-vs2>div::before,.ax .a-exits>div::before,.ax .a-anat>div::before,.ax .a-dec>div::before,.ax .a-secgrid>div::before{content:"";position:absolute;inset:0 0 auto;height:30px;border-bottom:1px solid rgba(17,17,16,.06);background:radial-gradient(circle at 16px 15px,#DAD8D2 2.6px,transparent 3px),radial-gradient(circle at 27px 15px,#DAD8D2 2.6px,transparent 3px),radial-gradient(circle at 38px 15px,#DAD8D2 2.6px,transparent 3px),linear-gradient(#fafafa,#f5f5f5)}
 .ax .dark .a-exits>div::before,.ax .dark .a-anat>div::before,.ax .dark .a-dec>div::before,.ax .dark .a-secgrid>div::before,.ax .dark .a-cards4>div::before,.ax .dark .a-ways>div::before{border-bottom-color:rgba(255,255,255,.07);background:radial-gradient(circle at 16px 15px,#3A3A3F 2.6px,transparent 3px),radial-gradient(circle at 27px 15px,#3A3A3F 2.6px,transparent 3px),radial-gradient(circle at 38px 15px,#3A3A3F 2.6px,transparent 3px),linear-gradient(#1B1B1E,#161618)}
 .ax .a-ways>div,.ax .a-cards4>div,.ax .a-surf>div,.ax .a-scores>div,.ax .a-aud>div,.ax .a-inc>div,.ax .a-nextc a,.ax .a-vs2>div{background:#fff;border:1px solid rgba(17,17,16,.08)!important;box-shadow:0 1px 0 rgba(17,17,16,.03),0 22px 44px -34px rgba(17,17,16,.28)!important;transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s}
 .ax .dark .a-exits>div,.ax .dark .a-anat>div,.ax .dark .a-dec>div,.ax .dark .a-secgrid>div{background:#141416;border:1px solid rgba(255,255,255,.08)!important;box-shadow:0 30px 60px -40px rgba(0,0,0,.9)}
@@ -109,7 +109,7 @@
 
 /* ---------- tabbed explorers as app windows ---------- */
 .ax .a-tabset{position:relative;background:#fff;border:1px solid rgba(17,17,16,.08);border-radius:10px;overflow:hidden;box-shadow:0 1px 0 rgba(17,17,16,.03),0 34px 70px -46px rgba(17,17,16,.34)}
-.ax .a-tabset>.a-tabs{position:relative;margin:0!important;padding:0 20px 0 74px!important;background:linear-gradient(#FBFBF9,#F5F5F2);border-bottom:1px solid rgba(17,17,16,.07)!important;overflow-x:auto;scrollbar-width:none}
+.ax .a-tabset>.a-tabs{position:relative;margin:0!important;padding:0 20px 0 74px!important;background:linear-gradient(#fafafa,#f5f5f5);border-bottom:1px solid rgba(17,17,16,.07)!important;overflow-x:auto;scrollbar-width:none}
 .ax .a-tabset>.a-tabs::before{content:"";position:absolute;left:18px;top:50%;width:36px;height:8px;margin-top:-4px;background:radial-gradient(circle at 4px 4px,#D8D6D0 3.2px,transparent 3.7px),radial-gradient(circle at 18px 4px,#D8D6D0 3.2px,transparent 3.7px),radial-gradient(circle at 32px 4px,#D8D6D0 3.2px,transparent 3.7px)}
 .ax .a-tabset>.a-tabs button{min-height:48px}
 .ax .a-tabset>.a-tp{margin:0!important;padding:28px}
@@ -121,12 +121,12 @@
 
 /* surfaces without a title bar still get window chrome */
 .ax .a-sf:not(:has(>.a-sfh)){padding-top:30px}
-.ax .a-sf:not(:has(>.a-sfh))::before{content:"";position:absolute;inset:0 0 auto;height:30px;border-bottom:1px solid rgba(17,17,16,.06);background:radial-gradient(circle at 16px 15px,#DAD8D2 2.6px,transparent 3px),radial-gradient(circle at 27px 15px,#DAD8D2 2.6px,transparent 3px),radial-gradient(circle at 38px 15px,#DAD8D2 2.6px,transparent 3px),linear-gradient(#FBFBF9,#F6F6F3)}
+.ax .a-sf:not(:has(>.a-sfh))::before{content:"";position:absolute;inset:0 0 auto;height:30px;border-bottom:1px solid rgba(17,17,16,.06);background:radial-gradient(circle at 16px 15px,#DAD8D2 2.6px,transparent 3px),radial-gradient(circle at 27px 15px,#DAD8D2 2.6px,transparent 3px),radial-gradient(circle at 38px 15px,#DAD8D2 2.6px,transparent 3px),linear-gradient(#fafafa,#f5f5f5)}
 .ax .dark .a-sf:not(:has(>.a-sfh))::before{border-bottom-color:rgba(255,255,255,.07);background:radial-gradient(circle at 16px 15px,#3A3A3F 2.6px,transparent 3px),radial-gradient(circle at 27px 15px,#3A3A3F 2.6px,transparent 3px),radial-gradient(circle at 38px 15px,#3A3A3F 2.6px,transparent 3px),linear-gradient(#1B1B1E,#161618)}
 
 /* tables read as data views */
 .ax table.a-stack,.ax table.a-roles,.ax table.a-cat,.pg .cmp{border-collapse:separate!important;border-spacing:0;background:#fff;border:1px solid rgba(17,17,16,.08);border-radius:10px;overflow:hidden;box-shadow:0 1px 0 rgba(17,17,16,.03),0 30px 60px -44px rgba(17,17,16,.3)}
-.ax table.a-stack th,.ax table.a-roles th,.ax table.a-cat th,.pg .cmp th{background:#F7F7F4;padding-top:14px!important;padding-bottom:14px!important}
+.ax table.a-stack th,.ax table.a-roles th,.ax table.a-cat th,.pg .cmp th{background:#f6f6f6;padding-top:14px!important;padding-bottom:14px!important}
 .ax table.a-stack :is(th,td):first-child,.ax table.a-roles :is(th,td):first-child,.ax table.a-cat :is(th,td):first-child,.pg .cmp :is(th,td):first-child{padding-left:22px!important}
 .ax table.a-stack :is(th,td):last-child,.ax table.a-roles :is(th,td):last-child,.ax table.a-cat :is(th,td):last-child,.pg .cmp :is(th,td):last-child{padding-right:22px!important}
 .ax table tr:last-child td{border-bottom:0!important}

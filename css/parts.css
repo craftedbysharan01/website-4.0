@@ -397,7 +397,7 @@
 .ax .a-resolve .a-rp{align-self:center;line-height:1}}
 
 /* ---- site re-skin for the sub-pages ---- */
-.ax{--g1:#F7F7F4;--g2:#EFEEEA;--hair:rgba(17,17,16,.1);--mut:#6B6B66;--dk:var(--canvas);--dhair:rgba(255,255,255,.1);--dmut:#A6A6AA}
+.ax{--g1:#f6f6f6;--g2:#EFEEEA;--hair:rgba(17,17,16,.1);--mut:#6B6B66;--dk:var(--canvas);--dhair:rgba(255,255,255,.1);--dmut:#A6A6AA}
 .ax .dark{--hair:var(--dhair);--mut:var(--dmut);position:relative}
 .ax .dark::before{content:"";position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(rgba(255,255,255,.05) 1px,transparent 1px);background-size:7px 7px;-webkit-mask-image:linear-gradient(160deg,#000,transparent 70%);mask-image:linear-gradient(160deg,#000,transparent 70%)}
 .ax .dark>.wrap{position:relative}

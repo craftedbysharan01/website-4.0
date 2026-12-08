@@ -4,7 +4,7 @@
    Sits on home.css tokens: Stack Sans Headline, Creato Display, Geist Mono, 6px radius, red dot.
    Loaded after home.css, mobile.css and parts.css. Every page sets --img (its own photograph). */
 
-:root{--x-ease:cubic-bezier(.22,.8,.2,1);--x-paper:#F4F3EF;--x-line:rgba(17,17,16,.1);--x-wash:rgba(8,9,11,.42);--x-glass:rgba(12,13,15,.7)}
+:root{--x-ease:cubic-bezier(.22,.8,.2,1);--x-paper:#f2f2f2;--x-line:rgba(17,17,16,.1);--x-wash:rgba(8,9,11,.42);--x-glass:rgba(12,13,15,.7)}
 html{-webkit-tap-highlight-color:transparent;scroll-padding-top:88px}
 body.inner{background:#fff}
 .skip{position:absolute;left:12px;top:-60px;z-index:100;background:var(--ink);color:#fff;padding:10px 14px;border-radius:6px;font-size:14px;transition:top .2s}
@@ -65,12 +65,12 @@ main.pg a,main.pg button,main.x a,main.x button{touch-action:manipulation}
 /* dark bands become photo chapters */
 .pg-sec.dark{color:var(--dtext);background:#0e0f11;isolation:isolate;overflow:hidden}
 .pg-sec.dark>.x-wash{background:rgba(7,8,10,.62)}
-.pg-sec.dark .pg-eb{color:rgba(247,246,243,.75)}
-.pg-sec.dark .pg-lede,.pg-sec.dark .a-mut,.pg-sec.dark p{color:rgba(247,246,243,.78)}
+.pg-sec.dark .pg-eb{color:rgba(245,245,245,.75)}
+.pg-sec.dark .pg-lede,.pg-sec.dark .a-mut,.pg-sec.dark p{color:rgba(245,245,245,.78)}
 .pg-sec.dark h2,.pg-sec.dark h3{color:#fff}
 .pg-sec.dark .a-sf,.pg-sec.dark [class*="a-"]>div[class]:not(.a-on):not(.a-tp){}
 .ax .pg-sec.dark .a-sf{background:var(--x-glass);border-color:rgba(255,255,255,.14);color:var(--dtext)}
-.ax .pg-sec.dark .a-sfh{border-color:rgba(255,255,255,.12);color:rgba(247,246,243,.7)}
+.ax .pg-sec.dark .a-sfh{border-color:rgba(255,255,255,.12);color:rgba(245,245,245,.7)}
 
 /* cards in a grid, on paper and on photographs */
 .ax .a-ways>div,.ax .a-cards4>div,.ax .a-inc div,.ax .a-scores>div,.ax .a-aud>div,.ax .a-ucgrid>a,.ax .a-bounds>div,.ax .a-deliv>div,.ax .a-cyc>div,.ax .a-out3>div,.ax .a-surf div,.ax .a-pillar{border:0;border-radius:6px;background:#fff;box-shadow:0 0 0 1px var(--x-line);transition:box-shadow .4s var(--x-ease),transform .4s var(--x-ease)}
@@ -84,7 +84,7 @@ main.pg a,main.pg button,main.x a,main.x button{touch-action:manipulation}
 .ax .a-tabs button{border:0;border-radius:6px;min-height:40px;padding:0 14px;font:500 13.5px var(--body);letter-spacing:0;color:var(--muted);transition:background .3s,color .3s}
 .ax .a-tabs button[aria-selected=true]{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08),0 0 0 1px rgba(0,0,0,.04)}
 .ax .pg-sec.dark .a-tabs{background:rgba(255,255,255,.1)}
-.ax .pg-sec.dark .a-tabs button{color:rgba(247,246,243,.72)}
+.ax .pg-sec.dark .a-tabs button{color:rgba(245,245,245,.72)}
 .ax .pg-sec.dark .a-tabs button[aria-selected=true]{background:#fff;color:var(--ink)}
 
 /* labels quieter, numbers louder */
@@ -260,9 +260,9 @@ button.x-tile:active{transform:scale(.98)}
 .x-stair li{position:relative;display:grid;gap:10px;align-content:start;padding:26px 26px 30px;min-height:272px;border-radius:6px;background:var(--x-glass);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);transition:background .5s,box-shadow .5s}
 .x-stair li:nth-child(2){margin-bottom:40px}.x-stair li:nth-child(3){margin-bottom:80px}.x-stair li:nth-child(4){margin-bottom:120px}
 .x-stair i{font-style:normal;font-family:var(--head);font-weight:300;font-size:64px;line-height:1;letter-spacing:-.05em;color:rgba(255,255,255,.4);margin-bottom:22px;transition:color .5s}
-.x-stair .mono{color:rgba(247,246,243,.72)}
+.x-stair .mono{color:rgba(245,245,245,.72)}
 .x .x-stair h3{font-family:var(--head);font-weight:300;font-size:26px;line-height:1.1;color:#fff}
-.x-stair p{font-size:15.5px;line-height:1.5;color:rgba(247,246,243,.8)!important}
+.x-stair p{font-size:15.5px;line-height:1.5;color:rgba(245,245,245,.8)!important}
 .x-stair li.is-on{background:#fff;box-shadow:none}
 .x-stair li.is-on i{color:var(--ink)}
 .x-stair li.is-on .mono{color:var(--muted)}
@@ -354,7 +354,7 @@ button.x-tile:active{transform:scale(.98)}
   .x-cmp tbody td{display:block;border:0;padding:12px 18px 16px;font-size:15px}
   .x-cmp tbody td::before{content:attr(data-l);display:block;font:400 10px var(--mono);letter-spacing:.06em;text-transform:uppercase;margin-bottom:5px;color:var(--muted)}
   .x-cmp tbody .x-us{padding:14px 18px 18px;font-size:16px;border-radius:0!important}
-  .x-cmp tbody .x-us::before{color:rgba(247,246,243,.66)}
+  .x-cmp tbody .x-us::before{color:rgba(245,245,245,.66)}
 }
 .x-plate>div{min-width:0}
 .x-stage .wrap{max-width:1440px}
