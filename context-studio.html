@@ -65,26 +65,11 @@
 </div></div></div></div>
 </div>
 </div></div></div></div>
-<section class="pg-sec rvx cs-prob"><div class="wrap">
+<section class="pg-sec pg-paper cs-prob2"><div class="wrap">
 <span class="mono pg-eb">The problem</span>
 <h2>Your agents are only as good as what they're told.</h2>
 <p class="pg-lede">Today, the context that makes AI output fit your system lives in senior engineers' heads, scattered wikis and prompts pasted from one chat to the next. Nobody owns it, nobody reviews it, and nobody notices when it goes out of date.</p>
-<div class="rvx-grid c3"><article class="rvx-c"><div class="rvx-v"><div class="rvc"><div class="rv-card" style="padding:6px">
-<div class="rv-cap" style="padding:6px 8px">Three sessions, one convention</div>
-<div class="rv-nav"><svg class="i"><use href="#i-play"></use></svg><span style="color:var(--rv-tx)">Mon · Use the Money type, never floats</span></div>
-<div class="rv-nav"><svg class="i"><use href="#i-play"></use></svg><span style="color:var(--rv-tx)">Tue · Use the Money type, never floats</span></div>
-<div class="rv-nav"><svg class="i"><use href="#i-play"></use></svg><span style="color:var(--rv-tx)">Thu · Use the Money type, never floats</span><span class="rv-pill s-wait" style="margin-left:auto">Again</span></div>
-</div></div></div><div class="rvx-t"><h3>Explained again, every time</h3><p>Engineers re-brief agents on the same conventions in every session.</p></div></article><article class="rvx-c"><div class="rvx-v"><div class="rvc"><div class="rv-card" style="padding:6px">
-<div class="rv-cap" style="padding:6px 8px">Same rule, three answers</div>
-<div class="rv-nav"><svg class="i"><use href="#i-folder"></use></svg><span style="color:var(--rv-tx)">Payments</span><span class="rv-dim" style="margin-left:auto;font-size:12px">Money type</span></div>
-<div class="rv-nav"><svg class="i"><use href="#i-folder"></use></svg><span style="color:var(--rv-tx)">Checkout</span><span class="rv-dim" style="margin-left:auto;font-size:12px">Decimal, 2 places</span></div>
-<div class="rv-nav"><svg class="i"><use href="#i-folder"></use></svg><span style="color:var(--rv-tx)">Reporting</span><span class="rv-dim" style="margin-left:auto;font-size:12px">Floats are fine</span></div>
-</div></div></div><div class="rvx-t"><h3>Different on every team</h3><p>Each team's agents follow a different version of your standards.</p></div></article><article class="rvx-c"><div class="rvx-v"><div class="rvc"><div class="rv-card" style="padding:6px">
-<div class="rv-cap" style="padding:6px 8px">What the agent read</div>
-<div class="rv-nav"><svg class="i"><use href="#i-doc"></use></svg><span style="color:var(--rv-tx);text-decoration:line-through;text-decoration-color:rgba(255,255,255,.4)">ADR-019 · Retry on any error</span><span class="rv-pill s-wait" style="margin-left:auto">Replaced</span></div>
-<div class="rv-nav"><svg class="i"><use href="#i-doc"></use></svg><span style="color:var(--rv-tx)">ADR-042 · Scope writes by tenant</span><span class="rv-pill s-ok" style="margin-left:auto">Current</span></div>
-<div class="rv-nav"><svg class="i"><use href="#i-code"></use></svg><span class="rv-dim">New code follows ADR-019</span><span class="rv-pill s-plain" style="margin-left:auto">4 PRs</span></div>
-</div></div></div><div class="rvx-t"><h3>Silently out of date</h3><p>Old decisions keep shaping new code long after they were replaced.</p></div></article></div>
+<div class="cp-g"><article class="cp-c"><div class="cp-v"><div class="cp-chat"><div class="cp-m"><time>Mon 09:14</time><p>Reminder: all amounts use the Money type, never floats.</p></div><div class="cp-m"><time>Tue 11:02</time><p>Reminder: all amounts use the Money type, never floats.</p></div><div class="cp-m"><time>Thu 16:40</time><p>Reminder: all amounts use the Money type, never floats.</p></div><div class="cp-m cp-ghost"><time>Next week</time><p>Reminder: all amounts…</p></div></div></div><h3>Explained again, every time</h3><p>Engineers re-brief agents on the same conventions in every session.</p></article><article class="cp-c"><div class="cp-v"><div class="cp-docs"><div class="cp-d"><span>payments/README.md</span><p>Amounts use the Money type.</p></div><div class="cp-vs">≠</div><div class="cp-d"><span>checkout/README.md</span><p>Use Decimal, two places.</p></div><div class="cp-vs">≠</div><div class="cp-d"><span>reporting/wiki</span><p>Floats are fine for totals.</p></div></div></div><h3>Different on every team</h3><p>Each team's agents follow a different version of your standards.</p></article><article class="cp-c"><div class="cp-v"><div class="cp-wiki"><div class="cp-wh"><b>Retry policy</b><span>ADR-019</span></div><div class="cp-stale">Last edited 26 months ago</div><p class="cp-st">Retry any failed call up to five times.</p><p class="cp-note">Replaced by ADR-042. Still linked from 4 open pull requests.</p></div></div><h3>Silently out of date</h3><p>Old decisions keep shaping new code long after they were replaced.</p></article></div>
 </div></section>
 <section class="pg-sec rvx"><div class="wrap">
 <span class="mono pg-eb">Four levels of context</span>
