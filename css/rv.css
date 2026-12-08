@@ -1568,3 +1568,7 @@ main.ax .a-sf>.a-sfh.x-tl-only{padding:11px 16px;min-height:0}
 .lv2-b{padding-left:0!important}
 .rvx-eq .on .eq-ic{background:#e8e8e8!important;color:#111110!important}
 @media (min-width:1001px){.lv2-list>li.lv2-i.on{display:flex!important;flex-direction:column}.lv2-list>li.lv2-i.on>.lv2-b{margin-top:auto}}
+/* Four levels: every level has its own line; the active one loads in brand orange */
+.lv2-list>li.lv2-i:last-child{border-bottom:1px solid rgba(255,255,255,.1)!important}
+.lv2-i::before{height:2px!important;bottom:-1.5px!important;background:#FF473A!important}
+.lv2-i.on:not(.run)::before{width:0}
