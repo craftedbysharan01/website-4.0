@@ -1373,3 +1373,6 @@ main.ax .a-sf>.a-sfh.x-tl-only{padding:11px 16px;min-height:0}
 @keyframes rvwNode{from{opacity:.45;transform:translateY(6px)}to{opacity:1;transform:none}}
 @media (min-width:901px){.rvw-sec .rvw-what{max-width:none!important;white-space:nowrap}}
 @media (min-width:901px){.ax .rvw-sec .a-tabset>.a-tp.a-on{display:flex!important;flex-direction:column;justify-content:center;min-height:clamp(560px,calc(100svh - 230px),820px)}}
+/* Context Studio: light sections pure white */
+#p-context-studio .pg-sec:not(.dark):not(.rvx){background:#fff!important}
+#p-context-studio .pg-sec:not(.dark):not(.rvx) .a-tp.rt-p{background:#fff!important;border:1px solid rgba(0,0,0,.08)}
