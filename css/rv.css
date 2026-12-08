@@ -1536,3 +1536,26 @@ main.ax .a-sf>.a-sfh.x-tl-only{padding:11px 16px;min-height:0}
 .lv2-meta svg{flex:none;margin-top:2px;color:rgba(255,255,255,.45)}
 .lv2-meta li:last-child span{color:rgba(255,255,255,.55);font-style:italic}
 @media (min-width:1001px){.lv2-hd{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)!important}.lv2-hd .rvx-3 h3{white-space:nowrap;font-size:16px!important}}
+/* Context ontology reimagined: grey stage with a relationship map (Partha Dec 8) */
+#p-context-studio .cs-onto .a-split{align-items:center}
+.on-stage{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(3,auto);gap:44px 18px;padding:36px 28px;border-radius:8px;background:#f2f2f2;box-shadow:inset 0 0 0 1px rgba(17,17,16,.06)}
+.on-ln{position:absolute;inset:36px 28px;width:calc(100% - 56px);height:calc(100% - 72px);pointer-events:none}
+.on-ln line{stroke:rgba(17,17,16,.22);stroke-width:1;vector-effect:non-scaling-stroke;stroke-dasharray:3 3}
+.on-n{position:relative;z-index:1;display:flex;flex-direction:column;gap:4px;padding:12px 14px;border-radius:6px;background:#141416;color:#f5f5f5;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06);min-width:0}
+.on-n .on-r{font:500 10px/1.2 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#FF473A}
+.on-n b{font:500 14px/1.3 var(--body);overflow-wrap:anywhere}
+.on-n small{font-size:12px;color:rgba(255,255,255,.5)}
+.on-n em{align-self:flex-start;margin-top:4px;padding:2px 7px;border-radius:4px;background:#1b1b1e;font:400 10.5px/1.5 var(--mono);font-style:normal;color:rgba(255,255,255,.6)}
+.on-tl{grid-area:1/1}.on-tc{grid-area:1/2}.on-tr{grid-area:1/3}.on-bl{grid-area:3/1}.on-bc{grid-area:3/2}.on-br{grid-area:3/3}
+.on-c{grid-area:2/2;background:#fff;color:#111110;box-shadow:inset 0 0 0 1px rgba(17,17,16,.12);text-align:center;align-items:center}
+.on-c .on-r{color:#6b6b66}.on-c em{align-self:center;background:#f2f2f2;color:#55554f}
+@media (max-width:700px){.on-stage{grid-template-columns:1fr 1fr;gap:12px;padding:20px}.on-ln{display:none}.on-n{grid-area:auto!important}.on-c{grid-column:1/-1!important;order:-1}}
+/* No CSS blob gradients: proof stages become a plain container (Partha Dec 8) */
+.rt-v{background:#f2f2f2!important;box-shadow:inset 0 0 0 1px rgba(17,17,16,.06)}
+.rt-v .rt-ph,.rt-p .rt-ph,.rt-p:nth-of-type(n) .rt-ph{background:#f2f2f2!important}
+.rt-ph::after{display:none!important}
+.dark .rt-v,.dark .rt-v .rt-ph,.dark .rt-p:nth-of-type(n) .rt-ph{background:#1b1b1e!important}
+.rt-ph::before{display:none!important}
+.rt-q,.rt-r,.rt-node{background:#141416!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)!important}
+.rt-ln{background:rgba(17,17,16,.25)!important}
+.dark .rt-ln{background:rgba(255,255,255,.25)!important}
