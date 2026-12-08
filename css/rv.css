@@ -1120,3 +1120,25 @@ main.ax .a-sf>.a-sfh.x-tl-only{padding:11px 16px;min-height:0}
 .ax .cs-proof2 .a-vs2>div:last-child h3{color:#111110}
 .cs-prob .rvx-v>.rvc{zoom:1}
 .cs-prob .rv-nav span:first-of-type{white-space:nowrap}
+/* Workflows page: no dot textures on backgrounds */
+#p-workflows .dark::before,#p-workflows .x-ph::after,#p-workflows .pg-hero::after,#p-workflows .x-hero__bg::after{content:none!important;background:none!important}
+/* Template library on the dark theme */
+.tl-sec{background:#0e0f11!important;color:#f7f6f3}
+.tl-sec h2,.tl-sec .tl-head h2{color:#f7f6f3}
+.tl-sec .pg-eb{color:rgba(255,255,255,.5)}
+.tl-sec .pg-lede{color:rgba(255,255,255,.65)}
+.tl-tabs{border-bottom-color:rgba(255,255,255,.14)}
+.tl-tabs button{color:rgba(255,255,255,.55)}
+.tl-tabs button:hover,.tl-tabs button[aria-selected="true"]{color:#fff}
+.tl-c{background:#17171a!important;color:#f7f6f3}
+.tl-c:hover{background:#1e1e22!important}
+.tl-ic{background:#26262a;color:#f7f6f3}
+.tl-c h3{color:#fff}
+.tl-c p{color:rgba(255,255,255,.62)}
+.tl-vic{background:#1d1d21;box-shadow:none;color:#f7f6f3}
+.tl-vi h3{color:#fff}
+.tl-vi p{color:rgba(255,255,255,.62)}
+/* Trigger scene: tighter, fits with its title in one view */
+.ts{padding-top:clamp(64px,6vw,88px)!important;padding-bottom:clamp(64px,6vw,88px)!important}
+.ts-stage{margin-top:clamp(28px,3vw,44px)}
+@media (min-width:1101px){.ts-stage{aspect-ratio:2.5/1}.ts-c1{top:15%}.ts-c3{top:50%}.ts-c5{top:85%}.ts-c2{top:15%}.ts-c4{top:50%}.ts-c6{top:85%}}
