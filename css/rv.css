@@ -1590,3 +1590,40 @@ main.ax .a-sf>.a-sfh.x-tl-only{padding:11px 16px;min-height:0}
 .rt-p:nth-of-type(3n) .rt-ph,.dark .rt-p:nth-of-type(3n) .rt-ph{background-image:url(../assets/dw/g3.jpg)!important}
 .rt-p:nth-of-type(3n+1) .rt-ph,.dark .rt-p:nth-of-type(3n+1) .rt-ph{background-image:url(../assets/dw/g1.jpg)!important}
 .rt-ln,.dark .rt-ln{background:rgba(255,255,255,.55)!important}
+/* Context scores infographic (Dec 8) */
+#p-context-studio .a-scores.sc2>div{display:flex;flex-direction:column;background:#fff;border:1px solid #e6e6e6;border-radius:8px;box-shadow:none;padding:16px 16px 22px}
+#p-context-studio .sc2 .sc-v{background:#f5f5f5;border:1px solid #ececec;border-radius:6px;height:176px;margin-bottom:22px;padding:16px;display:flex;flex-direction:column;justify-content:center;gap:8px;font-size:11.5px;color:#3a3a3d;box-sizing:border-box}
+#p-context-studio .sc2 .sc-v em{font-style:normal;font-family:"Geist Mono",ui-monospace,monospace;font-size:10.5px;color:#8a8a8f}
+#p-context-studio .sc2 .sc-row{display:grid;grid-template-columns:96px 1fr 30px;align-items:center;gap:8px}
+#p-context-studio .sc2 .sc-row i{font-style:normal;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#p-context-studio .sc2 .sc-row b{height:6px;border-radius:3px;background:#e2e2e2;position:relative;overflow:hidden}
+#p-context-studio .sc2 .sc-row b::after{content:"";position:absolute;inset:0 auto 0 0;width:var(--w);background:#c4c4c8;border-radius:3px}
+#p-context-studio .sc2 .sc-row.on b::after{background:#0e0e0f}
+#p-context-studio .sc2 .sc-row:not(.on){opacity:.55}
+#p-context-studio .sc2 .sc-cut{border-top:1px dashed #FF473A;position:relative;margin:2px 0}
+#p-context-studio .sc2 .sc-cut span{position:absolute;right:0;top:-8px;background:#f5f5f5;padding-left:6px;font:10px "Geist Mono",ui-monospace,monospace;color:#FF473A;text-transform:uppercase;letter-spacing:.06em}
+#p-context-studio .sc2 .sc-tl{position:relative;height:28px;margin:0 4px 10px}
+#p-context-studio .sc2 .sc-tl::before{content:"";position:absolute;left:0;right:0;top:13px;height:1px;background:#d4d4d6}
+#p-context-studio .sc2 .sc-tk{position:absolute;left:var(--x);top:9px;width:9px;height:9px;border-radius:50%;background:#fff;border:1px solid #bdbdc1;transform:translateX(-50%)}
+#p-context-studio .sc2 .sc-tk.now{background:#3fb950;border-color:#3fb950;box-shadow:0 0 0 4px rgba(63,185,80,.18)}
+#p-context-studio .sc2 .sc-fl{display:flex;flex-direction:column;gap:8px}
+#p-context-studio .sc2 .sc-fl>div{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #e6e6e6;border-radius:6px;padding:8px 10px}
+#p-context-studio .sc2 .sc-fl em{margin-left:auto}
+#p-context-studio .sc2 .sc-dot{width:7px;height:7px;border-radius:50%;flex:none;background:#3fb950}
+#p-context-studio .sc2 .sc-dot.warn{background:#e5534b}
+#p-context-studio .sc2 .sc-tier{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #e6e6e6;border-radius:6px;padding:9px 10px}
+#p-context-studio .sc2 .sc-tier em{margin-left:auto}
+#p-context-studio .sc2 .sc-tier.t1{border-left:2px solid #3fb950}
+#p-context-studio .sc2 .sc-tier.t2{margin-left:12px;opacity:.8}
+#p-context-studio .sc2 .sc-tier.t3{margin-left:24px;background:#fdf3f2;border-color:#f3d9d6;color:#8a8a8f}
+#p-context-studio .sc2 .sc-ic{width:16px;height:16px;border-radius:50%;display:grid;place-items:center;font-size:10px;flex:none;background:#e8e8e8;color:#3a3a3d}
+#p-context-studio .sc2 .t1 .sc-ic{background:#3fb950;color:#fff}
+#p-context-studio .sc2 .t3 .sc-ic{background:transparent;color:#e5534b}
+#p-context-studio .sc2 .sc-cv{flex-direction:row;align-items:center;gap:16px}
+#p-context-studio .sc2 .sc-cv svg{width:92px;height:92px;flex:none;transform:rotate(-90deg)}
+#p-context-studio .sc2 .sc-trk{fill:none;stroke:#e2e2e2;stroke-width:9}
+#p-context-studio .sc2 .sc-arc{fill:none;stroke:#3fb950;stroke-width:9;stroke-linecap:round;stroke-dasharray:96 100}
+#p-context-studio .sc2 .sc-cv ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+#p-context-studio .sc2 .sc-cv li{display:flex;align-items:center;gap:8px;white-space:nowrap}
+#p-context-studio .sc2 .a-lab{padding:0 4px}
+#p-context-studio .sc2 .a-sv,#p-context-studio .sc2 h3,#p-context-studio .sc2 p{padding:0 4px}
