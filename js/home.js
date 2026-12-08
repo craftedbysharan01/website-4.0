@@ -184,7 +184,7 @@ if('IntersectionObserver' in window){let done=false;new IntersectionObserver(es=
 })();
 /* ---------- nav state */
 $$('#nav a[href="#"]').forEach(a=>a.addEventListener('click',e=>e.preventDefault()));$$('#nav .mi').forEach(m=>{const t=m.querySelector('.top'),set=v=>t.setAttribute('aria-expanded',v);m.addEventListener('mouseenter',()=>set(true));m.addEventListener('mouseleave',()=>set(false));m.addEventListener('focusin',()=>set(true));m.addEventListener('focusout',()=>set(false))});
-const nav=$('#nav'),darks=$$('.dark,.omx,.close,.pov');let lastY=scrollY;const onS=()=>{const y=scrollY;nav.classList.toggle('scrolled',y>24);nav.classList.toggle('ondark',darks.some(d=>{const r=d.getBoundingClientRect();return r.top<=30&&r.bottom>30}));if(y>lastY+6&&y>400)nav.classList.add('away');else if(y<lastY-6||y<=400)nav.classList.remove('away');lastY=y};onS();addEventListener('scroll',onS,{passive:true});
+const nav=$('#nav'),darks=$$('.hero,.dark,.omx,.close,.pov');let lastY=scrollY;const onS=()=>{const y=scrollY;nav.classList.toggle('scrolled',y>24);nav.classList.toggle('ondark',darks.some(d=>{const r=d.getBoundingClientRect();return r.top<=30&&r.bottom>30}));if(y>lastY+6&&y>400)nav.classList.add('away');else if(y<lastY-6||y<=400)nav.classList.remove('away');lastY=y};onS();addEventListener('scroll',onS,{passive:true});
 
 if(!window.gsap||reduce){document.documentElement.classList.remove('pre');typeLoop(PROMPTS);$('#x8').textContent='8';return}
 gsap.registerPlugin(ScrollTrigger);

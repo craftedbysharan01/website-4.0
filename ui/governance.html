@@ -1,0 +1,86 @@
+<!-- Governance: approval gate waiting for a person (Figma R10) and the five kinds of approval -->
+<div data-slot="hero">
+<div class="rv-fit" data-w="1440" data-h="812" data-mw="520" data-mh="520" role="img" aria-label="A Revolte approval gate waiting for James Hall: 12 files changed, 40 tests passed, no high or critical security findings, two attempts, with approve and reject actions and every earlier stage recorded.">
+<div class="rvp"><div class="rv-shell">
+{{SIDE:|workflows|RW-001}}
+<div class="rv-main">
+ <div class="rv-col">
+  <div class="rv-top" style="height:54px;padding:0 28px"><span class="rv-hide-m">Workflows</span><span class="rv-hide-m">/</span><span class="rv-hide-m">Jira ticket to pull request</span><span class="rv-hide-m">/</span><span>RW-001</span>/<b>Approval gate</b></div>
+  <div class="rv-body" style="padding:26px 28px;gap:14px">
+   <div class="rv-h" style="font-size:16px">Approval gate <span class="rv-pill s-wait">Waiting for you</span></div>
+   <p class="rv-mu" style="margin:-4px 0 0;line-height:1.55;max-width:680px">The change is built and checked. Approve to continue to the draft pull request, or reject to send it back to the Developer agent with your note.</p>
+   <div class="rv-card" style="padding:16px;display:flex;flex-direction:column;gap:14px;background:var(--rv-pn)">
+    <div class="rv-stats"><div class="rv-stat"><span>Files changed</span><b>12 · <span class="rv-g">+284</span> <span class="rv-r">−91</span></b></div><div class="rv-stat"><span>Tests</span><b>40 passed</b></div><div class="rv-stat"><span>Security scan</span><b>No high or critical</b></div><div class="rv-stat"><span>Attempts</span><b>2</b></div></div>
+    <div><div style="margin-bottom:6px">Note to the Developer agent (optional)</div><div class="rv-in" style="height:34px">Explain what to change if you reject</div></div>
+    <div style="display:flex;gap:8px;align-items:center"><span class="rv-btn pri">Approve and continue</span><span class="rv-btn">Reject with a note</span><span class="rv-btn ghost rv-hide-m" style="margin-left:auto;color:var(--rv-tx)">View code changes</span></div>
+   </div>
+   <div class="rv-card rv-hide-m" style="padding:12px 16px;display:flex;gap:28px;font-size:12.5px;color:var(--rv-mu)">
+    <span><span class="rv-dim">Policy</span>&nbsp; Merge to main needs a service owner</span><span><span class="rv-dim">Approver</span>&nbsp; James Hall · Tech lead</span><span><span class="rv-dim">Timeout</span>&nbsp; 24 hours</span>
+   </div>
+  </div>
+ </div>
+ <div class="rv-aside rv-hide-m" style="width:380px;padding:20px 18px">
+  <div class="rv-runhd"><b>RW-001</b><span class="rv-pill s-wait">Needs approval</span><span class="rv-dim" style="display:flex;gap:4px;align-items:center;font-size:12px"><svg class="i" style="width:13px"><use href="#i-clock"/></svg>3m 40s</span></div>
+  <div class="rv-who"><span class="rv-av" style="width:20px;height:20px;font-size:8px">JH</span><b style="font-weight:500;color:var(--rv-tx)">James Hall</b><svg class="i" style="width:13px"><use href="#i-jira"/></svg>from Jira DEV-248 · 5 min ago</div>
+  <div class="rv-cap" style="padding:14px 8px 4px">Stages · Jira ticket to pull request</div>
+  <div class="rv-stages">
+   <div class="rv-st"><span class="d"><svg class="i"><use href="#i-check"/></svg></span><b>Jira event trigger</b><em>0s</em></div>
+   <div class="rv-st"><span class="d"><svg class="i"><use href="#i-check"/></svg></span><b>Developer agent</b><em>2m 10s</em></div>
+   <div class="rv-st"><span class="d"><svg class="i"><use href="#i-check"/></svg></span><b>Code review agent</b><em>34s</em></div>
+   <div class="rv-st"><span class="d x"><svg class="i"><use href="#i-x"/></svg></span><b>If / else condition</b><em class="rv-r">Routed back</em><small>Attempt 1 · checks failed</small></div>
+   <div class="rv-st"><span class="d"><svg class="i"><use href="#i-check"/></svg></span><b>Developer agent</b><em>48s</em><small>Attempt 2</small></div>
+   <div class="rv-st"><span class="d"><svg class="i"><use href="#i-check"/></svg></span><b>If / else condition</b><em>Passed</em><small>Attempt 2</small></div>
+   <div class="rv-st cur"><span class="d w">!</span><b>Approval gate</b><em class="rv-a">Needs you</em><small>Waiting for James Hall</small></div>
+   <div class="rv-st dim"><span class="d n">9</span><b>Script action</b></div>
+   <div class="rv-st dim"><span class="d n">10</span><b>Create draft pull request</b></div>
+   <div class="rv-st dim"><span class="d n">11</span><b>Update Jira status</b></div>
+  </div>
+ </div>
+</div></div></div></div>
+</div>
+
+<section data-sec="3" class="pg-sec rvx"><div class="wrap">
+<span class="mono pg-eb">Types of gates</span>
+<h2>Five kinds of approval, each with the evidence to decide.</h2>
+<div class="rvx-grid c32">
+
+<article class="rvx-c"><div class="rvx-v"><div class="rvc"><div class="rv-card" style="padding:14px">
+ <div class="rv-h" style="font-size:13.5px">Plan approval <span class="rv-pill s-wait">Waiting</span></div>
+ <div class="rv-cap" style="padding:10px 0 4px">Will touch</div>
+ <div class="rv-step"><svg class="i"><use href="#i-doc"/></svg>auth/lockout.ts<span class="sp"></span><span class="rv-dim">new</span></div>
+ <div class="rv-step"><svg class="i"><use href="#i-doc"/></svg>auth/session.ts<span class="sp"></span><span class="rv-dim">edit</span></div>
+ <div class="rv-step"><svg class="i rv-a"><use href="#i-alert"/></svg>Risk: token expiry paths<span class="sp"></span></div>
+</div></div></div><div class="rvx-t"><h3>Before any code is written.</h3><div class="ex"><b>Held by</b>Tech lead or architect</div><p>The proposed approach, the files and services it will touch, and the risks the agent identified.</p></div></article>
+
+<article class="rvx-c"><div class="rvx-v"><div class="rvc"><div class="rv-card" style="padding:14px">
+ <div class="rv-h" style="font-size:13.5px"><svg class="i"><use href="#i-pr"/></svg>PR #334 · Merge to main</div>
+ <div class="rv-stats" style="grid-template-columns:1fr 1fr;margin-top:12px"><div class="rv-stat"><span>Diff</span><b style="font-size:14px"><span class="rv-g">+284</span> <span class="rv-r">−91</span></b></div><div class="rv-stat"><span>Tests</span><b style="font-size:14px">40 passed</b></div><div class="rv-stat"><span>Done when</span><b style="font-size:14px">3 of 3 met</b></div><div class="rv-stat"><span>Gaps</span><b style="font-size:14px">None found</b></div></div>
+</div></div></div><div class="rvx-t"><h3>Before a change reaches the main branch.</h3><div class="ex"><b>Held by</b>Service owner, through your normal review</div><p>The diff, test results, what proves it's done and any gaps.</p></div></article>
+
+<article class="rvx-c"><div class="rvx-v"><div class="rvc"><div class="rv-card" style="padding:14px">
+ <div class="rv-h" style="font-size:13.5px">Spring Boot 3.3 · Phase 2 of 4</div>
+ <div style="display:flex;justify-content:space-between;margin:12px 0 6px;font-size:12px" class="rv-mu"><span>Phase 1 results</span><span><span class="rv-g">11 passed</span> · <span class="rv-r">1 failed</span></span></div>
+ <div class="rv-bar" style="height:8px"><i style="width:91%;background:var(--rv-gr)"></i><i style="width:8%;background:var(--rv-rd)"></i></div>
+ <div style="margin-top:12px;font-size:12px" class="rv-mu">Next phase: <span style="color:var(--rv-tx)">6 services</span> · no access to production data</div>
+</div></div></div><div class="rvx-t"><h3>Before the next phase of an estate-wide change.</h3><div class="ex"><b>Held by</b>Head of Platform or Security lead</div><p>Results of the previous phase, failures, and the services in the next one.</p></div></article>
+
+<article class="rvx-c"><div class="rvx-v"><div class="rvc"><div class="rv-card" style="padding:14px">
+ <div class="rv-h" style="font-size:13.5px"><svg class="i"><use href="#i-server"/></svg>Production action</div>
+ <div class="rv-card" style="background:var(--rv-bg);padding:10px 12px;margin-top:12px;font-family:var(--mono);font-size:11.5px;line-height:1.7;color:var(--rv-mu)">
+  <div><span class="rv-dim">action</span> &nbsp;scale payments-api 3 → 6</div>
+  <div><span class="rv-dim">effect</span> &nbsp;absorbs month-end peak</div>
+  <div><span class="rv-dim">rollback</span> scale back to 3</div>
+ </div>
+</div></div></div><div class="rvx-t"><h3>Before any action that affects production, if policy allows it at all.</h3><div class="ex"><b>Held by</b>A role outside the team making the change</div><p>The exact action, its expected effect, and the rollback that will be used if it fails.</p></div></article>
+
+<article class="rvx-c"><div class="rvx-v"><div class="rvc"><div class="rv-card" style="padding:14px">
+ <div class="rv-h" style="font-size:13.5px">Exception requested <span class="rv-pill s-wait">Waiting</span></div>
+ <div style="display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin-top:12px;font-size:12.5px">
+  <span class="rv-dim">Access</span><span>Read ledger-service repo</span>
+  <span class="rv-dim">Why</span><span>Shared Money type lives there</span>
+  <span class="rv-dim">For</span><span>This run only · 2 hours</span>
+ </div>
+ <div style="margin-top:12px;font-size:12px" class="rv-dim">If declined, the run stops.</div>
+</div></div></div><div class="rvx-t"><h3>When a run wants to go beyond its declared scope.</h3><div class="ex"><b>Held by</b>Security or the workflow owner</div><p>What extra access is requested, why, and for how long. Otherwise, the run stops.</p></div></article>
+
+</div></div></section>

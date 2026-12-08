@@ -1,0 +1,143 @@
+<!--
+title: Revolte for Developers: Hand Off Engineering Toil to AI
+description: Hand off flaky tests, dependency upgrades and CVE fixes to AI workflows that return pull requests with proof attached. You review and merge. Start free.
+parts: css/parts-why-revolte.css
+photo: workflows-and-agents
+script: js/platform.js
+-->
+<main class="pg ax" id="p-developers">
+
+<section class="pg-hero">
+  <div class="wrap">
+    <div class="pg-hero__t"><nav aria-label="Breadcrumb" class="x-crumb"><a href="why-revolte-developers.html">Why Revolte</a><span>›</span><span>For developers</span></nav><h1 class="x-h1eb">Revolte for developers · Hand off engineering toil to AI workflows, review the results like any pull request</h1><p class="x-dh1">Delegate the maintenance work. Review every change<span class="fs">.</span></p><p class="pg-lede">Revolte runs recurring engineering tasks, such as flaky tests, dependency upgrades, CVE fixes and test migrations, as AI workflows. Each run works on its own branch in an isolated sandbox and opens a pull request with tests and evidence. You review and merge as usual.</p><div class="pg-ctas"><a class="btn btn-ink" href="#">Start free {{AR}}</a><a class="btn btn-ghost" href="https://docs.revolte.ai/">Read the docs </a></div><p class="a-trustline">Free plan · CLI and web console · Works through GitHub pull requests · Zero code retention</p></div>
+    <div class="pg-hero__v"><div class="a-term"><div class="a-tb"><i></i><i></i><i></i></div><pre><span class="a-p">$</span> revolte run flaky-test-triage --repo payments-api
+<span class="a-d">› context loaded: payments-api (3 standards, 1 ADR)</span>
+<span class="a-d">› sandbox ready · 1,284 tests · 40 reruns per suspect</span>
+<span class="a-d">› 9 unstable tests found</span>
+  <span class="a-ok">✓</span> 6 fixed: race in ledger mock, shared clock
+  <span class="a-ok">✓</span> 3 quarantined · owner @dana · expires 17 Dec
+<span class="a-d">› sandbox removed</span>
+<span class="a-p">→</span> PR #1214 opened for review</pre></div><p class="a-illu">Illustrative session. </p></div>
+  </div>
+</section>
+
+<section class="pg-sec"><div class="wrap"><div class="a-ans2"><span class="a-lab">Short answer</span><h2>What does Revolte do for software developers?</h2><p>Revolte runs recurring engineering tasks, such as fixing flaky tests, upgrading dependencies, patching CVEs and migrating tests, as AI workflows. Each run works on its own branch in an isolated sandbox and opens a pull request with its evidence, such as a test that fails before the fix and passes after it, or a clean re-scan. Developers review and merge as usual. Revolte never merges its own changes and does not retain your code.</p></div></div></section>
+
+<section class="pg-sec pg-paper"><div class="wrap">
+
+<span class="mono pg-eb">What you can delegate</span><h2>Tasks that keep coming back to your backlog.</h2>
+<div class="a-scroll"><table class="a-bvx"><thead><tr><th>Workflow</th><th>Typical task</th><th>What you get back</th></tr></thead><tbody><tr><th scope="row">Flaky test triage</th><td data-l="Typical task">A test that fails one run in ten</td><td class="rv" data-l="What you get back">A fix, or a quarantine with an owner and an expiry date</td></tr><tr><th scope="row">Framework upgrades</th><td data-l="Typical task">A framework or runtime upgrade that keeps slipping</td><td class="rv" data-l="What you get back">The upgraded service, with existing tests passing unmodified</td></tr><tr><th scope="row">Vulnerability remediation</th><td data-l="Typical task">A CVE that affects many repositories</td><td class="rv" data-l="What you get back">One pull request per repository, each confirmed by a re-scan</td></tr><tr><th scope="row">Regression test automation</th><td data-l="Typical task">A module with too little test coverage</td><td class="rv" data-l="What you get back">Tests proven to fail on the defect they target</td></tr><tr><th scope="row">Test case migration</th><td data-l="Typical task">A test suite on an old framework</td><td class="rv" data-l="What you get back">Migrated tests that assert the same behaviour, batch by batch</td></tr><tr><th scope="row">Documentation refresh</th><td data-l="Typical task">Docs that no longer match the code</td><td class="rv" data-l="What you get back">Corrections where docs and code disagree</td></tr></tbody></table></div>
+</div></section>
+
+<section class="pg-sec"><div class="wrap">
+
+<div class="a-split">
+<div><span class="mono pg-eb">Inside a Revolte pull request</span><h2>Everything you need to review the change.</h2>
+<ul class="a-plist" style="margin-top:24px">
+<li><b>What changed, and why</b><span>A short explanation of the change and the reasoning behind it.</span></li>
+<li><b>Verification</b><span>Test results before and after, or the re-scan that confirms a fix.</span></li>
+<li><b>Scope</b><span>The files and services touched, and nothing outside them.</span></li>
+<li><b>Open questions</b><span>Anything uncertain is raised for you, not guessed.</span></li>
+<li><b>Links</b><span>The ticket that started the work, and the full run record.</span></li>
+</ul></div>
+<div class="a-sf a-pr"><div class="a-prh"><b>Upgrade payments-api to Spring Boot 3.3 · #1221</b><span class="a-st a-ok">Checks passing</span></div>
+<div class="a-blk"><span class="a-lab">Why</span><span>Spring Boot 2.7 is out of support. Required for PAY-388.</span></div>
+<div class="a-blk"><span class="a-lab">Verified</span><span>1,284 existing tests pass, none modified</span></div>
+<div class="a-blk"><span class="a-lab">Scope</span><span>payments-api only · 14 files</span></div>
+<div class="a-blk"><span class="a-lab">Open question</span><span>Deprecated config key in ledger client: keep or remove?</span></div>
+<div class="a-blk"><span class="a-lab">Run record</span><span>Run 4907 · sandbox removed</span></div></div>
+</div>
+<p class="a-illu">Illustrative pull request.</p>
+</div></section>
+
+<section class="pg-sec dark"><div class="wrap">
+
+<span class="mono pg-eb">Verification</span><h2>How each result is verified.</h2>
+<div class="a-q3">
+<div><span class="a-n">Bugs and tests</span><h3>Fails before, passes after</h3><p>A regression test fails on the old code and passes on the fix. Tests that cannot fail are discarded.</p></div>
+<div><span class="a-n">Security</span><h3>A clean re-scan</h3><p>A vulnerability counts as fixed only when a fresh scan confirms it, not when a patch merges.</p></div>
+<div><span class="a-n">Upgrades and migrations</span><h3>Behaviour unchanged</h3><p>Existing tests pass unmodified, or old and new code produce the same output, field by field.</p></div>
+</div>
+<div class="a-statline"><div><b>Nearly half</b><span>of developers trust AI output only when they can easily verify it. Stack Overflow Developer Survey, 2026.</span></div></div>
+</div></section>
+
+<section class="pg-sec"><div class="wrap"><div class="a-split">
+<div><span class="mono pg-eb">How a run works</span><h2>From trigger to pull request.</h2><p class="pg-lede">Every workflow follows the same pattern, so you always know where a change came from and what happened to it.</p></div>
+<div class="a-journey">
+<div><h3>Start</h3><p>From the CLI, the web console, a Jira ticket or a schedule.</p></div>
+<div><h3>Load context</h3><p>Your repository's conventions and architecture decisions, from Context Studio.</p></div>
+<div><h3>Work in a sandbox</h3><p>An isolated environment created for this run, with only the access the workflow declares.</p></div>
+<div><h3>Change and verify</h3><p>The change is made and checked with your build, tests or scanner.</p></div>
+<div><h3>Open a pull request</h3><p>On its own branch, with the evidence and the run record attached.</p></div>
+<div><h3>Clean up</h3><p>The sandbox is removed and your code is not retained.</p></div>
+</div>
+</div></div></section>
+
+<section class="pg-sec pg-paper"><div class="wrap"><div class="a-split">
+<div><span class="mono pg-eb">Works with your setup</span><h2>Fits into GitHub, your CI and the tools you already use.</h2></div>
+<ul class="a-plist">
+<li><b>GitHub</b><span>Revolte works on its own branches. Your CI runs on its pull requests, and your branch protections and required reviews apply.</span></li>
+<li><b>Jira</b><span>Progress and evidence are written back to the ticket.</span></li>
+<li><b>CLI and web console</b><span>Start and follow runs from your terminal or the browser.</span></li>
+<li><b>MCP</b><span>Connect observability, chat and internal tools.</span></li>
+<li><b>Your coding assistant</b><span>Keep Claude Code, Cursor or Copilot for interactive work. Revolte handles the background work.</span></li>
+</ul>
+</div></div></section>
+
+<section class="pg-sec dark"><div class="wrap">
+
+<span class="mono pg-eb">Defaults</span><h2>What Revolte never does.</h2>
+<div class="a-nots">
+<div><h3>Merge its own changes</h3><p>A person merges every pull request.</p></div>
+<div><h3>Push to main</h3><p>It works on its own branches only.</p></div>
+<div><h3>Retain your code</h3><p>Code is used for the run, then discarded.</p></div>
+<div><h3>Train on your code</h3><p>Customer code is never used to train models.</p></div>
+<div><h3>Guess when it can't finish</h3><p>It stops and reports what it found.</p></div>
+<div><h3>Run outside a sandbox</h3><p>Every run gets an isolated environment, removed afterwards.</p></div>
+</div>
+</div></section>
+
+<section class="pg-sec"><div class="wrap"><div class="a-split">
+<div><span class="mono pg-eb">Customise</span><h2>Change any workflow to suit your codebase.</h2><p class="pg-lede">Every workflow is editable. Change a step, a retry limit or a check, choose the model for each step, or build a workflow from scratch.</p><div class="a-ctas"><a class="btn btn-ghost" href="https://docs.revolte.ai/">Workflow Studio docs </a></div></div>
+<ul class="a-plist">
+<li><b>Workflow Studio</b><span>Edit steps, approval gates and exit paths, or build your own workflow.</span></li>
+<li><b>Saved Agents</b><span>Reuse an agent across workflows.</span></li>
+<li><b>Context Studio</b><span>Record your conventions once, and every run in every repository follows them.</span></li>
+<li><b>Model per step</b><span>Choose the Claude model for each step.</span></li>
+</ul>
+</div></div></section>
+
+<section class="pg-sec pg-paper"><div class="wrap">
+<span class="mono pg-eb">Quickstart</span><h2>Run your first workflow.</h2>
+<div class="a-wk">
+<div><span class="a-t">Step 1</span><h3>Sign up free</h3><p>No sales call and no trial period.</p></div>
+<div><span class="a-t">Step 2</span><h3>Connect GitHub</h3><p>Choose the repositories Revolte can see.</p></div>
+<div><span class="a-t">Step 3</span><h3>Run a workflow</h3><p>Pick one, point it at a repository and review the pull request.</p></div>
+<div><span class="a-t">Step 4</span><h3>Read the docs</h3><p>CLI, Workflow Studio and MCP guides at docs.revolte.ai.</p></div>
+</div>
+</div></section>
+
+<section class="faq pg-faq" id="faq">
+  <div class="wrap g">
+    <div class="l rv"><span class="mono">FAQ</span><h2>Questions from developers.</h2></div>
+    <div class="pg-qs rv">
+      {{Q|Will Revolte replace developers?|No. Revolte handles recurring tasks so developers spend more time on design and product work. A person reviews and merges every change.}}
+      {{Q|How is Revolte different from Claude Code, Cursor or Copilot?|Those tools help you write code interactively. Revolte runs defined workflows in the background and returns pull requests with evidence. Many developers use both.}}
+      {{Q|Which languages and frameworks are supported?|Any codebase whose build and tests can run in the sandbox. See the docs for current details.}}
+      {{Q|Can I run Revolte locally?|Yes. Agents can run locally, in Revolte Cloud or in your company's own cloud account.}}
+      {{Q|Does Revolte respect branch protections and CI?|Yes. Revolte works on its own branches, your CI runs on its pull requests, and your required reviews still apply.}}
+    </div>
+  </div>
+</section>
+
+<section class="pg-sec pg-paper"><div class="wrap"><span class="mono pg-eb">Why Revolte</span><h2 style="font-size:30px">Revolte for the rest of your team.</h2><div class="a-siblings"><a href="why-revolte.html"><span class="a-lab">For enterprises</span><h3>Scale AI across engineering teams, with control.</h3></a><a href="why-revolte-startups.html"><span class="a-lab">For startups</span><h3>Ship product faster with the team you have.</h3></a><a href="why-revolte-security.html"><span class="a-lab">For security leaders</span><h3>Governance, isolation and audit for AI agents.</h3></a></div></div></section>
+
+<section class="close pg-close">
+  <div class="wrap">
+    <h2 class="rv">Run your first workflow on the free plan<span class="fs">.</span></h2>
+    <div class="pg-ctas pg-ctas--c rv"><a class="btn btn-white" href="#">Start free {{AR}}</a><a class="btn btn-ghost" href="https://docs.revolte.ai/">Read the docs </a></div>
+  </div>
+</section>
+
+</main>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "name": "Revolte for Developers: Hand Off Engineering Toil to AI", "url": "https://revolte.ai/why-revolte/developers", "description": "Hand off flaky tests, dependency upgrades and CVE fixes to AI workflows that return pull requests with proof attached. You review and merge. Start free.", "dateModified": "2026-12-03", "audience": {"@type": "Audience", "audienceType": "Software developers"}, "about": {"@type": "SoftwareApplication", "name": "Revolte", "applicationCategory": "DeveloperApplication", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://revolte.ai/"}, {"@type": "ListItem", "position": 2, "name": "Why Revolte", "item": "https://revolte.ai/why-revolte"}, {"@type": "ListItem", "position": 3, "name": "For developers", "item": "https://revolte.ai/why-revolte/developers"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What does Revolte do for software developers?", "acceptedAnswer": {"@type": "Answer", "text": "Revolte runs recurring engineering tasks, such as fixing flaky tests, upgrading dependencies, patching CVEs and migrating tests, as AI workflows. Each run works on its own branch in an isolated sandbox and opens a pull request with its evidence, such as a test that fails before the fix and passes after it, or a clean re-scan. Developers review and merge as usual. Revolte never merges its own changes and does not retain your code."}}, {"@type": "Question", "name": "Will Revolte replace developers?", "acceptedAnswer": {"@type": "Answer", "text": "No. Revolte handles recurring tasks so developers spend more time on design and product work. A person reviews and merges every change."}}, {"@type": "Question", "name": "How is Revolte different from Claude Code, Cursor or Copilot?", "acceptedAnswer": {"@type": "Answer", "text": "Those tools help you write code interactively. Revolte runs defined workflows in the background and returns pull requests with evidence. Many developers use both."}}, {"@type": "Question", "name": "Which languages and frameworks are supported?", "acceptedAnswer": {"@type": "Answer", "text": "Any codebase whose build and tests can run in the sandbox. See the docs for current details."}}, {"@type": "Question", "name": "Can I run Revolte locally?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Agents can run locally, in Revolte Cloud or in your company's own cloud account."}}, {"@type": "Question", "name": "Does Revolte respect branch protections and CI?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Revolte works on its own branches, your CI runs on its pull requests, and your required reviews still apply."}}]}]}</script>

@@ -88,3 +88,33 @@ tt.addEventListener('click',function(e){var b=e.target.closest('button');if(b)go
 tt.addEventListener('keydown',function(e){var i=bs.indexOf(document.activeElement);if(i<0)return;var m=null;if(e.key==='ArrowRight')m=(i+1)%bs.length;else if(e.key==='ArrowLeft')m=(i-1+bs.length)%bs.length;if(m!==null){e.preventDefault();go(m,true)}});
 go(0);
 })();
+
+/* Glossary search and Workflow library filters (ported from the artifacts, a- classes) */
+(function(){
+  var $=function(i){return document.getElementById(i)};
+  var gq=$('gq');
+  if(gq){
+    var gc=$('gc'),ts=[].slice.call(document.querySelectorAll('#gl .a-gt')),ls=[].slice.call(document.querySelectorAll('#gl .a-letter'));
+    var gf=function(){
+      var q=gq.value.trim().toLowerCase(),c=gc?gc.value:'',n=0;
+      ts.forEach(function(t){var ok=(!q||(t.dataset.q||t.textContent.toLowerCase()).indexOf(q)>-1)&&(!c||t.dataset.cat===c);t.style.display=ok?'':'none';if(ok)n++});
+      ls.forEach(function(l){var e=l.nextElementSibling,v=false;while(e&&!e.classList.contains('a-letter')){if(e.style.display!=='none')v=true;e=e.nextElementSibling}l.style.display=v?'':'none'});
+      if($('ge'))$('ge').style.display=n?'none':'block';
+    };
+    gq.addEventListener('input',gf);if(gc)gc.addEventListener('change',gf);
+  }
+  var lq=$('lq');
+  if(lq){
+    var sel=['ls','lr','lt','lw'].map($).filter(Boolean),cards=[].slice.call(document.querySelectorAll('#lg .a-wcard'));
+    var has=function(list,v){return (list||'').split(',').indexOf(v)>-1};
+    var f=function(){
+      var q=lq.value.trim().toLowerCase(),v=sel.map(function(x){return x.value}),s=v[0],r=v[1],t=v[2],w=v[3],n=0;
+      cards.forEach(function(c){var ok=(!q||(c.dataset.q||c.textContent.toLowerCase()).indexOf(q)>-1)&&(!s||c.dataset.sol===s)&&(!r||has(c.dataset.role,r))&&(!t||c.dataset.start===t)&&(!w||has(c.dataset.tools,w));c.style.display=ok?'':'none';if(ok)n++});
+      var any=q||s||r||t||w;
+      if($('lm'))$('lm').textContent=any?(n?'Showing matching workflows':'No matches'):'Showing all workflows';
+      if($('le'))$('le').style.display=n?'none':'block';
+    };
+    lq.addEventListener('input',f);sel.forEach(function(x){x.addEventListener('change',f)});
+    if($('lx'))$('lx').addEventListener('click',function(){lq.value='';sel.forEach(function(x){x.value=''});f()});
+  }
+})();

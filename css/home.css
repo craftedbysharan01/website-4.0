@@ -2326,3 +2326,200 @@ section.pov{padding-top:120px!important}
 /* r191: placeholder clears as soon as the box is focused */.hero .prompt .pin.typed::placeholder{color:transparent!important}
 
 /* r192: headline full stops in orange */.fs{color:var(--red)!important;opacity:1!important}
+/* Menu: Platform overview card: Platform background, an inset product window running the workflow, one title, one button */
+.mfeat.mfx{position:relative;display:flex!important;flex-direction:column;justify-content:space-between;gap:16px;padding:14px!important;border-radius:10px;overflow:hidden;isolation:isolate;min-height:316px;
+  background:#0b0b0c url(../assets/img/tx-platform.jpg) 30% 40%/cover no-repeat!important;color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}
+.mfeat.mfx::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,rgba(11,11,12,0) 35%,rgba(11,11,12,.78) 100%)}
+.mfeat.mfx .mfp.mflow{position:relative!important;z-index:1;flex:none!important;width:100%!important;height:166px!important;min-height:0!important;padding:0!important;margin:0!important;border-radius:9px;overflow:hidden!important;
+  background:rgba(12,12,13,.82) radial-gradient(circle,rgba(255,255,255,.07) 1px,transparent 1.2px) 0 0/12px 12px!important;
+  box-shadow:0 0 0 1px rgba(255,255,255,.12),0 18px 40px -18px rgba(0,0,0,.7)}
+.mfeat.mfx .mfp.mflow::before{content:"";position:absolute;left:12px;top:11px;width:8px;height:8px;border-radius:50%;background:#ff5f57;box-shadow:13px 0 0 #febc2e,26px 0 0 #28c840;z-index:3}
+.mfeat.mfx .mfp.mflow::after{content:"";position:absolute;left:0;right:0;top:29px;height:1px;background:rgba(255,255,255,.08);z-index:3}
+.mfeat.mfx .mfv{top:44px!important;left:16px!important;height:98px!important}
+.mfeat.mfx .mfp.mflow .mfv svg{height:98px!important}
+.mfeat.mfx .mfp.mflow .mfv{-webkit-mask-image:none;mask-image:none}
+.mfeat.mfx .mfbar{height:2px}
+.mfeat.mfx .mft{position:relative;z-index:1;display:flex!important;flex-direction:column;align-items:flex-start;gap:12px!important;padding:0 4px 4px!important;margin:0!important;background:none!important}
+.mfeat.mfx .mft b{display:block;color:#fff;font:400 25px/1.05 var(--head);letter-spacing:-.03em;margin:0}
+.mfeat.mfx .mft span{display:inline-flex!important;align-items:center;gap:8px;width:auto!important;margin:0!important;padding:9px 14px!important;border-radius:6px;background:#fff;color:#0d0d0e!important;font:500 13.5px var(--body)!important;letter-spacing:0;transition:background .2s}
+.mfeat.mfx .mft span .ic{width:14px;height:14px;transition:transform .25s cubic-bezier(.2,.7,.2,1)}
+.mfeat.mfx:hover .mft span{background:#ecebe7}
+.mfeat.mfx:hover .mft span .ic{transform:translateX(3px)}
+/* Homepage hero background: cool silver mist with a faint AI-network constellation (replaces the sand/orange wash) */
+.hero .bg.p-sand::before{background:
+  radial-gradient(55% 65% at 6% 50%,#b8c6d4 0,transparent 70%),
+  radial-gradient(48% 60% at 94% 58%,#cbc4dc 0,transparent 70%),
+  radial-gradient(40% 35% at 50% 38%,#ffffff 0,transparent 80%),
+  radial-gradient(70% 50% at 50% 104%,#dfe3e8 0,transparent 75%),
+  linear-gradient(180deg,#f4f4f3 0,#eceef0 55%,#e6e8eb 100%)!important}
+.hero .bg.p-sand::after{background-image:radial-gradient(circle,rgba(17,17,16,.55) 1px,transparent 1.4px)!important;opacity:.12!important}
+.hero>.wrap{position:relative}
+.hero>.wrap::before{content:"";position:absolute;left:50%;top:-90px;width:min(1700px,150vw);height:720px;transform:translateX(-50%);z-index:-1;pointer-events:none;opacity:.1;
+  background:url(../assets/img/nn-constellation-ink.png) 50% 34%/auto 100% no-repeat;
+  -webkit-mask-image:radial-gradient(58% 46% at 50% 36%,#000 38%,transparent 100%);mask-image:radial-gradient(58% 46% at 50% 36%,#000 38%,transparent 100%)}
+@media (max-width:760px){.hero>.wrap::before{top:-40px;height:620px;opacity:.09}}
+/* Menu card r2: no inner box; the whole card is the window (traffic lights on the card), flow runs on the card, title and button flush left */
+.mfeat.mfx{padding:0 20px 20px!important;background:linear-gradient(rgba(255,255,255,.09),rgba(255,255,255,.09)) 0 38px/100% 1px no-repeat,#0b0b0c url(../assets/img/tx-platform.jpg) 30% 40%/cover no-repeat!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}
+.mx a.mfeat.mfx::after,.mfeat.mfx::after{content:""!important;display:block!important;position:absolute;left:18px;top:15px;width:9px;height:9px;border-radius:50%;background:#ff5f57;box-shadow:15px 0 0 #febc2e,30px 0 0 #28c840;z-index:3;pointer-events:none}
+.mfeat.mfx .mfp.mflow{margin:52px -20px 0!important;width:calc(100% + 40px)!important;height:140px!important;border-radius:0!important;background:none!important;box-shadow:none!important;-webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+.mfeat.mfx .mfp.mflow::before,.mfeat.mfx .mfp.mflow::after{display:none!important}
+.mfeat.mfx .mfv{top:16px!important;left:20px!important}
+.mfeat.mfx .mft{padding:0!important;align-items:flex-start!important;text-align:left!important;justify-self:start;width:100%}
+.mx a.mfeat.mfx::after,.mfeat.mfx::after{opacity:1!important;transform:none!important}
+.mfeat.mfx .mft b{align-self:flex-start!important;text-align:left!important}
+.mx a.mfeat.mfx::after{-webkit-mask:none!important;mask:none!important;background:#ff5f57!important;width:9px!important;height:9px!important;left:18px!important;top:15px!important;right:auto!important;bottom:auto!important;border-radius:50%!important;box-shadow:15px 0 0 #febc2e,30px 0 0 #28c840!important}
+/* r201: hero = dark, slowly drifting colour field (refs: sage glass, teal, deep blue glow, blue/peach fluid); glass prompt at the old height */
+.hero{isolation:isolate;padding-bottom:40px!important}
+.hero .bg.p-sand,.hero .bg{inset:0!important;bottom:0!important;background:#0b1418!important;overflow:hidden}
+.hero .bg.p-sand::before{background:none!important;opacity:0!important}
+.hero .bg.p-sand::after{background-image:radial-gradient(circle,rgba(255,255,255,.7) 1px,transparent 1.4px)!important;opacity:.05!important}
+.hero .bg .fade{height:160px!important;background:linear-gradient(180deg,rgba(255,255,255,0),#fff)!important;z-index:2}
+.hero .bg .flo{position:absolute;display:block;pointer-events:none;border-radius:50%;filter:blur(80px);will-change:transform}
+.hero .bg .f1{width:70vw;height:70vw;left:-18vw;top:-26vw;background:radial-gradient(closest-side,#2f7a80,rgba(47,122,128,.4) 55%,rgba(47,122,128,0));animation:flo1 46s ease-in-out infinite alternate}
+.hero .bg .f2{width:64vw;height:64vw;right:-18vw;top:-8vw;background:radial-gradient(closest-side,#2c56a6,rgba(44,86,166,.4) 55%,rgba(44,86,166,0));animation:flo2 60s ease-in-out infinite alternate}
+.hero .bg .f3{width:56vw;height:42vw;left:20vw;top:22vw;background:radial-gradient(closest-side,#d99a80,rgba(217,154,128,.3) 55%,rgba(217,154,128,0));opacity:.55;animation:flo3 54s ease-in-out infinite alternate}
+.hero .bg .f4{width:52vw;height:52vw;left:-10vw;top:20vw;background:radial-gradient(closest-side,#6f8f73,rgba(111,143,115,.35) 55%,rgba(111,143,115,0));opacity:.8;animation:flo2 70s ease-in-out infinite alternate-reverse}
+@keyframes flo1{0%{transform:translate3d(0,0,0) scale(1)}33%{transform:translate3d(14vw,8vw,0) scale(1.12)}66%{transform:translate3d(6vw,16vw,0) scale(.94)}100%{transform:translate3d(22vw,4vw,0) scale(1.06)}}
+@keyframes flo2{0%{transform:translate3d(0,0,0) scale(1)}33%{transform:translate3d(-16vw,10vw,0) scale(.92)}66%{transform:translate3d(-8vw,-4vw,0) scale(1.1)}100%{transform:translate3d(-22vw,12vw,0) scale(1)}}
+@keyframes flo3{0%{transform:translate3d(0,0,0) scale(1)}33%{transform:translate3d(-14vw,-6vw,0) scale(1.15)}66%{transform:translate3d(12vw,-10vw,0) scale(.9)}100%{transform:translate3d(-6vw,-14vw,0) scale(1.05)}}
+.hero>.wrap::before{background-image:url(../assets/img/nn-constellation-white.png)!important;opacity:.07!important}
+.hero h1,.hero h1 *{color:#fff!important}
+/* glass prompt: same footprint as before (text top, send bottom-right) */
+.hero .prompt{position:relative;display:flex!important;flex-direction:column;justify-content:space-between;width:min(828px,100%);min-height:170px!important;padding:22px 16px 16px 22px!important;border-radius:12px!important;color:#fff;
+  background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,.06))!important;-webkit-backdrop-filter:blur(26px) saturate(1.4);backdrop-filter:blur(26px) saturate(1.4);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.22),inset 0 1px 0 rgba(255,255,255,.35),0 0 40px -6px rgba(120,180,255,.22),0 30px 60px -24px rgba(0,0,0,.55)!important}
+.hero .prompt:focus-within{box-shadow:inset 0 0 0 1px rgba(255,255,255,.4),inset 0 1px 0 rgba(255,255,255,.45),0 0 50px -4px rgba(120,180,255,.35),0 30px 60px -24px rgba(0,0,0,.55)!important}
+.hero .prompt .pinw{padding:0!important}
+.hero .prompt .pin{color:#fff!important;caret-color:#fff!important;min-height:56px!important;height:56px!important;padding:0!important;font-size:18px!important;line-height:1.55!important}
+.hero .prompt .pin::placeholder{color:rgba(255,255,255,.6)!important}
+.hero .prompt .pin::selection{background:rgba(255,255,255,.25)}
+.hero .prompt .psend{align-self:flex-end;flex:none;width:46px;height:46px;padding:0!important;display:inline-flex!important;align-items:center;justify-content:center;border-radius:8px!important}
+.hero .prompt .psend .ic{width:20px;height:20px;margin:0}
+/* chips and logos on the dark field */
+.hero .chips .chip{background:rgba(255,255,255,.09)!important;color:rgba(255,255,255,.88)!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.16)!important;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.hero .chips .chip:hover{background:rgba(255,255,255,.16)!important}
+.hero .chips .chip .ic{color:rgba(255,255,255,.7)}
+.hero .chips .chip .si{filter:brightness(0) invert(1);opacity:.85}
+.hero .trust{position:relative;z-index:3}
+.hero .trust svg,.hero .trust img{filter:brightness(0) invert(1);opacity:.78}
+@media (max-width:700px){.hero .prompt{min-height:150px!important;padding:16px 12px 12px 16px!important}.hero .prompt .pin{font-size:16px!important}.hero .prompt .psend{width:42px;height:42px}
+ .hero .bg .flo{filter:blur(56px)}.hero .bg .f1{width:120vw;height:120vw}.hero .bg .f2{width:110vw;height:110vw}.hero .bg .f3{width:100vw;height:80vw;top:60vw}.hero .bg .f4{width:100vw;height:100vw;top:70vw}}
+@media (prefers-reduced-motion:reduce){.hero .bg .flo{animation-duration:180s}}
+main .hero .bg.p-sand{bottom:0!important}
+.hero{padding-bottom:110px!important}
+.hero .bg .fade{height:100px!important}
+.nav.ondark .links>li>a,.nav.ondark .links>li>button,.nav.ondark .top{color:rgba(255,255,255,.86)}
+/* Menu card r3: plain black with a dot grid; no window controls, no title-bar line, no side fades */
+.mfeat.mfx{background:#0b0b0c radial-gradient(circle,rgba(255,255,255,.09) 1px,transparent 1.3px) 0 0/14px 14px!important}
+.mfeat.mfx::before{display:none!important}
+.mx a.mfeat.mfx::after,.mfeat.mfx::after{display:none!important}
+.mfeat.mfx .mfp.mflow{-webkit-mask-image:none!important;mask-image:none!important;margin-top:28px!important}
+
+/* r202: hero field is a WebGL fluid (js/hero-field.js); no blobs, no dot grid, no network dots, no white fade */
+.hero .bg.p-sand{background:#05080c!important}
+.hero .bg .hfield{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hero .bg.p-sand::after{display:none!important}
+.hero .bg .fade{display:none!important}
+.hero>.wrap::before{display:none!important}
+.hero .bg.nogl{background:radial-gradient(60% 70% at 20% 20%,#0e3d47 0,transparent 70%),radial-gradient(55% 60% at 85% 35%,#16366e 0,transparent 70%),#05080c!important}
+
+/* r203: lilac/violet/pink luminous field with grain and a faint letter texture (ref); prompt = glass tray with a light input pill */
+.hero .bg.p-sand{background:#b9a3d9!important}
+.hero .bg .hascii{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;mix-blend-mode:soft-light;opacity:.9}
+.hero .bg .fade{display:block!important;height:140px!important;z-index:2;background:linear-gradient(180deg,rgba(255,255,255,0),#fff)!important}
+.hero h1,.hero h1 *{color:#fff!important;text-shadow:0 2px 30px rgba(60,30,110,.18)}
+.hero .prompt{background:linear-gradient(180deg,rgba(255,255,255,.26),rgba(255,255,255,.10))!important;-webkit-backdrop-filter:blur(22px) saturate(1.3);backdrop-filter:blur(22px) saturate(1.3);
+  padding:14px!important;gap:14px;border-radius:18px!important;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.45),inset 0 1px 0 rgba(255,255,255,.6),0 30px 60px -28px rgba(60,30,110,.45)!important}
+.hero .prompt:focus-within{box-shadow:inset 0 0 0 1px rgba(255,255,255,.7),inset 0 1px 0 rgba(255,255,255,.7),0 0 0 6px rgba(255,255,255,.14),0 30px 60px -28px rgba(60,30,110,.5)!important}
+.hero .prompt .pinw{background:rgba(255,255,255,.86);border-radius:12px;padding:18px 20px!important;box-shadow:0 1px 2px rgba(60,30,110,.08)}
+.hero .prompt .pin{color:#1b1830!important;caret-color:#1b1830!important;min-height:52px!important;height:52px!important}
+.hero .prompt .pin::placeholder{color:rgba(40,32,70,.5)!important}
+.hero .prompt .pin::selection{background:rgba(120,80,200,.2)}
+.hero .prompt .psend{margin-right:4px}
+.hero .chips .chip{background:rgba(255,255,255,.2)!important;color:#fff!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)!important}
+.hero .chips .chip:hover{background:rgba(255,255,255,.3)!important}
+.hero .chips .chip .ic{color:#fff}
+.hero .trust svg,.hero .trust img{opacity:.9}
+@media (max-width:700px){.hero .prompt{padding:10px!important;border-radius:14px!important}.hero .prompt .pinw{padding:14px 14px!important}}
+.hero .bg .hascii{mix-blend-mode:normal;opacity:.75}
+.nav.ondark .links>li>a,.nav.ondark .links>li>button,.nav.ondark .top{color:#fff!important}
+/* Menu card r4: Platform overview background back (same as the Platform page), no controls, line or side fades */
+.mfeat.mfx{background:#0b0b0c url(../assets/img/tx-platform.jpg) 30% 40%/cover no-repeat!important}
+.mfeat.mfx::before{display:block!important;background:linear-gradient(180deg,rgba(11,11,12,0) 40%,rgba(11,11,12,.7) 100%)!important}
+/* r205: prompt is one solid white box, no stroke or ring on focus; send arrow unchanged */
+.hero .prompt,.hero .prompt:focus-within{background:#fff!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;padding:22px 16px 16px 22px!important;gap:0;border-radius:12px!important;
+  box-shadow:0 30px 60px -28px rgba(60,30,110,.45),0 2px 6px rgba(40,20,80,.08)!important;outline:0!important;border:0!important}
+.hero .prompt .pinw{background:none!important;border-radius:0;padding:0!important;box-shadow:none!important}
+.hero .prompt .pin,.hero .prompt .pin:focus{outline:0!important;box-shadow:none!important;border:0!important}
+@media (max-width:700px){.hero .prompt,.hero .prompt:focus-within{padding:16px 12px 12px 16px!important}}
+.hero .bg .hfield{filter:blur(18px);transform:scale(1.08)}
+/* r206: hero chips without stroke, all icons white */
+.hero .chips .chip,.hero .chips .chip:hover{box-shadow:none!important;border:0!important;outline:0}
+.hero .chips .chip .ic{color:#fff!important;opacity:1!important}
+.hero .chips .chip .si{filter:brightness(0) invert(1)!important;opacity:1!important}
+.hero .chips .chip svg.ic,.hero .chips .chip svg.ic *{color:#fff!important;stroke:#fff!important}
+/* r207: no fade band; the colour field itself dissolves into the page, starting below the logos */
+.hero .bg .fade{display:none!important}
+main .hero .bg.p-sand{bottom:-360px!important;-webkit-mask-image:linear-gradient(180deg,#000 0,#000 62%,rgba(0,0,0,.55) 78%,rgba(0,0,0,.18) 90%,transparent 100%);mask-image:linear-gradient(180deg,#000 0,#000 62%,rgba(0,0,0,.55) 78%,rgba(0,0,0,.18) 90%,transparent 100%)}
+/* r208: menu workflow shows one node at a time, larger */
+.mfeat.mfx{min-height:372px}
+.mfeat.mfx .mfp.mflow{height:200px!important;margin-top:24px!important}
+.mfeat.mfx .mfv{left:0!important;top:8px!important;height:185px!important;animation:mfone 16s cubic-bezier(.65,0,.35,1) infinite!important}
+.mfeat.mfx .mfp.mflow .mfv svg{height:185px!important}
+@keyframes mfone{0%,14%{transform:translateX(22px);opacity:1}20%,34%{transform:translateX(-240px)}40%,54%{transform:translateX(-503px)}60%,74%{transform:translateX(-765px)}80%,92%{transform:translateX(-1028px);opacity:1}96%{transform:translateX(-1028px);opacity:0}97%{transform:translateX(22px);opacity:0}100%{transform:translateX(22px);opacity:1}}
+@media (prefers-reduced-motion:reduce){.mfeat.mfx .mfv{animation:none!important;transform:translateX(22px)}}
+
+/* Hero fills the screen at every aspect ratio; the customer logos stay pinned to its bottom edge (2026-12-07) */
+@media (min-width:761px){
+.hero{min-height:100vh;min-height:100svh;display:flex!important;flex-direction:column;box-sizing:border-box;padding-bottom:44px!important}
+.hero>.wrap{flex:1 0 auto;display:flex;flex-direction:column;width:100%}
+.hero>.wrap>.trust{margin-top:auto!important;padding-top:56px}
+}
+
+/* Platform mega menu (2026-12-07): wider panel and columns; the overview card is wider, as tall as the link columns, and reads as a page link */
+@media (min-width:1101px){
+.m1{margin-left:-450px}
+.m1 .mg.mx{width:1160px;grid-template-columns:1fr 430px}
+.m1 .mcols{column-gap:40px}
+.mfeat.mfx{min-height:0!important;align-self:start;height:306px;display:flex!important;flex-direction:column;justify-content:space-between}
+.mfeat.mfx .mfp.mflow{height:118px!important;margin-top:12px!important;flex:none}
+.mfeat.mfx .mfv{height:112px!important;top:4px!important}
+.mfeat.mfx .mfp.mflow .mfv svg{height:112px!important}
+.mfeat.mfx .mft{gap:0!important}
+.mfeat.mfx .mft .mfk{font:400 10.5px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.6);font-style:normal;margin-bottom:8px;display:block}
+.mfeat.mfx .mft .mfd{display:block!important;font:400 14px/1.4 var(--body)!important;text-transform:none!important;letter-spacing:0!important;font-style:normal;color:rgba(255,255,255,.74)!important;margin:6px 0 14px!important;max-width:36ch}
+}
+@media (max-width:1100px){.mfeat.mfx .mft .mfk,.mfeat.mfx .mft .mfd{display:none}}
+@media (min-width:1101px) and (max-width:1199px){.m1{margin-left:-400px}.m1 .mg.mx{width:1040px;grid-template-columns:1fr 380px}}
+
+/* Platform menu card (2026-12-07): the workflow stays inside the dark card and loops continuously across it; node cards are translucent so the backdrop shows through */
+@media (min-width:1101px){
+.mfeat.mfx{overflow:hidden!important;isolation:isolate}
+.mfeat.mfx .mfp.mflow{overflow:hidden!important;margin-left:0!important;margin-right:0!important;width:100%!important;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)!important;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)!important}
+.mfeat.mfx .mfv{display:flex!important;flex-wrap:nowrap;width:max-content!important;left:0!important;opacity:1!important;animation:mfloop 38s linear infinite!important}
+.mfeat.mfx .mfv svg{flex:none;width:auto;margin-right:16px}
+.mfeat.mfx .mfv rect[fill="#141416"]{fill-opacity:.42}
+.mfeat.mfx .mfv rect[fill="#19191B"]{fill-opacity:.38}
+.mfeat.mfx .mfv path[fill="#202023"]{fill-opacity:.5}
+.mfeat.mfx .mfv rect[stroke="white"]{stroke-opacity:.2}
+}
+@keyframes mfloop{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.mfdup{display:none}
+@media (min-width:1101px){.mfeat.mfx .mfdup{display:block}}
+@media (prefers-reduced-motion:reduce){.mfeat.mfx .mfv{animation:none!important}}
+
+/* Solutions menu card (2026-12-07): wider, same height, one background (stage chips sit straight on the card image) */
+@media (min-width:1101px){
+.m2{margin-left:-470px}
+.m2 .mg.mx{width:1000px;grid-template-columns:1fr 360px}
+.m2 .mfeat.mfx .mfp{min-height:0!important;flex:0 0 auto!important;aspect-ratio:auto!important;background:none!important;box-shadow:none!important;border:0!important;height:auto!important;margin:22px 0 0!important;padding:0!important;display:block!important}
+.m2 .mfeat.mfx .mfp::before,.m2 .mfeat.mfx .mfp::after{display:none!important}
+.m2 .mstack{max-width:none!important;justify-content:flex-start!important;gap:7px!important}
+.m2 .mfeat.mfx .mft b{font-size:21px!important;white-space:nowrap}
+.m2 .mfeat.mfx{padding-bottom:20px!important}
+.m2 .mfeat.mfx .mft{margin-top:auto!important;position:relative!important;inset:auto!important}
+.m2 .mfeat.mfx .mft em{margin-bottom:8px}
+.m2 .mfeat.mfx .mft span{margin-top:14px!important}
+}
+@media (min-width:1101px){.mfeat.mfx .mfp.mflow{margin-top:26px!important}.mfeat.mfx .mfv path[stroke-dasharray],.mfeat.mfx .mfv circle[cx="430.2"],.mfeat.mfx .mfv circle[cx="999"]{display:none}.mfeat.mfx .mfv circle[r="3.3"]{fill:none!important}}

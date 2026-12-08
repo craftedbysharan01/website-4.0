@@ -1,0 +1,81 @@
+<!--
+title: MCP integrations: Connect any tool to Revolte AI workflows
+description: Connect observability, chat, ticketing, ITSM and internal tools to Revolte workflows through MCP, with per-workflow allowlists, scoped credentials and full audit.
+parts: css/parts-integrations.css
+photo: integrations
+script: js/platform.js
+-->
+<main class="pg ax" id="p-mcp">
+
+<section class="pg-hero">
+  <div class="wrap">
+    <div class="pg-hero__t"><nav aria-label="Breadcrumb" class="x-crumb"><a href="integrations.html">Integrations</a><span>›</span><span>MCP connections</span></nav><h1 class="x-h1eb">MCP connections · Connect any tool to Revolte through the Model Context Protocol</h1><p class="x-dh1">Connect any tool. Keep every call on record<span class="fs">.</span></p><p class="pg-lede">Beyond its native integrations, Revolte connects to observability, chat, ticketing, ITSM and your own internal systems through MCP, the open Model Context Protocol. You decide which tools each workflow can use and what it may do with them, and every call is logged.</p><div class="pg-ctas"><a class="btn btn-ink" href="#">Start free {{AR}}</a><a class="btn btn-ghost" href="integrations.html">Back to all integrations </a></div></div>
+    <div class="pg-hero__v"><div class="a-sf"><div class="a-sfh"><span>Workflow · Incident management</span><span>MCP tools</span></div><div class="a-sfb a-ans"><div><span class="a-lab">Datadog</span>Read alerts, traces and logs</div><div><span class="a-lab">Slack</span>Post updates to #inc-checkout</div><div><span class="a-lab">ServiceNow</span>Write incident notes · approval required</div><div><span class="a-lab">deploy-api (internal)</span>Roll back · commander approval required</div></div></div><p class="a-illu">Illustrative allowlist. Tool names are examples.</p></div>
+  </div>
+</section>
+
+<section class="pg-sec pg-paper x-after"><div class="wrap"><div class="a-defq"><h2>What is MCP, and how does Revolte use it?</h2><p>MCP, the Model Context Protocol, is an open standard for connecting AI agents to tools and data. Revolte uses MCP to connect workflows to tools beyond its native integrations, such as observability, chat, ticketing, ITSM and your internal systems, with per-workflow allowlists, scoped credentials and every call recorded.</p></div></div></section>
+
+<section class="pg-sec pg-paper"><div class="wrap">
+
+<span class="mono pg-eb">How an MCP call is governed</span>
+<h2>Open to any tool. Never open-ended.</h2>
+<div class="a-flow4">
+<div><span class="a-who3">1 · Declare</span><h3 style="margin-top:8px">Allowlist per workflow</h3><p>Each workflow lists the tools and actions it may use. Nothing else is reachable.</p></div>
+<div><span class="a-who3">2 · Scope</span><h3 style="margin-top:8px">Credentials per run</h3><p>Access is issued for the run and expires with it. </p></div>
+<div><span class="a-who3">3 · Gate</span><h3 style="margin-top:8px">Approval for risky actions</h3><p>Write actions can require a named approver before they run.</p></div>
+<div><span class="a-who3">4 · Record</span><h3 style="margin-top:8px">Every call logged</h3><p>Each request and response is part of the run's audit trail.</p></div>
+</div>
+</div></section>
+
+<section class="pg-sec"><div class="wrap">
+
+<span class="mono pg-eb">What teams connect</span>
+<h2>Common MCP connections, by job.</h2>
+<div class="a-scroll"><table class="a-src a-stack" style="margin-top:28px">
+<thead><tr><th>Category</th><th>Examples</th><th>What workflows do with them</th><th>Used in</th></tr></thead>
+<tbody>
+<tr><td data-l="Category">Observability</td><td data-l="Examples">Datadog, Grafana, New Relic</td><td data-l="Does">Read alerts, traces, logs and deployments</td><td data-l="Used in">Incidents, defect triage, performance</td></tr>
+<tr><td data-l="Category">Chat</td><td data-l="Examples">Slack, Microsoft Teams</td><td data-l="Does">Post run updates and approval requests to invited channels</td><td data-l="Used in">Any workflow</td></tr>
+<tr><td data-l="Category">Trackers</td><td data-l="Examples">Linear, Azure Boards</td><td data-l="Does">Read issues, post progress and evidence</td><td data-l="Used in">Planning, features, defects</td></tr>
+<tr><td data-l="Category">ITSM and incidents</td><td data-l="Examples">ServiceNow, PagerDuty</td><td data-l="Does">Read incidents, write notes and change records</td><td data-l="Used in">Incidents, support, release records</td></tr>
+<tr><td data-l="Category">Security scanners</td><td data-l="Examples">Your SAST, DAST and dependency tools</td><td data-l="Does">Read findings, re-scan to verify fixes</td><td data-l="Used in">Security remediation</td></tr>
+<tr><td data-l="Category">Internal systems</td><td data-l="Examples">Deploy APIs, feature flags, service catalogues</td><td data-l="Does">Whatever you expose, within the allowlist</td><td data-l="Used in">Workflows you build</td></tr>
+</tbody>
+</table></div>
+<p class="a-illu">Examples of tools teams connect through MCP. These are not native integrations.</p>
+</div></section>
+
+<section class="pg-sec dark"><div class="wrap">
+<div class="a-split">
+<div><span class="mono pg-eb">Your own tools</span><h2>Make internal systems available to workflows.</h2><p class="pg-lede">Wrap an internal API in an MCP server, register it once, and it becomes available to the workflows you allow, with the same allowlists, approvals and audit trail as everything else.</p></div>
+<div class="a-sf"><pre class="a-yaml"><i>tool</i>       <b>deploy-api</b>
+<i>actions</i>    status (read), rollback (write)
+<i>allowed in</i> incident-management
+<i>approval</i>   rollback → incident commander
+<i>audit</i>      every call recorded</pre></div>
+</div>
+<p class="a-illu" style="color:var(--dmut)">Illustrative configuration. </p>
+</div></section>
+
+<section class="faq pg-faq" id="faq">
+  <div class="wrap g">
+    <div class="l rv"><span class="mono">FAQ</span><h2>Questions about MCP.</h2></div>
+    <div class="pg-qs rv">
+      {{Q|Is connecting tools through MCP secure?|Each workflow declares the tools and actions it can use, credentials are scoped to the run, risky actions can require approval, and every call is recorded in the audit trail.}}
+      {{Q|Does Revolte support Datadog, Slack, Linear or ServiceNow?|Yes, through MCP, as connections you configure rather than native integrations. Revolte's native integrations are GitHub, Jira and Figma.}}
+      {{Q|Do we have to build MCP servers ourselves?|Many tools already publish MCP servers. For internal systems, you can wrap your own API as an MCP server.}}
+      {{Q|Can an MCP tool be used by every workflow?|Only by workflows that explicitly allow it. Access is granted per workflow, not globally.}}
+    </div>
+  </div>
+</section>
+
+<section class="close pg-close">
+  <div class="wrap">
+    <h2 class="rv">Connect the rest of your stack<span class="fs">.</span></h2>
+    <div class="pg-ctas pg-ctas--c rv"><a class="btn btn-white" href="#">Start free {{AR}}</a><a class="btn btn-ghost" href="integrations.html">Back to all integrations </a></div>
+  </div>
+</section>
+
+</main>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "name": "MCP integrations: Connect any tool to Revolte AI workflows", "url": "https://revolte.ai/integrations/mcp", "description": "Connect observability, chat, ticketing, ITSM and internal tools to Revolte workflows through MCP, with per-workflow allowlists, scoped credentials and full audit.", "about": [{"@type": "SoftwareApplication", "name": "Revolte", "applicationCategory": "DeveloperApplication"}, {"@type": "Thing", "name": "MCP connections"}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://revolte.ai/"}, {"@type": "ListItem", "position": 2, "name": "Integrations", "item": "https://revolte.ai/integrations"}, {"@type": "ListItem", "position": 3, "name": "MCP connections", "item": "https://revolte.ai/integrations/mcp"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is MCP, and how does Revolte use it?", "acceptedAnswer": {"@type": "Answer", "text": "MCP, the Model Context Protocol, is an open standard for connecting AI agents to tools and data. Revolte uses MCP to connect workflows to tools beyond its native integrations, such as observability, chat, ticketing, ITSM and your internal systems, with per-workflow allowlists, scoped credentials and every call recorded."}}, {"@type": "Question", "name": "Is connecting tools through MCP secure?", "acceptedAnswer": {"@type": "Answer", "text": "Each workflow declares the tools and actions it can use, credentials are scoped to the run, risky actions can require approval, and every call is recorded in the audit trail."}}, {"@type": "Question", "name": "Does Revolte support Datadog, Slack, Linear or ServiceNow?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, through MCP, as connections you configure rather than native integrations. Revolte's native integrations are GitHub, Jira and Figma."}}, {"@type": "Question", "name": "Do we have to build MCP servers ourselves?", "acceptedAnswer": {"@type": "Answer", "text": "Many tools already publish MCP servers. For internal systems, you can wrap your own API as an MCP server."}}, {"@type": "Question", "name": "Can an MCP tool be used by every workflow?", "acceptedAnswer": {"@type": "Answer", "text": "Only by workflows that explicitly allow it. Access is granted per workflow, not globally."}}]}]}</script>

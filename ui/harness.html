@@ -1,0 +1,77 @@
+<!-- Harness: a run verifying in its sandbox (Figma C14 + R02), and the run lifecycle as component cards -->
+<div data-slot="hero">
+<div class="rv-fit" data-w="1440" data-h="812" data-mw="560" data-mh="640" role="img" aria-label="A Revolte run in its sandbox: the agent built a webhook delivery dashboard, ran 24 tests, lint and Prettier, and the app is open in a sandboxed preview.">
+<div class="rvp"><div class="rv-shell">
+{{SIDE:|chat|Webhook}}
+<div class="rv-main">
+ <div class="rv-col" style="max-width:520px">
+  <div class="rv-top" style="height:54px;padding:0 22px"><b>Webhook delivery dashboard</b></div>
+  <div class="rv-body" style="flex:1;padding:22px;gap:12px">
+   <div class="rv-msg">Build an internal dashboard to monitor webhook deliveries. List failed ones, retry them with backoff, and alert on-call after the last attempt.</div>
+   <div class="rv-card" style="padding:8px 12px;display:flex;align-items:center;gap:8px;color:var(--rv-mu);font-size:12.5px"><svg class="i"><use href="#i-check"/></svg>Answered 3 questions<span class="rv-dim" style="margin-left:auto;font-size:11.5px">Seeded sample data · 8 attempts over 6 hours · Email on-call</span></div>
+   <div class="rv-step" style="color:var(--rv-tx)"><svg class="i rv-g"><use href="#i-check"/></svg>Worked for 5m 20s · 24 steps</div>
+   <div class="rv-step"><svg class="i"><use href="#i-term"/></svg>Ran 24 tests<span class="sp"></span><span class="rv-g">24 passed</span></div>
+   <div class="rv-step"><svg class="i"><use href="#i-check"/></svg>Ran lint<span class="sp"></span><span class="rv-dim">0 issues</span></div>
+   <div class="rv-step"><svg class="i"><use href="#i-check"/></svg>Ran Prettier<span class="sp"></span><span class="rv-dim">Formatted</span></div>
+   <p style="margin:6px 0 0;color:var(--rv-tx);line-height:1.55">Built and verified in the sandbox. 24 tests pass, lint and Prettier are clean. The sandbox is open on the right.</p>
+   <div class="rv-compose"><p>Reply to Revolte</p><div><svg class="i"><use href="#i-plus"/></svg><span>Agent</span><span>Credits : 100</span><span style="margin-left:auto;display:flex;gap:6px;align-items:center"><svg class="i"><use href="#i-play"/></svg>Auto</span><span>Sonnet 5 · Medium</span></div></div>
+  </div>
+ </div>
+ <div class="rv-aside rv-hide-m" style="flex:1;width:auto;padding:12px">
+  <div style="display:flex;align-items:center;gap:6px;padding:2px 2px 10px;color:var(--rv-mu)"><span class="rv-tabs"><i><svg class="i"><use href="#i-layers"/></svg></i><i class="on" style="display:flex;gap:6px;align-items:center"><svg class="i"><use href="#i-globe"/></svg>Sandbox</i><i><svg class="i"><use href="#i-code"/></svg></i><i><svg class="i"><use href="#i-folder"/></svg></i></span><span style="margin-left:auto" class="rv-pill s-ok">2 vCPU · 4 GB · 40 GB</span></div>
+  <div class="rv-brw" style="flex:1">
+   <header><span class="l"><i></i><i></i><i></i></span><span class="u">https://webhook-monitor.sandbox.revolte.app/deliveries</span></header>
+   <div style="padding:22px">
+    <div style="display:flex;align-items:baseline"><b style="font:500 18px var(--body)">Webhook deliveries</b><span class="rv-dim" style="margin-left:auto;font-size:12px">Last 24 hours</span></div>
+    <div class="rv-stats" style="grid-template-columns:repeat(3,1fr);margin:16px 0 20px"><div class="rv-stat"><span>Delivered</span><b class="big">1,284</b></div><div class="rv-stat"><span>Retrying</span><b class="big">12</b></div><div class="rv-stat"><span>Failed</span><b class="big">3</b></div></div>
+    <table class="rv-tbl"><thead><tr><th>Endpoint</th><th>Event</th><th>Attempts</th><th>Status</th></tr></thead><tbody>
+     <tr><td>acme-payments/hook</td><td>invoice.paid</td><td>8 of 8</td><td><span class="rv-pill s-bad">Failed</span></td></tr>
+     <tr><td>shopline/events</td><td>order.created</td><td>3 of 8</td><td><span class="rv-pill s-run">Retrying</span></td></tr>
+     <tr><td>ledgerly/in</td><td>refund.issued</td><td>1</td><td><span class="rv-pill s-ok">Delivered</span></td></tr>
+     <tr><td>northwind/hooks</td><td>invoice.paid</td><td>2</td><td><span class="rv-pill s-ok">Delivered</span></td></tr>
+     <tr><td>tidepool/webhooks</td><td>payout.sent</td><td>1</td><td><span class="rv-pill s-ok">Delivered</span></td></tr>
+    </tbody></table>
+   </div>
+  </div>
+ </div>
+</div></div></div></div>
+</div>
+
+<section data-sec="3" class="pg-sec rvx"><div class="wrap">
+<span class="mono pg-eb">The run lifecycle</span>
+<h2>What Harness guarantees at every stage.</h2>
+<div class="rvx-grid">
+
+<article class="rvx-c"><div class="rvx-v"><div class="rvc"><div class="rv-card" style="padding:14px">
+ <div style="display:flex;align-items:center;gap:8px"><svg class="i"><use href="#i-box"/></svg><b style="font-weight:500">Sandbox</b><span class="rv-pill s-ok" style="margin-left:auto">Ready</span></div>
+ <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0">
+  <div><div class="rv-cap" style="padding:0 0 4px">Repository</div><div style="display:flex;gap:6px;align-items:center"><svg class="i"><use href="#i-gh"/></svg>customer-banking-api</div></div>
+  <div><div class="rv-cap" style="padding:0 0 4px">Commit</div><div class="rv-mono" style="font-size:12px">a41c9e2</div></div>
+  <div><div class="rv-cap" style="padding:0 0 4px">Built from</div><div>Dockerfile · node 20</div></div>
+  <div><div class="rv-cap" style="padding:0 0 4px">Size</div><div>2 vCPU · 4 GB · 40 GB</div></div>
+ </div>
+ <div class="rv-bar"><i style="width:100%;background:var(--rv-gr)"></i></div>
+</div></div></div><div class="rvx-t"><h3>Built like your service</h3><p>The sandbox is created from your service's build setup at a fixed commit, so results are reproducible.</p></div></article>
+
+<article class="rvx-c"><div class="rvx-v"><div class="rvc"><div class="rv-card" style="padding:6px">
+ <div class="rv-cap" style="padding:6px 8px">Credentials for run RW-001</div>
+ <div class="rv-nav"><svg class="i"><use href="#i-gh"/></svg><span style="color:var(--rv-tx)">GitHub · customer-banking-api</span><span class="rv-dim" style="margin-left:auto;font-size:11.5px">Expires with run</span></div>
+ <div class="rv-nav"><svg class="i"><use href="#i-jira"/></svg><span style="color:var(--rv-tx)">Jira · DEV project</span><span class="rv-dim" style="margin-left:auto;font-size:11.5px">Expires with run</span></div>
+ <div class="rv-nav"><svg class="i"><use href="#i-lock"/></svg><span style="color:var(--rv-tx)">Vault · test secrets</span><span class="rv-dim" style="margin-left:auto;font-size:11.5px">Expires with run</span></div>
+ <div class="rv-nav"><svg class="i"><use href="#i-db"/></svg><span>Production database</span><span class="rv-pill s-bad" style="margin-left:auto">No access</span></div>
+</div></div></div><div class="rvx-t"><h3>Only the access it needs</h3><p>Credentials are issued for this run alone and expire with it. Nothing is shared between runs.</p></div></article>
+
+<article class="rvx-c"><div class="rvx-v"><div class="rvc"><div class="rv-card" style="padding:12px 14px">
+ <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px"><span class="rv-st" style="padding:0;display:flex"><span class="d r" style="width:14px;height:14px"></span></span><b style="font-weight:500">Verifying · 4m 48s</b><span class="rv-pill s-plain" style="margin-left:auto">Test data</span></div>
+ <div class="rv-step"><svg class="i"><use href="#i-term"/></svg>Ran 24 tests<span class="sp"></span><span class="rv-g">24 passed</span></div>
+ <div class="rv-step"><svg class="i"><use href="#i-check"/></svg>Ran lint<span class="sp"></span><span class="rv-dim">0 issues</span></div>
+ <div class="rv-step"><span class="rv-st" style="padding:0;display:flex"><span class="d r" style="width:13px;height:13px"></span></span>Running Prettier<span class="sp"></span><span class="rv-b">Running</span></div>
+</div></div></div><div class="rvx-t"><h3>Agents and actions, contained</h3><p>Steps run inside the sandbox with test data, not live production data.</p></div></article>
+
+<article class="rvx-c"><div class="rvx-v"><div class="rvc"><div class="rv-card" style="padding:8px">
+ <div class="rv-st"><span class="d"><svg class="i"><use href="#i-check"/></svg></span><b>Run complete</b><em>4m 10s</em><small>Draft PR #334 opened</small></div>
+ <div class="rv-st"><span class="d"><svg class="i"><use href="#i-check"/></svg></span><b>Sandbox removed</b><em>Destroyed</em><small>Credentials revoked</small></div>
+ <div class="rv-st"><span class="d"><svg class="i"><use href="#i-check"/></svg></span><b>Record kept</b><em class="rv-mu">RW-001</em><small>Logs, artifacts and approvals</small></div>
+</div></div></div><div class="rvx-t"><h3>Removed on every exit</h3><p>Whether the run succeeds, stops or fails, the sandbox is destroyed and the record is kept.</p></div></article>
+
+</div></div></section>

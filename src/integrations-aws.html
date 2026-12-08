@@ -1,0 +1,56 @@
+<!--
+title: Revolte on AWS: BYOC, Well-Architected reviews and FinOps
+description: Run Revolte agents in your own AWS account, review your estate against the Well-Architected pillars, and find cost savings, with read-only access by default.
+parts: css/parts-integrations.css
+photo: solutions
+script: js/platform.js
+-->
+<main class="pg ax" id="p-aws">
+
+<section class="pg-hero">
+  <div class="wrap">
+    <div class="pg-hero__t"><nav aria-label="Breadcrumb" class="x-crumb"><a href="integrations.html">Integrations</a><span>›</span><span>AWS</span></nav><h1 class="x-h1eb">AWS integration · Run, review and optimise on AWS</h1><p class="x-dh1">Run in your AWS account. Improve it too<span class="fs">.</span></p><p class="pg-lede">Revolte can run its agent sandboxes inside your own AWS account, so code and execution stay under your controls. It can also review your AWS estate against the Well-Architected pillars, find and prove cost savings, and test resilience in windows you approve.</p><div class="pg-ctas"><a class="btn btn-ink" href="#">Start free {{AR}}</a><a class="btn btn-ghost" href="#">Book a demo </a></div></div>
+    <div class="pg-hero__v"><div class="a-sf"><div class="a-sfh"><span>Well-Architected review · prod account</span><span class="a-st a-ok">Complete</span></div><div class="a-sfb a-ans"><div><span class="a-lab">Security</span>7 findings · 2 high</div><div><span class="a-lab">Reliability</span>4 findings</div><div><span class="a-lab">Cost optimisation</span>9 findings · est. 23% saving</div><div><span class="a-lab">Performance</span>Not enough evidence, listed as a gap</div></div></div><p class="a-illu">Illustrative review.</p></div>
+  </div>
+</section>
+
+<section class="pg-sec pg-paper x-after"><div class="wrap"><div class="a-defq"><h2>How does Revolte work with AWS?</h2><p>Revolte works with AWS in three ways. You can run Revolte's agent sandboxes in your own AWS account (bring your own cloud). Revolte can review your AWS estate against the Well-Architected pillars and find cost savings. And it can run resilience tests in approved windows. Access is read-only by default.</p></div></div></section>
+
+<section class="pg-sec pg-paper"><div class="wrap">
+
+<span class="mono pg-eb">Three ways Revolte uses AWS</span>
+<h2>Where it runs, what it reviews, what it saves.</h2>
+<div class="a-tabset"><div aria-label="AWS uses" class="a-tabs" role="tablist"><button aria-selected="true" role="tab">Run Revolte in your account</button><button aria-selected="false" role="tab">Well-Architected review</button><button aria-selected="false" role="tab">Cost and resilience</button></div>
+<div class="a-tp a-on" role="tabpanel"><div class="a-ctx2"><div><h3 style="font-size:24px;font-weight:400">Bring your own cloud</h3><p class="a-mut" style="margin-top:8px">On Enterprise, Revolte Harness runs agent sandboxes inside your AWS account, under your VPC, IAM and data residency rules. Each run gets its own sandbox, which is destroyed when the run ends. </p><a class="a-doc" href="integrations-aws.html">Deployment options →</a></div><ul class="a-plist"><li><b>Your network</b><span>Sandboxes run inside your controls.</span></li><li><b>Your identity rules</b><span>Access follows your IAM policies.</span></li><li><b>Same governance</b><span>Approvals and audit work exactly as in Revolte Cloud.</span></li></ul></div></div>
+<div class="a-tp" role="tabpanel"><div class="a-ctx2"><div><h3 style="font-size:24px;font-weight:400">AWS Well-Architected review</h3><p class="a-mut" style="margin-top:8px">Revolte inventories your accounts, evaluates them against each pillar's questions and maps every finding to the workload that carries it. You get a ranked remediation backlog, not a generic checklist.</p><a class="a-doc" href="integrations-aws.html">One-off assessments →</a></div><ul class="a-plist"><li><b>Pillar scorecard</b><span>Security, reliability, cost, performance, operations, sustainability.</span></li><li><b>Findings tied to workloads</b><span>So every item has an owner.</span></li><li><b>Gaps stated honestly</b><span>Where evidence is thin, the pillar is flagged rather than given a score.</span></li></ul></div></div>
+<div class="a-tp" role="tabpanel"><div class="a-ctx2"><div><h3 style="font-size:24px;font-weight:400">Cost and resilience</h3><p class="a-mut" style="margin-top:8px">FinOps workflows find right-sizing and waste, raise the change as infrastructure code for approval, and measure the real saving after a full window. Resilience workflows inject failure only inside windows you've signed off.</p><a class="a-doc" href="integrations-aws.html">Fleet operations →</a></div><ul class="a-plist"><li><b>Savings measured</b><span>Reported after the window, not estimated.</span></li><li><b>Changes as code</b><span>Applied through your infrastructure pipeline after approval.</span></li><li><b>Approved windows only</b><span>For any failure testing.</span></li></ul></div></div>
+</div>
+</div></section>
+
+<section class="pg-sec"><div class="wrap">
+<span class="mono pg-eb">Access</span>
+<h2>Read-only by default. Changes only on approval.</h2>
+<div class="a-bounds" style="margin-top:28px"><div><span class="a-lab">Reads</span><ul><li>Account and workload inventory</li><li>Configuration and utilisation</li><li>Cost and usage data</li></ul></div><div><span class="a-lab">Writes</span><ul><li>Infrastructure changes as code, opened for review</li><li>Applied through your pipeline after approval</li></ul></div><div><span class="a-lab">Can start a workflow</span><ul><li>Cost anomaly alerts</li><li>Scheduled reviews</li></ul><p class="a-sm a-mut" style="margin-top:12px">Writes made by: Changes go through your infrastructure-as-code pipeline</p></div></div>
+<p class="a-illu">Draft scopes from the integration registry. </p>
+</div></section>
+
+<section class="faq pg-faq" id="faq">
+  <div class="wrap g">
+    <div class="l rv"><span class="mono">FAQ</span><h2>Questions about AWS.</h2></div>
+    <div class="pg-qs rv">
+      {{Q|Can Revolte run entirely inside our AWS account?|On Enterprise, Revolte's agent sandboxes run in your AWS account (BYOC), under your network and IAM controls.}}
+      {{Q|Does the Well-Architected review need write access?|No. It uses read-only access to inventory and configuration.}}
+      {{Q|Will Revolte change our infrastructure on its own?|No. Infrastructure changes are proposed as code and applied only after a named person approves them.}}
+    </div>
+  </div>
+</section>
+
+<section class="close pg-close">
+  <div class="wrap">
+    <h2 class="rv">Get a Well-Architected baseline for your estate<span class="fs">.</span></h2>
+    <div class="pg-ctas pg-ctas--c rv"><a class="btn btn-white" href="#">Start free {{AR}}</a><a class="btn btn-ghost" href="integrations-google-cloud.html">See Google Cloud </a></div>
+  </div>
+</section>
+
+</main>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "name": "Revolte on AWS: BYOC, Well-Architected reviews and FinOps", "url": "https://revolte.ai/integrations/aws", "description": "Run Revolte agents in your own AWS account, review your estate against the Well-Architected pillars, and find cost savings, with read-only access by default.", "about": [{"@type": "SoftwareApplication", "name": "Revolte", "applicationCategory": "DeveloperApplication"}, {"@type": "Thing", "name": "AWS"}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://revolte.ai/"}, {"@type": "ListItem", "position": 2, "name": "Integrations", "item": "https://revolte.ai/integrations"}, {"@type": "ListItem", "position": 3, "name": "AWS", "item": "https://revolte.ai/integrations/aws"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How does Revolte work with AWS?", "acceptedAnswer": {"@type": "Answer", "text": "Revolte works with AWS in three ways. You can run Revolte's agent sandboxes in your own AWS account (bring your own cloud). Revolte can review your AWS estate against the Well-Architected pillars and find cost savings. And it can run resilience tests in approved windows. Access is read-only by default."}}, {"@type": "Question", "name": "Can Revolte run entirely inside our AWS account?", "acceptedAnswer": {"@type": "Answer", "text": "On Enterprise, Revolte's agent sandboxes run in your AWS account (BYOC), under your network and IAM controls."}}, {"@type": "Question", "name": "Does the Well-Architected review need write access?", "acceptedAnswer": {"@type": "Answer", "text": "No. It uses read-only access to inventory and configuration."}}, {"@type": "Question", "name": "Will Revolte change our infrastructure on its own?", "acceptedAnswer": {"@type": "Answer", "text": "No. Infrastructure changes are proposed as code and applied only after a named person approves them."}}]}]}</script>
