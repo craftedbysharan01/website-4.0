@@ -1689,3 +1689,7 @@ main.ax .a-sf>.a-sfh.x-tl-only{padding:11px 16px;min-height:0}
 #p-context-studio .gs-via.gs-brand{display:inline-flex;align-items:center;gap:7px;font:500 12.5px/1 var(--body);background:#fff;padding:6px 10px}
 #p-context-studio .gs-via.gs-brand svg{width:14px;height:14px;flex:none}
 #p-context-studio .gs-via{font:500 12.5px/1.35 var(--body);background:#fff;padding:6px 10px}
+/* Trigger hub: glass core, white stroke, white logo (Dec 8) */
+.ts-core{background:rgba(255,255,255,.08)!important;-webkit-backdrop-filter:blur(18px) saturate(140%);backdrop-filter:blur(18px) saturate(140%);border:1px solid rgba(255,255,255,.7);box-shadow:none!important;color:#fff!important}
+.ts-logo svg path{fill:#fff!important}
+.ts-core small{color:rgba(255,255,255,.7)!important}
