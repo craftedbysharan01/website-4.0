@@ -1579,3 +1579,8 @@ main.ax .a-sf>.a-sfh.x-tl-only{padding:11px 16px;min-height:0}
 .on-n:not(.on-c) .on-r{color:#fff!important;opacity:.85}
 .on-n:not(.on-c) small{color:rgba(255,255,255,.72)!important}
 .on-n:not(.on-c) em{background:rgba(255,255,255,.14)!important;color:#fff!important}
+/* Ontology entity chips: flat, stroked, no shadow (Partha Dec 8) */
+#p-context-studio .cs-onto .a-chips3{display:flex!important;flex-wrap:wrap;gap:8px!important;margin-top:28px!important}
+#p-context-studio .cs-onto .a-chips3 span{display:inline-flex;align-items:center;gap:8px;padding:7px 12px!important;border-radius:6px!important;background:#fff!important;border:1px solid rgba(17,17,16,.12)!important;box-shadow:none!important;filter:none!important;font:400 13.5px/1.2 var(--body)!important;letter-spacing:0!important;text-transform:none!important;color:#1d1d1b!important}
+#p-context-studio .cs-onto .a-chips3 span::before{content:"";width:5px;height:5px;border-radius:50%;background:#b5b5b0}
+#p-context-studio .cs-onto .a-chips3 span::after{display:none!important}
