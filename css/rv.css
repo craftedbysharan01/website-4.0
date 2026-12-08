@@ -1693,3 +1693,9 @@ main.ax .a-sf>.a-sfh.x-tl-only{padding:11px 16px;min-height:0}
 .ts-core{background:rgba(255,255,255,.08)!important;-webkit-backdrop-filter:blur(18px) saturate(140%);backdrop-filter:blur(18px) saturate(140%);border:1px solid rgba(255,255,255,.7);box-shadow:none!important;color:#fff!important}
 .ts-logo svg path{fill:#fff!important}
 .ts-core small{color:rgba(255,255,255,.7)!important}
+/* Workflow tabs: icon in front of the label (Dec 8) */
+.rvw-sec .a-tabs button{display:inline-flex!important;align-items:center;gap:8px}
+.rvw-sec .rvw-ti{display:inline-flex!important;width:16px!important;height:16px!important;background:none!important;border:0!important;border-radius:0!important;flex:none}
+.rvw-sec .rvw-ti svg,.rvw-sec .rvw-ti .i{width:16px!important;height:16px!important}
+.ax .rvw-sec .a-tabs button{flex-direction:row!important;align-items:flex-start!important;gap:8px!important}.ax .rvw-sec .a-tabs button .rvw-ti{margin-top:3px}
+@media(min-width:1100px){.ax .rvw-sec .a-tabs .rvw-tl{white-space:nowrap}}
