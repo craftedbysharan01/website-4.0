@@ -2570,3 +2570,11 @@ a.bx:hover .bx-go{color:#FF473A;border-color:#FF473A;transform:translate(2px,-2p
 }
 @media (max-width:640px){.idq-roles{grid-template-columns:1fr}.idq-run__h{flex-wrap:wrap}.idq-src{margin-left:0}.idq-lane .idq-pr{display:none}.idq-tm{width:76px}}
 @media (prefers-reduced-motion:reduce){[class^="idq"],[class^="idq"] *{transition:none!important}}
+/* v183: lighter connectors, orange line travelling around the sandbox */
+.kdg-ok path{stroke:#e2e2e2}.kdg-no path{stroke:#e6e6e6}
+.kdg-pulse path{stroke:#FF473A}
+@property --kdga{syntax:"<angle>";inherits:false;initial-value:0deg}
+.kdg-box{border-color:#e4e4e4}
+.kdg-box::before{content:"";position:absolute;inset:-1px;border-radius:7px;padding:1.5px;background:conic-gradient(from var(--kdga),transparent 0 72%,rgba(255,71,58,.2) 82%,#FF473A 96%,transparent 100%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);animation:kdgSpin 4s linear infinite;pointer-events:none}
+@keyframes kdgSpin{to{--kdga:360deg}}
+@media (prefers-reduced-motion:reduce){.kdg-box::before{animation:none}}
