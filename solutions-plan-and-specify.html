@@ -112,13 +112,13 @@
 <div class="ps-tabs" data-tabs="">
 <div aria-label="Refinement output" class="ps-tabs__list" role="tablist">
 <div class="ps-tab"><button aria-controls="psp-1" aria-selected="false" id="pst-1" role="tab">The epic<span class="ps-mono">01 / 04</span></button>
-<div class="ps-tab__b"><p>That's all most epics say. Normally someone senior spends hours finding out what it touches before anyone can estimate it.</p></div></div>
+<div class="ps-tab__b"><p>That's all most epics say. Normally someone senior spends hours finding out what it touches before anyone can estimate it.</p></div><i aria-hidden="true" class="ps-tab__pg"><i></i></i></div>
 <div class="ps-tab"><button aria-controls="psp-2" aria-selected="false" id="pst-2" role="tab">The stories<span class="ps-mono">02 / 04</span></button>
-<div class="ps-tab__b"><p>Each story carries acceptance criteria and the components it changes.</p></div></div>
+<div class="ps-tab__b"><p>Each story carries acceptance criteria and the components it changes.</p></div><i aria-hidden="true" class="ps-tab__pg"><i></i></i></div>
 <div class="ps-tab"><button aria-controls="psp-3" aria-selected="true" id="pst-3" role="tab">The impact<span class="ps-mono">03 / 04</span></button>
-<div class="ps-tab__b"><span class="ps-mono ps-red">The impact</span><ul class="ps-dots"><li style="--d:#34c759"><b>3 services change</b><span>checkout-service, payments-api, ledger-service</span></li><li style="--d:#3b82f6"><b>1 public API changes</b><span>POST /payments/capture · 2 mobile apps consume it</span></li><li style="--d:#a855f7"><b>2 decisions apply</b><span>Tenant scoping and idempotent writes</span></li><li style="--d:#f5a524"><b>14 test suites affected</b><span>Contract tests missing in 1 consumer</span></li><li style="--d:#8a8a84"><b>Similar past change</b><span>Multi-currency capture, linked for reference</span></li><li style="--d:#ec4899"><b>Owners notified</b><span>Payments and Ledger teams</span></li></ul></div></div>
+<div class="ps-tab__b"><ul class="ps-dots"><li style="--d:#34c759"><b>3 services change</b><span>checkout-service, payments-api, ledger-service</span></li><li style="--d:#3b82f6"><b>1 public API changes</b><span>POST /payments/capture · 2 mobile apps consume it</span></li><li style="--d:#a855f7"><b>2 decisions apply</b><span>Tenant scoping and idempotent writes</span></li><li style="--d:#f5a524"><b>14 test suites affected</b><span>Contract tests missing in 1 consumer</span></li><li style="--d:#8a8a84"><b>Similar past change</b><span>Multi-currency capture, linked for reference</span></li><li style="--d:#ec4899"><b>Owners notified</b><span>Payments and Ledger teams</span></li></ul></div><i aria-hidden="true" class="ps-tab__pg"><i></i></i></div>
 <div class="ps-tab"><button aria-controls="psp-4" aria-selected="false" id="pst-4" role="tab">The open questions<span class="ps-mono">04 / 04</span></button>
-<div class="ps-tab__b"><p>What can't be answered from the code becomes a named question, not an assumption baked into a story.</p></div></div>
+<div class="ps-tab__b"><p>What can't be answered from the code becomes a named question, not an assumption baked into a story.</p></div><i aria-hidden="true" class="ps-tab__pg"><i></i></i></div>
 </div>
 <div class="ps-vis">
 <div aria-labelledby="pst-1" class="ps-card" hidden="" id="psp-1" role="tabpanel"><div class="ps-card__bar"><i></i><i></i><i></i><span class="ps-mono">PAY-400</span></div><div class="ps-card__b ps-quote"><span class="ps-mono">The epic</span><p>“Customers should be able to split a payment across two cards at checkout.”</p></div></div>
@@ -197,9 +197,12 @@
 (function(){
   var root=document.querySelector('.ps-tabs[data-tabs]');if(!root)return;
   var tabs=[].slice.call(root.querySelectorAll('[role=tab]'));
-  function show(t){tabs.forEach(function(x){var on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;x.parentNode.classList.toggle('is-on',on);document.getElementById(x.getAttribute('aria-controls')).hidden=!on})}
+  function show(t){tabs.forEach(function(x){var on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;x.parentNode.classList.toggle('is-on',on);document.getElementById(x.getAttribute('aria-controls')).hidden=!on});var pg=t.parentNode.querySelector('.ps-tab__pg');if(pg){pg.classList.remove('run');void pg.offsetWidth;pg.classList.add('run')}}
   tabs.forEach(function(t,i){t.addEventListener('click',function(){show(t)});t.addEventListener('keydown',function(e){var k=e.key==='ArrowDown'||e.key==='ArrowRight'?1:e.key==='ArrowUp'||e.key==='ArrowLeft'?-1:0;if(!k)return;e.preventDefault();var n=tabs[(i+k+tabs.length)%tabs.length];n.focus();show(n)})});
   show(tabs.filter(function(t){return t.getAttribute('aria-selected')==='true'})[0]||tabs[0]);
+  /* autoplay: the orange line fills, then the next tab opens; only while the panel is on screen */
+  var vis=false;new IntersectionObserver(function(e){vis=e[0].isIntersecting;root.classList.toggle('ps-play',vis)},{threshold:.3}).observe(root);
+  root.addEventListener('animationend',function(e){if(e.animationName!=='psTabLoad'||!vis)return;var i=tabs.indexOf(root.querySelector('[aria-selected=true]'));show(tabs[(i+1)%tabs.length])});
 })();
 window.addEventListener('load',function(){var b=document.querySelector('.ps5 .pg-faq .q button');if(b&&b.getAttribute('aria-expanded')!=='true')b.click()});
 </script>

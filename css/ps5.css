@@ -350,3 +350,31 @@
 .ps5 .ps-step--ap .ps-ic{background:#242428;border-color:#34343a;color:#fff}
 .ps5 .ps-wfx h2{margin-bottom:0}
 .ps5 .ps-close{padding:clamp(72px,6.5vw,96px) 0}
+/* What comes back v5 (Partha's Figma 109:84): open tab list, square markers, orange progress line, smaller preview card */
+.ps5 .ps-tabs{grid-template-columns:minmax(0,576fr) minmax(0,672fr)}
+.ps5 .ps-tabs__list{padding:24px 36px}
+.ps5 .ps-tab{position:relative}
+.ps5 .ps-tab button{padding:18px 0}
+.ps5 .ps-tab__b{padding:4px 0 28px}
+.ps5 .ps-tab.is-on{border-radius:0;margin:0;background:none;border-bottom-color:#ecece8}
+.ps5 .ps-tab.is-on:last-child{border-bottom:0}
+.ps5 .ps-dots li::before{border-radius:0}
+.ps5 .ps-tab__pg{display:none;position:absolute;left:0;right:0;bottom:-1px;height:2px;font-style:normal}
+.ps5 .ps-tab.is-on .ps-tab__pg{display:block}
+.ps5 .ps-tab__pg i{display:block;height:100%;width:0;background:#ff473a}
+.ps5 .ps-play .ps-tab__pg.run i{animation:psTabLoad 7s linear forwards}
+@keyframes psTabLoad{to{width:100%}}
+@media(prefers-reduced-motion:reduce){.ps5 .ps-tab__pg i{width:100%;animation:none!important}}
+.ps5 .ps-card{max-width:470px;border-radius:11px;box-shadow:0 16px 42px rgba(0,0,0,.12),0 1px 4px rgba(0,0,0,.06)}
+.ps5 .ps-card__bar{height:30px;padding:0 12px;gap:5px}
+.ps5 .ps-card__bar i{width:6px;height:6px}
+.ps5 .ps-card__bar .ps-mono{font-size:7px}
+.ps5 .ps-card__b{padding:22px}
+.ps5 .ps-node{font-size:9px;padding:5px 10px;gap:5px;border-radius:11px;box-shadow:none}
+.ps5 .ps-node::before{width:4px;height:4px}
+.ps5 .ps-core{width:111px;height:53px;border-radius:11px;background:#f5f5f5;border:1px solid #eaeaea;gap:2px}
+.ps5 .ps-core .ps-mono{font-size:7px}
+.ps5 .ps-core b{font-size:9.5px}
+.ps5 .ps-card .ps-quote p,.ps5 .ps-card .ps-slist,.ps5 .ps-card .ps-qlist{font-size:.82em}
+@media(max-width:1100px){.ps5 .ps-tabs{grid-template-columns:1fr}}
+@media(max-width:760px){.ps5 .ps-tabs__list{padding:10px 18px}.ps5 .ps-card{max-width:none}}
