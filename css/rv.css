@@ -2414,3 +2414,4 @@ a.bx:hover .bx-go{color:#FF473A;border-color:#FF473A;transform:translate(2px,-2p
 .plx-sec .plx-rail>li,.plx-sec .plx-rail>li.is-lead{order:0;margin-bottom:0}
 .plx-sec .plx-rail>li .plx-t b,.plx-sec .plx-rail>li.is-lead .plx-t b{font-size:22px;transition:none}
 .plx-sec .plx-t{opacity:.45;transition:opacity .3s}.plx-sec .plx-t.is-on{opacity:1}
+#p-harness .hrnx-plain::before,#p-harness .hrnx-plain::after{content:none!important;background:none!important}
