@@ -26,7 +26,7 @@ AV=['assets/av/maya.jpg','assets/av/priya.jpg','assets/av/tl.jpg']
 SPRITE=str(ps.select_one('svg.rv-sprite'))
 TAIL_JS=[str(s) for s in ps.find_all('script') if s.string and ('ps-sc' in s.string or "pg-faq .q button" in s.string)]
 JR_JS="<script>(function(){var r=document.querySelector('.ps-jr');if(!r||!('IntersectionObserver'in window))return;var s=[].slice.call(r.querySelectorAll('.ps-jr__s')),p=r.querySelectorAll('.ps-jr__p');var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;var i=s.indexOf(e.target);s.forEach(function(x,j){x.classList.toggle('is-on',j===i);p[j].classList.toggle('is-on',j===i)})})},{rootMargin:'-45% 0px -45% 0px'});s.forEach(function(x){io.observe(x)})})();</script>"
-CYC_JS="<script>(function(){var cs=document.querySelectorAll('.a-cyc--v,.ps-sav,.rf,.ps-xw,.ps-gt,.ps-tl,.oo-uc,.oo-rep,.ps-rt');if(!cs.length)return;cs.forEach(function(c){if(!('IntersectionObserver'in window)){c.classList.add('is-in');return}var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){c.classList.add('is-in');io.disconnect()}},{threshold:.3});io.observe(c)})})();</script>"
+CYC_JS="<script>(function(){var cs=document.querySelectorAll('.a-cyc--v,.ps-sav,.rf,.ps-xw,.ps-gt,.ps-tl,.oo-uc,.oo-rep,.ps-rt,.oo-fx');if(!cs.length)return;cs.forEach(function(c){if(!('IntersectionObserver'in window)){c.classList.add('is-in');return}var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){c.classList.add('is-in');io.disconnect()}},{threshold:.3});io.observe(c)})})();</script>"
 # hero copy trimmed so every page keeps the Plan and specify hero layout (Partha, Dec 9)
 HERO={
 'fleet-operations':("Revolte runs vulnerability fixes, dependency bumps and cost changes across the whole estate in controlled phases, with proof for every repository.","Watch a fleet run"),
@@ -179,7 +179,7 @@ def build(slug):
     new_main=BS('\n'.join(out),'html.parser')
     main.clear();main.append(new_main)
     html=str(doc)
-    html=html.replace('</body>','\n'.join(TAIL_JS+([JR_JS] if 'ps-jr' in html else [])+([CYC_JS] if ('a-cyc--v' in html or 'ps-sav' in html or 'class="rf"' in html or 'ps-xw' in html or 'ps-gt' in html or 'ps-tl' in html or 'oo-uc' in html or 'ps-rt' in html) else []))+'\n</body>')
+    html=html.replace('</body>','\n'.join(TAIL_JS+([JR_JS] if 'ps-jr' in html else [])+([CYC_JS] if ('a-cyc--v' in html or 'ps-sav' in html or 'class="rf"' in html or 'ps-xw' in html or 'ps-gt' in html or 'ps-tl' in html or 'oo-uc' in html or 'ps-rt' in html or 'oo-fx' in html) else []))+'\n</body>')
     open(ROOT+'/'+f,'w').write(html)
     print(f,len(out),'sections')
 for p in PAGES+list(INT): build(p)
