@@ -1093,3 +1093,15 @@
 .ps5 .sh-c__v{height:112px}
 .ps5 .sh-c__wf{list-style:none;margin:16px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
 .ps5 .sh-c__wf li{padding:4px 9px;border-radius:5px;background:#f2f2f2;font-size:12px;line-height:1.4;color:#4a4a47}
+/* v213 hub: no solution chips in the picker; cards without workflow chips, lighter */
+.ps5 .sh-pk__l a{grid-template-columns:34px 1fr 16px;align-items:center}
+.ps5 .sh-pk__ic{grid-row:auto}
+.ps5 .sh-pk__a{display:grid;place-items:center;color:rgba(255,255,255,.45);transition:transform .25s,color .25s}
+.ps5 .sh-pk__a svg{width:13px;height:13px}
+.ps5 .sh-pk__l a:hover .sh-pk__a{color:#fff;transform:translateX(3px)}
+.ps5 .sh-c{padding:10px}
+.ps5 .sh-c__v{height:132px}
+.ps5 .sh-c__t{padding:16px 6px 6px}
+.ps5 .sh-c h3{font-size:20px}
+.ps5 .sh-c p{font-size:14px;color:#6b6b67}
+.ps5 .sh-c__go{padding-top:18px;font-size:13.5px}

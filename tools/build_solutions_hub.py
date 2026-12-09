@@ -22,7 +22,7 @@ out=[SPRITE]
 h=S[0];sel=S[1]
 PKI={'forward':'i-code','quality':'i-check','fleet':'i-shield','modernisation':'i-layers','run-and':'i-zap','plan':'i-list','non-functional':'i-lock','one-off':'i-search'}
 pki=lambda u:next((v for k,v in PKI.items() if k in u),'i-box')
-rows=''.join(f'<a href="{a["href"]}"><span class="sh-pk__ic"><svg class="i" aria-hidden="true"><use href="#{pki(a["href"])}"></use></svg></span><span class="sh-pk__q">{a.contents[0].strip()}</span><span class="sh-pk__s">{a.span.get_text().replace(" →","")}{ROWARROW}</span></a>' for a in sel.select('.a-uc-sel a'))
+rows=''.join(f'<a href="{a["href"]}"><span class="sh-pk__ic"><svg class="i" aria-hidden="true"><use href="#{pki(a["href"])}"></use></svg></span><span class="sh-pk__q">{a.contents[0].strip()}</span><span class="sh-pk__a">{ROWARROW}</span></a>' for a in sel.select('.a-uc-sel a'))
 out.append(f'''<section class="ps-hero x-dark dark">
 <div class="ps-w">
 <div class="ps-hero__top"><nav aria-label="Breadcrumb" class="ps-crumb"><a href="index.html">Home</a><span>/</span><span>Solutions</span></nav><h1 class="ps-sr">{inner(h.select_one('.x-h1eb'))}</h1></div>
@@ -44,7 +44,7 @@ s=S[2];cards=''
 for i,a in enumerate(s.select('.a-ucgrid a')):
     lab=a.select_one('.a-lab').get_text(strip=True)
     wf=''.join(f'<li>{inner(li)}</li>' for li in a.select('li'))
-    cards+=f'''<a class="sh-c" href="{a["href"]}"><div class="sh-c__v" style="background-image:url(assets/dw/{G[i]}.jpg)"><span class="sh-c__lab"><svg class="i" aria-hidden="true"><use href="#{ICON.get(lab,'i-box')}"></use></svg>{lab}</span></div><div class="sh-c__t"><h3>{inner(a.h3)}</h3><p>{inner(a.p)}</p><ul class="sh-c__wf">{wf}</ul><span class="sh-c__go">Explore {ROWARROW}</span></div></a>'''
+    cards+=f'''<a class="sh-c" href="{a["href"]}"><div class="sh-c__v" style="background-image:url(assets/dw/{G[i]}.jpg)"><span class="sh-c__lab"><svg class="i" aria-hidden="true"><use href="#{ICON.get(lab,'i-box')}"></use></svg>{lab}</span></div><div class="sh-c__t"><h3>{inner(a.h3)}</h3><p>{inner(a.p)}</p><span class="sh-c__go">Explore {ROWARROW}</span></div></a>'''
 out.append(f'''<section class="ps-cx sh-all" id="sh-all"><div class="ps-w">
 <div class="ps-cx__head"><span class="ps-mono ps-eb">{inner(s.select_one('.pg-eb'))}</span><h2 class="ps-h2">{inner(s.h2)}</h2></div>
 <div class="sh-g">{cards}</div>
