@@ -21,6 +21,7 @@ TABICONS=[str(s) for s in wa.select('.rvw-tabs .rvw-ti svg')]+[str(s) for s in p
 JIRA=str(ps.select_one('.ps-sc__ic--b svg'))
 SCICONS=[str(s) for s in ps.select('.ps-sc__c--a .ps-sc__ic svg')][1:]
 CHK=str(ps.select_one('.ps-sc__c--a em svg'));LOCK=str(ps.select_one('.ps-sc__c--b em svg'))
+PEN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>'
 AV=['assets/av/maya.jpg','assets/av/priya.jpg','assets/av/tl.jpg']
 SPRITE=str(ps.select_one('svg.rv-sprite'))
 TAIL_JS=[str(s) for s in ps.find_all('script') if s.string and ('ps-sc' in s.string or "pg-faq .q button" in s.string)]
@@ -44,8 +45,18 @@ def node(kind,text,i):
     li.select_one('.t b').string=text
     li.select_one('.t div span').string='Step %02d'%i
     return str(li)
+INT={'integrations':("No migration and no new inbox. Revolte reads what each run needs from your tools and delivers its work back into them.","Check your stack"),
+'integrations-github':("Revolte delivers every change as a pull request with tests, checks and reasoning attached. It never merges on its own, and your branch protections apply.","All integrations"),
+'integrations-jira':("A Jira status change can start a workflow. Progress and results come back to the same issue, with links to the evidence.","All integrations"),
+'integrations-figma':("Link a frame to a story and Revolte reads it as context, so criteria and code follow the real design. It never edits your files.","All integrations"),
+'integrations-aws':("Run agent sandboxes inside your own AWS account, review the estate against Well-Architected, and prove cost savings in windows you approve.","Book a demo"),
+'integrations-google-cloud':("Run agent sandboxes inside your own project, then find and prove cost savings and test resilience, read-only unless you approve a change.","Book a demo"),
+'integrations-mcp':("Connect observability, chat, ITSM and internal systems through MCP. You decide what each workflow may use, and every call is logged.","All integrations")}
+HERO.update(INT)
 def build(slug):
-    f='solutions-'+slug+'.html'
+    f=(slug if slug.startswith('integrations') else 'solutions-'+slug)+'.html'
+    isint=slug.startswith('integrations')
+    par=('<a href="index.html">Home</a>' if slug=='integrations' else '<a href="integrations.html">Integrations</a>') if isint else '<a href="solutions.html">Solutions</a>'
     doc=BS(open(ROOT+'/src/ps5-base/'+f).read(),'html.parser')
     main=doc.find('main');main['class']=main.get('class',[])+['ps5']
     if not doc.find('link',href='css/ps5.css'):
@@ -60,7 +71,7 @@ def build(slug):
     ui=inner(stage.select_one('.x-plate > div:not(.x-ph)'))
     out.append(f'''<section class="ps-hero x-dark dark">
 <div class="ps-w">
-<div class="ps-hero__top"><nav aria-label="Breadcrumb" class="ps-crumb"><a href="solutions.html">Solutions</a><span>/</span><span>{name}</span></nav><h1 class="ps-sr">{inner(h.select_one('.x-h1eb'))}</h1></div>
+<div class="ps-hero__top"><nav aria-label="Breadcrumb" class="ps-crumb">{par}<span>/</span><span>{name}</span></nav><h1 class="ps-sr">{inner(h.select_one('.x-h1eb'))}</h1></div>
 <div class="ps-hero__g">
 <p class="ps-dh{' ps-dh--l' if len(h.select_one('.x-dh1').get_text())>46 else ''}">{inner(h.select_one('.x-dh1'))}</p>
 <div class="ps-hero__r"><p class="ps-lede">{HERO[slug][0]}</p><div class="ps-ctas"><a class="ps-btn ps-btn--w" href="{cta[0]['href']}">Start free {ARROW}</a><a class="ps-btn ps-btn--d" href="{c2['href']}">{HERO[slug][1]}</a></div></div>
@@ -111,7 +122,7 @@ def build(slug):
                     ic=(f'<span class="ps-sc__ic ps-sc__ic--b">{JIRA}</span>' if 'Jira' in t else f'<span class="ps-sc__ic">{SCICONS[i%len(SCICONS)]}</span>')
                     r+=f'<li>{ic}<span>{t}</span><em>{CHK}</em></li>'
                 return r
-            rowsB=''.join(f'<li><img alt="" src="{AV[i%3]}"/><span>{t}</span><em>{LOCK}</em></li>' for i,t in enumerate(cols[1][1]))
+            rowsB=''.join((f'<li><span class="ps-sc__ic">{PEN}</span><span>{t}</span><em>{LOCK}</em></li>' if isint else f'<li><img alt="" src="{AV[i%3]}"/><span>{t}</span><em>{LOCK}</em></li>') for i,t in enumerate(cols[1][1]))
             rowsC=''.join(f'<li><span class="ps-sc__ck">{CHK}</span><span>{t}</span></li>' for t in cols[2][1])
             bar='<div class="ps-sc__bar"><i></i><i></i><i></i></div>'
             out.append(f'''<section class="ps-scope ps-sc"><div class="ps-w">
@@ -171,4 +182,4 @@ def build(slug):
     html=html.replace('</body>','\n'.join(TAIL_JS+([JR_JS] if 'ps-jr' in html else [])+([CYC_JS] if ('a-cyc--v' in html or 'ps-sav' in html or 'class="rf"' in html or 'ps-xw' in html or 'ps-gt' in html or 'ps-tl' in html) else []))+'\n</body>')
     open(ROOT+'/'+f,'w').write(html)
     print(f,len(out),'sections')
-for p in PAGES: build(p)
+for p in PAGES+list(INT): build(p)
