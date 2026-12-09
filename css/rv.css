@@ -2686,3 +2686,20 @@ a.bx:hover .bx-go{color:#FF473A;border-color:#FF473A;transform:translate(2px,-2p
 .idq-roles.is-v2 .idq-role__d{min-height:66px;margin-top:10px}
 .idq-role__tags{list-style:none;margin:18px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
 .idq-role__tags li{font-size:12px;padding:5px 9px;border-radius:5px;background:#f2f2f2;color:#3a3a3a}
+/* v189: context health as four simple gauges */
+#p-context-studio .cs-hl{display:grid;grid-template-columns:1fr 1fr;gap:40px 32px;align-self:center}
+#p-context-studio .cs-hl>div{display:flex;flex-direction:column;align-items:flex-start}
+#p-context-studio .cs-hl__r{position:relative;width:132px;height:132px}
+#p-context-studio .cs-hl__r svg{width:100%;height:100%;transform:rotate(-90deg)}
+#p-context-studio .cs-hl__r circle{fill:none;stroke-width:3}
+#p-context-studio .cs-hl__r .is-g{stroke:#FF473A}
+#p-context-studio .cs-hl__r .is-v{stroke:#fff;stroke-dasharray:0 100;transition:stroke-dasharray 1.4s .2s cubic-bezier(.2,.7,.2,1)}
+#p-context-studio .cs-hl.is-in .is-v{stroke-dasharray:calc(var(--v) - 1.5) 100}
+#p-context-studio .cs-hl__r .is-p{stroke:#FF473A;opacity:0;transition:opacity .4s}
+#p-context-studio .cs-hl.is-in .is-p{opacity:1}
+#p-context-studio .cs-hl__r b{position:absolute;inset:0;display:flex;align-items:baseline;justify-content:center;padding-top:46px;box-sizing:border-box;font-family:var(--head,inherit);font-weight:300;font-size:34px;letter-spacing:-.03em;color:#fff;line-height:1}
+#p-context-studio .cs-hl__r b small{font-size:13px;letter-spacing:0;margin-left:3px;color:rgba(255,255,255,.5)}
+#p-context-studio .cs-hl .mono{margin-top:18px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.55)}
+#p-context-studio .cs-hl p{margin:8px 0 0;font-size:15px;line-height:1.45;color:#fff}
+@media(max-width:560px){#p-context-studio .cs-hl{gap:28px 16px}#p-context-studio .cs-hl__r{width:108px;height:108px}#p-context-studio .cs-hl__r b{font-size:28px;padding-top:38px}}
+#p-context-studio .cs-hl__r b,#p-context-studio .cs-hl__r b{align-items:center;padding-top:0;font-size:32px}#p-context-studio .cs-hl__r b small{align-self:center;margin-top:8px}

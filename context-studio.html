@@ -176,13 +176,7 @@
 <h2>See what your agents know, and what they don't.</h2>
 <p class="pg-lede">Context Studio shows where knowledge is missing or out of date at every level: services with no owner, decisions that conflict with each other, suggestions waiting for review. Fix the gaps before an agent depends on them. </p>
 </div>
-<div class="a-sf"><div class="a-sfh"><span>Context health · Acme Corp</span><span>Updated today</span></div>
-<div class="a-health">
-<div><span class="a-lab">Repositories mapped</span><div class="a-v">142 / 150</div><span class="a-w">8 repositories not connected</span></div>
-<div><span class="a-lab">Active decisions</span><div class="a-v">38</div><span class="a-w">2 conflict with each other</span></div>
-<div><span class="a-lab">Ownership</span><div class="a-v">96%</div><span class="a-w">4 services without an owner</span></div>
-<div><span class="a-lab">Pending suggestions</span><div class="a-v">7</div><span class="a-w">Waiting for owner review</span></div>
-</div>
+<div class="cs-hl"><div><div class="cs-hl__r"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="50" pathLength="100" class="is-g"/><circle cx="60" cy="60" r="50" pathLength="100" class="is-v" style="--v:94.7"/></svg><b>142<small>/ 150</small></b></div><span class="mono">Repositories mapped</span><p>8 repositories not connected</p></div><div><div class="cs-hl__r"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="50" pathLength="100" class="is-g"/><circle cx="60" cy="60" r="50" pathLength="100" class="is-v" style="--v:94.7"/></svg><b>38<small></small></b></div><span class="mono">Active decisions</span><p>2 conflict with each other</p></div><div><div class="cs-hl__r"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="50" pathLength="100" class="is-g"/><circle cx="60" cy="60" r="50" pathLength="100" class="is-v" style="--v:96"/></svg><b>96%<small></small></b></div><span class="mono">Ownership</span><p>4 services without an owner</p></div><div><div class="cs-hl__r"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="50" pathLength="100" class="is-p" style="stroke-dasharray:11.285714285714286 100;stroke-dashoffset:0.0"/><circle cx="60" cy="60" r="50" pathLength="100" class="is-p" style="stroke-dasharray:11.285714285714286 100;stroke-dashoffset:-14.285714285714286"/><circle cx="60" cy="60" r="50" pathLength="100" class="is-p" style="stroke-dasharray:11.285714285714286 100;stroke-dashoffset:-28.571428571428573"/><circle cx="60" cy="60" r="50" pathLength="100" class="is-p" style="stroke-dasharray:11.285714285714286 100;stroke-dashoffset:-42.857142857142854"/><circle cx="60" cy="60" r="50" pathLength="100" class="is-p" style="stroke-dasharray:11.285714285714286 100;stroke-dashoffset:-57.142857142857146"/><circle cx="60" cy="60" r="50" pathLength="100" class="is-p" style="stroke-dasharray:11.285714285714286 100;stroke-dashoffset:-71.42857142857143"/><circle cx="60" cy="60" r="50" pathLength="100" class="is-p" style="stroke-dasharray:11.285714285714286 100;stroke-dashoffset:-85.71428571428571"/></svg><b>7<small></small></b></div><span class="mono">Pending suggestions</span><p>Waiting for owner review</p></div></div>
 </div>
 </div>
 
@@ -234,5 +228,6 @@ function go(i){cur=i;it.forEach(function(e,k){e.classList.toggle('on',k===i);e.q
 it.forEach(function(e,k){e.querySelector('button').addEventListener('click',function(){go(k)});e.addEventListener('animationend',function(ev){if(ev.animationName==='lv2Load'&&vis)go((cur+1)%it.length)})});
 new IntersectionObserver(function(x){vis=x[0].isIntersecting;w.classList.toggle('lv2-vis',vis)},{threshold:.35}).observe(w);go(0)})();
 </script>
+<script>(function(){var c=document.querySelector(".cs-hl");if(!c)return;if(!("IntersectionObserver"in window)){c.classList.add("is-in");return}var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){c.classList.add("is-in");io.disconnect()}},{threshold:.3});io.observe(c)})();</script>
 </body>
 </html>
