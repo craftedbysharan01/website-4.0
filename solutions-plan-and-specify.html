@@ -194,7 +194,7 @@
 (function(){
   var root=document.querySelector('.ps-tabs[data-tabs]');if(!root)return;
   var tabs=[].slice.call(root.querySelectorAll('[role=tab]'));
-  function show(t){tabs.forEach(function(x){var on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;x.parentNode.classList.toggle('is-on',on);document.getElementById(x.getAttribute('aria-controls')).hidden=!on});var pg=t.parentNode.querySelector('.ps-tab__pg');if(pg){pg.classList.remove('run');void pg.offsetWidth;pg.classList.add('run')}}
+  function show(t){tabs.forEach(function(x){var on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;x.parentNode.classList.toggle('is-on',on);document.getElementById(x.getAttribute('aria-controls')).hidden=!on});var pg=t.parentNode.querySelector('.ps-tab__pg');if(pg){pg.classList.remove('is-run');void pg.offsetWidth;pg.classList.add('is-run')}}
   tabs.forEach(function(t,i){t.addEventListener('click',function(){show(t)});t.addEventListener('keydown',function(e){var k=e.key==='ArrowDown'||e.key==='ArrowRight'?1:e.key==='ArrowUp'||e.key==='ArrowLeft'?-1:0;if(!k)return;e.preventDefault();var n=tabs[(i+k+tabs.length)%tabs.length];n.focus();show(n)})});
   show(tabs.filter(function(t){return t.getAttribute('aria-selected')==='true'})[0]||tabs[0]);
   /* autoplay: the orange line fills, then the next tab opens; only while the panel is on screen */

@@ -362,7 +362,7 @@
 .ps5 .ps-tab__pg{display:none;position:absolute;left:0;right:0;bottom:-1px;height:2px;font-style:normal}
 .ps5 .ps-tab.is-on .ps-tab__pg{display:block}
 .ps5 .ps-tab__pg i{display:block;height:100%;width:0;background:#ff473a}
-.ps5 .ps-play .ps-tab__pg.run i{animation:psTabLoad 7s linear forwards}
+.ps5 .ps-play .ps-tab__pg.is-run i{animation:psTabLoad 7s linear forwards}
 @keyframes psTabLoad{to{width:100%}}
 @media(prefers-reduced-motion:reduce){.ps5 .ps-tab__pg i{width:100%;animation:none!important}}
 .ps5 .ps-card{max-width:470px;border-radius:11px;box-shadow:0 16px 42px rgba(0,0,0,.12),0 1px 4px rgba(0,0,0,.06)}
