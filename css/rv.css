@@ -3171,3 +3171,6 @@ main>section.gv-gates{padding-top:64px!important}
 #p-governance>.x-stage.x-dk{padding-bottom:8px!important}
 #p-governance>.x-stage.x-dk .x-app{max-height:580px;overflow:hidden;-webkit-mask-image:linear-gradient(#000 82%,transparent);mask-image:linear-gradient(#000 82%,transparent)}
 .gq-c{border:0!important;padding:0 0 8px!important}
+/* v219 governance gate icons: homepage icon container (white tile, hairline ring, soft shadow) */
+.gg-ic{width:40px;height:40px;border-radius:6px;background:#fff;color:#111110;box-shadow:0 0 0 1px rgba(0,0,0,.12),0 6px 14px -8px rgba(40,20,10,.25)}
+.gg-ic svg.i{width:20px;height:20px;stroke-width:1.6}

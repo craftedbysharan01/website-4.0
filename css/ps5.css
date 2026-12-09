@@ -1105,3 +1105,7 @@
 .ps5 .sh-c h3{font-size:20px}
 .ps5 .sh-c p{font-size:14px;color:#6b6b67}
 .ps5 .sh-c__go{padding-top:18px;font-size:13.5px}
+/* v219 hub: tighter spacing around the definition block */
+#p-solutions>.ps-def>.ps-w{padding-top:88px!important}
+#p-solutions>.ps-def{padding-bottom:96px!important}
+#p-solutions>.sh-all{padding-top:104px!important}
