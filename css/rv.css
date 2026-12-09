@@ -3129,3 +3129,4 @@ a.bx:hover .bx-go{color:#FF473A;border-color:#FF473A;transform:translate(2px,-2p
 .plx-sec{height:calc(100vh + 3 * 70vh)!important;padding:0!important}
 .plx-sec .plx-pin{position:sticky!important;top:0;height:100vh!important;display:flex!important;align-items:center;padding:64px 0 0!important;box-sizing:border-box;overflow:hidden!important}
 }
+.plx-kh h3{white-space:nowrap}
