@@ -2093,3 +2093,22 @@ a.bx:hover .bx-go{color:#FF473A;border-color:#FF473A;transform:translate(2px,-2p
 .x-rail.in a.bx:hover{transform:translateY(-2px);transition-delay:0s}
 @media(prefers-reduced-motion:reduce){.x-rail .bx{opacity:1;transform:none;transition:none}}
 @media(max-width:760px){.x-rail .bx{flex-basis:84vw}.x-rail .bx-vis{height:240px;padding:20px!important}.rl-nav{display:none}.x-rail .bx-di{flex-direction:column}}
+/* ===== Dec 9: diagram in the dark chip style (Partha's API-chip reference) ===== */
+.dg-svg{color:rgba(255,255,255,.26)}
+.dg-svg .band{fill:rgba(255,255,255,.012);stroke:rgba(255,255,255,.05);stroke-width:1;opacity:1}
+.dg-svg .t-band{fill:rgba(245,245,245,.42)}
+.dg-svg .ring{fill:rgba(10,10,11,.85);stroke:rgba(255,255,255,.05)}
+.dg-svg .box,.dg-svg .bar{fill:url(#chip);stroke:url(#chipS);stroke-width:1}
+.dg-svg .hi{fill:url(#hiG);pointer-events:none}
+.dg-svg .tile rect{fill:#1f1f22;stroke:rgba(255,255,255,.12)}
+.dg-svg .tile .ic{fill:none;stroke:#d4d4d6;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.dg-svg .pill{fill:#18181a;stroke:rgba(255,255,255,.12)}
+.dg-svg .t-edge{fill:rgba(245,245,245,.6);font-weight:500;font-size:11.5px}
+.dg-svg .edge{stroke:rgba(255,255,255,.24);stroke-width:1.2}
+.dg-svg .edge.loop{stroke:rgba(255,255,255,.4)}
+.dg-svg .t-loop{fill:rgba(245,245,245,.6)}
+.dg-svg .ah-acc{fill:rgba(255,255,255,.5)}
+.dg-svg .pulse{stroke:#fff;stroke-width:1.4;stroke-linecap:round;stroke-dasharray:14 400;stroke-dashoffset:14;opacity:.8;animation:dgp 3.6s linear infinite}
+.dg-svg .pulse:nth-of-type(2n){animation-delay:1.2s}.dg-svg .pulse:nth-of-type(3n){animation-delay:2.1s}
+@keyframes dgp{to{stroke-dashoffset:-400}}
+@media(prefers-reduced-motion:reduce){.dg-svg .pulse{display:none}}
