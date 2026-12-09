@@ -921,3 +921,41 @@
 @media (prefers-reduced-motion:reduce){.ps5 .oo-hand__pk,.ps5 .ps-rt__pulse path{animation:none!important}}
 .ps5 .oo-uc .i,.ps5 .oo-rep .i,.ps5 .ps-rt .i{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .ps5 .oo-hand__ck .i{stroke-width:2.2}
+/* v182: dark product UI for the one-off use-case tiles and report */
+.ps5 .oo-uc__v>div{background:rgba(20,20,22,.92);border-color:rgba(255,255,255,.1);color:#fff;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.ps5 .oo-ict{background:#26262a;color:#fff}
+.ps5 .oo-hand__n small,.ps5 .oo-aws__h,.ps5 .oo-aws__f,.ps5 .oo-own__c small{color:rgba(255,255,255,.5)}
+.ps5 .oo-hand__ln i{border-top-color:rgba(255,255,255,.25)}
+.ps5 .oo-hand__pk{background:#fff;color:#111}
+.ps5 .oo-hand__ck{border-top-color:rgba(255,255,255,.1)}
+.ps5 .oo-hand__ck span{color:rgba(255,255,255,.65)}
+.ps5 .oo-hand__ck .i{background:#26262a;color:rgba(255,255,255,.35)}
+.ps5 .oo-uc.is-in .oo-hand__ck .i{background:#fff;color:#111}
+.ps5 .oo-aws__f{border-top-color:rgba(255,255,255,.1)}.ps5 .oo-aws__f b{color:#fff}
+.ps5 .oo-aws__g i{background:#222226;color:rgba(255,255,255,.4)}
+.ps5 .oo-uc.is-in .oo-aws__g i.is-f{background:#1b1b1e;color:#fff}
+.ps5 .oo-aws__g i.is-f::after{border-color:#141416}
+.ps5 .oo-own__r{background:#fff;color:#111}
+.ps5 .oo-own__ln path{stroke:rgba(255,255,255,.25)}
+.ps5 .oo-own__c div{background:#1b1b1e;border-color:rgba(255,255,255,.1)}
+.ps5 .oo-own__c .is-1{border-color:rgba(255,255,255,.7)}
+.ps5 .oo-rep__w{background:rgba(20,20,22,.94);border:1px solid rgba(255,255,255,.1);color:#fff;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.ps5 .oo-rep__bar{border-bottom-color:rgba(255,255,255,.1)}
+.ps5 .oo-rep__bar>span:first-child i{background:#3a3a3e}
+.ps5 .oo-rep__st{color:#4ade80}
+.ps5 .oo-p+.oo-p{border-left-color:rgba(255,255,255,.1)}
+.ps5 .oo-p__h{color:rgba(255,255,255,.6)}
+.ps5 .oo-p__h span{background:#26262a;color:rgba(255,255,255,.7)}
+.ps5 .oo-ta>div{background:#1b1b1e}
+.ps5 .oo-ta small{color:rgba(255,255,255,.55)}
+.ps5 .oo-ring circle{stroke:#2e2e33}.ps5 .oo-ring circle+circle{stroke:#fff}
+.ps5 .oo-sc span{color:rgba(255,255,255,.75)}
+.ps5 .oo-sc i{background:#26262a}.ps5 .oo-sc i::after{background:#fff}
+.ps5 .oo-sc b{color:#fff}
+.ps5 .oo-sc .is-na i{background:repeating-linear-gradient(135deg,#26262a 0 6px,#33333a 6px 8px)}
+.ps5 .oo-sc .is-na b{color:rgba(255,255,255,.45)}
+.ps5 .oo-bl li{border-color:rgba(255,255,255,.1);background:#1b1b1e}
+.ps5 .oo-bl li>span{background:#26262a;color:rgba(255,255,255,.7)}
+.ps5 .oo-bl li b{background:#26262a;color:rgba(255,255,255,.7)}
+.ps5 .oo-bl li.is-c{border-color:rgba(255,255,255,.6)}.ps5 .oo-bl li.is-c b{background:#fff;color:#111}
+@media (max-width:960px){.ps5 .oo-p+.oo-p{border-top-color:rgba(255,255,255,.1)}}
