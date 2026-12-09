@@ -49,15 +49,25 @@ out.append(f'''<section class="ps-cx sh-all" id="sh-all"><div class="ps-w">
 <div class="ps-cx__head"><span class="ps-mono ps-eb">{inner(s.select_one('.pg-eb'))}</span><h2 class="ps-h2">{inner(s.h2)}</h2></div>
 <div class="sh-g">{cards}</div>
 </div></section>''')
-# 4 by role
-s=S[3];th=[inner(x) for x in s.select('thead th')];rr=''
-for tr in s.select('tbody tr'):
-    td=tr.find_all('td');links=''.join(f'<a href="{a["href"]}">{inner(a)}{ROWARROW}</a>' for a in td[1].find_all('a'))
-    rr+=f'<div class="sh-r__row"><b>{inner(td[0])}</b><div>{links}</div></div>'
-out.append(f'''<section class="ps-cx sh-roles"><div class="ps-w">
-<div class="ps-cx__head"><span class="ps-mono ps-eb">{inner(s.select_one('.pg-eb'))}</span><h2 class="ps-h2">{inner(s.h2)}</h2></div>
-<div class="sh-r"><div class="sh-r__hd ps-mono"><span>{th[0]}</span><span>{th[1]}</span></div>{rr}</div>
-</div></section>''')
+# 4 by role: query explorer (same component as Context Studio and Governance)
+s=S[3];th=[inner(x) for x in s.select('thead th')]
+SOL={x['href']:(x.select_one('.a-lab').get_text(strip=True),x.h3.get_text(strip=True)) for x in S[2].select('.a-ucgrid a')}
+RI={'Engineering':'i-code','Platform or DevOps':'i-server','Quality':'i-check','Security and compliance':'i-shield','SRE and support':'i-zap'}
+GG=['g2','g5','g6','g3','g1']
+SRCH='<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3"/></svg>'
+tabs='';panels=''
+for n,tr in enumerate(s.select('tbody tr')):
+    td=tr.find_all('td');role=inner(td[0]);links=td[1].find_all('a');k=len(links)
+    ys=[100*(2*i+1)/(2*k) for i in range(k)]
+    paths='<path d="M27 50H36"/>'+''.join('<path d="M36 50C41 50 40 %.1f 45 %.1f"/>'%(y,y) for y in ys)+''.join('<path class="qx-pl%s" d="M27 50H36C41 50 40 %.1f 45 %.1f"/>'%((' qx-pl%d'%(i+1)) if i else '',y,y) for i,y in enumerate(ys))
+    outs=''.join('<a href="%s"><dt>%s</dt><dd>%s</dd></a>'%(l['href'],SOL.get(l['href'],('',''))[0] if inner(l)==SOL.get(l['href'],('',''))[1] or SOL.get(l['href'],('',''))[1].startswith(inner(l)) else SOL.get(l['href'],('',''))[0]+' · '+SOL.get(l['href'],('',''))[1],inner(l)) for l in links)
+    tabs+='<button aria-selected="%s" role="tab"><span class="qx-n">%02d</span>%s</button>'%('true' if n==0 else 'false',n+1,role)
+    panels+=('<div class="a-tp qx-p%s" role="tabpanel"><i class="qx-ph" aria-hidden="true" style="background-image:url(assets/dw/%s.jpg)"></i><div class="qx-ui"><h3 class="qx-h">%s</h3>'
+     '<div class="qx-bar">%s<p>%s: %s</p><kbd>&#8629;</kbd></div><div class="qx-map"><svg class="qx-ln" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">%s</svg>'
+     '<div class="qx-src"><span class="qx-ic"><svg class="i" aria-hidden="true"><use href="#%s"></use></svg></span><b>%s</b><p>%s</p></div>'
+     '<div class="qx-hub"><span class="qx-ic"><svg class="i" aria-hidden="true"><use href="#i-rocket"></use></svg></span><em>Start with</em></div>'
+     '<dl class="qx-out sh-qo" style="grid-template-rows:repeat(%d,1fr)">%s</dl></div></div></div>')%(' a-on' if n==0 else '',GG[n%5],role,SRCH,th[0],role,paths,RI.get(role,'i-box'),role,th[0],k,outs)
+out.append('<section class="ps-cx sh-roles"><div class="ps-w">\n<div class="ps-cx__head"><span class="ps-mono ps-eb">%s</span><h2 class="ps-h2">%s</h2></div>\n<div class="a-tabset qx"><div aria-label="%s" class="a-tabs qx-tabs" role="tablist">%s</div>%s</div>\n</div></section>'%(inner(s.select_one('.pg-eb')),inner(s.h2),th[0],tabs,panels))
 # 5 your own solution
 s=S[4];tiles=''
 TI={'Adapt':'i-split','Build':'i-plusc','Share':'i-globe'}
