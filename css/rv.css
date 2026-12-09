@@ -3124,3 +3124,8 @@ a.bx:hover .bx-go{color:#FF473A;border-color:#FF473A;transform:translate(2px,-2p
 .gv-rr .rc-l{position:sticky;top:120px}@media(max-width:1000px){.gv-rr .rc-l{position:static}}
 @media(max-width:560px){.gv-rr .rl{grid-template-columns:1fr 1fr!important;gap:10px}.rl-c{padding:16px 14px}.rl-c li.n{display:none}.rl-c>b{font-size:15px;margin:12px 0 10px}}
 .plx-kh:has(h3.is-2l){margin-top:-44px}
+/* v212 Platform layer explorer: pinned while scrolling; scroll moves through the four tabs */
+@media(min-width:1001px){
+.plx-sec{height:calc(100vh + 3 * 70vh)!important;padding:0!important}
+.plx-sec .plx-pin{position:sticky!important;top:0;height:100vh!important;display:flex!important;align-items:center;padding:64px 0 0!important;box-sizing:border-box;overflow:hidden!important}
+}
