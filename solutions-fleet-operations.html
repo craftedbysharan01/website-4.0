@@ -66,9 +66,9 @@
 <section class="ps-cx"><div class="ps-w">
 <div class="a-split">
 <div><span class="mono pg-eb">Cost work</span><h2>Savings measured, not estimated.</h2><p class="pg-lede">Cloud and Snowflake cost workflows don't stop at a recommendation. They make the change you approve, wait a full measurement window, and report the saving that actually happened.</p></div>
-<div class="x-plate x-rise"><div aria-hidden="true" class="x-ph" style="background-image:url(assets/img/tx-solutions.jpg)"></div><div><div class="a-sf"><div class="a-sfh"><span>Snowflake · warehouse tuning</span><span>Measured after 14 days</span></div><div class="a-save"><div><span class="a-lab">Credits before</span><div class="a-v">18,400</div></div><div><span class="a-lab">Credits after</span><div class="a-v">11,900</div></div><div><span class="a-lab">Realised saving</span><div class="a-v">−35%</div></div></div><div class="a-sfb a-sm a-mut" style="border-top:1px solid var(--hair)">Auto-suspend tuned on 6 warehouses · 12 queries rewritten · 1 change deferred</div></div></div></div>
+<div aria-label="Snowflake warehouse tuning, measured after 14 days: credits before 18,400, credits after 11,900, realised saving 35 percent." class="ps-sav" role="img"><div aria-hidden="true" class="ps-sav__ui"><div class="ps-sav__h"><span>Snowflake · warehouse tuning</span><span>Measured after 14 days</span></div><div class="ps-sav__b"><div class="ps-sav__bars"><div class="ps-sav__row"><span class="a-lab">Credits before</span><b>18,400</b><i class="ps-sav__bar"><i style="--w:100%"></i></i></div><div class="ps-sav__row ps-sav__row--a"><span class="a-lab">Credits after</span><b>11,900</b><i class="ps-sav__bar"><i style="--w:64.7%"></i></i></div></div><div class="ps-sav__k"><span class="a-lab">Realised saving</span><b>−35%</b></div></div><div class="ps-sav__f">Auto-suspend tuned on 6 warehouses · 12 queries rewritten · 1 change deferred</div></div></div></div>
 </div>
-</div></section>
+</section>
 <section class="pg-sec rvx rvw-sec ps-wfx" id="ps-wf" style="--n:5"><div class="wrap">
 <span class="mono pg-eb">The workflows</span>
 <h2>Five workflows for estate-wide work.</h2>
@@ -170,5 +170,6 @@
 window.addEventListener('load',function(){var b=document.querySelector('.ps5 .pg-faq .q button');if(b&&b.getAttribute('aria-expanded')!=='true')b.click()});
 </script>
 <script>(function(){var c=document.querySelector('.ps-sc');if(!c)return;var n=c.querySelector('.ps-sc__n'),k=c.querySelectorAll('.ps-sc__rows--k li');function go(){c.classList.add('is-in');if(matchMedia('(prefers-reduced-motion:reduce)').matches){n.textContent=k.length;return}k.forEach(function(li,x){setTimeout(function(){n.textContent=x+1},700+x*450)})}if(!('IntersectionObserver'in window)){go();return}var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){go();io.disconnect()}},{threshold:.35});io.observe(c.querySelector('.ps-sc__g'))})();</script>
+<script>(function(){var c=document.querySelector('.a-cyc--v,.ps-sav');if(!c)return;if(!('IntersectionObserver'in window)){c.classList.add('is-in');return}var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){c.classList.add('is-in');io.disconnect()}},{threshold:.35});io.observe(c)})();</script>
 </body>
 </html>

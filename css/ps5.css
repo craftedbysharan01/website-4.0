@@ -579,3 +579,25 @@
 .ps5 .ps-cust a.ps-btn{display:inline-flex;white-space:nowrap}
 .ps5 .ps-tic{width:18px;height:18px;margin-right:10px;background:none;border:0;border-radius:0}.ps5 .ps-tic .i{width:18px;height:18px}
 .ps5 .ps-cust--s{padding:0;border:0;border-radius:0;background:none;-webkit-backdrop-filter:none;backdrop-filter:none;margin-top:48px}
+/* Fleet operations: measured saving as a before/after card */
+.ps5 .ps-sav{position:relative;border-radius:14px;overflow:hidden;isolation:isolate;background:#f1f7f2;padding:clamp(28px,4vw,56px);display:flex;align-items:center;justify-content:center;min-height:420px}
+.ps5 .ps-sav::before{content:"";position:absolute;inset:-25%;z-index:-1;filter:blur(40px);background:radial-gradient(45% 45% at 15% 85%,#c8ecd2,transparent 70%),radial-gradient(50% 50% at 85% 15%,#dfe9f7,transparent 70%)}
+.ps5 .ps-sav__ui{width:100%;max-width:520px;background:#fff;border-radius:12px;box-shadow:0 1px 0 rgba(0,0,0,.04),0 18px 40px rgba(20,20,30,.08);overflow:hidden;color:#111110}
+.ps5 .ps-sav__h{display:flex;justify-content:space-between;gap:16px;padding:14px 20px;border-bottom:1px solid #f0f0ec;font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:#8a8a84}
+.ps5 .ps-sav__b{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:28px;align-items:end;padding:24px 20px}
+.ps5 .ps-sav__row{display:grid;grid-template-columns:1fr auto;align-items:baseline;row-gap:8px}
+.ps5 .ps-sav__row+.ps-sav__row{margin-top:20px}
+.ps5 .ps-sav .a-lab{font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:#8a8a84}
+.ps5 .ps-sav__row b{font-weight:500;font-size:15px}
+.ps5 .ps-sav__bar{grid-column:1/-1;display:block;height:10px;border-radius:5px;background:#f0f0ec;overflow:hidden}
+.ps5 .ps-sav__bar i{display:block;height:100%;width:var(--w);border-radius:inherit;background:#c9c9c2}
+.ps5 .ps-sav__row--a .ps-sav__bar i{background:#34c759}
+.ps5 .ps-sav__k{padding-left:28px;border-left:1px solid #f0f0ec}
+.ps5 .ps-sav__k b{display:block;margin-top:8px;font-family:var(--head);font-weight:300;font-size:clamp(48px,5vw,72px);line-height:1;letter-spacing:-.04em;color:#1f9d45}
+.ps5 .ps-sav__f{padding:14px 20px;border-top:1px solid #f0f0ec;font-size:13px;line-height:1.5;color:#5c5c58}
+.ps5 .ps-sav .ps-sav__bar i{width:0;transition:width 1.1s cubic-bezier(.3,.7,.2,1) .2s}
+.ps5 .ps-sav .ps-sav__row--a .ps-sav__bar i{transition-delay:.6s}
+.ps5 .ps-sav.is-in .ps-sav__bar i{width:var(--w)}
+@media(prefers-reduced-motion:reduce){.ps5 .ps-sav .ps-sav__bar i{transition:none;width:var(--w)}}
+@media(max-width:560px){.ps5 .ps-sav{min-height:0}.ps5 .ps-sav__b{grid-template-columns:1fr}.ps5 .ps-sav__k{padding:20px 0 0;border-left:0;border-top:1px solid #f0f0ec}}
+.ps5 .ps-cx .a-split{align-items:center}
