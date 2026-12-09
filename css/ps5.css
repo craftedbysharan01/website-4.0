@@ -1019,3 +1019,5 @@
 @media (max-width:960px){.ps5 .oo-fx{grid-template-columns:1fr}.ps5 .oo-fx__t,.ps5 .oo-fx__t.is-w{grid-column:auto}}
 @media (prefers-reduced-motion:reduce){.ps5 .oo-fx *{transition:none!important}}
 .ps5 .oo-aws__h{align-items:center}.ps5 .oo-aws__t{display:inline-flex;align-items:center;gap:8px}.ps5 .oo-aws__t .oo-ict{width:24px;height:24px;border-radius:6px}.ps5 .oo-aws__t .i{width:14px;height:14px}
+.ps5 .oo-ta>div{background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
+.ps5 .oo-ta small{color:rgba(255,255,255,.7)}
