@@ -170,6 +170,6 @@
 window.addEventListener('load',function(){var b=document.querySelector('.ps5 .pg-faq .q button');if(b&&b.getAttribute('aria-expanded')!=='true')b.click()});
 </script>
 <script>(function(){var c=document.querySelector('.ps-sc');if(!c)return;var n=c.querySelector('.ps-sc__n'),k=c.querySelectorAll('.ps-sc__rows--k li');function go(){c.classList.add('is-in');if(matchMedia('(prefers-reduced-motion:reduce)').matches){n.textContent=k.length;return}k.forEach(function(li,x){setTimeout(function(){n.textContent=x+1},700+x*450)})}if(!('IntersectionObserver'in window)){go();return}var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){go();io.disconnect()}},{threshold:.35});io.observe(c.querySelector('.ps-sc__g'))})();</script>
-<script>(function(){var c=document.querySelector('.a-cyc--v,.ps-sav');if(!c)return;if(!('IntersectionObserver'in window)){c.classList.add('is-in');return}var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){c.classList.add('is-in');io.disconnect()}},{threshold:.35});io.observe(c)})();</script>
+<script>(function(){var c=document.querySelector('.a-cyc--v,.ps-sav,.rf');if(!c)return;if(!('IntersectionObserver'in window)){c.classList.add('is-in');return}var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){c.classList.add('is-in');io.disconnect()}},{threshold:.35});io.observe(c)})();</script>
 </body>
 </html>
