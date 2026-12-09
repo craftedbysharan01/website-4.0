@@ -1018,3 +1018,4 @@
 .ps5 .oo-fx.is-in .oo-v-doc em{opacity:1}
 @media (max-width:960px){.ps5 .oo-fx{grid-template-columns:1fr}.ps5 .oo-fx__t,.ps5 .oo-fx__t.is-w{grid-column:auto}}
 @media (prefers-reduced-motion:reduce){.ps5 .oo-fx *{transition:none!important}}
+.ps5 .oo-aws__h{align-items:center}.ps5 .oo-aws__t{display:inline-flex;align-items:center;gap:8px}.ps5 .oo-aws__t .oo-ict{width:24px;height:24px;border-radius:6px}.ps5 .oo-aws__t .i{width:14px;height:14px}
