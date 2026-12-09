@@ -3130,3 +3130,7 @@ a.bx:hover .bx-go{color:#FF473A;border-color:#FF473A;transform:translate(2px,-2p
 .plx-sec .plx-pin{position:sticky!important;top:0;height:100vh!important;display:flex!important;align-items:center;padding:64px 0 0!important;box-sizing:border-box;overflow:hidden!important}
 }
 .plx-kh h3{white-space:nowrap}
+/* v215 DI audience: line illustrations */
+.dix-ill.is-line{filter:none}
+.dix-ill.is-line .l{fill:none!important;stroke:rgba(255,255,255,.92)!important;stroke-width:2!important;stroke-linecap:round;stroke-linejoin:round}
+.dix-ill.is-line .ar{fill:none!important;stroke:#FF473A!important;stroke-width:2.4!important}
