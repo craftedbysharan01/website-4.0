@@ -3022,3 +3022,23 @@ a.bx:hover .bx-go{color:#FF473A;border-color:#FF473A;transform:translate(2px,-2p
 .dix-cv{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 /* v201 Platform overview: more room between the hero buttons and the layer explorer */
 #p-platform>section.pg-hero.x-dg,main>section.pg-hero.x-dg{padding-bottom:200px!important}
+/* v203 Platform overview: layer explorer as top tabs (no scroll effect); hero centred in the viewport */
+.plx-sec .plx{display:grid;grid-template-columns:1fr!important;gap:28px;align-items:start}
+.plx-sec .plx .plx-rail{display:flex!important;flex-direction:row!important;justify-content:space-between;gap:24px;height:auto!important;padding:0!important;margin:0!important;overflow-x:auto;scrollbar-width:none}
+.plx-sec .plx-rail>li,.plx-sec .plx-rail>li.is-lead{flex:1 1 0;min-height:0!important;display:block!important;order:0!important;margin:0!important;transform:none!important;opacity:1!important}
+.plx-sec .plx-t{position:relative;display:flex!important;align-items:center;gap:12px;width:100%;padding:0 0 16px!important;border:0!important;background:none!important;text-align:left;cursor:pointer;opacity:1!important}
+.plx-sec .plx-t::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:#FF473A;transform:scaleX(0);transform-origin:left;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.plx-sec .plx-t.is-on::after{transform:none}
+.plx-sec .plx-t i{font:500 12px ui-monospace,SFMono-Regular,Menlo,monospace!important;font-style:normal;color:rgba(255,255,255,.45)!important;background:none!important;width:auto!important;height:auto!important}
+.plx-sec .plx-rail>li .plx-t b,.plx-sec .plx-rail>li.is-lead .plx-t b{font-family:var(--head,inherit);font-weight:300!important;font-size:20px!important;line-height:1.2!important;letter-spacing:-.02em!important;color:rgba(255,255,255,.5)!important;white-space:nowrap;transition:color .3s}
+.plx-sec .plx-t.is-on b,.plx-sec .plx-t:hover b{color:#fff!important}
+.plx-sec .plx-stage{position:relative!important;top:auto!important}
+#p-platform>section.pg-hero.x-dg,main>section.pg-hero.x-dg{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding-top:96px!important;padding-bottom:96px!important;box-sizing:border-box}
+#p-platform>section.pg-hero.x-dg>.wrap,main>section.pg-hero.x-dg>.wrap{width:100%}
+.plx-sec .plx .plx-rail .plx-t,.plx-sec .plx .plx-rail .plx-t.is-on{flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;gap:12px!important;padding:0 0 16px!important;opacity:1!important;transform:none!important;text-align:left!important}
+.plx-sec .plx .plx-rail .plx-t::before{display:none!important}
+.plx-sec .plx .plx-rail .plx-t::after{display:block!important;top:auto!important;left:0!important;right:0!important;bottom:0!important;width:auto!important;height:2px!important;background:#FF473A!important;transform:scaleX(0)!important;transform-origin:left;animation:none!important;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.plx-sec .plx .plx-rail .plx-t.is-on::after{transform:none!important}
+.plx-sec .plx .plx-rail .plx-t.is-on i{color:#fff!important}
+.plx-sec .plx .plx-rail>li{justify-content:flex-start!important;align-items:stretch!important}
+.plx-sec .plx .plx-rail>li .plx-t.is-on b,.plx-sec .plx .plx-rail>li .plx-t:hover b{color:#fff!important}
