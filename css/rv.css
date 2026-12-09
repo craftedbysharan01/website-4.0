@@ -2170,3 +2170,16 @@ a.bx:hover .bx-go{color:#FF473A;border-color:#FF473A;transform:translate(2px,-2p
 /* word-fill always ends in full white (dark sections) / full ink (light): inner muted spans join the fill */
 .wf-on span{color:inherit!important}
 .dark .wf-on,.x-dark .wf-on,.ps5 .ps-def p.wf-on,.ps5 .ps-proof__h p.wf-on{color:#fff!important}
+/* round 2: shorter cards, each on its platform page's hero photo */
+.x-rail .bx-vis{height:312px!important;padding:24px 24px 100px!important}
+.x-rail .bx-txt{left:24px;right:24px;bottom:22px}
+.x-rail .bx-wc .bx-vis{background-image:url(../assets/img/tx-platform.jpg)!important;background-position:center!important}
+.x-rail .bx-cli .bx-vis{background-image:url(../assets/img/tx-workflows.jpg)!important;background-position:center!important}
+.x-rail .bx-wf .bx-vis{background-image:url(../assets/img/tx-workflows-and-agents.jpg)!important;background-position:center!important}
+.x-rail .bx-cs .bx-vis{background-image:url(../assets/img/tx-context-studio.jpg)!important;background-position:center!important}
+.x-rail .bx-hz .bx-vis{background-image:url(../assets/img/tx-harness.jpg)!important;background-position:center!important}
+.x-rail .bx-gov .bx-vis{background-image:url(../assets/img/tx-governance.jpg)!important;background-position:center!important}
+.x-rail .bx-idp .bx-vis{background-image:url(../assets/img/tx-idp.jpg)!important;background-position:center!important}
+.x-rail .bx-di .bx-vis{background-image:url(../assets/img/tx-delivery-intelligence.jpg)!important;background-position:center!important}
+.x-rail .bx-vis{background-size:cover!important}
+@media(max-width:760px){.x-rail .bx-vis{height:300px!important;padding:20px 20px 96px!important}}
