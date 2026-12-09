@@ -1,0 +1,7 @@
+<!-- governance.html a-qq before v198 -->
+<div class="a-qq">
+<div class="a-qrow"><h3>Who was allowed to act?</h3><p>Each run gets only the permissions its workflow declares, never more than the person who started it. Production access is blocked unless policy and a named approver allow it.</p><div class="a-art">scope: billing-service<br/>initiator: r.menon<br/>prod data: blocked</div></div>
+<div class="a-qrow"><h3>Who approved it?</h3><p>Each gate names a role, and the run holds until that person decides. The decision, and what they were shown, is recorded.</p><div class="a-art">gate: merge to main<br/>approved: S. Iyer, Security lead<br/>14:22 · with diff and scan</div></div>
+<div class="a-qrow"><h3>What actually happened?</h3><p>Every agent action, tool call and result is logged against the run and linked to the ticket that started it. Exportable.</p><div class="a-art">214 actions logged<br/>0 outside declared scope<br/>linked: SEC-1182</div></div>
+<div class="a-qrow"><h3>What couldn't be verified?</h3><p>Where a run can't prove something, it says so. Gaps are listed for a person to decide, never filled in with an assumption.</p><div class="a-art" style="color:var(--red)">gap: no integration tests<br/>for ledger-sync<br/>→ flagged to owner</div></div>
+</div>
