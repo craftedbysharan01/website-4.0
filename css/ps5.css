@@ -340,3 +340,5 @@
 @media (max-width:1100px){.ps5 .ps-br{display:none}.ps5 .ps-dh,.ps5 .ps-back .ps-h2,.ps5 .ps-bp__head .ps-h2,.ps5 .ps-wf__head .ps-h2,.ps5 .ps-close h2,.ps5 .ps-scope .ps-h2{white-space:normal}}
 /* Dec 9: workflows section uses the Explore a workflow layout; facts row under each panel */
 .ps5 .ps-wfx .ps-foot{grid-column:1/-1;margin-top:8px}
+.ps5 .ps-wfx .a-tabs.rvw-tabs{display:grid!important;grid-template-columns:1fr 1fr;width:100%;max-width:none!important;gap:24px!important}
+.ps5 .ps-wfx .a-tabs.rvw-tabs button{width:100%!important;max-width:none!important;flex:none!important;justify-content:flex-start}
