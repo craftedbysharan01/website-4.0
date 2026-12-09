@@ -48,7 +48,7 @@
 <div class="ps-step"><i class="ps-ic ps-ic--ag"></i><b>Draft stories and acceptance criteria</b><span class="ps-mono">Agent</span></div>
 <div class="ps-step ps-step--ap"><i class="ps-ic ps-ic--ap"></i><b>Architect or product owner reviews</b><span class="ps-mono">Approval</span></div>
 </div>
-<div class="ps-stories"><span class="ps-mono">Stories 6 · Services touched 3 · Tests affected 14 suites</span><b>Split payments at checkout</b><em>Ready for review</em>
+<div class="ps-stories"><b>Split payments at checkout</b><em>Ready for review</em>
 <ul><li><span class="ps-mono">PAY-401</span>Split a basket across two cards<i></i></li><li><span class="ps-mono">PAY-402</span>Authorise each card separately<i></i></li><li><span class="ps-mono">PAY-403</span>Roll back when one card fails<i></i></li><li><span class="ps-mono">PAY-404</span>Record split captures in the ledger<i></i></li><li><span class="ps-mono">PAY-405</span>Refunds on partial captures<i class="ps-qd"></i></li><li><span class="ps-mono">PAY-406</span>Show the split on the receipt<i></i></li></ul>
 <span class="ps-jira">Push stories to Jira</span></div>
 </div>
@@ -150,39 +150,25 @@
 </div>
 <p class="ps-bp__foot">Revolte recommends, but never decides.</p>
 </div></div></section>
-<section class="ps-wf x-dark dark" id="ps-wf"><div class="ps-w">
-<div class="ps-wf__head"><div><span class="ps-mono ps-eb">The workflows</span><h2 class="ps-h2">Two workflows, from idea to <br class="ps-br"/>buildable plan.</h2></div><p>Both run against your live codebase through Context Studio, so plans reflect how your system really works.</p></div>
-<div class="ps-track">
-<div class="ps-track__head"><div><span class="ps-mono">Track A</span><h3>Requirement grooming</h3></div><p>Breaks an epic into stories and acceptance criteria written against the code as it is today.</p></div>
-<span class="ps-mono ps-steps-l">The steps</span>
-<ol class="ps-graph">
-<li class="ps-n ps-n--io" data-t="st" style="--c:1;--r:1"><span class="ps-mono ps-n__t">Starts when</span><div><i class="ps-ic ps-ic--st"></i><p>An epic moves to Ready for refinement in Jira.</p></div></li>
-<li class="ps-n" data-t="ag" style="--c:2;--r:1"><span class="ps-mono ps-n__t">Agent</span><span class="ps-mono ps-n__n">01</span><div><i class="ps-ic ps-ic--ag"></i><p>Find the components the epic touches</p></div></li>
-<li class="ps-n" data-t="ac" style="--c:3;--r:1"><span class="ps-mono ps-n__t">Action</span><span class="ps-mono ps-n__n">02</span><div><i class="ps-ic ps-ic--ac"></i><p>Pull similar past changes</p></div></li>
-<li class="ps-n" data-t="co" style="--c:4;--r:1"><span class="ps-mono ps-n__t">Condition</span><span class="ps-mono ps-n__n">03</span><div><i class="ps-ic ps-ic--co"></i><p>Enough detail to proceed?</p></div></li>
-<li class="ps-n ps-n--down" data-t="ag" style="--c:5;--r:1"><span class="ps-mono ps-n__t">Agent</span><span class="ps-mono ps-n__n">04</span><div><i class="ps-ic ps-ic--ag"></i><p>Draft stories and acceptance criteria</p></div></li>
-<li class="ps-n ps-n--rev" data-t="ag" style="--c:5;--r:2"><span class="ps-mono ps-n__t">Agent</span><span class="ps-mono ps-n__n">05</span><div><i class="ps-ic ps-ic--ag"></i><p>Attach affected services and test points</p></div></li>
-<li class="ps-n ps-n--rev ps-n--ap" data-t="ap" style="--c:4;--r:2"><span class="ps-mono ps-n__t">Approval</span><span class="ps-mono ps-n__n">06</span><div><i class="ps-ic ps-ic--ap"></i><p>Architect or product owner reviews</p></div></li>
-<li class="ps-n ps-n--rev" data-t="ac" style="--c:3;--r:2"><span class="ps-mono ps-n__t">Action</span><span class="ps-mono ps-n__n">07</span><div><i class="ps-ic ps-ic--ac"></i><p>Write the stories back to Jira</p></div></li>
-<li class="ps-n ps-n--io ps-n--end" data-t="hb" style="--c:2;--r:2"><span class="ps-mono ps-n__t">Hands back</span><div><i class="ps-ic ps-ic--hb"></i><p>Stories with linked components, an impact list and open questions.</p></div></li>
-</ol>
+<section class="pg-sec rvx rvw-sec ps-wfx" id="ps-wf"><div class="wrap">
+<span class="mono pg-eb">The workflows</span>
+<h2>Two workflows, from idea to buildable plan.</h2>
+<div class="a-tabset"><div aria-label="Workflows" class="a-tabs rvw-tabs" role="tablist"><button aria-selected="true" role="tab"><span class="rvw-ti"><svg class="i" aria-hidden="true"><use href="#i-list"></use></svg></span><span class="rvw-tl">Requirement grooming</span></button><button aria-selected="false" role="tab"><span class="rvw-ti"><svg class="i" aria-hidden="true"><use href="#i-layers"></use></svg></span><span class="rvw-tl">Solution blueprint</span></button></div>
+<div class="a-tp a-on" role="tabpanel">
+<p class="rvw-what">Breaks an epic into stories and acceptance criteria written against the code as it is today.</p>
+<div class="rvc rvw">
+<div class="rvw-bar"><span aria-hidden="true" class="x-tl"><i></i><i></i><i></i></span></div>
+<ol class="rvw-track"><li class="rvw-n t-ag"><div class="rv-node"><header><span class="k k-ag"><svg class="i"><use href="#i-bot"></use></svg></span>Agent<span class="dots">···</span></header><div class="in"><div class="t"><span class="rv-ic"><svg class="i"><use href="#i-cpu"></use></svg></span><div><b>Find the components the epic touches</b><span>Step 01</span></div></div><dl><dt>Model</dt><dd>Sonnet 5</dd><dt>Effort</dt><dd>Medium</dd></dl></div></div></li><li class="rvw-n t-ac"><div class="rv-node"><header><span class="k k-ac"><svg class="i"><use href="#i-zap"></use></svg></span>Action<span class="dots">···</span></header><div class="in"><div class="t"><span class="rv-ic"><svg class="i"><use href="#i-term"></use></svg></span><div><b>Pull similar past changes</b><span>Step 02</span></div></div><dl><dt>Model</dt><dd>None</dd><dt>On failure</dt><dd>Stop</dd></dl></div></div></li><li class="rvw-n t-ac"><div class="rv-node"><header><span class="k k-co"><svg class="i"><use href="#i-split"></use></svg></span>Condition<span class="dots">···</span></header><div class="in"><div class="t"><span class="rv-ic"><svg class="i"><use href="#i-split"></use></svg></span><div><b>Enough detail to proceed?</b><span>Step 03</span></div></div><dl><dt>If yes</dt><dd>Continue</dd><dt>If no</dt><dd>Ask questions</dd></dl></div></div></li><li class="rvw-n t-ag"><div class="rv-node"><header><span class="k k-ag"><svg class="i"><use href="#i-bot"></use></svg></span>Agent<span class="dots">···</span></header><div class="in"><div class="t"><span class="rv-ic"><svg class="i"><use href="#i-cpu"></use></svg></span><div><b>Draft stories and acceptance criteria</b><span>Step 04</span></div></div><dl><dt>Model</dt><dd>Sonnet 5</dd><dt>Effort</dt><dd>Medium</dd></dl></div></div></li><li class="rvw-n t-ag"><div class="rv-node"><header><span class="k k-ag"><svg class="i"><use href="#i-bot"></use></svg></span>Agent<span class="dots">···</span></header><div class="in"><div class="t"><span class="rv-ic"><svg class="i"><use href="#i-cpu"></use></svg></span><div><b>Attach affected services and test points</b><span>Step 05</span></div></div><dl><dt>Model</dt><dd>Sonnet 5</dd><dt>Effort</dt><dd>Medium</dd></dl></div></div></li><li class="rvw-n t-ap"><div class="rv-node"><header><span class="k k-ap"><svg class="i"><use href="#i-usercheck"></use></svg></span>Approval<span class="dots">···</span></header><div class="in"><div class="t"><span class="rv-ic"><svg class="i"><use href="#i-check"></use></svg></span><div><b>Architect or product owner reviews</b><span>Step 06</span></div></div><dl><dt>Approver</dt><dd>Named person</dd><dt>Timeout</dt><dd>24 hours</dd></dl></div></div></li><li class="rvw-n t-ac"><div class="rv-node"><header><span class="k k-ac"><svg class="i"><use href="#i-zap"></use></svg></span>Action<span class="dots">···</span></header><div class="in"><div class="t"><span class="rv-ic"><svg class="i"><use href="#i-term"></use></svg></span><div><b>Write the stories back to Jira</b><span>Step 07</span></div></div><dl><dt>Model</dt><dd>None</dd><dt>On failure</dt><dd>Stop</dd></dl></div></div></li></ol>
+</div>
 <div class="ps-foot"><div><span class="ps-mono">People approve</span><p>The story set, before it's written to the tracker.</p></div><div><span class="ps-mono">Proof it's done</span><p>Every story links to the components it changes.</p></div><div><span class="ps-mono">If it can't finish</span><p>Unclear epics come back with the specific questions that need answers.</p></div></div>
+</div><div class="a-tp" role="tabpanel">
+<p class="rvw-what">Researches the existing estate and compares two or three ways to build something, scored on cost, impact and risk.</p>
+<div class="rvc rvw">
+<div class="rvw-bar"><span aria-hidden="true" class="x-tl"><i></i><i></i><i></i></span></div>
+<ol class="rvw-track"><li class="rvw-n t-ag"><div class="rv-node"><header><span class="k k-ag"><svg class="i"><use href="#i-bot"></use></svg></span>Agent<span class="dots">···</span></header><div class="in"><div class="t"><span class="rv-ic"><svg class="i"><use href="#i-cpu"></use></svg></span><div><b>Gather constraints and past architecture decisions</b><span>Step 01</span></div></div><dl><dt>Model</dt><dd>Sonnet 5</dd><dt>Effort</dt><dd>Medium</dd></dl></div></div></li><li class="rvw-n t-lp"><div class="rv-node"><header><span class="k k-co"><svg class="i"><use href="#i-repeat"></use></svg></span>Loop<span class="dots">···</span></header><div class="in"><div class="t"><span class="rv-ic"><svg class="i"><use href="#i-refresh"></use></svg></span><div><b>For each option: probe feasibility in the code</b><span>Step 02</span></div></div><dl><dt>Repeats</dt><dd>Each option</dd><dt>Else</dt><dd>Mark unassessed</dd></dl></div></div></li><li class="rvw-n t-ag"><div class="rv-node"><header><span class="k k-ag"><svg class="i"><use href="#i-bot"></use></svg></span>Agent<span class="dots">···</span></header><div class="in"><div class="t"><span class="rv-ic"><svg class="i"><use href="#i-cpu"></use></svg></span><div><b>Score cost, impact and risk</b><span>Step 03</span></div></div><dl><dt>Model</dt><dd>Sonnet 5</dd><dt>Effort</dt><dd>Medium</dd></dl></div></div></li><li class="rvw-n t-ag"><div class="rv-node"><header><span class="k k-ag"><svg class="i"><use href="#i-bot"></use></svg></span>Agent<span class="dots">···</span></header><div class="in"><div class="t"><span class="rv-ic"><svg class="i"><use href="#i-cpu"></use></svg></span><div><b>Generate solution and sequence diagrams</b><span>Step 04</span></div></div><dl><dt>Model</dt><dd>Sonnet 5</dd><dt>Effort</dt><dd>Medium</dd></dl></div></div></li><li class="rvw-n t-ap"><div class="rv-node"><header><span class="k k-ap"><svg class="i"><use href="#i-usercheck"></use></svg></span>Approval<span class="dots">···</span></header><div class="in"><div class="t"><span class="rv-ic"><svg class="i"><use href="#i-check"></use></svg></span><div><b>Architect selects an option</b><span>Step 05</span></div></div><dl><dt>Approver</dt><dd>Named person</dd><dt>Timeout</dt><dd>24 hours</dd></dl></div></div></li><li class="rvw-n t-ac"><div class="rv-node"><header><span class="k k-ac"><svg class="i"><use href="#i-zap"></use></svg></span>Action<span class="dots">···</span></header><div class="in"><div class="t"><span class="rv-ic"><svg class="i"><use href="#i-term"></use></svg></span><div><b>Attach the decision to the ticket</b><span>Step 06</span></div></div><dl><dt>Model</dt><dd>None</dd><dt>On failure</dt><dd>Stop</dd></dl></div></div></li></ol>
 </div>
-<div class="ps-track">
-<div class="ps-track__head"><div><span class="ps-mono">Track B</span><h3>Solution blueprint</h3></div><p>Researches the existing estate and compares two or three ways to build something, scored on cost, impact and risk.</p></div>
-<span class="ps-mono ps-steps-l">The steps</span>
-<ol class="ps-graph">
-<li class="ps-n ps-n--io" data-t="st" style="--c:1;--r:1"><span class="ps-mono ps-n__t">Starts when</span><div><i class="ps-ic ps-ic--st"></i><p>Started by hand on a ticket or epic.</p></div></li>
-<li class="ps-n" data-t="ag" style="--c:2;--r:1"><span class="ps-mono ps-n__t">Agent</span><span class="ps-mono ps-n__n">01</span><div><i class="ps-ic ps-ic--ag"></i><p>Gather constraints and past architecture decisions</p></div></li>
-<li class="ps-n ps-n--loop" data-t="lp" style="--c:3;--r:1"><span class="ps-mono ps-n__t">Loop</span><span class="ps-mono ps-n__n">02</span><div><i class="ps-ic ps-ic--lp"></i><p>For each option: probe feasibility in the code</p></div></li>
-<li class="ps-n" data-t="ag" style="--c:4;--r:1"><span class="ps-mono ps-n__t">Agent</span><span class="ps-mono ps-n__n">03</span><div><i class="ps-ic ps-ic--ag"></i><p>Score cost, impact and risk</p></div></li>
-<li class="ps-n ps-n--down" data-t="ag" style="--c:5;--r:1"><span class="ps-mono ps-n__t">Agent</span><span class="ps-mono ps-n__n">04</span><div><i class="ps-ic ps-ic--ag"></i><p>Generate solution and sequence diagrams</p></div></li>
-<li class="ps-n ps-n--rev ps-n--ap" data-t="ap" style="--c:5;--r:2"><span class="ps-mono ps-n__t">Approval</span><span class="ps-mono ps-n__n">05</span><div><i class="ps-ic ps-ic--ap"></i><p>Architect selects an option</p></div></li>
-<li class="ps-n ps-n--rev" data-t="ac" style="--c:4;--r:2"><span class="ps-mono ps-n__t">Action</span><span class="ps-mono ps-n__n">06</span><div><i class="ps-ic ps-ic--ac"></i><p>Attach the decision to the ticket</p></div></li>
-<li class="ps-n ps-n--io ps-n--end" data-t="hb" style="--c:3;--r:2"><span class="ps-mono ps-n__t">Hands back</span><div><i class="ps-ic ps-ic--hb"></i><p>An options paper with diagrams, an impact report per option and a recommendation.</p></div></li>
-</ol>
 <div class="ps-foot"><div><span class="ps-mono">People approve</span><p>The architect chooses. Revolte recommends, but never decides.</p></div><div><span class="ps-mono">Proof it's done</span><p>Every option is checked against the actual codebase, not assumed.</p></div><div><span class="ps-mono">If it can't finish</span><p>Options that can't be assessed are marked as such, with the reason.</p></div></div>
-</div>
+</div></div>
 </div></section>
 <section class="ps-scope"><div class="ps-w">
 <div><span class="ps-mono ps-eb">Scope</span><h2 class="ps-h2">What it needs <br class="ps-br"/>to work well.</h2></div>
@@ -237,5 +223,25 @@ window.addEventListener('load',function(){var b=document.querySelector('.ps5 .pg
 <script src="js/inner.js"></script>
 <script src="js/rv.js"></script>
 <script src="js/mobile.js"></script>
+<script>
+/* sub-pages: tab sets (workflow explorer and friends) */
+(function(){
+[].slice.call(document.querySelectorAll('.a-tabset')).forEach(function(ts,n){
+  var bs=[].slice.call(ts.querySelectorAll(':scope>.a-tabs>button')),ps=[].slice.call(ts.querySelectorAll(':scope>.a-tp'));
+  bs.forEach(function(b,i){b.type='button';b.id='ts'+n+'b'+i;if(ps[i]){ps[i].id='ts'+n+'p'+i;b.setAttribute('aria-controls',ps[i].id);ps[i].setAttribute('aria-labelledby',b.id);ps[i].tabIndex=0}
+    b.tabIndex=b.getAttribute('aria-selected')==='true'?0:-1;b.addEventListener('click',function(){go(i)})});
+  function go(i,f){bs.forEach(function(x,j){x.setAttribute('aria-selected',j===i);x.tabIndex=j===i?0:-1});ps.forEach(function(p,j){p.classList.toggle('a-on',j===i)});if(f)bs[i].focus()}
+  ts.querySelector(':scope>.a-tabs').addEventListener('keydown',function(e){var i=bs.indexOf(document.activeElement);if(i<0)return;var k=e.key,m=null;
+    if(k==='ArrowRight'||k==='ArrowDown')m=(i+1)%bs.length;else if(k==='ArrowLeft'||k==='ArrowUp')m=(i-1+bs.length)%bs.length;else if(k==='Home')m=0;else if(k==='End')m=bs.length-1;
+    if(m!==null){e.preventDefault();go(m,true)}});
+});
+})();
+
+(function(){var ts=document.querySelector('.rvw-sec .a-tabset');if(!ts)return;var bs=[].slice.call(ts.querySelectorAll(':scope>.a-tabs>button'));
+function run(){bs.forEach(function(b){b.classList.remove('rvw-run')});var c=bs.filter(function(b){return b.getAttribute('aria-selected')==='true'})[0];if(!c)return;void c.offsetWidth;c.classList.add('rvw-run');
+var p=ts.querySelector(':scope>.a-tp.a-on');if(p){p.classList.remove('rvw-play');void p.offsetWidth;p.classList.add('rvw-play')}}
+bs.forEach(function(b,i){b.addEventListener('click',function(){setTimeout(run,0)});b.addEventListener('animationend',function(e){if(e.animationName!=='rvwLoad')return;if(!inview)return;bs[(i+1)%bs.length].click()})});
+var inview=false;new IntersectionObserver(function(e){inview=e[0].isIntersecting;ts.classList.toggle('rvw-vis',inview)},{threshold:.35}).observe(ts);run()})();
+</script>
 </body>
 </html>
