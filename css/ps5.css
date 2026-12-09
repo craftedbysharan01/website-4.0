@@ -344,3 +344,7 @@
 .ps5 .ps-wfx .a-tabs.rvw-tabs button{width:100%!important;max-width:none!important;flex:none!important;justify-content:flex-start}
 .ps5 .ps-bp__foot{text-align:center;margin-left:auto;margin-right:auto}
 .ps5 .ps-opts{margin-top:clamp(40px,4vw,64px)}
+/* hero approval step: same grey as the other steps, white text, no red */
+.ps5 .ps-step--ap{background:rgba(18,18,22,.94)}
+.ps5 .ps-step--ap .ps-mono{color:rgba(255,255,255,.5)}
+.ps5 .ps-step--ap .ps-ic{background:#242428;border-color:#34343a;color:#fff}
