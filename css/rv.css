@@ -3004,3 +3004,19 @@ a.bx:hover .bx-go{color:#FF473A;border-color:#FF473A;transform:translate(2px,-2p
 @media(max-width:1100px){.gq{grid-template-columns:1fr 1fr}}
 @media(max-width:600px){.gq{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.gq-ui{opacity:1;transform:none;transition:none}.gq-bars i{height:var(--h);transition:none}}
+/* v199 DI: department illustrations, confidence screen full width with window controls */
+.dix-aud__v{justify-content:center}
+.dix-aud__v svg.dix-ill{width:78%;height:auto;max-height:150px;margin:0;filter:drop-shadow(0 18px 24px rgba(0,0,0,.35))}
+.dix-ill .fc{fill:rgba(255,255,255,.95)!important;stroke:none!important}
+.dix-ill .fc2{fill:#efefef!important;stroke:none!important}
+.dix-ill .sd{fill:#c9c9c9!important;stroke:none!important}
+.dix-ill .sdc{fill:#e4e4e4!important;stroke:none!important}
+.dix-ill .ar{fill:none!important;stroke:#FF473A!important;stroke-width:3!important;stroke-linecap:round;stroke-linejoin:round}
+.dix-ill .cd{fill:none!important;stroke:#111110!important;stroke-width:2.4!important;stroke-linecap:round;stroke-linejoin:round}
+.dix-ill .ok{fill:#111110!important;stroke:none!important}
+.dix-ill .ckw{fill:none!important;stroke:#fff!important;stroke-width:2!important;stroke-linecap:round;stroke-linejoin:round}
+.dix-ill .cs{font:600 12px var(--body,sans-serif);fill:#8a8a8a;text-anchor:middle}
+.dix-cf.dix-ui{max-width:none}
+.dix-ui__dots{display:flex;gap:6px;margin-right:6px}
+.dix-ui__dots i{width:10px;height:10px;border-radius:50%;background:#3a3a3e}
+.dix-cv{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
