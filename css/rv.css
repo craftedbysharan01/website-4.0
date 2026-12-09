@@ -3132,8 +3132,8 @@ a.bx:hover .bx-go{color:#FF473A;border-color:#FF473A;transform:translate(2px,-2p
 .plx-kh h3{white-space:nowrap}
 /* v215 DI audience: line illustrations */
 .dix-ill.is-line{filter:none}
-.dix-ill.is-line .l{fill:none!important;stroke:rgba(255,255,255,.92)!important;stroke-width:2!important;stroke-linecap:round;stroke-linejoin:round}
-.dix-ill.is-line .ar{fill:none!important;stroke:#FF473A!important;stroke-width:2.4!important}
+.dix-ill.is-line .l{fill:none!important;stroke:rgba(255,255,255,.92)!important;stroke-width:1.2!important;stroke-linecap:round;stroke-linejoin:round}
+.dix-ill.is-line .ar{fill:none!important;stroke:#FF473A!important;stroke-width:1.4!important}
 /* v216 governance audit season: compliance seals, simpler evidence rows */
 .gv-badges{display:flex;flex-wrap:wrap;gap:18px;margin-top:32px}
 .gv-seal{width:84px;height:84px;flex:none;overflow:visible;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
