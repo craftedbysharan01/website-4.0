@@ -2344,3 +2344,14 @@ a.bx:hover .bx-go{color:#FF473A;border-color:#FF473A;transform:translate(2px,-2p
 .plx-sec .plx-t{padding:12px 0}
 @media(max-height:700px){.plx-sec .plx .plx-rail{height:min(521px,calc(100vh - 120px))}}
 @media(max-width:1000px){.plx-sec .plx .plx-rail{flex-direction:row;height:auto}.plx-sec .plx-rail>li.is-lead{margin-bottom:0}.plx-sec .plx-rail>li{order:0!important;transform:none!important}.plx-sec .plx-rail>li.is-lead .plx-t b{font-size:17px}}
+/* v180 Harness exits: no orange on Waiting, fuller cards */
+.hrnx-x__v{height:auto;min-height:250px;justify-content:space-between;gap:12px}
+.hrnx-x--wait .hrnx-x__s{color:#fff}
+.hrnx-x__gate{box-shadow:inset 0 0 0 1px rgba(255,255,255,.22)}
+.hrnx-x__gate em{color:#fff}
+.hrnx-x__m--top{gap:6px}
+.hrnx-x__who,.hrnx-x__miss{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;background:rgba(255,255,255,.05)}
+.hrnx-x__who img{width:28px;height:28px;border-radius:50%;object-fit:cover}
+.hrnx-x__who b,.hrnx-x__miss b{display:block;font-weight:500;font-size:12.5px;color:#fff}.hrnx-x__who small,.hrnx-x__miss small{display:block;font-size:11.5px;color:rgba(255,255,255,.55)}
+.hrnx-x__miss>.i{width:16px;height:16px;flex:none;color:#fff}
+.hrnx-x--ok .hrnx-x__m{flex:1;justify-content:space-between}
