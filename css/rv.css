@@ -2675,3 +2675,14 @@ a.bx:hover .bx-go{color:#FF473A;border-color:#FF473A;transform:translate(2px,-2p
 .idq-run .idq-run__k{margin:0;grid-template-columns:1fr;gap:36px}
 .idq-run .idq-run__g{grid-template-columns:1fr 1fr}
 @media(max-width:1100px){.idq-run{grid-template-columns:1fr}.idq-run__w{order:-1}.idq-run .idq-run__k{gap:20px}}
+/* v188: simpler roles, photo top with one result chip, capability tags */
+.idq-roles.is-v2 .idq-role{padding:0;overflow:hidden}
+.idq-role__ph{height:200px;background-size:cover;background-position:center;display:flex;align-items:flex-end;padding:16px}
+.idq-role__chip{display:flex;align-items:center;gap:10px;width:100%;padding:10px 12px;border-radius:6px;background:rgba(255,255,255,.94);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.idq-role__chip .idq-role__r{flex:1;min-width:0;border:0;padding:0;background:none;gap:8px}
+.idq-role__chip .idq-role__r>span{display:none}
+.idq-role__chip .idq-role__r b{font-size:13px}
+.idq-role__bd{padding:20px 20px 22px}
+.idq-roles.is-v2 .idq-role__d{min-height:66px;margin-top:10px}
+.idq-role__tags{list-style:none;margin:18px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.idq-role__tags li{font-size:12px;padding:5px 9px;border-radius:5px;background:#f2f2f2;color:#3a3a3a}
