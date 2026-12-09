@@ -55,11 +55,11 @@
 </div></section>
 <section class="ps-cx"><div class="ps-w">
 <div class="ps-cx__head"><span class="ps-mono ps-eb">The test estate, managed</span><h2 class="ps-h2">Generate, stabilise, migrate, prune. Continuously.</h2></div>
-<div class="a-cyc">
-<div><h3>Generate</h3><p>Tests written for every change, proven to catch what they target.</p><span class="a-wfn">Regression automation · Accessibility</span></div>
-<div><h3>Stabilise</h3><p>Flaky tests diagnosed, then fixed or quarantined with an owner.</p><span class="a-wfn">Flaky tests</span></div>
-<div><h3>Migrate</h3><p>Suites moved to new frameworks with results matched test by test.</p><span class="a-wfn">Test migration</span></div>
-<div><h3>Prune</h3><p>Duplicates and dead tests removed, with risk cover protected.</p><span class="a-wfn">Test rationalisation</span></div>
+<div class="a-cyc a-cyc--v">
+<div class="qc qc--a"><div aria-hidden="true" class="qc-v"><div class="qc-ui"><div class="qc-grid"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i></div><span class="qc-k"><b>+126</b> new tests</span></div></div><h3>Generate</h3><p>Tests written for every change, proven to catch what they target.</p><span class="a-wfn">Regression automation · Accessibility</span></div>
+<div class="qc qc--b"><div aria-hidden="true" class="qc-v"><div class="qc-ui"><div class="qc-run"><span>Mon</span><i class="ok"></i><i class="am"></i><i class="ok"></i><i class="am"></i><i class="ok"></i><i class="am"></i><i class="ok"></i><i class="ok"></i></div><div class="qc-run"><span>Wed</span><i class="ok"></i><i class="ok"></i><i class="am"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="am"></i><i class="ok"></i></div><div class="qc-run"><span>Fri</span><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i></div><span class="qc-k"><b>31 → 4</b> flaky tests</span></div></div><h3>Stabilise</h3><p>Flaky tests diagnosed, then fixed or quarantined with an owner.</p><span class="a-wfn">Flaky tests</span></div>
+<div class="qc qc--c"><div aria-hidden="true" class="qc-v"><div class="qc-ui"><div class="qc-mig"><div><b>Old suite</b><i></i><i></i><i></i><i></i></div><div class="qc-mid"><em></em><em></em><em></em><em></em></div><div><b>New suite</b><i></i><i></i><i></i><i></i></div></div><span class="qc-k"><b>Matched</b> test by test</span></div></div><h3>Migrate</h3><p>Suites moved to new frameworks with results matched test by test.</p><span class="a-wfn">Test migration</span></div>
+<div class="qc qc--d"><div aria-hidden="true" class="qc-v"><div class="qc-ui"><div class="qc-grid"><i class=""></i><i class="x"></i><i class=""></i><i class=""></i><i class="x"></i><i class=""></i><i class=""></i><i class=""></i><i class="x"></i><i class=""></i><i class=""></i><i class="x"></i><i class=""></i><i class=""></i><i class=""></i><i class="x"></i><i class=""></i><i class=""></i><i class="x"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="x"></i></div><span class="qc-k"><b>−212</b> duplicates</span></div></div><h3>Prune</h3><p>Duplicates and dead tests removed, with risk cover protected.</p><span class="a-wfn">Test rationalisation</span></div>
 </div>
 </div></section>
 <section class="pg-sec rvx rvw-sec ps-wfx" id="ps-wf" style="--n:5"><div class="wrap">
@@ -163,5 +163,6 @@
 window.addEventListener('load',function(){var b=document.querySelector('.ps5 .pg-faq .q button');if(b&&b.getAttribute('aria-expanded')!=='true')b.click()});
 </script>
 <script>(function(){var c=document.querySelector('.ps-sc');if(!c)return;var n=c.querySelector('.ps-sc__n'),k=c.querySelectorAll('.ps-sc__rows--k li');function go(){c.classList.add('is-in');if(matchMedia('(prefers-reduced-motion:reduce)').matches){n.textContent=k.length;return}k.forEach(function(li,x){setTimeout(function(){n.textContent=x+1},700+x*450)})}if(!('IntersectionObserver'in window)){go();return}var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){go();io.disconnect()}},{threshold:.35});io.observe(c.querySelector('.ps-sc__g'))})();</script>
+<script>(function(){var c=document.querySelector('.a-cyc--v');if(!c)return;if(!('IntersectionObserver'in window)){c.classList.add('is-in');return}var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){c.classList.add('is-in');io.disconnect()}},{threshold:.35});io.observe(c)})();</script>
 </body>
 </html>

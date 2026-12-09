@@ -24,6 +24,7 @@ CHK=str(ps.select_one('.ps-sc__c--a em svg'));LOCK=str(ps.select_one('.ps-sc__c-
 AV=['assets/av/maya.jpg','assets/av/priya.jpg','assets/av/tl.jpg']
 SPRITE=str(ps.select_one('svg.rv-sprite'))
 TAIL_JS=[str(s) for s in ps.find_all('script') if s.string and ('ps-sc' in s.string or "pg-faq .q button" in s.string)]
+CYC_JS="<script>(function(){var c=document.querySelector('.a-cyc--v');if(!c)return;if(!('IntersectionObserver'in window)){c.classList.add('is-in');return}var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){c.classList.add('is-in');io.disconnect()}},{threshold:.35});io.observe(c)})();</script>"
 def inner(el): return el.decode_contents().strip() if el else ''
 def node(kind,text,i):
     k={'Condition':'Condition','Loop':'Loop','Approval':'Approval','Agent':'Agent','Action':'Action'}.get(kind,'Action')
@@ -152,7 +153,7 @@ def build(slug):
     new_main=BS('\n'.join(out),'html.parser')
     main.clear();main.append(new_main)
     html=str(doc)
-    html=html.replace('</body>','\n'.join(TAIL_JS)+'\n</body>')
+    html=html.replace('</body>','\n'.join(TAIL_JS+([CYC_JS] if 'a-cyc--v' in html else []))+'\n</body>')
     open(ROOT+'/'+f,'w').write(html)
     print(f,len(out),'sections')
 for p in PAGES: build(p)
