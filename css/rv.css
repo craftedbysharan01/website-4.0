@@ -2333,3 +2333,14 @@ a.bx:hover .bx-go{color:#FF473A;border-color:#FF473A;transform:translate(2px,-2p
 .plx-sec .plx-p,.plx-sec .plx-p.is-on{transition:opacity .45s ease,visibility 0s}
 @media(max-height:700px){.plx-pin{padding-top:72px}.plx-k{height:min(521px,calc(100vh - 120px))}}
 @media(max-width:1000px){.plx-sec{height:auto;padding:72px 0}.plx-pin{position:relative;height:auto;padding-top:0;display:block;overflow:visible}.plx-sec .plx-t::after{display:block}}
+/* v179: smaller corners, platform-page photos on cards, selected layer leads the rail with the rest kept below */
+.plx-k{border-radius:6px}
+.plx-ui{border-radius:6px 0 0 0}
+.plx-sec .plx .plx-rail{display:flex;flex-direction:column;align-self:stretch;height:521px;padding-top:0;gap:4px}
+.plx-sec .plx-rail>li{order:1}
+.plx-sec .plx-rail>li.is-lead{margin-bottom:auto}
+.plx-sec .plx-rail>li.is-lead .plx-t b{font-size:30px}
+.plx-sec .plx-t b{transition:font-size .4s ease}
+.plx-sec .plx-t{padding:12px 0}
+@media(max-height:700px){.plx-sec .plx .plx-rail{height:min(521px,calc(100vh - 120px))}}
+@media(max-width:1000px){.plx-sec .plx .plx-rail{flex-direction:row;height:auto}.plx-sec .plx-rail>li.is-lead{margin-bottom:0}.plx-sec .plx-rail>li{order:0!important;transform:none!important}.plx-sec .plx-rail>li.is-lead .plx-t b{font-size:17px}}
