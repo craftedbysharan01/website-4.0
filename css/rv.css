@@ -2905,3 +2905,10 @@ a.bx:hover .bx-go{color:#FF473A;border-color:#FF473A;transform:translate(2px,-2p
  .a-tabset.qx>.a-tabs button,.a-tabset.qx>.a-tabs button:last-child{border:0!important;padding:8px 0 8px 22px}
  .a-tabset.qx>.a-tabs button::before{top:8px;bottom:8px}}
 .qx-n{width:auto;height:auto;background:none!important;border-radius:0;font-size:12px}
+/* v194 query explorer: questions as a top tab row */
+@media(min-width:1001px){.a-tabset.qx{grid-template-columns:1fr;gap:28px}
+ .a-tabset.qx>.a-tabs{flex-direction:row;justify-content:space-between;gap:24px;padding:0!important}
+ .a-tabset.qx>.a-tabs button,.a-tabset.qx>.a-tabs button:last-child{flex:1 1 0;width:auto;padding:0 0 16px!important;font-size:19px!important;white-space:nowrap}
+ .a-tabset.qx>.a-tabs button::before{left:0;right:0;top:auto;bottom:0;width:auto;height:2px;transform:scaleX(0);transform-origin:left}
+ .a-tabset.qx>.a-tabs button[aria-selected=true]::before{transform:none}
+ .a-tabset.qx>.a-tp.a-on{min-height:560px}}
