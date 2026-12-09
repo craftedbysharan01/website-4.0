@@ -1080,3 +1080,5 @@
 .ps5 .sh-pk__ic .i{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .ps5 .sh-pk__l a:hover .sh-pk__ic{background:#fff;color:#111110}
 .ps5 .sh-pk__s{justify-self:start}
+/* v201 Solutions hub: no hairline between Explore and By role */
+.ps5 .sh-roles .ps-w::before{display:none!important}

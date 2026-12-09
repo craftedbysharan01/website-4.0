@@ -3020,3 +3020,5 @@ a.bx:hover .bx-go{color:#FF473A;border-color:#FF473A;transform:translate(2px,-2p
 .dix-ui__dots{display:flex;gap:6px;margin-right:6px}
 .dix-ui__dots i{width:10px;height:10px;border-radius:50%;background:#3a3a3e}
 .dix-cv{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+/* v201 Platform overview: more room between the hero buttons and the layer explorer */
+#p-platform>section.pg-hero.x-dg,main>section.pg-hero.x-dg{padding-bottom:200px!important}
