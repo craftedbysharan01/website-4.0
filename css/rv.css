@@ -2060,3 +2060,8 @@ a.bx:hover .bx-go{color:#FF473A;border-color:#FF473A;transform:translate(2px,-2p
 .dg-svg .dg-n.on .dg-ic{stroke:#fff}
 .dg-svg .dg-n.on .dg-br,.dg-svg .dg-n.on .dg-pt{opacity:1}
 .dg-svg .dg-n.on .box,.dg-svg .dg-n.on .bar{stroke:rgba(255,255,255,.3)}
+/* Dec 9: hero photo back behind the diagram */
+.pg-hero.x-dg{position:relative;isolation:isolate;overflow:hidden}
+.pg-hero.x-dg>.x-ph{position:absolute;inset:0;z-index:-2;background-size:cover;background-position:center}
+.pg-hero.x-dg>.x-wash{position:absolute;inset:0;z-index:-1;background:rgba(14,14,15,.35)}
+.pg-hero.x-dg .dg-gridbg{opacity:.7}
