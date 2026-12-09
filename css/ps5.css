@@ -553,3 +553,27 @@
 .ps5 .ps-dh--l{font-size:clamp(38px,4.3vw,64px)}
 .ps5 .ps-tic .i{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 @media(max-width:760px){.ps5 table.a-ck td:first-child{white-space:normal}}
+/* workflow tabs: labels stay on one line under their bar */
+.ps5 .ps-wfx[style*="--n:5"] .a-tabs.rvw-tabs button,.ps5 .ps-wfx[style*="--n:6"] .a-tabs.rvw-tabs button{font-size:14px!important}
+.ps5 .ps-wfx[style*="--n:5"] .a-tabs.rvw-tabs,.ps5 .ps-wfx[style*="--n:6"] .a-tabs.rvw-tabs{gap:16px!important}
+.ps5 .ps-wfx[style*="--n:4"] .a-tabs.rvw-tabs button{font-size:15.5px!important}
+/* case study card */
+.ps5 .ps-cust{margin-top:56px;padding:clamp(28px,3.2vw,44px);border:1px solid rgba(255,255,255,.14);border-radius:14px;background:rgba(14,14,16,.55);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);align-items:stretch;gap:0}
+.ps5 .ps-cust__l{display:flex;flex-direction:column;align-items:flex-start;padding-right:clamp(28px,4vw,64px)}
+.ps5 .ps-cust h3{margin:0 0 8px;font-size:clamp(32px,3.35vw,48px)}
+.ps5 .ps-cust__i{font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.55)}
+.ps5 .ps-cust p{margin:22px 0 0}
+.ps5 .ps-cust .ps-btn{margin-top:28px;border-bottom:0;color:#0d0d0e;font-size:14px;height:41px}
+.ps5 .ps-cust__r{display:flex;flex-direction:column;justify-content:center;padding-left:clamp(28px,4vw,64px);border-left:1px solid rgba(255,255,255,.14)}
+.ps5 .ps-cust--1 .ps-cust__l{padding-right:0;max-width:720px}
+.ps5 .ps-cust--1 .ps-cust__r{padding-left:0;border-left:0}
+.ps5 .ps-cust--1 .ps-cust__r{flex-direction:row;align-items:flex-end;justify-content:flex-start;gap:28px}
+.ps5 .ps-cust--1 .ps-cust__r p{margin:0 0 10px}
+@media(max-width:760px){.ps5 .ps-cust__l{padding-right:0}.ps5 .ps-cust__r{padding:28px 0 0;margin-top:28px;border-left:0;border-top:1px solid rgba(255,255,255,.14)}.ps5 .ps-cust--1 .ps-cust__r{flex-direction:column;align-items:flex-start;gap:0;padding-top:0;margin-top:0;border-top:0}}
+/* Quality engineering rules: number in the title's own type, orange, close to the title */
+.ps5 .a-rules5>div{grid-template-columns:auto minmax(0,1fr) minmax(0,1fr)!important;column-gap:14px!important;align-items:baseline!important}
+.ps5 .a-rules5 .a-n{font-family:var(--body)!important;font-weight:400!important;font-size:20px!important;line-height:inherit!important;letter-spacing:0!important;color:#ff473a!important;min-width:14px}
+.ps5 .a-rules5 h3{margin:0}
+.ps5 .a-rules5 p{padding-left:10px}
+@media(max-width:760px){.ps5 .a-rules5>div{grid-template-columns:auto minmax(0,1fr)!important}.ps5 .a-rules5 p{padding-left:0}}
+.ps5 .ps-cust a.ps-btn{display:inline-flex;white-space:nowrap}

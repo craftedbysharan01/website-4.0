@@ -75,7 +75,7 @@ def build(slug):
         if s.select_one('.a-defq'):
             out.append(f'<section class="ps-def x-dark dark"><div class="ps-w"><h2 class="ps-mono">{inner(s.select_one(".a-defq h2"))}</h2><p>{inner(s.select_one(".a-defq p"))}</p></div></section>')
         elif s.select_one('.a-wfx'):
-            tabs=[b.get_text(strip=True) for b in s.select('.a-tabs button')]
+            tabs=[b.get_text(strip=True).replace(' and ',' & ') for b in s.select('.a-tabs button')]
             lede=s.select_one('.pg-lede')
             tb=''.join(f'<button aria-selected="{"true" if i==0 else "false"}" role="tab"><span class="rvw-ti">{TABICONS[i%len(TABICONS)]}</span><span class="rvw-tl">{t}</span></button>' for i,t in enumerate(tabs))
             panels=[]
@@ -130,7 +130,7 @@ def build(slug):
                 l=r=''
                 if cust:
                     doc_=cust.select_one('.a-doc')
-                    l=f'<div class="ps-cust__l"><span class="ps-mono">{inner(cust.select_one(".a-lab"))}</span><h3>{inner(cust.h3)}</h3><span class="ps-cust__i">{inner(cust.select_one(".a-ind"))}</span><p>{inner(cust.p)}</p>'+(f'<a href="{doc_["href"]}">{inner(doc_)}</a>' if doc_ else '')+'</div>'
+                    l=f'<div class="ps-cust__l"><h3>{inner(cust.h3)}</h3><span class="ps-cust__i">{inner(cust.select_one(".a-ind"))}</span><p>{inner(cust.p)}</p>'+(f'<a class="ps-btn ps-btn--w" href="{doc_["href"]}">{inner(doc_).replace(" →","")} {ARROW}</a>' if doc_ else '')+'</div>'
                 if stat:
                     r=f'<div class="ps-cust__r"><b>{inner(stat.select_one(".a-k2"))}</b><p>{inner(stat.p)}</p></div>'
                 cb=f'<div class="ps-cust{"" if (cust and stat) else " ps-cust--1"}">{l}{r}</div>'
