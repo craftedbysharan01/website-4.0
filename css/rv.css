@@ -2159,3 +2159,11 @@ a.bx:hover .bx-go{color:#FF473A;border-color:#FF473A;transform:translate(2px,-2p
 
 /* word-fill statements (js/inner.js): words start faint and fill in on scroll */
 .wf-on .wf{opacity:.16}
+/* Platform overview cards (Dec 9): title and description sit inside the photo container, at the bottom */
+.x-rail .bx,.x-rail .bx-di{position:relative;display:block!important}
+.x-rail .bx-vis{height:380px!important;justify-content:flex-start!important;padding:28px 28px 120px!important}
+.x-rail .bx-vis::after{background:rgba(14,14,15,.3)}
+.x-rail .bx-txt{position:absolute!important;left:28px;right:28px;bottom:26px;z-index:2;padding:0!important;pointer-events:none}
+.x-rail .bx-g{row-gap:12px}
+@media(max-width:760px){.x-rail .bx-vis{height:340px!important;padding:20px 20px 112px!important}.x-rail .bx-txt{left:20px;right:20px;bottom:20px}}
+.x-rail .bx-txt small{color:rgba(255,255,255,.8)!important}
