@@ -2112,3 +2112,6 @@ a.bx:hover .bx-go{color:#FF473A;border-color:#FF473A;transform:translate(2px,-2p
 .dg-svg .pulse:nth-of-type(2n){animation-delay:1.2s}.dg-svg .pulse:nth-of-type(3n){animation-delay:2.1s}
 @keyframes dgp{to{stroke-dashoffset:-400}}
 @media(prefers-reduced-motion:reduce){.dg-svg .pulse{display:none}}
+/* Dec 9: hero photo only behind the headline block, fading into the dark */
+.pg-hero.x-dg{background:#0e0e0f!important}
+.pg-hero.x-dg>.x-ph,.pg-hero.x-dg>.x-wash{bottom:auto;height:clamp(600px,48vw,720px);-webkit-mask:linear-gradient(#000 55%,transparent);mask:linear-gradient(#000 55%,transparent)}
