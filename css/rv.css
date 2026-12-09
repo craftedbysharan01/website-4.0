@@ -2900,3 +2900,8 @@ a.bx:hover .bx-go{color:#FF473A;border-color:#FF473A;transform:translate(2px,-2p
  .a-tabset.qx>.a-tp{padding:20px 14px!important}.a-tabset.qx>.a-tp.a-on{min-height:0}
  .qx-map{grid-template-columns:1fr;gap:12px;min-height:0}.qx-ln{display:none}.qx-hub{flex-direction:row;justify-content:center}.qx-out{height:auto}}
 .qx-ic svg.i{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+/* v193 query explorer list: plain numbers, no hairlines, spread over the card height */
+@media(min-width:1001px){.a-tabset.qx>.a-tabs{justify-content:space-between;padding:56px 0!important}
+ .a-tabset.qx>.a-tabs button,.a-tabset.qx>.a-tabs button:last-child{border:0!important;padding:8px 0 8px 22px}
+ .a-tabset.qx>.a-tabs button::before{top:8px;bottom:8px}}
+.qx-n{width:auto;height:auto;background:none!important;border-radius:0;font-size:12px}
