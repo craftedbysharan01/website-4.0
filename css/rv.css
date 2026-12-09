@@ -2015,3 +2015,32 @@ a.bx:hover .bx-go{color:#FF473A;border-color:#FF473A;transform:translate(2px,-2p
 .x-bento,.x-smap.x-bento{background:#0e0e0f!important;background-image:none!important}
 .x-bento::before,.x-bento::after{display:none!important}
 @media(max-width:640px){.bx-di{flex-direction:column}.bx-di .bx-txt{align-self:stretch}}
+/* ===== Platform overview hero: product component diagram (.x-dg) ===== */
+.pg-hero.x-dg{display:block;min-height:0;background:#0e0e0f!important;background-image:none!important;color:#f5f5f5;padding:clamp(120px,14vh,160px) 0 clamp(64px,8vw,104px)}
+.x-dg .dg-t{text-align:center;max-width:980px;margin:0 auto}
+.x-dg .dg-t .pg-eb{color:rgba(245,245,245,.55)}
+.x-dg h1{font-family:var(--head);font-weight:300;font-size:clamp(40px,5.2vw,80px);line-height:1;letter-spacing:-.045em;text-wrap:balance;color:#fff;margin:14px auto 0;max-width:16ch}
+.x-dg .pg-lede{color:rgba(245,245,245,.62);max-width:60ch;margin:22px auto 0;font-size:17px;line-height:1.55}
+.x-dg .pg-ctas{justify-content:center;margin-top:30px}
+.dg-fig{margin:clamp(48px,6vw,80px) 0 0;padding:clamp(14px,2vw,24px);background:#141416;border:1px solid rgba(255,255,255,.09);border-radius:8px;overflow-x:auto}
+.dg-fig figcaption{max-width:90ch;margin:16px 4px 0;font-size:13.5px;line-height:1.55;color:rgba(245,245,245,.5)}
+.dg-svg{display:block;width:100%;min-width:900px;height:auto;color:#d6d9df;
+ --surface:#141416;--ink:#f5f5f5;--muted:rgba(245,245,245,.55);--accent:#FF473A;
+ --l1:#4fd1c0;--l1-bg:#10302d;--l2:#7aa2ff;--l2-bg:#17223d;--idp:#f2b366;--idp-bg:#3a2a14;--l3:#ff8aa5;--l3-bg:#3d1621;--di:#6fdc8c;--di-bg:#123222;--rt:#a9b6c8;--rt-bg:#222a35}
+.dg-svg .c-l1{--c:var(--l1);--cb:var(--l1-bg)}.dg-svg .c-l2{--c:var(--l2);--cb:var(--l2-bg)}.dg-svg .c-idp{--c:var(--idp);--cb:var(--idp-bg)}
+.dg-svg .c-l3{--c:var(--l3);--cb:var(--l3-bg)}.dg-svg .c-di{--c:var(--di);--cb:var(--di-bg)}.dg-svg .c-rt{--c:var(--rt);--cb:var(--rt-bg)}
+.dg-svg .band{fill:var(--cb);stroke:none;opacity:.55}
+.dg-svg .box{fill:var(--surface);stroke:var(--c);stroke-width:1.5}
+.dg-svg .bar{fill:var(--cb);stroke:var(--c);stroke-width:1.5}
+.dg-svg .t-title{font:500 16px var(--body);fill:var(--ink)}
+.dg-svg .t-sub{font:400 12.5px var(--body);fill:var(--muted)}
+.dg-svg .t-band{font:400 11px var(--mono);letter-spacing:.08em;fill:var(--c)}
+.dg-svg .t-verb{font:300 19px var(--head);letter-spacing:-.02em;fill:var(--ink)}
+.dg-svg .t-small{font:400 12px var(--body);fill:var(--muted)}
+.dg-svg .t-edge{font:500 12px var(--body);fill:var(--ink)}
+.dg-svg .edge{stroke:currentColor;stroke-width:1.4;fill:none}
+.dg-svg .edge.loop{stroke:var(--accent);stroke-dasharray:5 4}
+.dg-svg .t-loop{font:500 12px var(--body);fill:var(--accent)}
+.dg-svg .ah{fill:currentColor}.dg-svg .ah-acc{fill:var(--accent)}
+@media(max-width:760px){.pg-hero.x-dg{padding-top:104px}.x-dg h1{font-size:clamp(36px,10.5vw,46px)}.x-dg .pg-lede{font-size:15px}.dg-fig{margin-left:-4px;margin-right:-4px}}
+.dg-fig figcaption{text-align:left}
