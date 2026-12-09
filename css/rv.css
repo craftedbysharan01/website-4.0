@@ -3167,3 +3167,7 @@ main>section.gv-gates{padding-top:64px!important}
 .gg-l b{display:block;margin-top:18px;font-size:17px;font-weight:500;letter-spacing:-.01em}
 .gg-l p{margin:8px 0 0;font-size:15px;line-height:1.55;color:#6b6b67}
 @media(max-width:800px){.gv-gates .gg-l{grid-template-columns:1fr;gap:28px}main>section.gv-q{padding-top:72px!important;padding-bottom:48px!important}main>section.gv-gates{padding-top:48px!important}}
+/* v218 governance: less empty space under the hero product screen */
+#p-governance>.x-stage.x-dk{padding-bottom:8px!important}
+#p-governance>.x-stage.x-dk .x-app{max-height:580px;overflow:hidden;-webkit-mask-image:linear-gradient(#000 82%,transparent);mask-image:linear-gradient(#000 82%,transparent)}
+.gq-c{border:0!important;padding:0 0 8px!important}
