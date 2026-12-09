@@ -24,7 +24,8 @@ CHK=str(ps.select_one('.ps-sc__c--a em svg'));LOCK=str(ps.select_one('.ps-sc__c-
 AV=['assets/av/maya.jpg','assets/av/priya.jpg','assets/av/tl.jpg']
 SPRITE=str(ps.select_one('svg.rv-sprite'))
 TAIL_JS=[str(s) for s in ps.find_all('script') if s.string and ('ps-sc' in s.string or "pg-faq .q button" in s.string)]
-CYC_JS="<script>(function(){var c=document.querySelector('.a-cyc--v,.ps-sav,.rf,.ps-xw');if(!c)return;if(!('IntersectionObserver'in window)){c.classList.add('is-in');return}var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){c.classList.add('is-in');io.disconnect()}},{threshold:.35});io.observe(c)})();</script>"
+JR_JS="<script>(function(){var r=document.querySelector('.ps-jr');if(!r||!('IntersectionObserver'in window))return;var s=[].slice.call(r.querySelectorAll('.ps-jr__s')),p=r.querySelectorAll('.ps-jr__p');var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;var i=s.indexOf(e.target);s.forEach(function(x,j){x.classList.toggle('is-on',j===i);p[j].classList.toggle('is-on',j===i)})})},{rootMargin:'-45% 0px -45% 0px'});s.forEach(function(x){io.observe(x)})})();</script>"
+CYC_JS="<script>(function(){var c=document.querySelector('.a-cyc--v,.ps-sav,.rf,.ps-xw,.ps-gt');if(!c)return;if(!('IntersectionObserver'in window)){c.classList.add('is-in');return}var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){c.classList.add('is-in');io.disconnect()}},{threshold:.35});io.observe(c)})();</script>"
 # hero copy trimmed so every page keeps the Plan and specify hero layout (Partha, Dec 9)
 HERO={
 'fleet-operations':("Revolte runs vulnerability fixes, dependency bumps and cost changes across the whole estate in controlled phases, with proof for every repository.","Watch a fleet run"),
@@ -35,7 +36,7 @@ HERO={
 'quality-engineering':("Revolte writes the tests your changes need, stabilises flaky ones and prunes what no longer earns its place, so a green build means something.","See the rules"),
 'run-and-operate':("Revolte triages incidents under a human commander and works tickets through to resolution, so your on-call team spends its time deciding, not digging.","See an incident run"),
 }
-TICONS={'New features':'i-sparkle','Bug fixes':'i-alert','API changes':'i-plug','Data models':'i-db','Mobile':'i-panel','CI pipelines':'i-gauge','Security vulnerabilities':'i-shield','Low or missing test coverage':'i-check','Outdated frameworks':'i-layers','Cloud waste':'i-trend','Stale or missing documentation':'i-doc'}
+TICONS={'Scanner findings (SAST, DAST, dependencies)':'i-search','Pen-test findings':'i-shield','Performance regressions':'i-gauge','Resilience gaps':'i-server','Licence violations':'i-doc','Audit evidence gaps':'i-list','New features':'i-sparkle','Bug fixes':'i-alert','API changes':'i-plug','Data models':'i-db','Mobile':'i-panel','CI pipelines':'i-gauge','Security vulnerabilities':'i-shield','Low or missing test coverage':'i-check','Outdated frameworks':'i-layers','Cloud waste':'i-trend','Stale or missing documentation':'i-doc'}
 def inner(el): return el.decode_contents().strip() if el else ''
 def node(kind,text,i):
     k={'Condition':'Condition','Loop':'Loop','Approval':'Approval','Agent':'Agent','Action':'Action'}.get(kind,'Action')
@@ -151,7 +152,7 @@ def build(slug):
         else:
             # custom section: keep the body, ps5 heading
             dark='dark' in cls
-            for td in s.select('table.a-ck tbody tr > td:first-child'):
+            for td in s.select('table.a-ck tbody tr > td:first-child, table.a-src tbody tr > td:first-child'):
                 ic=TICONS.get(td.get_text(strip=True))
                 if ic: td.insert(0,BS(f'<span class="ps-tic"><svg aria-hidden="true" class="i"><use href="#{ic}"></use></svg></span>','html.parser'))
             for x in s.select(':scope > .x-ph, :scope > .x-wash'): x.decompose()
@@ -167,7 +168,7 @@ def build(slug):
     new_main=BS('\n'.join(out),'html.parser')
     main.clear();main.append(new_main)
     html=str(doc)
-    html=html.replace('</body>','\n'.join(TAIL_JS+([CYC_JS] if ('a-cyc--v' in html or 'ps-sav' in html or 'class="rf"' in html or 'ps-xw' in html) else []))+'\n</body>')
+    html=html.replace('</body>','\n'.join(TAIL_JS+([JR_JS] if 'ps-jr' in html else [])+([CYC_JS] if ('a-cyc--v' in html or 'ps-sav' in html or 'class="rf"' in html or 'ps-xw' in html or 'ps-gt' in html) else []))+'\n</body>')
     open(ROOT+'/'+f,'w').write(html)
     print(f,len(out),'sections')
 for p in PAGES: build(p)

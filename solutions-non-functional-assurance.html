@@ -48,12 +48,12 @@
 <div class="a-scroll"><table class="a-src a-stack" style="margin-top:32px">
 <thead><tr><th>Finding</th><th>Revolte does</th><th>It closes when</th></tr></thead>
 <tbody>
-<tr><td data-l="Finding">Scanner findings (SAST, DAST, dependencies)</td><td data-l="Does">Triages, fixes and tests each one</td><td data-l="Closes">A fresh scan shows it gone</td></tr>
-<tr><td data-l="Finding">Pen-test findings</td><td data-l="Does">Maps each to its code, fixes it and adds a regression test</td><td data-l="Closes">The retest pack is ready for your tester</td></tr>
-<tr><td data-l="Finding">Performance regressions</td><td data-l="Does">Traces the slowdown to a component</td><td data-l="Closes">The release meets your baseline at your percentile</td></tr>
-<tr><td data-l="Finding">Resilience gaps</td><td data-l="Does">Injects failure in an approved window and measures recovery</td><td data-l="Closes">Recovery meets your stated objectives</td></tr>
-<tr><td data-l="Finding">Licence violations</td><td data-l="Does">Flags the component and the obligation</td><td data-l="Closes">The licence complies, or legal grants an exception</td></tr>
-<tr><td data-l="Finding">Audit evidence gaps</td><td data-l="Does">Maps controls to delivery records</td><td data-l="Closes">Each control has evidence, or the gap is on record</td></tr>
+<tr><td data-l="Finding"><span class="ps-tic"><svg aria-hidden="true" class="i"><use href="#i-search"></use></svg></span>Scanner findings (SAST, DAST, dependencies)</td><td data-l="Does">Triages, fixes and tests each one</td><td data-l="Closes">A fresh scan shows it gone</td></tr>
+<tr><td data-l="Finding"><span class="ps-tic"><svg aria-hidden="true" class="i"><use href="#i-shield"></use></svg></span>Pen-test findings</td><td data-l="Does">Maps each to its code, fixes it and adds a regression test</td><td data-l="Closes">The retest pack is ready for your tester</td></tr>
+<tr><td data-l="Finding"><span class="ps-tic"><svg aria-hidden="true" class="i"><use href="#i-gauge"></use></svg></span>Performance regressions</td><td data-l="Does">Traces the slowdown to a component</td><td data-l="Closes">The release meets your baseline at your percentile</td></tr>
+<tr><td data-l="Finding"><span class="ps-tic"><svg aria-hidden="true" class="i"><use href="#i-server"></use></svg></span>Resilience gaps</td><td data-l="Does">Injects failure in an approved window and measures recovery</td><td data-l="Closes">Recovery meets your stated objectives</td></tr>
+<tr><td data-l="Finding"><span class="ps-tic"><svg aria-hidden="true" class="i"><use href="#i-doc"></use></svg></span>Licence violations</td><td data-l="Does">Flags the component and the obligation</td><td data-l="Closes">The licence complies, or legal grants an exception</td></tr>
+<tr><td data-l="Finding"><span class="ps-tic"><svg aria-hidden="true" class="i"><use href="#i-list"></use></svg></span>Audit evidence gaps</td><td data-l="Does">Maps controls to delivery records</td><td data-l="Closes">Each control has evidence, or the gap is on record</td></tr>
 </tbody>
 </table></div>
 </div></section>
@@ -168,6 +168,6 @@
 window.addEventListener('load',function(){var b=document.querySelector('.ps5 .pg-faq .q button');if(b&&b.getAttribute('aria-expanded')!=='true')b.click()});
 </script>
 <script>(function(){var c=document.querySelector('.ps-sc');if(!c)return;var n=c.querySelector('.ps-sc__n'),k=c.querySelectorAll('.ps-sc__rows--k li');function go(){c.classList.add('is-in');if(matchMedia('(prefers-reduced-motion:reduce)').matches){n.textContent=k.length;return}k.forEach(function(li,x){setTimeout(function(){n.textContent=x+1},700+x*450)})}if(!('IntersectionObserver'in window)){go();return}var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){go();io.disconnect()}},{threshold:.35});io.observe(c.querySelector('.ps-sc__g'))})();</script>
-<script>(function(){var c=document.querySelector('.a-cyc--v,.ps-sav,.rf,.ps-xw');if(!c)return;if(!('IntersectionObserver'in window)){c.classList.add('is-in');return}var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){c.classList.add('is-in');io.disconnect()}},{threshold:.35});io.observe(c)})();</script>
+<script>(function(){var c=document.querySelector('.a-cyc--v,.ps-sav,.rf,.ps-xw,.ps-gt');if(!c)return;if(!('IntersectionObserver'in window)){c.classList.add('is-in');return}var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){c.classList.add('is-in');io.disconnect()}},{threshold:.35});io.observe(c)})();</script>
 </body>
 </html>
