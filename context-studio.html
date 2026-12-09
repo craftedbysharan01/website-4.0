@@ -114,12 +114,6 @@
 <div class="on"><span class="eq-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"/><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"/><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"/></svg></span><b>Effective context</b><span>for this run</span></div>
 </div>
 </div></section>
-<section class="pg-sec cs-proof2 cs-light" id="cs-proof"><div class="wrap">
-<div class="pg-h2"><div><span class="mono pg-eb">The difference it makes</span><h2>Same task. One agent has your context.</h2></div></div>
-<div aria-label="Example tasks" class="a-tabs" id="cst" role="tablist"></div>
-<div id="csp" role="tabpanel"></div>
-
-</div></section>
 <section class="pg-sec cs-light cs-onto"><div class="wrap">
 <div class="a-split">
 <div>
@@ -139,12 +133,7 @@
 </div></section>
 <section class="pg-sec pg-paper"><div class="wrap">
 <div class="pg-h2 has-lede"><div><span class="mono pg-eb">Context scores</span><h2>The right context for each step, and nothing that isn't.</h2></div><p class="pg-lede">Giving an agent everything is as harmful as giving it nothing: prompts bloat, costs rise and the important rule gets lost. Context Studio scores every item, so each step gets only what's relevant, current and trustworthy.</p></div>
-<div class="a-scores sc2">
-<div><div class="sc-v sc-rel"><div class="sc-hd"><span class="a-lab">Relevance</span><div class="a-sv">0.94</div></div><div class="sc-g" aria-hidden="true"><div class="sc-row on"><i>ADR-042 decision</i><b style="--w:94%"></b><em>0.94</em></div><div class="sc-row on"><i>ledger-service API</i><b style="--w:88%"></b><em>0.88</em></div><div class="sc-row on"><i>PCI rule S-3</i><b style="--w:81%"></b><em>0.81</em></div><div class="sc-cut"><span>sent</span></div><div class="sc-row"><i>Onboarding wiki</i><b style="--w:32%"></b><em>0.32</em></div><div class="sc-row"><i>Old runbook</i><b style="--w:18%"></b><em>0.18</em></div></div></div><h3>Does this step need it?</h3><p>Items are ranked for each step, and only the most relevant are sent. Smaller prompts, sharper output, lower model cost.</p></div>
-<div><div class="sc-v sc-fr"><div class="sc-hd"><span class="a-lab">Freshness </span><div class="a-sv">Current</div></div><div class="sc-g" aria-hidden="true"><div class="sc-tl"><span class="sc-tk" style="--x:8%"></span><span class="sc-tk" style="--x:30%"></span><span class="sc-tk" style="--x:52%"></span><span class="sc-tk" style="--x:74%"></span><span class="sc-tk now" style="--x:92%"></span></div><div class="sc-fl"><div><span class="sc-dot ok"></span>Context <em>matches main</em></div><div><span class="sc-dot warn"></span>Runbook <em>drifted 14 commits</em></div></div></div></div><h3>Does it still match the code?</h3><p>Context that has drifted from the code is flagged before an agent relies on it.</p></div>
-<div><div class="sc-v sc-au"><div class="sc-hd"><span class="a-lab">Authority </span><div class="a-sv">Approved</div></div><div class="sc-g" aria-hidden="true"><div class="sc-tier t1"><span class="sc-ic">✓</span>Approved decision<em>ADR-042</em></div><div class="sc-tier t2"><span class="sc-ic">·</span>Wiki note<em>lower</em></div><div class="sc-tier t3"><span class="sc-ic">✕</span><s>Superseded</s><em>dropped</em></div></div></div><h3>Can it be trusted?</h3><p>An approved decision outranks a wiki note, and a superseded decision drops out entirely.</p></div>
-<div><div class="sc-v sc-cv"><div class="sc-hd"><span class="a-lab">Coverage </span><div class="a-sv">96%</div></div><div class="sc-g" aria-hidden="true"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" class="sc-trk"/><circle cx="60" cy="60" r="50" class="sc-arc" pathLength="100"/></svg><ul><li><span class="sc-dot ok"></span>Ownership</li><li><span class="sc-dot ok"></span>Dependencies</li><li><span class="sc-dot ok"></span>Standards</li><li><span class="sc-dot warn"></span>1 runbook gap</li></ul></div></div><h3>Is anything missing?</h3><p>Shows how complete context is for each service, so gaps get fixed before they matter.</p></div>
-</div>
+<div class="cs-sc"><div><span class="mono">Relevance</span><b>0.94</b><h3>Does this step need it?</h3><p>Items are ranked for each step, and only the most relevant are sent. Smaller prompts, sharper output, lower model cost.</p></div><div><span class="mono">Freshness</span><b>Current</b><h3>Does it still match the code?</h3><p>Context that has drifted from the code is flagged before an agent relies on it.</p></div><div><span class="mono">Authority</span><b>Approved</b><h3>Can it be trusted?</h3><p>An approved decision outranks a wiki note, and a superseded decision drops out entirely.</p></div><div><span class="mono">Coverage</span><b>96%</b><h3>Is anything missing?</h3><p>Shows how complete context is for each service, so gaps get fixed before they matter.</p></div></div>
 </div></section>
 <section class="pg-sec"><div class="wrap">
 <div class="a-split">

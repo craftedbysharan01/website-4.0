@@ -2615,3 +2615,28 @@ a.bx:hover .bx-go{color:#FF473A;border-color:#FF473A;transform:translate(2px,-2p
 .plx-ide__ag{padding:12px 14px}
 .plx-ide__q,.plx-ide__ag p{font-size:11.5px}.plx-ide__ag li{font-size:11px}
 .plx-ide__ag li:nth-child(n){white-space:nowrap}
+/* v186: layer rail scrolls like the ticket steps below: big titles that brighten in turn, cards sticky beside them */
+@media(min-width:1001px){
+.plx-sec{height:auto;padding:clamp(40px,6vw,80px) 0}
+.plx-sec .plx-pin{position:static;height:auto;display:block;overflow:visible;padding:0}
+.plx-sec .plx{align-items:start;grid-template-columns:minmax(0,380px) minmax(0,1fr)}
+.plx-sec .plx .plx-rail{display:block;height:auto;padding:0}
+.plx-sec .plx-rail>li{min-height:62vh;display:flex;align-items:center}
+.plx-sec .plx-t,.plx-sec .plx-t.is-on{display:flex;flex-direction:column;align-items:flex-start;gap:14px;padding:40px 0;opacity:.32;transition:opacity .5s ease;text-align:left}
+.plx-sec .plx-t.is-on{opacity:1}
+.plx-sec .plx-t i{font-style:normal;font:500 11px/1 var(--mono,ui-monospace,monospace);color:#FF473A;letter-spacing:.06em}
+.plx-sec .plx-t:not(.is-on) i{opacity:.55}
+.plx-sec .plx-rail>li .plx-t b,.plx-sec .plx-rail>li.is-lead .plx-t b{font-family:var(--head,inherit);font-weight:300;font-size:clamp(32px,3.4vw,52px);line-height:1.02;letter-spacing:-.035em;color:#fff}
+.plx-sec .plx-t small{display:none}
+.plx-sec .plx-stage{position:sticky;top:calc(50vh - 260px)}
+}
+/* v186: simple context scores */
+#p-context-studio .cs-sc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:56px;border-top:1px solid #e6e6e6}
+#p-context-studio .cs-sc>div{padding:28px 28px 8px 0;display:flex;flex-direction:column}
+#p-context-studio .cs-sc>div+div{padding-left:28px;border-left:1px solid #e6e6e6}
+#p-context-studio .cs-sc .mono{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#8a8a8a}
+#p-context-studio .cs-sc b{margin-top:18px;font-family:var(--head,inherit);font-weight:300;font-size:clamp(36px,3.4vw,48px);line-height:1;letter-spacing:-.03em;color:#0e0e0f}
+#p-context-studio .cs-sc h3{margin:28px 0 0;font-size:18px;font-weight:500;letter-spacing:-.01em}
+#p-context-studio .cs-sc p{margin:8px 0 0;font-size:15px;line-height:1.55;color:#5b5b5b}
+@media(max-width:900px){#p-context-studio .cs-sc{grid-template-columns:1fr 1fr}#p-context-studio .cs-sc>div:nth-child(3){padding-left:0;border-left:0}#p-context-studio .cs-sc>div:nth-child(n+3){border-top:1px solid #e6e6e6}}
+@media(max-width:560px){#p-context-studio .cs-sc{grid-template-columns:1fr}#p-context-studio .cs-sc>div,#p-context-studio .cs-sc>div+div{padding-left:0;border-left:0}#p-context-studio .cs-sc>div+div{border-top:1px solid #e6e6e6}}
