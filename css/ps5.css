@@ -390,3 +390,6 @@
 .ps5 .ps-tab.is-on:last-child .ps-tab__pg{bottom:0}
 @media(max-width:1100px){.ps5 .ps-tab.is-on{flex:none}}
 .ps5 .ps-tabs{min-height:690px}@media(max-width:1100px){.ps5 .ps-tabs{min-height:0}}
+.ps5 .ps-epic__k{display:inline-flex;align-items:center;gap:8px}
+.ps5 .ps-epic .ps-jira{display:block!important;width:16px!important;height:16px!important;margin:0!important;padding:0!important;background:none!important;border:0!important;border-radius:0!important;box-sizing:content-box!important;flex:none}
+.ps5 .ps-epic .ps-epic__k{display:flex!important;flex-direction:row!important;align-items:center!important;gap:8px!important;white-space:nowrap}
