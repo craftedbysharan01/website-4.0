@@ -2167,3 +2167,6 @@ a.bx:hover .bx-go{color:#FF473A;border-color:#FF473A;transform:translate(2px,-2p
 .x-rail .bx-g{row-gap:12px}
 @media(max-width:760px){.x-rail .bx-vis{height:340px!important;padding:20px 20px 112px!important}.x-rail .bx-txt{left:20px;right:20px;bottom:20px}}
 .x-rail .bx-txt small{color:rgba(255,255,255,.8)!important}
+/* word-fill always ends in full white (dark sections) / full ink (light): inner muted spans join the fill */
+.wf-on span{color:inherit!important}
+.dark .wf-on,.x-dark .wf-on,.ps5 .ps-def p.wf-on,.ps5 .ps-proof__h p.wf-on{color:#fff!important}
