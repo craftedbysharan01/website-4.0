@@ -2703,3 +2703,4 @@ a.bx:hover .bx-go{color:#FF473A;border-color:#FF473A;transform:translate(2px,-2p
 #p-context-studio .cs-hl p{margin:8px 0 0;font-size:15px;line-height:1.45;color:#fff}
 @media(max-width:560px){#p-context-studio .cs-hl{gap:28px 16px}#p-context-studio .cs-hl__r{width:108px;height:108px}#p-context-studio .cs-hl__r b{font-size:28px;padding-top:38px}}
 #p-context-studio .cs-hl__r b,#p-context-studio .cs-hl__r b{align-items:center;padding-top:0;font-size:32px}#p-context-studio .cs-hl__r b small{align-self:center;margin-top:8px}
+.plx-kh h3.is-2l{font-size:clamp(24px,2.2vw,30px);line-height:1.08}
