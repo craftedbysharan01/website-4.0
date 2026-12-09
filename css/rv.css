@@ -2323,3 +2323,13 @@ a.bx:hover .bx-go{color:#FF473A;border-color:#FF473A;transform:translate(2px,-2p
 @media(max-width:1000px){.hrnx{grid-template-columns:1fr;row-gap:40px}.hrnx-col--in .hrnx-i::after,.hrnx-col--no .hrnx-i::before,.hrnx-col--no .hrnx-i::after,.hrnx-box::after{display:none}.hrnx-box{order:-1}.hrnx-kept{grid-template-columns:1fr}.hrnx-kept .hrnx-hd{text-align:left;margin:0}.hrnx-ex__g{grid-template-columns:1fr 1fr;row-gap:40px}.hrnx-ex__ln{display:none}.hrnx-ex__run{margin-bottom:36px}}
 @media(max-width:600px){.hrnx-ex__g{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.hrnx *,.hrnx-ex *{animation:none!important}}
+/* Platform layer explorer as its own pinned section (Partha, v178): scroll steps through the layers, no left line */
+.plx-sec{position:relative;height:calc(100vh + 3 * 70vh);background:#0e0e0f;color:#f5f5f5}
+.plx-pin{position:sticky;top:0;height:100vh;display:flex;align-items:center;padding-top:64px;box-sizing:border-box;overflow:hidden}
+.plx-pin .wrap{width:100%}
+.plx-sec .plx{margin:0}
+.plx-sec .plx-t::before,.plx-sec .plx-t::after{display:none}
+.plx-sec .plx-t{padding-left:0}
+.plx-sec .plx-p,.plx-sec .plx-p.is-on{transition:opacity .45s ease,visibility 0s}
+@media(max-height:700px){.plx-pin{padding-top:72px}.plx-k{height:min(521px,calc(100vh - 120px))}}
+@media(max-width:1000px){.plx-sec{height:auto;padding:72px 0}.plx-pin{position:relative;height:auto;padding-top:0;display:block;overflow:visible}.plx-sec .plx-t::after{display:block}}
