@@ -3156,3 +3156,14 @@ a.bx:hover .bx-go{color:#FF473A;border-color:#FF473A;transform:translate(2px,-2p
 .ep-l li .ep-ok{margin-top:0}
 @media(max-width:640px){.ep-l li{grid-template-columns:30px 1fr 22px!important}.ep-l li .ep-file{grid-column:2;grid-row:2;justify-self:start}.ep-l li .ep-ok{grid-row:1;grid-column:3}.gv-seal{width:72px;height:72px}.gv-links a{grid-template-columns:1fr 16px}.gv-links a span{grid-column:1/-1}}
 .gv-seal{width:96px;height:96px}@media(max-width:640px){.gv-seal{width:72px;height:72px}}
+/* v217 governance: tighter auditor section; approval gate points below with icons */
+main>section.gv-q{padding-top:104px!important;padding-bottom:64px!important}
+main>section.gv-gates{padding-top:64px!important}
+.gv-gates .gg-h{max-width:760px}
+.gv-gates .gg-h h2{margin-top:14px}
+.gv-gates .gg-l{list-style:none;margin:48px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(24px,4vw,56px)}
+.gg-ic{display:grid;place-items:center;width:40px;height:40px;border-radius:6px;background:#f2f2f2;color:#33322f}
+.gg-ic svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.gg-l b{display:block;margin-top:18px;font-size:17px;font-weight:500;letter-spacing:-.01em}
+.gg-l p{margin:8px 0 0;font-size:15px;line-height:1.55;color:#6b6b67}
+@media(max-width:800px){.gv-gates .gg-l{grid-template-columns:1fr;gap:28px}main>section.gv-q{padding-top:72px!important;padding-bottom:48px!important}main>section.gv-gates{padding-top:48px!important}}

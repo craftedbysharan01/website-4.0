@@ -67,23 +67,17 @@
 </div>
 </div></div></div></div>
 </div></div></div></div>
-<section class="pg-sec pg-paper"><div class="wrap">
+<section class="pg-sec pg-paper gv-q"><div class="wrap">
 <div class="pg-h2"><div><span class="mono pg-eb">Built for review</span><h2>The four questions every auditor asks, answered for every run.</h2></div></div>
 <div class="gq"><article class="gq-c"><div class="gq-v" style="background-image:url(assets/dw/g2.jpg)"><div class="gq-ui"><div class="gq-h"><span>Permissions</span><em>billing-service</em></div><ul class="gq-pm"><li><img src="assets/av/maya.jpg" alt=""/><span>Initiator</span><b>r.menon</b></li><li><span class="gq-ic"><svg class="i" aria-hidden="true"><use href="#i-code"></use></svg></span><span>Repository write</span><b class="ok"><svg class="i" aria-hidden="true"><use href="#i-check"></use></svg></b></li><li class="is-no"><span class="gq-ic"><svg class="i" aria-hidden="true"><use href="#i-lock"></use></svg></span><span>Production data</span><b>Blocked</b></li></ul></div></div><h3>Who was allowed to act?</h3><p>Each run gets only the permissions its workflow declares, never more than the person who started it. Production access is blocked unless policy and a named approver allow it.</p></article><article class="gq-c"><div class="gq-v" style="background-image:url(assets/dw/g5.jpg)"><div class="gq-ui"><div class="gq-h"><span>Gate</span><em>merge to main</em></div><div class="gq-ap"><img src="assets/av/priya.jpg" alt=""/><div><b>S. Iyer</b><small>Security lead</small></div><span class="gq-ok"><svg class="i" aria-hidden="true"><use href="#i-check"></use></svg>Approved</span></div><div class="gq-tags"><span>14:22</span><span>diff</span><span>scan</span></div></div></div><h3>Who approved it?</h3><p>Each gate names a role, and the run holds until that person decides. The decision, and what they were shown, is recorded.</p></article><article class="gq-c"><div class="gq-v" style="background-image:url(assets/dw/g3.jpg)"><div class="gq-ui"><div class="gq-h"><span>Run log</span><em>SEC-1182</em></div><div class="gq-n"><b>214</b><small>actions logged</small></div><div class="gq-bars" aria-hidden="true"><i style="--h:30%"></i><i style="--h:55%"></i><i style="--h:40%"></i><i style="--h:80%"></i><i style="--h:62%"></i><i style="--h:95%"></i><i style="--h:48%"></i><i style="--h:70%"></i><i style="--h:36%"></i><i style="--h:88%"></i><i style="--h:58%"></i><i style="--h:74%"></i><i style="--h:44%"></i><i style="--h:66%"></i></div><div class="gq-foot"><span>0 outside declared scope</span></div></div></div><h3>What actually happened?</h3><p>Every agent action, tool call and result is logged against the run and linked to the ticket that started it. Exportable.</p></article><article class="gq-c"><div class="gq-v" style="background-image:url(assets/dw/g6.jpg)"><div class="gq-ui"><div class="gq-h"><span>Gaps</span><em>1 open</em></div><div class="gq-gap"><span class="gq-ic gq-ic--w"><svg class="i" aria-hidden="true"><use href="#i-alert"></use></svg></span><div><b>No integration tests</b><small>for ledger-sync</small></div></div><span class="gq-btn">Flagged to owner</span></div></div><h3>What couldn't be verified?</h3><p>Where a run can't prove something, it says so. Gaps are listed for a person to decide, never filled in with an assumption.</p></article></div>
 </div></section>
-<section class="pg-sec"><div class="wrap">
-<div class="a-split">
-<div>
+<section class="pg-sec gv-gates"><div class="wrap">
+<div class="gg-h">
 <span class="mono pg-eb">Approval gates</span>
 <h2>Gates where the risk is. Speed everywhere else.</h2>
 <p class="pg-lede">Put approvals where a mistake would be expensive, and let agents move freely where it wouldn't. You set gates by workflow, team or risk level.</p>
 </div>
-<ul class="a-plist">
-<li><b>Gates that guard production stay on</b><span>A team can't switch off a gate that governs its own production changes.</span></li>
-<li><b>Every change to a gate is recorded</b><span>Who changed it, when and why, versioned like the workflow itself.</span></li>
-<li><b>Pending approvals stay visible</b><span>A waiting run stays in its approver's queue until someone decides. Nothing past the gate happens on its own.</span></li>
-</ul>
-</div>
+<ul class="gg-l"><li><span class="gg-ic"><svg class="i" aria-hidden="true"><use href="#i-shield"></use></svg></span><b>Gates that guard production stay on</b><p>A team can't switch off a gate that governs its own production changes.</p></li><li><span class="gg-ic"><svg class="i" aria-hidden="true"><use href="#i-doc"></use></svg></span><b>Every change to a gate is recorded</b><p>Who changed it, when and why, versioned like the workflow itself.</p></li><li><span class="gg-ic"><svg class="i" aria-hidden="true"><use href="#i-clock"></use></svg></span><b>Pending approvals stay visible</b><p>A waiting run stays in its approver's queue until someone decides. Nothing past the gate happens on its own.</p></li></ul>
 </div></section>
 <section class="pg-sec rvx"><div class="wrap">
 <span class="mono pg-eb">Types of gates</span>
