@@ -2147,3 +2147,12 @@ a.bx:hover .bx-go{color:#FF473A;border-color:#FF473A;transform:translate(2px,-2p
 .x-rail .bx-di{column-gap:0}
 .x-rail .v-ck{margin-left:calc(var(--d) * 6px);padding:8px 10px}
 .x-rail .v-ck span{font-size:11.5px}
+/* Dec 9: cards are just the visual, then title and description on the section background */
+.x-rail .bx{background:none;border:0;border-radius:0;overflow:visible}
+.x-rail .bx-vis{border-radius:8px;border-bottom:0;overflow:hidden}
+.x-rail .bx-txt{padding:18px 0 0}
+.x-rail .bx-tag,.x-rail .bx-go{display:none}
+.x-rail.in a.bx:hover{transform:none}
+.x-rail a.bx:hover .bx-vis{outline:1px solid rgba(255,255,255,.25);outline-offset:-1px}
+.x-rail .bx-g{row-gap:48px}
+.x-rail .bx-di .bx-txt{align-self:stretch}
