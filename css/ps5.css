@@ -578,3 +578,4 @@
 @media(max-width:760px){.ps5 .a-rules5>div{grid-template-columns:auto minmax(0,1fr)!important}.ps5 .a-rules5 p{padding-left:0}}
 .ps5 .ps-cust a.ps-btn{display:inline-flex;white-space:nowrap}
 .ps5 .ps-tic{width:18px;height:18px;margin-right:10px;background:none;border:0;border-radius:0}.ps5 .ps-tic .i{width:18px;height:18px}
+.ps5 .ps-cust--s{padding:0;border:0;border-radius:0;background:none;-webkit-backdrop-filter:none;backdrop-filter:none;margin-top:48px}

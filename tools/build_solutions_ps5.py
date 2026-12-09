@@ -133,7 +133,7 @@ def build(slug):
                     l=f'<div class="ps-cust__l"><h3>{inner(cust.h3)}</h3><span class="ps-cust__i">{inner(cust.select_one(".a-ind"))}</span><p>{inner(cust.p)}</p>'+(f'<a class="ps-btn ps-btn--w" href="{doc_["href"]}">{inner(doc_).replace(" →","")} {ARROW}</a>' if doc_ else '')+'</div>'
                 if stat:
                     r=f'<div class="ps-cust__r"><b>{inner(stat.select_one(".a-k2"))}</b><p>{inner(stat.p)}</p></div>'
-                cb=f'<div class="ps-cust{"" if (cust and stat) else " ps-cust--1"}">{l}{r}</div>'
+                cb=f'<div class="ps-cust{"" if (cust and stat) else (" ps-cust--1" if cust else " ps-cust--1 ps-cust--s")}">{l}{r}</div>'
             out.append(f'''<section class="ps-under x-dark dark"><div aria-hidden="true" class="x-ph" style="{photo}"></div><div class="ps-w">
 <span class="ps-mono ps-eb">{inner(s.select_one('.pg-eb'))}</span><h2 class="ps-h2">{inner(s.select_one('h2'))}</h2>
 <div class="ps-rows">{rows}</div>
