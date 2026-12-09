@@ -2045,3 +2045,18 @@ a.bx:hover .bx-go{color:#FF473A;border-color:#FF473A;transform:translate(2px,-2p
 @media(max-width:760px){.pg-hero.x-dg{padding-top:104px}.x-dg h1{font-size:clamp(36px,10.5vw,46px)}.x-dg .pg-lede{font-size:15px}.dg-fig{margin-left:-4px;margin-right:-4px}}
 .dg-fig figcaption{text-align:left}
 .dg-fig{background:none;border:0;border-radius:0;padding:0}
+/* diagram: blueprint grid aesthetic */
+.dg-svg{color:rgba(245,245,245,.32)}
+.dg-svg .band{fill:rgba(255,255,255,.012);stroke:rgba(255,255,255,.1);stroke-width:1;opacity:1;rx:0}
+.dg-svg .dg-plus{stroke:rgba(255,255,255,.55);stroke-width:1}
+.dg-svg .box,.dg-svg .bar{fill:#121315;stroke:rgba(255,255,255,.16);stroke-width:1;rx:2}
+.dg-svg .bar{fill:#16171a}
+.dg-svg .t-band{fill:rgba(245,245,245,.45)}
+.dg-svg .t-edge{fill:rgba(245,245,245,.7);font-weight:400}
+.dg-svg .dg-ic{fill:none;stroke:#7d8288;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;transition:stroke .4s}
+.dg-svg .dg-br{fill:none;stroke:url(#dg-brg);stroke-width:2;opacity:0;filter:url(#dg-glow);transition:opacity .45s}
+.dg-svg .dg-pt{fill:#fff;opacity:0;filter:url(#dg-glow);transition:opacity .45s}
+.dg-svg .dg-n .t-title{transition:fill .4s}
+.dg-svg .dg-n.on .dg-ic{stroke:#fff}
+.dg-svg .dg-n.on .dg-br,.dg-svg .dg-n.on .dg-pt{opacity:1}
+.dg-svg .dg-n.on .box,.dg-svg .dg-n.on .bar{stroke:rgba(255,255,255,.3)}
