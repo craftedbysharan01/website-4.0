@@ -349,5 +349,3 @@
 .ps5 .ps-step--ap .ps-mono{color:rgba(255,255,255,.5)}
 .ps5 .ps-step--ap .ps-ic{background:#242428;border-color:#34343a;color:#fff}
 .ps5 .ps-wfx h2{margin-bottom:0}
-.ps5 .ps-proof__h p.ps-fill span{color:#fff;opacity:.16}
-@media(prefers-reduced-motion:reduce){.ps5 .ps-proof__h p.ps-fill span{opacity:1}}

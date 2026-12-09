@@ -2156,3 +2156,6 @@ a.bx:hover .bx-go{color:#FF473A;border-color:#FF473A;transform:translate(2px,-2p
 .x-rail a.bx:hover .bx-vis{outline:1px solid rgba(255,255,255,.25);outline-offset:-1px}
 .x-rail .bx-g{row-gap:48px}
 .x-rail .bx-di .bx-txt{align-self:stretch}
+
+/* word-fill statements (js/inner.js): words start faint and fill in on scroll */
+.wf-on .wf{opacity:.16}

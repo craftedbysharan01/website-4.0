@@ -37,12 +37,14 @@ map.addEventListener('pointerleave',play);
 inView(map,function(v){seen=v;if(v)play();else{clearInterval(auto);auto=null}},.4);
 })();
 
-/* definition: the statement fills in as it is read */
-(function(){var st=$('#state');if(!st||!hasG||!window.ScrollTrigger)return;
-st.setAttribute('aria-label',st.textContent);
-st.innerHTML=st.textContent.trim().split(/\s+/).map(function(w){return '<span aria-hidden="true">'+w+'</span>'}).join(' ');
-gsap.to('#state span',{opacity:1,stagger:.1,ease:'none',scrollTrigger:{trigger:st,start:'top 82%',end:'bottom 52%',scrub:.4}});
-})();
+/* big statements fill in word by word as they are read (Platform overview, "What is" definitions, Plan and specify) */
+(function(){if(!hasG||!window.ScrollTrigger)return;if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+[].forEach.call(document.querySelectorAll('#state, .a-defq > p, .ps-def p, .ps-proof__h p'),function(st){if(st.dataset.wf)return;st.dataset.wf='1';
+(function w(n){[].slice.call(n.childNodes).forEach(function(k){if(k.nodeType===1){w(k);return}if(k.nodeType!==3||!k.textContent.trim())return;var f=document.createDocumentFragment();
+k.textContent.split(/(\s+)/).forEach(function(p){if(!p)return;if(/^\s+$/.test(p)){f.appendChild(document.createTextNode(p));return}var sp=document.createElement('span');sp.className='wf';sp.textContent=p;f.appendChild(sp)});n.replaceChild(f,k)})})(st);
+st.classList.add('wf-on');
+gsap.to(st.querySelectorAll('.wf'),{opacity:1,stagger:.1,ease:'none',scrollTrigger:{trigger:st,start:'top 82%',end:'bottom 52%',scrub:.4}});
+});})();
 
 /* ticket journey: steps drive one run record */
 (function(){var list=$('#steps'),rec=$('#rec');if(!list||!rec)return;
