@@ -2533,3 +2533,9 @@ main .hero .bg.p-sand{bottom:-360px!important;-webkit-mask-image:linear-gradient
 @media(max-width:560px){.hero .h-chip{font-size:12px;gap:7px;padding:6px 12px 6px 9px}}
 .hero>.wrap>.h-tl{margin-top:auto!important;padding-top:56px}
 .hero>.wrap>.h-tl+.trust{margin-top:0!important;padding-top:18px!important}
+/* v208 hero: minimal trust line (square + text, no container), content lifted so the prompt leads */
+.hero{padding-top:104px!important}
+.hero .h-chip,.hero .wrap>.h-chip{display:flex;align-items:center;justify-content:center;gap:9px;width:auto;margin:0 auto 4px;padding:0;background:none;border:0;-webkit-backdrop-filter:none;backdrop-filter:none;border-radius:0;color:rgba(255,255,255,.88);font-size:13px;font-weight:500;letter-spacing:.01em}
+.hero .h-chip i{width:7px;height:7px;border-radius:1px;background:#fff}
+.hero h1{margin-top:14px!important}
+@media(max-width:560px){.hero{padding-top:88px!important}.hero .h-chip{font-size:12px;padding:0}}
