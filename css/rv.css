@@ -2126,3 +2126,24 @@ a.bx:hover .bx-go{color:#FF473A;border-color:#FF473A;transform:translate(2px,-2p
 .dg-fig.in .dg-svg [data-s="1"]{transition-delay:.45s}.dg-fig.in .dg-svg [data-s="2"]{transition-delay:.9s}.dg-fig.in .dg-svg [data-s="3"]{transition-delay:1.35s}.dg-fig.in .dg-svg [data-s="4"]{transition-delay:1.8s}.dg-fig.in .dg-svg [data-s="5"]{transition-delay:2.25s}
 .dg-fig.in .dg-svg .pulse[data-s]{opacity:.8}
 @media(prefers-reduced-motion:reduce){.dg-svg [data-s]{opacity:1;transform:none;transition:none}}
+/* Dec 9 (v136): rail as a 4x2 grid without photo grid lines; more space above */
+.x-rail{padding-top:clamp(120px,12vw,180px)!important}
+.x-rail .bx-g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));overflow:visible;gap:12px;margin-right:0;padding-right:0;scroll-snap-type:none}
+.x-rail .bx{flex:none;min-width:0}
+.x-rail .bx-vis{height:240px;padding:20px!important}
+.x-rail .bx-vis::after{background:rgba(14,14,15,.22)}
+.x-rail .v-term{font-size:10.5px}
+@media(max-width:1100px){.x-rail .bx-g{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.x-rail .bx-g{grid-template-columns:1fr}}
+/* diagram layers: dashed outline only; scroll-linked reveal, lines draw into the next layer */
+.dg-svg .band{fill:none!important;stroke:rgba(255,255,255,.16)!important;stroke-dasharray:5 5;stroke-width:1}
+.dg-fig.js .dg-svg [data-s]{opacity:0;transform:translateY(14px);transition:opacity .6s ease .25s,transform .8s cubic-bezier(.2,.7,.2,1) .25s}
+.dg-fig.js .dg-svg [data-s].on{opacity:1;transform:none}
+.dg-fig.js .dg-svg line.edge[data-s]{opacity:1;transform:none;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .6s ease}
+.dg-fig.js .dg-svg line.edge[data-s].on{stroke-dashoffset:0}
+.dg-fig.js .dg-svg .edge.loop[data-s]{stroke-dasharray:5 4}
+.dg-fig.js .dg-svg .pulse[data-s].on{opacity:.8}
+.dg-fig.in .dg-svg [data-s]{transition-delay:0s}
+.x-rail .bx-di{column-gap:0}
+.x-rail .v-ck{margin-left:calc(var(--d) * 6px);padding:8px 10px}
+.x-rail .v-ck span{font-size:11.5px}
