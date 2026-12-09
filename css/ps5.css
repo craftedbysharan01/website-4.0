@@ -1089,3 +1089,7 @@
 .ps5 .sh-qo dt{font:500 9.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.5)}
 .ps5 .sh-qo dd{margin:4px 0 0;font-size:13.5px;color:#fff}
 .ps5 .a-tabset.qx>.a-tabs button{font-size:18px!important}
+/* v205 hub cards: shorter photo, workflow chips below the description */
+.ps5 .sh-c__v{height:112px}
+.ps5 .sh-c__wf{list-style:none;margin:16px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.ps5 .sh-c__wf li{padding:4px 9px;border-radius:5px;background:#f2f2f2;font-size:12px;line-height:1.4;color:#4a4a47}
