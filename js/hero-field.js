@@ -1,4 +1,4 @@
-/* Hero colour field: slow domain-warped fluid. Only two hues at a time: purple always, plus one warm accent that drifts orange, coral, peach. Depth comes from lighter mist pools, never from darkening. */
+/* Hero colour field: slow domain-warped fluid. Purple always, plus a blue accent that drifts between sky, azure and periwinkle. No pink or warm tones. Depth comes from lighter mist pools, never from darkening. */
 (function(){
   var bg=document.querySelector('.hero .bg');if(!bg)return;
   var c=document.createElement('canvas');c.className='hfield';c.setAttribute('aria-hidden','true');bg.insertBefore(c,bg.firstChild);
@@ -15,8 +15,8 @@
   ' vec2 q=vec2(fbm(p+vec2(0.,s)),fbm(p+vec2(5.2,1.3)-s));',
   ' vec2 w=vec2(fbm(p+3.2*q+vec2(1.7,9.2)+.6*s),fbm(p+3.2*q+vec2(8.3,2.8)-.5*s));',
   ' float f=fbm(p+3.6*w);',
-  ' vec3 violet=vec3(.62,.40,.88), lilac=vec3(.80,.68,.95), mist=vec3(.99,.97,.98);',
-  ' vec3 orange=vec3(.99,.66,.42), coral=vec3(.97,.52,.47), peach=vec3(.99,.80,.66);',
+  ' vec3 violet=vec3(.47,.42,.90), lilac=vec3(.70,.70,.97), mist=vec3(.96,.97,1.);',
+  ' vec3 orange=vec3(.42,.60,.97), coral=vec3(.55,.74,.99), peach=vec3(.60,.58,.95);',
   ' float ph=t*.022; float k=mod(ph,3.); float e=smoothstep(0.,1.,fract(ph));',
   ' vec3 a0=k<1.?orange:k<2.?coral:peach; vec3 a1=k<1.?coral:k<2.?peach:orange;',
   ' vec3 acc=mix(a0,a1,e);',

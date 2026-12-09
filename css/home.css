@@ -2523,3 +2523,13 @@ main .hero .bg.p-sand{bottom:-360px!important;-webkit-mask-image:linear-gradient
 .m2 .mfeat.mfx .mft span{margin-top:14px!important}
 }
 @media (min-width:1101px){.mfeat.mfx .mfp.mflow{margin-top:26px!important}.mfeat.mfx .mfv path[stroke-dasharray],.mfeat.mfx .mfv circle[cx="430.2"],.mfeat.mfx .mfv circle[cx="999"]{display:none}.mfeat.mfx .mfv circle[r="3.3"]{fill:none!important}}
+/* v206 hero: trust chip above the headline, label above logos */
+.hero .h-chip{display:inline-flex;align-items:center;gap:10px;margin:0 auto 26px;padding:7px 14px 7px 10px;border-radius:999px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.34);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);color:#fff;font-size:13.5px;font-weight:500;letter-spacing:.005em}
+.hero .h-chip .hc-i{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.hero .h-chip i{width:3px;height:3px;border-radius:50%;background:rgba(255,255,255,.7)}
+.hero .h-tl{margin:0;text-align:center;font-size:13px;letter-spacing:.02em;color:rgba(255,255,255,.78)}
+.hero .h-tl+.trust{padding-top:18px!important}
+.hero .wrap>.h-chip{display:flex;width:max-content;max-width:100%}
+@media(max-width:560px){.hero .h-chip{font-size:12px;gap:7px;padding:6px 12px 6px 9px}}
+.hero>.wrap>.h-tl{margin-top:auto!important;padding-top:56px}
+.hero>.wrap>.h-tl+.trust{margin-top:0!important;padding-top:18px!important}
