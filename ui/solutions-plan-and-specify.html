@@ -1,0 +1,52 @@
+<!-- Plan and specify: an epic refined into stories written against the codebase, with solution options compared on cost and risk -->
+<section data-sec="1" class="ps-proof x-dark dark"><div class="ps-w"><div class="ps-proof__h"><span class="ps-mono">What comes back</span><p>Refined from the epic against the live codebase. <span>Each story names the services and tests it touches, so estimates come from the code, not from memory.</span></p></div><div class="ps-proof__app"><div class="x-app">
+<div class="rv-fit" data-w="1440" data-h="812" data-mw="520" data-mh="560" role="img" aria-label="Revolte refining epic PAY-400, Split payments at checkout: six stories with acceptance criteria, each mapped to the services it touches, and three solution options compared on cost and risk with one recommended.">
+<div class="rvp"><div class="rv-shell">
+{{SIDE:Projects|workflows|}}
+<div class="rv-main">
+ <div class="rv-col">
+  <div class="rv-top" style="height:54px;padding:0 28px"><span class="rv-hide-m">Projects</span><span class="rv-hide-m">/</span><span class="rv-hide-m">Acme payments</span><span class="rv-hide-m">/</span><b>PAY-400</b></div>
+  <div class="rv-body" style="padding:24px 28px;gap:16px">
+   <div class="rv-h" style="font-size:17px">Split payments at checkout <span class="rv-pill s-ok">Ready for review</span></div>
+   <p class="rv-mu" style="margin:-6px 0 0;line-height:1.55;max-width:700px">Refined from the epic against the live codebase. Each story names the services and tests it touches, so estimates come from the code, not from memory.</p>
+   <div class="rv-stats"><div class="rv-stat"><span>Stories</span><b>6</b></div><div class="rv-stat"><span>Services touched</span><b>3</b></div><div class="rv-stat"><span>Tests affected</span><b>14 suites</b></div><div class="rv-stat"><span>Open questions</span><b><span class="rv-r">2</span></b></div></div>
+   <div class="rv-card" style="padding:4px 14px 8px">
+    <table class="rv-tbl"><thead><tr><th>Story</th><th>Touches</th><th>Acceptance criteria</th><th class="rv-hide-m">Estimate</th><th>Status</th></tr></thead><tbody>
+     <tr><td>PAY-401 · Split a basket across two cards</td><td>checkout-service</td><td>5</td><td class="rv-hide-m">3 pts</td><td><span class="rv-pill s-ok">Ready</span></td></tr>
+     <tr><td>PAY-402 · Authorise each card separately</td><td>payments-api</td><td>4</td><td class="rv-hide-m">5 pts</td><td><span class="rv-pill s-ok">Ready</span></td></tr>
+     <tr><td>PAY-403 · Roll back when one card fails</td><td>payments-api, ledger</td><td>6</td><td class="rv-hide-m">5 pts</td><td><span class="rv-pill s-ok">Ready</span></td></tr>
+     <tr><td>PAY-404 · Record split captures in the ledger</td><td>ledger-service</td><td>4</td><td class="rv-hide-m">3 pts</td><td><span class="rv-pill s-ok">Ready</span></td></tr>
+     <tr><td>PAY-405 · Refunds on partial captures</td><td>payments-api, ledger</td><td>3</td><td class="rv-hide-m">5 pts</td><td><span class="rv-pill s-wait">Question open</span></td></tr>
+     <tr><td>PAY-406 · Show the split on the receipt</td><td>checkout-service</td><td>3</td><td class="rv-hide-m">2 pts</td><td><span class="rv-pill s-ok">Ready</span></td></tr>
+    </tbody></table>
+   </div>
+   <div style="display:flex;gap:8px;align-items:center"><span class="rv-btn pri">Push stories to Jira</span><span class="rv-btn">Answer open questions</span><span class="rv-btn ghost rv-hide-m" style="margin-left:auto;color:var(--rv-tx)">View code map</span></div>
+  </div>
+ </div>
+ <div class="rv-aside rv-hide-m" style="width:380px;padding:20px 18px;display:flex;flex-direction:column;gap:12px">
+  <div class="rv-h" style="font-size:14px">Solution options</div>
+  <div class="rv-card" style="padding:14px;border-color:rgba(255,255,255,.22)">
+   <div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><b style="font-weight:500;color:var(--rv-tx)">A · Extend payments-api</b><span class="rv-pill s-ok">Recommended</span></div>
+   <p class="rv-mu" style="margin:8px 0 10px;line-height:1.5;font-size:12.5px">Add split authorisation to the existing capture flow. No new service to run.</p>
+   <div style="display:flex;gap:6px"><span class="rv-pill s-plain">≈ 23 pts</span><span class="rv-pill s-ok">Low risk</span></div>
+  </div>
+  <div class="rv-card" style="padding:14px">
+   <div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><b style="font-weight:500;color:var(--rv-tx)">B · New split-payments service</b></div>
+   <p class="rv-mu" style="margin:8px 0 10px;line-height:1.5;font-size:12.5px">Cleaner boundary, but a new deploy target and two more contracts to keep in sync.</p>
+   <div style="display:flex;gap:6px"><span class="rv-pill s-plain">≈ 40 pts</span><span class="rv-pill s-wait">Medium risk</span></div>
+  </div>
+  <div class="rv-card" style="padding:14px">
+   <div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><b style="font-weight:500;color:var(--rv-tx)">C · Ledger-first rewrite</b></div>
+   <p class="rv-mu" style="margin:8px 0 10px;line-height:1.5;font-size:12.5px">Moves capture state into the ledger. Touches 9 services and the reconciliation job.</p>
+   <div style="display:flex;gap:6px"><span class="rv-pill s-plain">≈ 70 pts</span><span class="rv-pill s-bad">High risk</span></div>
+  </div>
+  <div class="rv-card" style="padding:12px 14px;font-size:12.5px">
+   <div class="rv-dim" style="margin-bottom:6px">Open questions</div>
+   <div style="color:var(--rv-tx);line-height:1.5">Refund rule for a partial capture on card two?</div>
+   <div style="color:var(--rv-tx);line-height:1.5;margin-top:6px">Cap on the number of cards per basket?</div>
+  </div>
+ </div>
+</div>
+</div></div>
+</div>
+</div></div></div></section>

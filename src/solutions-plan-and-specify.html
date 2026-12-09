@@ -1,0 +1,163 @@
+<!--
+title: AI for Requirements and Solution Design | Revolte
+description: Turn epics into stories written against your real codebase, and compare solution options on cost and risk before development starts.
+parts: css/parts-solutions.css
+extra: css/ps5.css
+photo: platform
+-->
+<main class="pg ax ps5" id="p-plan-and-specify">
+
+<section class="ps-hero x-dark dark">
+  <div class="ps-w">
+    <div class="ps-hero__top"><nav aria-label="Breadcrumb" class="ps-crumb"><a href="solutions.html">Solutions</a><span>/</span><span>Plan and specify</span></nav><h1 class="ps-sr">Plan and specify · AI requirements and solution design</h1></div>
+    <div class="ps-hero__g">
+      <p class="ps-dh">Stories that already <br class="ps-br">know what they touch<span class="fs">.</span></p>
+      <div class="ps-hero__r"><p class="ps-lede">Revolte turns epics into stories written against your real codebase, and compares options on cost and risk before anyone writes code.</p><div class="ps-ctas"><a class="ps-btn ps-btn--w" href="#">Start free {{AR}}</a><a class="ps-btn ps-btn--d" href="#ps-wf">See the workflows</a></div></div>
+    </div>
+  </div>
+  <div class="ps-band" role="img" aria-label="Epic PAY-400, split payments at checkout, refined by the requirement grooming workflow into six stories ready for review.">
+    <div class="x-ph" style="background-image:url(assets/img/tx-platform.jpg)" aria-hidden="true"></div>
+    <div class="ps-band__in" aria-hidden="true">
+      <svg class="ps-band__wires" viewBox="0 0 1440 560" preserveAspectRatio="none"><path d="M438 276 C 490 250 480 140 530 136"/><path d="M910 404 C 950 380 945 330 990 290"/></svg>
+      <div class="ps-epic"><span class="ps-mono">PAY-400 · The epic</span><p>“Customers should be able to split a payment across two cards at checkout.”</p></div>
+      <div class="ps-flow"><span class="ps-mono ps-flow__h">Requirement grooming</span>
+        <div class="ps-step"><i class="ps-ic ps-ic--ag"></i><b>Find the components the epic touches</b><span class="ps-mono">Agent</span></div>
+        <div class="ps-step"><i class="ps-ic ps-ic--ac"></i><b>Pull similar past changes</b><span class="ps-mono">Action</span></div>
+        <div class="ps-step"><i class="ps-ic ps-ic--ag"></i><b>Draft stories and acceptance criteria</b><span class="ps-mono">Agent</span></div>
+        <div class="ps-step ps-step--ap"><i class="ps-ic ps-ic--ap"></i><b>Architect or product owner reviews</b><span class="ps-mono">Approval</span></div>
+      </div>
+      <div class="ps-stories"><span class="ps-mono">Stories 6 · Services touched 3 · Tests affected 14 suites</span><b>Split payments at checkout</b><em>Ready for review</em>
+        <ul><li><span class="ps-mono">PAY-401</span>Split a basket across two cards<i></i></li><li><span class="ps-mono">PAY-402</span>Authorise each card separately<i></i></li><li><span class="ps-mono">PAY-403</span>Roll back when one card fails<i></i></li><li><span class="ps-mono">PAY-404</span>Record split captures in the ledger<i></i></li><li><span class="ps-mono">PAY-405</span>Refunds on partial captures<i class="ps-qd"></i></li><li><span class="ps-mono">PAY-406</span>Show the split on the receipt<i></i></li></ul>
+        <span class="ps-jira">Push stories to Jira</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="ps-proof x-dark dark"></section>
+
+<section class="ps-def x-dark dark"><div class="ps-w"><h2 class="ps-mono">What is plan and specify?</h2><p>Plan and specify is Revolte's solution for the work between an idea and the first line of code. <span>AI workflows break epics into stories and acceptance criteria written against your live codebase, and compare implementation options on cost, impact and risk.</span> Architects and product owners approve every output.</p></div></section>
+
+<section class="ps-back"><div class="ps-w">
+  <span class="ps-mono ps-eb">What comes back</span>
+  <h2 class="ps-h2">From a one-line epic to <br class="ps-br">stories your team can build.</h2>
+  <div class="ps-tabs" data-tabs>
+    <div class="ps-tabs__list" role="tablist" aria-label="Refinement output">
+      <div class="ps-tab"><button role="tab" aria-selected="false" id="pst-1" aria-controls="psp-1">The epic<span class="ps-mono">01 / 04</span></button>
+        <div class="ps-tab__b"><p>That's all most epics say. Normally someone senior spends hours finding out what it touches before anyone can estimate it.</p></div></div>
+      <div class="ps-tab"><button role="tab" aria-selected="false" id="pst-2" aria-controls="psp-2">The stories<span class="ps-mono">02 / 04</span></button>
+        <div class="ps-tab__b"><p>Each story carries acceptance criteria and the components it changes.</p></div></div>
+      <div class="ps-tab"><button role="tab" aria-selected="true" id="pst-3" aria-controls="psp-3">The impact<span class="ps-mono">03 / 04</span></button>
+        <div class="ps-tab__b"><span class="ps-mono ps-red">The impact</span><ul class="ps-dots"><li style="--d:#34c759"><b>3 services change</b><span>checkout-service, payments-api, ledger-service</span></li><li style="--d:#3b82f6"><b>1 public API changes</b><span>POST /payments/capture · 2 mobile apps consume it</span></li><li style="--d:#a855f7"><b>2 decisions apply</b><span>Tenant scoping and idempotent writes</span></li><li style="--d:#f5a524"><b>14 test suites affected</b><span>Contract tests missing in 1 consumer</span></li><li style="--d:#8a8a84"><b>Similar past change</b><span>Multi-currency capture, linked for reference</span></li><li style="--d:#ec4899"><b>Owners notified</b><span>Payments and Ledger teams</span></li></ul></div></div>
+      <div class="ps-tab"><button role="tab" aria-selected="false" id="pst-4" aria-controls="psp-4">The open questions<span class="ps-mono">04 / 04</span></button>
+        <div class="ps-tab__b"><p>What can't be answered from the code becomes a named question, not an assumption baked into a story.</p></div></div>
+    </div>
+    <div class="ps-vis">
+      <div class="ps-card" role="tabpanel" id="psp-1" aria-labelledby="pst-1" hidden><div class="ps-card__bar"><i></i><i></i><i></i><span class="ps-mono">PAY-400</span></div><div class="ps-card__b ps-quote"><span class="ps-mono">The epic</span><p>“Customers should be able to split a payment across two cards at checkout.”</p></div></div>
+      <div class="ps-card" role="tabpanel" id="psp-2" aria-labelledby="pst-2" hidden><div class="ps-card__bar"><i></i><i></i><i></i><span class="ps-mono">PAY-400</span></div><div class="ps-card__b"><ol class="ps-slist"><li><span class="ps-mono">Story 1</span>Accept two payment methods in checkout session</li><li><span class="ps-mono">Story 2</span>Capture split amounts atomically in payments-api</li><li><span class="ps-mono">Story 3</span>Record split captures as linked ledger entries</li><li><span class="ps-mono">Story 4</span>Handle partial failure and roll back the first capture</li><li><span class="ps-mono">Story 5</span>Show split breakdown on the receipt</li><li><span class="ps-mono">Story 6</span>Extend contract tests for split captures</li></ol></div></div>
+      <div class="ps-card" role="tabpanel" id="psp-3" aria-labelledby="pst-3"><div class="ps-card__bar"><i></i><i></i><i></i><span class="ps-mono">PAY-400</span></div><div class="ps-card__b ps-hub">
+        <svg viewBox="0 0 680 440" aria-hidden="true"><g stroke="#dcdcd6" fill="none"><path d="M340 216 L340 60"/><path d="M340 216 L560 134"/><path d="M340 216 L560 328"/><path d="M340 216 L340 400"/><path d="M340 216 L120 328"/><path d="M340 216 L120 134"/></g></svg>
+        <span class="ps-node" style="--x:50%;--y:13.6%;--d:#34c759">3 services change</span><span class="ps-node" style="--x:82.4%;--y:30.5%;--d:#3b82f6">1 public API changes</span><span class="ps-node" style="--x:82.4%;--y:74.5%;--d:#a855f7">2 decisions apply</span><span class="ps-node" style="--x:50%;--y:90.9%;--d:#f5a524">14 test suites affected</span><span class="ps-node" style="--x:17.6%;--y:74.5%;--d:#8a8a84">Similar past change</span><span class="ps-node" style="--x:17.6%;--y:30.5%;--d:#ec4899">Owners notified</span>
+        <div class="ps-core"><span class="ps-mono">PAY-400</span><b>Split payments</b></div></div></div>
+      <div class="ps-card" role="tabpanel" id="psp-4" aria-labelledby="pst-4" hidden><div class="ps-card__bar"><i></i><i></i><i></i><span class="ps-mono">PAY-400</span></div><div class="ps-card__b"><ul class="ps-qlist"><li><b>Refunds on a split payment</b><span>Refund to both cards proportionally, or to one?</span></li><li><b>Card limits</b><span>Is there a minimum amount per card?</span></li></ul></div></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="ps-bp"><div class="ps-w"><div class="ps-bp__box">
+  <div class="ps-bp__head"><div><span class="ps-mono ps-eb">Solution blueprint</span><h2 class="ps-h2">Options compared, not <br class="ps-br">opinions asserted.</h2></div><p>Before a big change, Revolte researches your estate and lays out two or three ways to build it, each checked against the real code and scored on cost, impact and risk. Your architect makes the call, and the reasoning is attached to the ticket.</p></div>
+  <div class="ps-bp__bar"><span class="ps-mono">Options paper · Split payments</span><span class="ps-mono ps-pill">Architect to select</span></div>
+  <div class="ps-opts">
+    <article class="ps-opt ps-opt--a"><div class="ps-opt__v" aria-hidden="true"><span class="ps-root">PAY-400</span><svg viewBox="0 0 240 70" preserveAspectRatio="none"><path d="M120 0 C120 40 88 30 88 70"/><path d="M120 0 C120 40 152 30 152 70"/></svg><div class="ps-leaves" style="--n:2"><i></i><i></i></div></div>
+      <span class="ps-mono">Option A</span><h3>Extend capture()</h3>
+      <dl class="ps-meter"><div style="--l:1"><dt>Cost</dt><dd>Low</dd></div><div style="--l:2"><dt>Risk</dt><dd>Medium</dd></div></dl>
+      <p class="ps-svc"><b>2</b><span>Services changed</span></p></article>
+    <article class="ps-opt ps-opt--b"><div class="ps-opt__v" aria-hidden="true"><span class="ps-root">PAY-400</span><svg viewBox="0 0 240 70" preserveAspectRatio="none"><path d="M120 0 C120 40 56 30 56 70"/><path d="M120 0 L120 70"/><path d="M120 0 C120 40 184 30 184 70"/></svg><div class="ps-leaves" style="--n:3"><i></i><i></i><i></i></div></div>
+      <span class="ps-mono ps-red">Option B · recommended</span><h3>New split-capture flow</h3>
+      <dl class="ps-meter"><div style="--l:2"><dt>Cost</dt><dd>Medium</dd></div><div style="--l:1"><dt>Risk</dt><dd>Low</dd></div></dl>
+      <p class="ps-svc"><b>3</b><span>Services changed</span></p></article>
+    <article class="ps-opt ps-opt--c"><div class="ps-opt__v" aria-hidden="true"><span class="ps-root">PAY-400</span><svg viewBox="0 0 240 70" preserveAspectRatio="none"><path d="M120 0 C120 40 24 30 24 70"/><path d="M120 0 C120 40 88 30 88 70"/><path d="M120 0 C120 40 152 30 152 70"/><path d="M120 0 C120 40 216 30 216 70"/></svg><div class="ps-leaves" style="--n:4"><i></i><i></i><i></i><i></i></div></div>
+      <span class="ps-mono">Option C</span><h3>Ledger-first saga</h3>
+      <dl class="ps-meter"><div style="--l:3"><dt>Cost</dt><dd>High</dd></div><div style="--l:1"><dt>Risk</dt><dd>Low</dd></div></dl>
+      <p class="ps-svc"><b>4</b><span>Services changed</span></p></article>
+  </div>
+  <p class="ps-bp__foot">Revolte recommends, but never decides.</p>
+</div></div></section>
+
+<section class="ps-wf x-dark dark" id="ps-wf"><div class="ps-w">
+  <div class="ps-wf__head"><div><span class="ps-mono ps-eb">The workflows</span><h2 class="ps-h2">Two workflows, from idea to <br class="ps-br">buildable plan.</h2></div><p>Both run against your live codebase through Context Studio, so plans reflect how your system really works.</p></div>
+
+  <div class="ps-track">
+    <div class="ps-track__head"><div><span class="ps-mono">Track A</span><h3>Requirement grooming</h3></div><p>Breaks an epic into stories and acceptance criteria written against the code as it is today.</p></div>
+    <span class="ps-mono ps-steps-l">The steps</span>
+    <ol class="ps-graph">
+      <li class="ps-n ps-n--io" style="--c:1;--r:1" data-t="st"><span class="ps-mono ps-n__t">Starts when</span><div><i class="ps-ic ps-ic--st"></i><p>An epic moves to Ready for refinement in Jira.</p></div></li>
+      <li class="ps-n" style="--c:2;--r:1" data-t="ag"><span class="ps-mono ps-n__t">Agent</span><span class="ps-mono ps-n__n">01</span><div><i class="ps-ic ps-ic--ag"></i><p>Find the components the epic touches</p></div></li>
+      <li class="ps-n" style="--c:3;--r:1" data-t="ac"><span class="ps-mono ps-n__t">Action</span><span class="ps-mono ps-n__n">02</span><div><i class="ps-ic ps-ic--ac"></i><p>Pull similar past changes</p></div></li>
+      <li class="ps-n" style="--c:4;--r:1" data-t="co"><span class="ps-mono ps-n__t">Condition</span><span class="ps-mono ps-n__n">03</span><div><i class="ps-ic ps-ic--co"></i><p>Enough detail to proceed?</p></div></li>
+      <li class="ps-n ps-n--down" style="--c:5;--r:1" data-t="ag"><span class="ps-mono ps-n__t">Agent</span><span class="ps-mono ps-n__n">04</span><div><i class="ps-ic ps-ic--ag"></i><p>Draft stories and acceptance criteria</p></div></li>
+      <li class="ps-n ps-n--rev" style="--c:5;--r:2" data-t="ag"><span class="ps-mono ps-n__t">Agent</span><span class="ps-mono ps-n__n">05</span><div><i class="ps-ic ps-ic--ag"></i><p>Attach affected services and test points</p></div></li>
+      <li class="ps-n ps-n--rev ps-n--ap" style="--c:4;--r:2" data-t="ap"><span class="ps-mono ps-n__t">Approval</span><span class="ps-mono ps-n__n">06</span><div><i class="ps-ic ps-ic--ap"></i><p>Architect or product owner reviews</p></div></li>
+      <li class="ps-n ps-n--rev" style="--c:3;--r:2" data-t="ac"><span class="ps-mono ps-n__t">Action</span><span class="ps-mono ps-n__n">07</span><div><i class="ps-ic ps-ic--ac"></i><p>Write the stories back to Jira</p></div></li>
+      <li class="ps-n ps-n--io ps-n--end" style="--c:2;--r:2" data-t="hb"><span class="ps-mono ps-n__t">Hands back</span><div><i class="ps-ic ps-ic--hb"></i><p>Stories with linked components, an impact list and open questions.</p></div></li>
+    </ol>
+    <div class="ps-foot"><div><span class="ps-mono">People approve</span><p>The story set, before it's written to the tracker.</p></div><div><span class="ps-mono">Proof it's done</span><p>Every story links to the components it changes.</p></div><div><span class="ps-mono">If it can't finish</span><p>Unclear epics come back with the specific questions that need answers.</p></div></div>
+  </div>
+
+  <div class="ps-track">
+    <div class="ps-track__head"><div><span class="ps-mono">Track B</span><h3>Solution blueprint</h3></div><p>Researches the existing estate and compares two or three ways to build something, scored on cost, impact and risk.</p></div>
+    <span class="ps-mono ps-steps-l">The steps</span>
+    <ol class="ps-graph">
+      <li class="ps-n ps-n--io" style="--c:1;--r:1" data-t="st"><span class="ps-mono ps-n__t">Starts when</span><div><i class="ps-ic ps-ic--st"></i><p>Started by hand on a ticket or epic.</p></div></li>
+      <li class="ps-n" style="--c:2;--r:1" data-t="ag"><span class="ps-mono ps-n__t">Agent</span><span class="ps-mono ps-n__n">01</span><div><i class="ps-ic ps-ic--ag"></i><p>Gather constraints and past architecture decisions</p></div></li>
+      <li class="ps-n ps-n--loop" style="--c:3;--r:1" data-t="lp"><span class="ps-mono ps-n__t">Loop</span><span class="ps-mono ps-n__n">02</span><div><i class="ps-ic ps-ic--lp"></i><p>For each option: probe feasibility in the code</p></div></li>
+      <li class="ps-n" style="--c:4;--r:1" data-t="ag"><span class="ps-mono ps-n__t">Agent</span><span class="ps-mono ps-n__n">03</span><div><i class="ps-ic ps-ic--ag"></i><p>Score cost, impact and risk</p></div></li>
+      <li class="ps-n ps-n--down" style="--c:5;--r:1" data-t="ag"><span class="ps-mono ps-n__t">Agent</span><span class="ps-mono ps-n__n">04</span><div><i class="ps-ic ps-ic--ag"></i><p>Generate solution and sequence diagrams</p></div></li>
+      <li class="ps-n ps-n--rev ps-n--ap" style="--c:5;--r:2" data-t="ap"><span class="ps-mono ps-n__t">Approval</span><span class="ps-mono ps-n__n">05</span><div><i class="ps-ic ps-ic--ap"></i><p>Architect selects an option</p></div></li>
+      <li class="ps-n ps-n--rev" style="--c:4;--r:2" data-t="ac"><span class="ps-mono ps-n__t">Action</span><span class="ps-mono ps-n__n">06</span><div><i class="ps-ic ps-ic--ac"></i><p>Attach the decision to the ticket</p></div></li>
+      <li class="ps-n ps-n--io ps-n--end" style="--c:3;--r:2" data-t="hb"><span class="ps-mono ps-n__t">Hands back</span><div><i class="ps-ic ps-ic--hb"></i><p>An options paper with diagrams, an impact report per option and a recommendation.</p></div></li>
+    </ol>
+    <div class="ps-foot"><div><span class="ps-mono">People approve</span><p>The architect chooses. Revolte recommends, but never decides.</p></div><div><span class="ps-mono">Proof it's done</span><p>Every option is checked against the actual codebase, not assumed.</p></div><div><span class="ps-mono">If it can't finish</span><p>Options that can't be assessed are marked as such, with the reason.</p></div></div>
+  </div>
+</div></section>
+
+<section class="ps-scope"><div class="ps-w">
+  <div><span class="ps-mono ps-eb">Scope</span><h2 class="ps-h2">What it needs <br class="ps-br">to work well.</h2></div>
+  <div><span class="ps-mono">Works on</span><ul><li>Epics and tickets in Jira</li><li>Services mapped in Context Studio</li><li>Changes to existing systems</li></ul></div>
+  <div><span class="ps-mono">Stays with your people</span><ul><li>Product discovery and prioritisation</li><li>Visual and brand design</li><li>The final choice between options</li></ul></div>
+  <div><span class="ps-mono">Ready to start when you have</span><ul><li>Jira connected</li><li>Repositories connected to Context Studio</li><li>Architecture decisions recorded</li><li>Named architects or product owners as approvers</li></ul></div>
+</div></section>
+
+<section class="ps-under x-dark dark"><div class="x-ph" style="background-image:url(assets/img/tx-workflows-and-agents.jpg)" aria-hidden="true"></div><div class="ps-w">
+  <span class="ps-mono ps-eb">Under the hood</span><h2 class="ps-h2">Runs on the Revolte platform.</h2>
+  <div class="ps-rows"><a href="context-studio.html"><b>Context Studio</b><span>Finds which services, decisions and owners an epic touches</span>{{AR}}</a><a href="workflows-and-agents.html"><b>AI Workflows &amp; Agents</b><span>Grooming and blueprint templates, adaptable to your process</span>{{AR}}</a><a href="governance.html"><b>Governance</b><span>Architects and product owners sign off every output</span>{{AR}}</a></div>
+  <div class="ps-rel"><span class="ps-mono">Related solutions</span><a href="solutions-forward-engineering.html"><b>Forward engineering →</b><span>Build what you planned</span></a><a href="solutions-one-off-assessments.html"><b>One-off assessments →</b><span>Assess before you plan</span></a><a href="solutions-modernisation-and-migration.html"><b>Modernisation and migration →</b><span>Plan a migration</span></a></div>
+</div></section>
+
+<section class="faq pg-faq" id="faq">
+  <div class="wrap g">
+    <div class="l rv"><span class="mono">FAQ</span><h2>Questions about planning with Revolte.</h2></div>
+    <div class="pg-qs rv">
+      {{Q|Does Revolte decide what we build?|No. Your people define the intent and choose between options. Revolte does the research, decomposition and comparison that usually take senior engineers hours.}}
+      {{Q|Where do the stories go?|Back into Jira, linked to the epic, once a person approves them.}}
+      {{Q|Can it use our Figma designs?|Yes. Linked Figma frames become part of the context when stories and acceptance criteria are drafted.}}
+    </div>
+  </div>
+</section>
+
+<section class="ps-close x-dark dark"><div class="x-ph" style="background-image:url(assets/img/tx-why-revolte.jpg)" aria-hidden="true"></div><div class="ps-w">
+  <span class="ps-mono">Next step</span>
+  <div class="ps-close__g"><h2>Give Revolte your <br class="ps-br">next epic<span class="fs">.</span></h2><div class="ps-ctas"><a class="ps-btn ps-btn--w" href="#">Start free {{AR}}</a><a class="ps-btn ps-btn--d" href="solutions-forward-engineering.html">See forward engineering</a></div></div>
+</div></section>
+
+<script>
+(function(){
+  var root=document.querySelector('.ps-tabs[data-tabs]');if(!root)return;
+  var tabs=[].slice.call(root.querySelectorAll('[role=tab]'));
+  function show(t){tabs.forEach(function(x){var on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;x.parentNode.classList.toggle('is-on',on);document.getElementById(x.getAttribute('aria-controls')).hidden=!on})}
+  tabs.forEach(function(t,i){t.addEventListener('click',function(){show(t)});t.addEventListener('keydown',function(e){var k=e.key==='ArrowDown'||e.key==='ArrowRight'?1:e.key==='ArrowUp'||e.key==='ArrowLeft'?-1:0;if(!k)return;e.preventDefault();var n=tabs[(i+k+tabs.length)%tabs.length];n.focus();show(n)})});
+  show(tabs.filter(function(t){return t.getAttribute('aria-selected')==='true'})[0]||tabs[0]);
+})();
+window.addEventListener('load',function(){var b=document.querySelector('.ps5 .pg-faq .q button');if(b&&b.getAttribute('aria-expanded')!=='true')b.click()});
+</script>
+</main>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Service", "name": "Revolte Plan and specify", "serviceType": "AI requirements and solution design", "description": "Plan and specify is Revolte's solution for the work between an idea and the first line of code. AI workflows break epics into stories and acceptance criteria written against your live codebase, and compare implementation options on cost, impact and risk. Architects and product owners approve every output.", "provider": {"@type": "Organization", "name": "Revolte", "url": "https://revolte.ai"}, "url": "https://revolte.ai/solutions/plan-and-specify", "isRelatedTo": [{"@type": "SoftwareApplication", "name": "Revolte Context Studio"}, {"@type": "SoftwareApplication", "name": "Revolte AI Workflows & Agents"}, {"@type": "SoftwareApplication", "name": "Revolte Governance"}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://revolte.ai/"}, {"@type": "ListItem", "position": 2, "name": "Solutions", "item": "https://revolte.ai/solutions"}, {"@type": "ListItem", "position": 3, "name": "Plan and specify", "item": "https://revolte.ai/solutions/plan-and-specify"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is plan and specify?", "acceptedAnswer": {"@type": "Answer", "text": "Plan and specify is Revolte's solution for the work between an idea and the first line of code. AI workflows break epics into stories and acceptance criteria written against your live codebase, and compare implementation options on cost, impact and risk. Architects and product owners approve every output."}}, {"@type": "Question", "name": "Does Revolte decide what we build?", "acceptedAnswer": {"@type": "Answer", "text": "No. Your people define the intent and choose between options. Revolte does the research, decomposition and comparison that usually take senior engineers hours."}}, {"@type": "Question", "name": "Where do the stories go?", "acceptedAnswer": {"@type": "Answer", "text": "Back into Jira, linked to the epic, once a person approves them."}}, {"@type": "Question", "name": "Can it use our Figma designs?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Linked Figma frames become part of the context when stories and acceptance criteria are drafted."}}]}]}</script>
