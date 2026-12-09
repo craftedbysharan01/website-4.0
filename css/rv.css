@@ -2185,3 +2185,7 @@ a.bx:hover .bx-go{color:#FF473A;border-color:#FF473A;transform:translate(2px,-2p
 @media(max-width:760px){.x-rail .bx-vis{height:300px!important;padding:20px 20px 96px!important}}
 /* Platform overview hero photo fades out exactly at the Start free / Follow buttons (--phb set in platform.html) */
 .pg-hero.x-dg>.x-ph,.pg-hero.x-dg>.x-wash{height:calc(var(--phb,500px) + 72px)!important;mask:linear-gradient(#000 0,#000 calc(100% - 260px),transparent 100%)!important;-webkit-mask:linear-gradient(#000 0,#000 calc(100% - 260px),transparent 100%)!important}
+/* Platform cards: every UI panel centred in the space above the title, same width */
+.x-rail .bx-vis{display:flex!important;flex-direction:column!important;justify-content:center!important;align-items:center!important}
+.x-rail .rc-ui{width:100%!important;max-width:300px!important;margin:0 auto!important;flex:none}
+@media(max-width:760px){.x-rail .rc-ui{width:100%!important}}
