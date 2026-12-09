@@ -281,5 +281,6 @@
 if(matchMedia("(prefers-reduced-motion: reduce)").matches){els.forEach(function(e){e.classList.add("on")});return}
 var last=-1;function up(){var r=f.getBoundingClientRect(),vh=innerHeight;var p=(vh*.8-r.top)/(r.height*.95);var n=Math.max(-1,Math.min(5,Math.floor(p*6)));if(r.top<vh*.82&&n<0)n=0;if(n===last)return;last=n;els.forEach(function(e){e.classList.toggle("on",+e.getAttribute("data-s")<=n)})}
 addEventListener("scroll",up,{passive:true});addEventListener("resize",up);up()})();</script>
+<script>(function(){var h=document.querySelector(".pg-hero.x-dg");if(!h)return;function m(){var b=h.querySelectorAll(".btn"),y=0;for(var i=0;i<b.length;i++)y=Math.max(y,b[i].getBoundingClientRect().bottom);if(y)h.style.setProperty("--phb",Math.round(y-h.getBoundingClientRect().top)+"px")}m();addEventListener("load",m);addEventListener("resize",m)})();</script>
 </body>
 </html>

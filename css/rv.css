@@ -2183,3 +2183,5 @@ a.bx:hover .bx-go{color:#FF473A;border-color:#FF473A;transform:translate(2px,-2p
 .x-rail .bx-di .bx-vis{background-image:url(../assets/img/tx-delivery-intelligence.jpg)!important;background-position:center!important}
 .x-rail .bx-vis{background-size:cover!important}
 @media(max-width:760px){.x-rail .bx-vis{height:300px!important;padding:20px 20px 96px!important}}
+/* Platform overview hero photo fades out exactly at the Start free / Follow buttons (--phb set in platform.html) */
+.pg-hero.x-dg>.x-ph,.pg-hero.x-dg>.x-wash{height:calc(var(--phb,500px) + 72px)!important;mask:linear-gradient(#000 0,#000 calc(100% - 260px),transparent 100%)!important;-webkit-mask:linear-gradient(#000 0,#000 calc(100% - 260px),transparent 100%)!important}
