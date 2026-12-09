@@ -25,6 +25,17 @@ AV=['assets/av/maya.jpg','assets/av/priya.jpg','assets/av/tl.jpg']
 SPRITE=str(ps.select_one('svg.rv-sprite'))
 TAIL_JS=[str(s) for s in ps.find_all('script') if s.string and ('ps-sc' in s.string or "pg-faq .q button" in s.string)]
 CYC_JS="<script>(function(){var c=document.querySelector('.a-cyc--v');if(!c)return;if(!('IntersectionObserver'in window)){c.classList.add('is-in');return}var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){c.classList.add('is-in');io.disconnect()}},{threshold:.35});io.observe(c)})();</script>"
+# hero copy trimmed so every page keeps the Plan and specify hero layout (Partha, Dec 9)
+HERO={
+'fleet-operations':("Revolte runs vulnerability fixes, dependency bumps and cost changes across the whole estate in controlled phases, with proof for every repository.","Watch a fleet run"),
+'forward-engineering':("Revolte builds features and fixes defects, and every pull request arrives with the tests, checks and reasoning your reviewers need.","See a pull request"),
+'modernisation-and-migration':("Revolte upgrades frameworks, translates COBOL, PL/I and RPG, and moves databases, proving each piece behaves exactly as before.","See the proof"),
+'non-functional-assurance':("Revolte takes findings from scans, pen tests and audits through to verified fixes and audit-ready evidence. Risk decisions stay with your people.","How findings close"),
+'one-off-assessments':("Revolte reads the code or cloud estate you've inherited and hands back a ranked backlog where every finding points to the evidence.","See what you get"),
+'quality-engineering':("Revolte writes the tests your changes need, stabilises flaky ones and prunes what no longer earns its place, so a green build means something.","See the rules"),
+'run-and-operate':("Revolte triages incidents under a human commander and works tickets through to resolution, so your on-call team spends its time deciding, not digging.","See an incident run"),
+}
+TICONS={'New features':'i-sparkle','Bug fixes':'i-alert','API changes':'i-plug','Data models':'i-db','Mobile':'i-panel','CI pipelines':'i-gauge','Security vulnerabilities':'i-shield','Low or missing test coverage':'i-check','Outdated frameworks':'i-layers','Cloud waste':'i-trend','Stale or missing documentation':'i-doc'}
 def inner(el): return el.decode_contents().strip() if el else ''
 def node(kind,text,i):
     k={'Condition':'Condition','Loop':'Loop','Approval':'Approval','Agent':'Agent','Action':'Action'}.get(kind,'Action')
@@ -50,8 +61,8 @@ def build(slug):
 <div class="ps-w">
 <div class="ps-hero__top"><nav aria-label="Breadcrumb" class="ps-crumb"><a href="solutions.html">Solutions</a><span>/</span><span>{name}</span></nav><h1 class="ps-sr">{inner(h.select_one('.x-h1eb'))}</h1></div>
 <div class="ps-hero__g">
-<p class="ps-dh">{inner(h.select_one('.x-dh1'))}</p>
-<div class="ps-hero__r"><p class="ps-lede">{inner(h.select_one('.pg-lede'))}</p><div class="ps-ctas"><a class="ps-btn ps-btn--w" href="{cta[0]['href']}">Start free {ARROW}</a><a class="ps-btn ps-btn--d" href="{c2['href']}">{c2.get_text(strip=True)}</a></div></div>
+<p class="ps-dh{' ps-dh--l' if len(h.select_one('.x-dh1').get_text())>46 else ''}">{inner(h.select_one('.x-dh1'))}</p>
+<div class="ps-hero__r"><p class="ps-lede">{HERO[slug][0]}</p><div class="ps-ctas"><a class="ps-btn ps-btn--w" href="{cta[0]['href']}">Start free {ARROW}</a><a class="ps-btn ps-btn--d" href="{c2['href']}">{HERO[slug][1]}</a></div></div>
 </div>
 </div>
 <div class="ps-band ps-band--ui">
@@ -140,6 +151,9 @@ def build(slug):
         else:
             # custom section: keep the body, ps5 heading
             dark='dark' in cls
+            for td in s.select('table.a-ck tbody tr > td:first-child'):
+                ic=TICONS.get(td.get_text(strip=True))
+                if ic: td.insert(0,BS(f'<span class="ps-tic"><svg aria-hidden="true" class="i"><use href="#{ic}"></use></svg></span>','html.parser'))
             for x in s.select(':scope > .x-ph, :scope > .x-wash'): x.decompose()
             s['class']=['ps-cx']+(['ps-cx--d','x-dark','dark'] if dark else [])
             w=s.find('div',class_='wrap',recursive=False);w['class']=['ps-w']
