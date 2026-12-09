@@ -378,3 +378,15 @@
 .ps5 .ps-card .ps-quote p,.ps5 .ps-card .ps-slist,.ps5 .ps-card .ps-qlist{font-size:.82em}
 @media(max-width:1100px){.ps5 .ps-tabs{grid-template-columns:1fr}}
 @media(max-width:760px){.ps5 .ps-tabs__list{padding:10px 18px}.ps5 .ps-card{max-width:none}}
+/* Solution blueprint options (Dec 9): text starts on the meters' left edge, recommended meters green, others dark grey */
+.ps5 .ps-opt h3{margin:10px 14px 0}
+.ps5 .ps-meter div{--on:#4a4a47}
+.ps5 .ps-opt--b .ps-meter div{--on:#34c759}
+/* What comes back: the list keeps one height; the open tab grows so the tabs after it stay pinned at the bottom, and its loader sits right above them */
+.ps5 .ps-tabs__list{display:flex;flex-direction:column}
+.ps5 .ps-tab.is-on{flex:1;display:flex;flex-direction:column}
+.ps5 .ps-tab.is-on .ps-tab__b{flex:1}
+.ps5 .ps-tab.is-on:last-child{border-bottom:0}
+.ps5 .ps-tab.is-on:last-child .ps-tab__pg{bottom:0}
+@media(max-width:1100px){.ps5 .ps-tab.is-on{flex:none}}
+.ps5 .ps-tabs{min-height:690px}@media(max-width:1100px){.ps5 .ps-tabs{min-height:0}}
