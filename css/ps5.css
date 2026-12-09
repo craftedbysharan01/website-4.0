@@ -338,35 +338,3 @@
 .ps5 .ps-dh,.ps5 .ps-back .ps-h2,.ps5 .ps-bp__head .ps-h2,.ps5 .ps-wf__head .ps-h2,.ps5 .ps-close h2,.ps5 .ps-scope .ps-h2{max-width:none}
 .ps5 .pg-faq .q.open button .ic{display:block!important}
 @media (max-width:1100px){.ps5 .ps-br{display:none}.ps5 .ps-dh,.ps5 .ps-back .ps-h2,.ps5 .ps-bp__head .ps-h2,.ps5 .ps-wf__head .ps-h2,.ps5 .ps-close h2,.ps5 .ps-scope .ps-h2{white-space:normal}}
-/* blueprint grid aesthetic (Dec 9): grid lines + plus marks, mono icons, orange bracket on the active cell. Replaces the blob gradients. */
-.ps5{--bp:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Cpath d='M80 0V80M0 80H80' fill='none' stroke='%23ffffff' stroke-opacity='.05'/%3E%3Cpath d='M75 80h10M80 75v10M-5 0h10M0 -5v10M75 0h10M0 75v10M-5 80h10' stroke='%23ffffff' stroke-opacity='.3'/%3E%3C/svg%3E")}
-.ps5 .ps-band{background:#0e0e0f var(--bp) 0 0/80px 80px}
-.ps5 .ps-band::before,.ps5 .ps-band::after{display:none}
-.ps5 .ps-band__wires{stroke:rgba(255,255,255,.3)}
-.ps5 .ps-epic,.ps5 .ps-step,.ps5 .ps-stories{background:#141416;border-color:rgba(255,255,255,.12);border-radius:6px;box-shadow:none}
-.ps5 .ps-vis{background:#0e0e0f var(--bp) 0 0/80px 80px;border-radius:8px}
-.ps5 .ps-vis::before,.ps5 .ps-vis::after{display:none}
-.ps5 .ps-card{border-radius:6px;box-shadow:none;border:1px solid rgba(255,255,255,.14)}
-.ps5 .ps-opt__v{background:#0e0e0f var(--bp) 40px 40px/80px 80px!important;border-radius:6px}
-.ps5 .ps-opt__v::before{display:none}
-.ps5 .ps-root,.ps5 .ps-opt--b .ps-root{background:#141416;color:rgba(245,245,245,.85);border:1px solid rgba(255,255,255,.18);border-radius:4px;box-shadow:none}
-.ps5 .ps-opt__v svg{stroke:rgba(255,255,255,.3)}
-.ps5 .ps-opt--b .ps-opt__v svg{stroke:rgba(255,255,255,.55)}
-.ps5 .ps-opt--b .ps-opt__v::after{content:"";position:absolute;left:18px;right:18px;top:38%;bottom:18px;border:2px solid #FF473A;border-top:0;-webkit-mask:linear-gradient(transparent,#000 70%);mask:linear-gradient(transparent,#000 70%);filter:drop-shadow(0 0 6px rgba(255,71,58,.7));pointer-events:none}
-.ps5 .ps-opt--b{box-shadow:none}
-.ps5 .ps-leaves i{background:#141416;border:1px solid rgba(255,255,255,.16);border-radius:4px;box-shadow:none}
-.ps5 .ps-leaves i::after,.ps5 .ps-opt--b .ps-leaves i::after{left:14px;top:10px;width:18px;height:8px;border-radius:0;background:none;border-top:1.5px solid #7d8288;border-bottom:1.5px solid #7d8288}
-.ps5 .ps-opt--b .ps-leaves i{border-color:rgba(255,255,255,.3)}
-.ps5 .ps-opt--b .ps-leaves i::after{border-color:#fff}
-.ps5 .ps-band>.x-ph{display:none}
-.ps5 .ps-band .ps-ic{background:#1b1b1e;border-color:rgba(255,255,255,.12);color:#9a9ea4}
-.ps5 .ps-band .ps-step--ap .ps-ic{color:#FF473A;border-color:rgba(255,71,58,.45);background:#1b1b1e}
-.ps5 .ps-card{background:#141416;color:#f5f5f5}
-.ps5 .ps-card__bar{background:#141416;border-bottom-color:rgba(255,255,255,.08)}
-.ps5 .ps-card__bar i,.ps5 .ps-card__bar i:nth-child(2),.ps5 .ps-card__bar i:nth-child(3){background:rgba(255,255,255,.18)}
-.ps5 .ps-node{background:#1b1b1e;border-color:rgba(255,255,255,.14);color:rgba(245,245,245,.85);border-radius:6px;box-shadow:none}
-.ps5 .ps-node::before{display:none}
-.ps5 .ps-core{background:#141416;border-radius:6px;border:1px solid rgba(255,255,255,.2);box-shadow:inset 0 -2px 0 #FF473A}
-.ps5 .ps-hub svg *{stroke:rgba(255,255,255,.16)}
-.ps5 .ps-card .ps-mono{color:rgba(245,245,245,.5)}
-.ps5 .ps-slist li{border-top-color:rgba(255,255,255,.08)}
