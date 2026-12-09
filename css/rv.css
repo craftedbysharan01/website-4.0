@@ -2044,3 +2044,4 @@ a.bx:hover .bx-go{color:#FF473A;border-color:#FF473A;transform:translate(2px,-2p
 .dg-svg .ah{fill:currentColor}.dg-svg .ah-acc{fill:var(--accent)}
 @media(max-width:760px){.pg-hero.x-dg{padding-top:104px}.x-dg h1{font-size:clamp(36px,10.5vw,46px)}.x-dg .pg-lede{font-size:15px}.dg-fig{margin-left:-4px;margin-right:-4px}}
 .dg-fig figcaption{text-align:left}
+.dg-fig{background:none;border:0;border-radius:0;padding:0}
