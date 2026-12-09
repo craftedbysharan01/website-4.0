@@ -3174,3 +3174,8 @@ main>section.gv-gates{padding-top:64px!important}
 /* v219 governance gate icons: homepage icon container (white tile, hairline ring, soft shadow) */
 .gg-ic{width:40px;height:40px;border-radius:6px;background:#fff;color:#111110;box-shadow:0 0 0 1px rgba(0,0,0,.12),0 6px 14px -8px rgba(40,20,10,.25)}
 .gg-ic svg.i{width:20px;height:20px;stroke-width:1.6}
+/* v221 governance: tighter gaps between the stacked white sections (audit, policy, roles) */
+main>section.gv-aud{padding-bottom:64px!important}
+main>section.gv-pol{padding-top:64px!important;padding-bottom:64px!important}
+main>section.gv-rr{padding-top:64px!important}
+@media(max-width:800px){main>section.gv-aud{padding-bottom:48px!important}main>section.gv-pol{padding-top:48px!important;padding-bottom:48px!important}main>section.gv-rr{padding-top:48px!important}}
