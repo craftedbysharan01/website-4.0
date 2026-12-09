@@ -3042,3 +3042,23 @@ a.bx:hover .bx-go{color:#FF473A;border-color:#FF473A;transform:translate(2px,-2p
 .plx-sec .plx .plx-rail .plx-t.is-on i{color:#fff!important}
 .plx-sec .plx .plx-rail>li{justify-content:flex-start!important;align-items:stretch!important}
 .plx-sec .plx .plx-rail>li .plx-t.is-on b,.plx-sec .plx .plx-rail>li .plx-t:hover b{color:#fff!important}
+/* v204 governance: audit record UI */
+.ar-plate{position:relative;overflow:hidden;border-radius:6px;padding:clamp(18px,3vw,44px);background:#1b1b1e}
+.ar-ph{position:absolute;inset:0;background-size:cover;background-position:center}
+.ar-ui{position:relative;background:#141416;border:1px solid rgba(255,255,255,.08);border-radius:6px;color:#f5f5f5;overflow:hidden}
+.ar-bar{display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid rgba(255,255,255,.08)}
+.ar-dots{display:flex;gap:6px}.ar-dots i{width:10px;height:10px;border-radius:50%;background:#ff5f57}.ar-dots i:nth-child(2){background:#febc2e}.ar-dots i:nth-child(3){background:#28c840}
+.ar-crumb{font:12px var(--mono,ui-monospace,monospace);color:rgba(245,245,245,.55);flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ar-ok{display:inline-flex;align-items:center;gap:6px;font-size:12px;padding:4px 10px;border-radius:999px;background:rgba(40,200,64,.12);color:#7fdc8f}
+.ar-ok svg.i{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:1.8}
+.ar-grid{display:grid;grid-template-columns:1fr 1fr}
+.ar-f{display:flex;gap:12px;padding:14px 16px;border-bottom:1px solid rgba(255,255,255,.06)}
+.ar-f:nth-child(odd){border-right:1px solid rgba(255,255,255,.06)}
+.ar-f:nth-last-child(-n+2){border-bottom:0}
+.ar-ic{flex:none;width:28px;height:28px;border-radius:6px;background:#202023;display:grid;place-items:center;color:rgba(245,245,245,.7)}
+.ar-ic svg.i{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.7}
+.ar-f b{display:block;font-size:13px;font-weight:500;line-height:1.3}
+.ar-f code{display:block;margin:4px 0 3px;font:12px var(--mono,ui-monospace,monospace);color:#e5e5e5}
+.ar-f small{display:block;font-size:11.5px;line-height:1.35;color:rgba(245,245,245,.45)}
+.ar-f.is-gap .ar-ic{color:#febc2e;background:rgba(254,188,46,.1)}
+@media(max-width:560px){.ar-grid{grid-template-columns:1fr}.ar-f:nth-child(odd){border-right:0}.ar-f:nth-last-child(2){border-bottom:1px solid rgba(255,255,255,.06)}}
