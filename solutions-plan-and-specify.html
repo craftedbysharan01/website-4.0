@@ -241,5 +241,6 @@ var p=ts.querySelector(':scope>.a-tp.a-on');if(p){p.classList.remove('rvw-play')
 bs.forEach(function(b,i){b.addEventListener('click',function(){setTimeout(run,0)});b.addEventListener('animationend',function(e){if(e.animationName!=='rvwLoad')return;if(!inview)return;bs[(i+1)%bs.length].click()})});
 var inview=false;new IntersectionObserver(function(e){inview=e[0].isIntersecting;ts.classList.toggle('rvw-vis',inview)},{threshold:.35}).observe(ts);run()})();
 </script>
+<script>(function(){var p=document.querySelector('.ps-proof__h p');if(!p||!window.gsap||!window.ScrollTrigger)return;p.setAttribute('aria-label',p.textContent.trim());p.classList.add('ps-fill');p.innerHTML=p.textContent.trim().split(/\s+/).map(function(w){return '<span aria-hidden="true">'+w+'</span>'}).join(' ');gsap.to(p.querySelectorAll('span'),{opacity:1,stagger:.1,ease:'none',scrollTrigger:{trigger:p,start:'top 82%',end:'bottom 52%',scrub:.4}})})();</script>
 </body>
 </html>
