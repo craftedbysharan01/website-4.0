@@ -20,7 +20,9 @@ ICON={'Plan':'i-list','Build':'i-code','Assure':'i-check','Secure':'i-shield','M
 out=[SPRITE]
 # 1 hero + problem picker (section 2 problems) as the band UI
 h=S[0];sel=S[1]
-rows=''.join(f'<a href="{a["href"]}"><span class="sh-pk__q">{a.contents[0].strip()}</span><span class="sh-pk__s">{a.span.get_text().replace(" →","")}{ROWARROW}</span></a>' for a in sel.select('.a-uc-sel a'))
+PKI={'forward':'i-code','quality':'i-check','fleet':'i-shield','modernisation':'i-layers','run-and':'i-zap','plan':'i-list','non-functional':'i-lock','one-off':'i-search'}
+pki=lambda u:next((v for k,v in PKI.items() if k in u),'i-box')
+rows=''.join(f'<a href="{a["href"]}"><span class="sh-pk__ic"><svg class="i" aria-hidden="true"><use href="#{pki(a["href"])}"></use></svg></span><span class="sh-pk__q">{a.contents[0].strip()}</span><span class="sh-pk__s">{a.span.get_text().replace(" →","")}{ROWARROW}</span></a>' for a in sel.select('.a-uc-sel a'))
 out.append(f'''<section class="ps-hero x-dark dark">
 <div class="ps-w">
 <div class="ps-hero__top"><nav aria-label="Breadcrumb" class="ps-crumb"><a href="index.html">Home</a><span>/</span><span>Solutions</span></nav><h1 class="ps-sr">{inner(h.select_one('.x-h1eb'))}</h1></div>
