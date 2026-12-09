@@ -2237,3 +2237,8 @@ a.bx:hover .bx-go{color:#FF473A;border-color:#FF473A;transform:translate(2px,-2p
 @media(max-width:1000px){.plx{grid-template-columns:1fr}.plx-rail{display:flex;overflow-x:auto;gap:4px;scrollbar-width:none;margin:0 calc(var(--gut,20px)*-1);padding:0 var(--gut,20px)}.plx-rail::-webkit-scrollbar{display:none}.plx-t{padding:14px 18px 14px 0;white-space:nowrap}.plx-t::before,.plx-t::after{top:auto;right:14px;width:auto;height:1px;bottom:0}.plx-t::after{transform:scaleX(0);transform-origin:left}.plx-t.is-on::after{transform:none}.plx.is-auto .plx-t.is-on::after{animation-name:pmfillx}.plx-t b{font-size:17px}.plx-t small{display:none}}
 @keyframes pmfillx{from{transform:scaleX(0)}to{transform:none}}
 @media(max-width:640px){.plx-g{grid-template-columns:1fr}.plx-stage{min-height:0}.plx-p{justify-content:flex-start;padding:22px 16px}.plx-bar ol{margin-left:0}}
+/* Integrations mega menu */
+.m4{margin-left:-560px!important}
+.m4 .mg a .mic .ic-f{stroke:none!important;fill:currentColor}
+.mfp.mint{display:grid;place-items:center;background:none!important}
+.mfp.mint .mstack{max-width:240px!important}
