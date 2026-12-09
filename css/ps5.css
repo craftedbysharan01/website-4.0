@@ -447,3 +447,45 @@
 .ps5 .ps-sc__t .ps-mono{font-family:var(--head);font-size:22px;font-weight:300;letter-spacing:-.02em;text-transform:none;color:#111110}
 @media(max-width:760px){.ps5 .ps-sc__v{height:auto}}
 .ps5 .ps-sc ul.ps-sc__rows{display:block;margin:0;padding:4px 0}
+
+/* ===== Other Solutions pages on this template (tools/build_solutions_ps5.py) ===== */
+/* hero band holding the page's product card */
+.ps5 .ps-band--ui{display:flex;align-items:center;justify-content:center;padding:0 var(--ps-g)}
+.ps5 .ps-band--ui::before{display:none}
+.ps5 .ps-band__ui{position:relative;z-index:1;width:100%;max-width:760px}
+.ps5 .ps-band__ui>*{box-shadow:0 30px 60px rgba(0,0,0,.35)}
+/* workflows: any number of tabs, facts under the canvas */
+.ps5 .ps-wfx .a-tabs.rvw-tabs{grid-template-columns:repeat(var(--n,2),minmax(0,1fr))}
+.ps5 .ps-wfl{margin:20px 0 0;font-size:17px;line-height:1.55;color:rgba(255,255,255,.7);max-width:52ch}
+.ps5 .ps-wff{position:relative;z-index:1;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:24px;margin:clamp(32px,4vw,56px) 0 0;padding-top:24px;border-top:1px solid rgba(255,255,255,.16)}
+.ps5 .ps-wff dt{font-family:var(--mono);font-size:10px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.55)}
+.ps5 .ps-wff dd{margin:10px 0 0;font-size:14px;line-height:1.5;color:rgba(255,255,255,.9)}
+@media(max-width:1100px){.ps5 .ps-wff{grid-template-columns:1fr 1fr}.ps5 .ps-wfx .a-tabs.rvw-tabs{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:620px){.ps5 .ps-wff{grid-template-columns:1fr}.ps5 .ps-wfx .a-tabs.rvw-tabs{grid-template-columns:1fr 1fr}}
+/* customer story inside Under the hood */
+.ps5 .ps-cust{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px 64px;align-items:end;margin-top:64px;padding:40px 0;border-top:1px solid rgba(255,255,255,.12);border-bottom:1px solid rgba(255,255,255,.12)}
+.ps5 .ps-cust--1{grid-template-columns:1fr}
+.ps5 .ps-cust .ps-mono{font-size:10px;color:rgba(255,255,255,.55)}
+.ps5 .ps-cust h3{font-family:var(--head);font-weight:300;font-size:clamp(28px,3vw,40px);letter-spacing:-.03em;line-height:1.1;margin:16px 0 6px;color:#fff}
+.ps5 .ps-cust__i{display:block;font-size:13px;color:rgba(255,255,255,.6)}
+.ps5 .ps-cust p{margin:18px 0 0;font-size:16px;line-height:1.55;color:rgba(255,255,255,.82);max-width:52ch}
+.ps5 .ps-cust a{display:inline-block;margin-top:18px;color:#fff;font-size:15px;border-bottom:1px solid rgba(255,255,255,.4)}
+.ps5 .ps-cust__r b{display:block;font-family:var(--head);font-weight:300;font-size:clamp(56px,7vw,104px);letter-spacing:-.045em;line-height:1;color:#fff}
+.ps5 .ps-cust__r p{margin-top:14px;max-width:32ch}
+.ps5 .ps-under .ps-cust+.ps-rel{margin-top:40px}
+@media(max-width:760px){.ps5 .ps-cust{grid-template-columns:1fr;margin-top:44px;padding:32px 0}}
+/* custom sections: template heading, original body */
+.ps5 .ps-cx{position:relative;padding:var(--ps-sec) 0;background:#fff;color:var(--ps-ink)}
+.ps5 .ps-cx--d{background:#0a0a0b;color:#fff}
+.ps5 .ps-cx__head{margin-bottom:clamp(40px,4vw,56px)}
+.ps5 .ps-cx__head .ps-h2{max-width:18ch}
+.ps5 .ps-cx--d .ps-eb{color:rgba(255,255,255,.6)}
+.ps5 .ps-cx__lede{margin:20px 0 0;font-size:17px;line-height:1.55;color:var(--ps-mu);max-width:52ch}
+.ps5 .ps-cx--d .ps-cx__lede{color:rgba(255,255,255,.7)}
+.ps5 .ps-cx:not(.ps-cx--d)+.ps-cx:not(.ps-cx--d) .ps-w::before{content:"";position:absolute;left:var(--ps-g);right:var(--ps-g);top:calc(var(--ps-sec) * -1);border-top:1px solid var(--ps-line)}
+@media(max-width:760px){.ps5 .ps-cx{padding:72px 0}.ps5 .ps-cx:not(.ps-cx--d)+.ps-cx:not(.ps-cx--d) .ps-w::before{top:-72px}}
+.ps5 .ps-dh{text-wrap:balance}
+.ps5 .ps-cx h2:not(.ps-h2){font-family:var(--head);font-weight:300;font-size:var(--ps-h2);line-height:1.02;letter-spacing:-.035em;margin:0}
+.ps5 .ps-cx .pg-eb{font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--ps-fa);display:block;margin-bottom:16px}
+.ps5 .ps-cx--d .pg-eb{color:rgba(255,255,255,.6)}
+@media(max-width:1100px){.ps5 .ps-band--ui{height:auto!important;min-height:0;padding:40px var(--ps-g)}}
