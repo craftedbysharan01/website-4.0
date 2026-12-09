@@ -2578,3 +2578,40 @@ a.bx:hover .bx-go{color:#FF473A;border-color:#FF473A;transform:translate(2px,-2p
 .kdg-box::before{content:"";position:absolute;inset:-1px;border-radius:7px;padding:1.5px;background:conic-gradient(from var(--kdga),transparent 0 72%,rgba(255,71,58,.2) 82%,#FF473A 96%,transparent 100%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);animation:kdgSpin 4s linear infinite;pointer-events:none}
 @keyframes kdgSpin{to{--kdga:360deg}}
 @media (prefers-reduced-motion:reduce){.kdg-box::before{animation:none}}
+/* v185: CLI + IDE card shows an editor with the Revolte agent panel */
+.plx-ide{width:1035px;height:600px;background:#0f0f11;color:#d9d9d9;font:400 13px/1.55 var(--mono,ui-monospace,Menlo,monospace);display:flex;flex-direction:column;border:1px solid rgba(255,255,255,.08)}
+.plx-ide svg{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.plx-ide__top{display:flex;align-items:center;gap:14px;height:34px;padding:0 14px;background:#161618;border-bottom:1px solid #222;font-size:12px;color:#8d8d8d}
+.plx-ide__top span{display:flex;gap:6px}.plx-ide__top span i{width:9px;height:9px;border-radius:50%;background:#333}
+.plx-ide__top b{font-weight:400;margin:0 auto}
+.plx-ide__body{flex:1;display:grid;grid-template-columns:44px 340px 1fr;min-height:0}
+.plx-ide__act{display:flex;flex-direction:column;align-items:center;gap:18px;padding-top:14px;background:#141416;border-right:1px solid #222;color:#666}
+.plx-ide__act svg{width:20px;height:20px}.plx-ide__act svg.is-on{color:#fff;width:22px;height:15px}
+.plx-ide__ag{padding:16px 18px;border-right:1px solid #222;background:#121214;overflow:hidden}
+.plx-ide__agh{display:flex;align-items:center;gap:10px;padding-bottom:12px;border-bottom:1px solid #222}
+.plx-ide__agh svg{width:18px;height:12px;stroke:#fff;stroke-width:2}
+.plx-ide__agh b{font-weight:500;color:#fff;font-size:13.5px}.plx-ide__agh span{margin-left:auto;font-size:11px;color:#777}
+.plx-ide__q{margin-top:14px;padding:10px 12px;border-radius:6px;background:#1d1d20;color:#f0f0f0;font-size:12.5px;line-height:1.5;border-left:2px solid #FF473A}
+.plx-ide__ag p{margin:14px 0 0;color:#a9a9a9;font-size:12.5px}
+.plx-ide__ag ul{list-style:none;margin:10px 0 0;padding:0}
+.plx-ide__ag li{position:relative;padding:3px 0 3px 15px;font-size:12px}
+.plx-ide__ag li::before{content:"";position:absolute;left:0;top:10px;width:6px;height:6px;border-radius:50%;background:#2fbf64}
+.plx-ide__ag li b{font-weight:600;color:#fff;margin-right:6px}.plx-ide__ag li em{font-style:normal;color:#2fbf64;margin-left:8px}
+.plx-ide__ed{display:flex;flex-direction:column;min-width:0}
+.plx-ide__tabs{display:flex;height:34px;background:#141416;border-bottom:1px solid #222;font-size:12px}
+.plx-ide__tabs span{display:flex;align-items:center;gap:8px;padding:0 16px;color:#777;border-right:1px solid #222}
+.plx-ide__tabs .is-on{background:#0f0f11;color:#eee;box-shadow:inset 0 1px #FF473A}
+.plx-ide__tabs em{font-style:normal;color:#2fbf64}
+.plx-ide__code{flex:1;padding:12px 0}
+.plx-ide__code div{display:flex;gap:18px;padding:1px 16px}
+.plx-ide__code div.is-a{background:rgba(47,191,100,.1);box-shadow:inset 2px 0 #2fbf64}
+.plx-ide__code i{font-style:normal;width:16px;text-align:right;color:#555}
+.plx-ide__code code{font:inherit;color:#d6d6d6;white-space:pre}
+.plx-ide__term{border-top:1px solid #222;padding:10px 16px 14px;font-size:12px;color:#aaa}
+.plx-ide__term span{display:block;font-size:10.5px;text-transform:uppercase;letter-spacing:.08em;color:#666;margin-bottom:6px}
+.plx-ide__term b{color:#fff;font-weight:400}.plx-ide__term .is-ok{color:#2fbf64}
+.plx-ide{font-size:11.5px}
+.plx-ide__body{grid-template-columns:40px 230px 1fr}
+.plx-ide__ag{padding:12px 14px}
+.plx-ide__q,.plx-ide__ag p{font-size:11.5px}.plx-ide__ag li{font-size:11px}
+.plx-ide__ag li:nth-child(n){white-space:nowrap}

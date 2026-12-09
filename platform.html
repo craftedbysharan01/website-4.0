@@ -82,14 +82,18 @@
 </div>
 </div>
 </div></div>
-</div></div></div><div class="plx-k" style="background-image:url(assets/img/tx-platform.jpg)"><div class="plx-kh"><h3>CLI + IDE</h3><p>Agent harness in the terminal and editor</p></div><div class="plx-ui"><div class="plx-cli" role="img" aria-label="Revolte CLI masking card numbers in the ledger service: two files changed and 42 ledger tests passed.">
-<div class="plx-cli__h"><svg viewBox="0 0 24 16" aria-hidden="true"><path d="M2 2h14l-6 6h12M2 8h6l-6 6h14"/></svg><b>Revolte CLI</b><span>V 2.1.1</span></div>
-<div class="plx-cli__m">Model: Claude 4.5 <i>│</i> customer banking application</div>
-<div class="plx-cli__q"><i></i><span>We have a critical PII leak in the ledger-service. The transactions endpoint returns full card numbers and account holder names.</span></div>
+</div></div></div><div class="plx-k" style="background-image:url(assets/dw/g1.jpg)"><div class="plx-kh"><h3>CLI + IDE</h3><p>Agent harness in the terminal and editor</p></div><div class="plx-ui"><div class="plx-ide" role="img" aria-label="Revolte in the IDE masking card numbers in the ledger service: two files changed and 42 ledger tests passed.">
+<div class="plx-ide__top"><span><i></i><i></i><i></i></span><b>ledger-service</b></div>
+<div class="plx-ide__body">
+<div class="plx-ide__act"><svg viewBox="0 0 24 24"><path d="M5 4h9l5 5v11H5z"/></svg><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg><svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="2"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="9" r="2"/><path d="M6 8v8M18 11c0 4-6 3-10 6"/></svg><svg class="is-on" viewBox="0 0 24 16"><path d="M2 2h14l-6 6h12M2 8h6l-6 6h14"/></svg></div>
+<div class="plx-ide__ag"><div class="plx-ide__agh"><svg viewBox="0 0 24 16" aria-hidden="true"><path d="M2 2h14l-6 6h12M2 8h6l-6 6h14"/></svg><b>Revolte</b><span>Claude 4.5</span></div>
+<div class="plx-ide__q">We have a critical PII leak in the ledger-service. The transactions endpoint returns full card numbers and account holder names.</div>
 <p>Masking card numbers and holder names in the serializer.</p>
-<ul><li><b>Update</b> src/ledger/transactions.serializer.ts</li><li><b>Create</b> src/shared/utils/mask.utils.ts <em>+18</em></li><li><b>Run</b> npm test -- ledger <em>42 passed</em></li></ul>
-<p>Done. Card numbers now show the last 4 digits and holder names are masked.</p>
-</div></div></div></div><div class="plx-p" role="tabpanel"><div class="plx-k" style="background-image:url(assets/img/tx-workflows-and-agents.jpg)"><div class="plx-kh"><h3>Workflow Studio</h3><p>Agent + scripted steps, gates</p></div><div class="plx-ui"><div aria-label="Revolte Workflow Studio: a Jira trigger, Developer and Reviewer agents, build and test, an approval gate, a draft pull request and a Jira update, wired as one workflow." class="rv-fit" data-h="656" data-mh="1180" data-mw="560" data-w="1300" role="img">
+<ul><li><b>Update</b> transactions.serializer.ts</li><li><b>Create</b> mask.utils.ts <em>+18</em></li><li><b>Run</b> npm test -- ledger <em>42 passed</em></li></ul>
+<p>Done. Card numbers now show the last 4 digits and holder names are masked.</p></div>
+<div class="plx-ide__ed"><div class="plx-ide__tabs"><span>transactions.serializer.ts</span><span class="is-on">mask.utils.ts <em>U</em></span></div><div class="plx-ide__code"><div class=""><i>1</i><code>export function maskCard(n: string) {</code></div><div class="is-a"><i>2</i><code>  const last4 = n.slice(-4);</code></div><div class="is-a"><i>3</i><code>  return '•••• •••• •••• ' + last4;</code></div><div class=""><i>4</i><code>}</code></div><div class=""><i>5</i><code></code></div><div class=""><i>6</i><code>export function maskName(name: string) {</code></div><div class="is-a"><i>7</i><code>  return name.replace(/(?&lt;=.).(?=.* )|(?&lt;= .).*/g, '•');</code></div><div class=""><i>8</i><code>}</code></div></div>
+<div class="plx-ide__term"><span>Terminal</span><div><b>$</b> npm test -- ledger</div><div class="is-ok">✓ 42 passed · ledger</div></div></div>
+</div></div></div></div></div><div class="plx-p" role="tabpanel"><div class="plx-k" style="background-image:url(assets/img/tx-workflows-and-agents.jpg)"><div class="plx-kh"><h3>Workflow Studio</h3><p>Agent + scripted steps, gates</p></div><div class="plx-ui"><div aria-label="Revolte Workflow Studio: a Jira trigger, Developer and Reviewer agents, build and test, an approval gate, a draft pull request and a Jira update, wired as one workflow." class="rv-fit" data-h="656" data-mh="1180" data-mw="560" data-w="1300" role="img">
 <div class="rvp rv-studio">
 <div class="rv-top" style="height:56px;padding:0 16px">
 <span aria-hidden="true" class="rv-back"><svg viewbox="0 0 24 24"><path d="M15 6l-6 6 6 6"></path></svg></span>
