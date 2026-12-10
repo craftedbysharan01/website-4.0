@@ -48,10 +48,10 @@ def hero(p):
 <div class="ig-hero__g">
 <h1 class="ig-h1">{p['h1']}<span class="fs">.</span></h1>
 <div class="ig-hero__r"><p class="ig-lede">{p['lede']}</p>
-<div class="ig-ctas"><a class="ig-btn ig-btn--k" href="#">Start free {ARROW}</a><a class="ig-btn ig-btn--o" href="integrations.html">Back to all integrations</a></div></div>
+<div class="ig-ctas"><a class="ig-btn ig-btn--k" href="#">Start free {ARROW}</a><a class="ig-btn ig-btn--o" href="{p.get('cta2',('integrations.html','Back to all integrations'))[0]}">{p.get('cta2',('integrations.html','Back to all integrations'))[1]}</a></div></div>
 </div>
 <div class="ig-stage ig-rv">
-<i aria-hidden="true" class="ig-ph" style="background-image:url(assets/dw/g7.jpg)"></i>
+<i aria-hidden="true" class="ig-ph" style="background-image:url(assets/dw/ig-{p['logo']}.jpg)"></i>
 <div class="ig-tool"><span class="ig-tile">{lg(p['logo'])}</span><span><b>{p['name']}</b><em>{p['tool']}</em></span></div>
 <i aria-hidden="true" class="ig-stage__ln"></i>
 <div aria-hidden="true" class="ig-win ig-win--card">
@@ -222,9 +222,180 @@ JIRA['body']=lambda p:(table(dict(h2='Status changes that start work.',intro='Yo
   ('play','Can start a workflow',['Status changes you choose, per project'])],
   by=('Writes made by','A bot identity scoped to the run'))))
 
-PAGES=[GITHUB,JIRA]
+
+# ---- v236: components shared by all six pages ----
+def access(s,p=None):
+    """Access on the Solutions 'Under the hood' layout: photo background and large rows."""
+    logo=CUR['logo']
+    rows=''.join(f'<div class="ig-ar ig-rv" style="--d:{i}"><b>{t}</b><ul>'+''.join(f'<li>{x}</li>' for x in items)+'</ul></div>' for i,(k,t,items) in enumerate(s['cols']))
+    rows+=f'<div class="ig-ar ig-ar--by ig-rv" style="--d:{len(s["cols"])}"><b>{s["by"][0]}</b><ul><li>{s["by"][1]}</li></ul></div>'
+    rel=''
+    if s.get('sol'):
+        rel='<div class="ps-rel"><span class="ps-mono">'+s['sol'][0]+'</span>'+''.join(f'<a href="{h}"><b>{t} →</b><span>{d}</span></a>' for h,t,d in s['sol'][1])+'</div>'
+    return f"""<section class="ps-under x-dark dark ig-access">
+<div aria-hidden="true" class="x-ph" style="background-image:url(assets/dw/ig-{logo}-d.jpg)"></div>
+<div class="ps-w">
+<span class="ps-mono ps-eb">{s['eb']}</span><h2 class="ps-h2">{s['h2']}</h2>
+<div class="ps-rows ig-arows">{rows}</div>
+{rel}
+</div>
+</section>
+"""
+def table(s):
+    n=len(s['cols'])
+    hd=''.join(f'<span role="columnheader">{h}</span>' for h in s['cols'])
+    rows=''.join(f'<div class="ig-fr ig-rv" role="row" style="--d:{i}">'+''.join(f'<span data-l="{s["cols"][j]}" role="cell">{c}</span>' for j,c in enumerate(r))+'</div>\n' for i,r in enumerate(s['rows']))
+    return f"""<section class="ig-sec ig-run dark">
+<div class="ps-w">
+{head(s['h2'],s.get('intro'),s.get('eb'))}
+<div class="ig-flow ig-flow--{n}" role="table">
+<div class="ig-flow__h" role="row">{hd}</div>
+{rows}</div>
+</div>
+</section>
+"""
+def guards(s):
+    lt=s.get('light')
+    cards=''.join(f'<article class="ig-g ig-rv" style="--d:{i%3}"><i>{ic(k)}</i><b>{t}</b><span>{d}</span></article>' for i,(k,t,d) in enumerate(s['cards']))
+    return f"""<section class="ig-sec ig-guard {'ig-guard--lt' if lt else 'dark'}">
+<div class="ps-w">
+{head(s['h2'],s.get('intro'),s.get('eb'))}
+<div class="ig-grd">{cards}</div>
+</div>
+</section>
+"""
+def steps(s):
+    it=''
+    for i,(lab,t,d,tag) in enumerate(s['steps']):
+        l=f'<span class="ig-st__l">{lab}</span>' if lab else ''
+        g=f'<em>{tag}</em>' if tag else ''
+        it+=f'<li class="ig-st ig-rv" style="--d:{i}"><i aria-hidden="true"></i>{l}<b>{t}</b><span>{d}</span>{g}</li>'
+    return f"""<section class="ig-sec ig-steps">
+<div class="ps-w">
+{head(s['h2'],s.get('intro'),s.get('eb'))}
+<ol class="ig-sts" style="--n:{len(s['steps'])}">{it}</ol>
+</div>
+</section>
+"""
+def ways(s):
+    cards=''
+    for i,(lab,t,d,(href,lt),pts) in enumerate(s['ways']):
+        li=''.join(f'<li><b>{a}</b><span>{b}</span></li>' for a,b in pts)
+        cards+=f'<article class="ig-wy ig-rv" style="--d:{i}"><span class="ig-wy__l">{lab}</span><h3>{t}</h3><p>{d}</p><ul>{li}</ul><a href="{href}">{lt} {ARROW}</a></article>'
+    return f"""<section class="ig-sec ig-wys dark">
+<div class="ps-w">
+{head(s['h2'],s.get('intro'),s.get('eb'))}
+<div class="ig-wyg">{cards}</div>
+</div>
+</section>
+"""
+def panel(s):
+    rows=''.join(f'<div class="ig-win__r" style="--i:{i}"><span>{a}</span><b>{b}</b></div>' for i,(a,b) in enumerate(s['rows']))
+    return f"""<section class="ig-sec ig-panel">
+<div class="ps-w">
+<div class="ig-panel__g">
+<div class="ig-rv"><span class="ig-eb">{s['eb']}</span><h2 class="ig-h2">{s['h2']}</h2><p class="ig-intro">{s['p']}</p></div>
+<div class="ig-pol ig-stage2 ig-rv" style="--d:1">
+<i aria-hidden="true" class="ig-ph" style="background-image:url(assets/dw/ig-{CUR['logo']}-d.jpg)"></i>
+<div aria-hidden="true" class="ig-win ig-win--card">
+<div class="ig-win__h"><span class="ig-dots"><i></i><i></i><i></i></span><span class="ig-win__t"><i>{lg(CUR['logo'])}</i>{s['win']}</span><span class="ig-win__s">{s['status']}</span></div>
+{rows}
+</div>
+</div>
+</div>
+</div>
+</section>
+"""
+BY_IAC=('Writes made by','Changes go through your infrastructure-as-code pipeline')
+FIGMA=dict(file='integrations-figma',name='Figma',logo='figma',tool='Linked frames and specs, read-only',
+ h1='What was designed <br class="ig-br"/>is what gets built',
+ lede='Link a Figma frame to a story and Revolte reads it as context, so acceptance criteria describe the real design and interface code follows it. The connection is read-only: Revolte never edits your files.',
+ card=dict(title='Figma frame',status='Read-only',big='Linked frame',sub='context for the run',rows=[
+  ('Refine','Acceptance criteria describe the frame',False),('Build','Interface code follows the design',False),('Review','Pull request links the frame',False),('Check','Accessibility checks before release',False),('Writes','None. Figma is never changed',True)]),
+ q='How does Revolte use Figma?',
+ a='Revolte connects to Figma in read-only mode. When a story links to a Figma frame, the design becomes part of the context for planning and implementation, so acceptance criteria and interface code reflect what was designed. Revolte never edits your Figma files.',
+ close=dict(h2='Link a frame. <br/>Ship the design as drawn',labels=['Frames','Specs','Acceptance criteria','Interface code'],next=('integrations-aws.html','See AWS')))
+FIGMA['body']=lambda p:(steps(dict(h2='From frame to pull request.',intro='The design shapes every step after it.',steps=[
+  (None,'Refine','Acceptance criteria describe the states and flows shown in the frame, not someone\'s memory of it.','Requirement grooming'),
+  (None,'Build','Interface code follows the layout and components in the design.','Full stack · Mobile'),
+  (None,'Review','The pull request links the frame it was built from, so reviewers can compare.','Every interface change'),
+  (None,'Check','Accessibility checks run on the built interface before release.','Accessibility testing')]))
+ +guards(dict(eb='Read-only, always',h2='Your design files stay yours.',intro='Revolte reads the frames linked to the work it\'s doing. It never edits, comments on or reorganises your Figma files.',cards=[
+  ('link','Only linked frames','Designs attached to a ticket or story, not your whole workspace.'),
+  ('lock','No writes','Figma is never changed by a run.'),
+  ('check','Used for the run','Design context is used during the run it was linked to.')]))
+ +access(dict(eb='Access',h2='What Revolte reads in Figma.',cols=[
+  ('eye','Reads',['Frames linked to a ticket or story','Specs and annotations on those frames']),
+  ('pen','Writes',['Nothing. Figma is never changed']),
+  ('play','Can start a workflow',['None. Design is context, not a trigger'])],by=('Writes made by','No writes'))))
+
+AWS=dict(file='integrations-aws',name='AWS',logo='aws',tool='Run in your account, review, find savings',cta2=('#','Book a demo'),
+ h1='Run in your AWS account. <br class="ig-br"/>Improve it too',
+ lede='Revolte can run its agent sandboxes inside your own AWS account, so code and execution stay under your controls. It can also review your AWS estate against the Well-Architected pillars, find and prove cost savings, and test resilience in windows you approve.',
+ card=dict(title='AWS account',status='Read-only by default',big='Your account',sub='bring your own cloud',rows=[
+  ('Sandboxes','One per run, destroyed when the run ends',False),('Network and identity','Your VPC and IAM rules',False),('Review','Well-Architected pillar scorecard',False),('Savings','Measured after a full window',True),('Changes','As code, applied after approval',False)]),
+ q='How does Revolte work with AWS?',
+ a='Revolte works with AWS in three ways. You can run Revolte\'s agent sandboxes in your own AWS account (bring your own cloud). Revolte can review your AWS estate against the Well-Architected pillars and find cost savings. And it can run resilience tests in approved windows. Access is read-only by default.',
+ close=dict(h2='Get a Well-Architected baseline <br/>for your estate',labels=['Inventory','Cost and usage','Findings','Changes as code'],next=('integrations-google-cloud.html','See Google Cloud')))
+AWS['body']=lambda p:(ways(dict(h2='Three ways Revolte uses AWS.',intro='Where it runs, what it reviews, what it saves.',ways=[
+  ('Run Revolte in your account','Bring your own cloud','On Enterprise, Revolte Harness runs agent sandboxes inside your AWS account, under your VPC, IAM and data residency rules. Each run gets its own sandbox, which is destroyed when the run ends.',('harness.html','Deployment options'),
+   [('Your network','Sandboxes run inside your controls.'),('Your identity rules','Access follows your IAM policies.'),('Same governance','Approvals and audit work exactly as in Revolte Cloud.')]),
+  ('Well-Architected review','AWS Well-Architected review','Revolte inventories your accounts, evaluates them against each pillar\'s questions and maps every finding to the workload that carries it. You get a ranked remediation backlog, not a generic checklist.',('solutions-one-off-assessments.html','One-off assessments'),
+   [('Pillar scorecard','Security, reliability, cost, performance, operations, sustainability.'),('Findings tied to workloads','So every item has an owner.'),('Gaps stated honestly','Where evidence is thin, the pillar is flagged rather than given a score.')]),
+  ('Cost and resilience','Cost and resilience','FinOps workflows find right-sizing and waste, raise the change as infrastructure code for approval, and measure the real saving after a full window. Resilience workflows inject failure only inside windows you\'ve signed off.',('solutions-fleet-operations.html','Fleet operations'),
+   [('Savings measured','Reported after the window, not estimated.'),('Changes as code','Applied through your infrastructure pipeline after approval.'),('Approved windows only','For any failure testing.')])]))
+ +access(dict(eb='Access',h2='Read-only by default. <br class="ig-br"/>Changes only on approval.',cols=[
+  ('eye','Reads',['Account and workload inventory','Configuration and utilisation','Cost and usage data']),
+  ('pen','Writes',['Infrastructure changes as code, opened for review','Applied through your pipeline after approval']),
+  ('play','Can start a workflow',['Cost anomaly alerts','Scheduled reviews'])],by=BY_IAC)))
+
+GCP=dict(file='integrations-google-cloud',name='Google Cloud',logo='google-cloud',tool='Run in your project, verify savings',cta2=('#','Book a demo'),
+ h1='Your Google Cloud project, <br class="ig-br"/>your rules',
+ lede='Run Revolte\'s agent sandboxes inside your own Google Cloud project for full control over where code is processed. Then let Revolte find and prove cost savings and test resilience, all with read-only access unless you approve a change.',
+ card=dict(title='Google Cloud project',status='Read-only by default',big='Your project',sub='bring your own cloud',rows=[
+  ('Agent sandboxes','One sandbox per run',False),('Code checkout and tests','Inside the sandbox',False),('Network access','Your VPC and firewall rules',False),('Identity','Your IAM policies and service accounts',False),('Approvals and audit trail','The same as Revolte Cloud',True)]),
+ q='How does Revolte work with Google Cloud?',
+ a='Revolte works with Google Cloud in two main ways. You can run Revolte\'s agent sandboxes in your own Google Cloud project (bring your own cloud), and Revolte can find and verify cost savings and run resilience tests in approved windows. Nothing changes in your project without approval.',
+ close=dict(h2='Keep the work <br/>in your project',labels=['Inventory','Billing and usage','Savings','Changes as code'],next=('integrations-mcp.html','See MCP connections')))
+GCP['body']=lambda p:(table(dict(h2='What runs where.',intro='With BYOC, the work happens in your project.',cols=['Part of a run','Where it happens with BYOC on Google Cloud'],rows=[
+  ('Agent sandboxes','Your Google Cloud project, one sandbox per run'),('Code checkout and tests','Inside the sandbox, in your project'),('Network access','Governed by your VPC and firewall rules'),('Identity','Your IAM policies and service accounts'),('Approvals and audit trail','The same as Revolte Cloud')]))
+ +guards(dict(light=True,eb='Optimise and test',h2='Lower costs you can prove. <br class="ig-br"/>Recovery you\'ve tested.',cards=[
+  ('check','Cost optimisation','Right-sizing and waste found from utilisation, changes raised as infrastructure code, and savings measured after a full window.'),
+  ('swap','Resilience testing','Failure injected against your recovery objectives, during agreed test windows only.'),
+  ('lock','Read-only by default','Nothing changes without a named person\'s approval.')]))
+ +access(dict(eb='Access',h2='What Revolte reads and <br class="ig-br"/>changes in Google Cloud.',cols=[
+  ('eye','Reads',['Project inventory','Configuration and utilisation','Billing and usage data']),
+  ('pen','Writes',['Proposed infrastructure changes, as reviewable code','Nothing applied without approval']),
+  ('play','Can start a workflow',['Cost anomaly alerts','Scheduled reviews'])],by=BY_IAC)))
+
+MCP=dict(file='integrations-mcp',name='MCP connections',logo='mcp',tool='Observability, chat, ITSM, internal tools',
+ h1='Connect any tool. <br class="ig-br"/>Keep every call on record',
+ lede='Beyond its native integrations, Revolte connects to observability, chat, ticketing, ITSM and your own internal systems through MCP, the open Model Context Protocol. You decide which tools each workflow can use and what it may do with them, and every call is logged.',
+ card=dict(title='MCP connection',status='On the allowlist',big='Any tool',sub='Model Context Protocol',rows=[
+  ('Declare','Allowlist per workflow',False),('Scope','Credentials per run',False),('Gate','Approval for risky actions',False),('Record','Every call logged',True)]),
+ q='What is MCP, and how does Revolte use it?',
+ a='MCP, the Model Context Protocol, is an open standard for connecting AI agents to tools and data. Revolte uses MCP to connect workflows to tools beyond its native integrations, such as observability, chat, ticketing, ITSM and your internal systems, with per-workflow allowlists, scoped credentials and every call recorded.',
+ close=dict(h2='Connect the rest <br/>of your stack',labels=['Observability','Chat','Trackers','Internal systems'],next=('integrations.html','Back to all integrations')))
+MCP['body']=lambda p:(steps(dict(h2='How an MCP call is governed.',intro='Open to any tool. Never open-ended.',steps=[
+  ('1 · Declare','Allowlist per workflow','Each workflow lists the tools and actions it may use. Nothing else is reachable.',None),
+  ('2 · Scope','Credentials per run','Access is issued for the run and expires with it.',None),
+  ('3 · Gate','Approval for risky actions','Write actions can require a named approver before they run.',None),
+  ('4 · Record','Every call logged','Each request and response is part of the run\'s audit trail.',None)]))
+ +table(dict(eb='What teams connect',h2='Common MCP connections, by job.',cols=['Category','Examples','What workflows do with them','Used in'],rows=[
+  ('Observability','Datadog, Grafana, New Relic','Read alerts, traces, logs and deployments','Incidents, defect triage, performance'),
+  ('Chat','Slack, Microsoft Teams','Post run updates and approval requests to invited channels','Any workflow'),
+  ('Trackers','Linear, Azure Boards','Read issues, post progress and evidence','Planning, features, defects'),
+  ('ITSM and incidents','ServiceNow, PagerDuty','Read incidents, write notes and change records','Incidents, support, release records'),
+  ('Security scanners','Your SAST, DAST and dependency tools','Read findings, re-scan to verify fixes','Security remediation'),
+  ('Internal systems','Deploy APIs, feature flags, service catalogues','Whatever you expose, within the allowlist','Workflows you build')]))
+ +panel(dict(eb='Your own tools',h2='Make internal systems <br class="ig-br"/>available to workflows.',p='Wrap an internal API in an MCP server, register it once, and it becomes available to the workflows you allow, with the same allowlists, approvals and audit trail as everything else.',
+  win='deploy-api',status='MCP server',rows=[('tool','deploy-api'),('actions','status (read), rollback (write)'),('allowed in','incident-management'),('approval','rollback → incident commander'),('audit','every call recorded')])))
+
+CUR=None
+PAGES=[GITHUB,JIRA,FIGMA,AWS,GCP,MCP]
 def build(p):
-    global MARK
+    global MARK,CUR
+    CUR=p
     doc=BS(open(f"{ROOT}/src/ps5-base/{p['file']}.html").read(),'html.parser')
     main=doc.find('main');main['id']='p-integrations'
     main['class']=[c for c in main.get('class',[]) if c not in('ps5','ig','ig-sub')]+['ps5','ig','ig-sub','ig-'+p['logo']]
