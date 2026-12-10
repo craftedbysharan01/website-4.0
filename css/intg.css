@@ -256,3 +256,40 @@
 #p-integrations .ig-row__a{margin-top:auto;grid-column:auto;grid-row:auto}
 @media(max-width:1000px){#p-integrations .ig-dir{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:620px){#p-integrations .ig-dir{grid-template-columns:1fr;gap:12px;margin-top:24px}#p-integrations .ig-row{min-height:0;padding:20px}#p-integrations .ig-row__n{gap:24px}#p-integrations .ig-row__t{top:20px;right:20px}}
+
+/* v227: three ways, matched to the Figma illustrations (gradient traces, no tool logos) */
+#p-integrations .ig-3{gap:0}
+#p-integrations .ig-way__v{max-width:426px;aspect-ratio:426/400;margin:0 auto 8px}
+#p-integrations .ig-way h3,#p-integrations .ig-way p{margin-left:max(10.3%,calc((100% - 426px)/2 + 44px))}
+#p-integrations .ig-tg1 path{fill:none;stroke-width:1.2}
+#p-integrations .ig-pl path{opacity:.55}
+#p-integrations .ig-pt circle{fill:#0f0f11;stroke:rgba(255,255,255,.7)}
+#p-integrations .ig-port rect{fill:#4e4e4e}
+#p-integrations .ig-bd{stroke:rgba(255,255,255,.3);opacity:.5}
+#p-integrations .ig-chip{background:#060607;border:1px solid rgba(255,255,255,.14);box-shadow:0 24px 48px rgba(0,0,0,.55)}
+#p-integrations .ig-chip::before{width:80%;height:80%;background:linear-gradient(180deg,#383838,#181819);border:1px solid rgba(255,255,255,.08);box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}
+#p-integrations .ig-chip>svg{width:43%}
+#p-integrations .ig-acct{height:36px;border-radius:16px;background:#0f0f11;color:#e4e4e7;padding:0 13px 0 7px}
+#p-integrations .ig-acct i{width:22px;height:22px}
+#p-integrations .ig-acct .ig-lg{width:14px;height:14px}
+#p-integrations .ig-lock{background:#0f0f11;border-color:rgba(255,255,255,.3)}
+#p-integrations .ig-out{background:#18181b;color:#e4e4e7;padding:8px 13px}
+#p-integrations .ig-v3{aspect-ratio:426/400;min-height:0}
+#p-integrations .ig-mcp{position:absolute;inset:0;justify-content:flex-start;padding-top:4.5%}
+#p-integrations .ig-mcp__hub{border-radius:15px;background:#1f1f1f;border:0;box-shadow:0 12px 24px rgba(0,0,0,.5)}
+#p-integrations .ig-mcp__hub .ig-lg{width:28px;height:28px}
+#p-integrations .ig-mcp__ln{height:20px}
+#p-integrations .ig-mcp ul{width:64.8%;gap:8px;margin-top:11px}
+#p-integrations .ig-mcp li{height:42px;border-radius:10px;background:#121215;border-color:rgba(255,255,255,.1);color:#e4e4e7;opacity:.8;gap:10px;padding:0 14px 0 16px;transition:margin .45s cubic-bezier(.2,.7,.2,1),height .45s cubic-bezier(.2,.7,.2,1),background .3s,border-color .3s,opacity .3s}
+#p-integrations .ig-mcp li.far{opacity:.55}
+#p-integrations .ig-mcp li i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.35);flex:none}
+#p-integrations .ig-mcp li em{color:#7d7d82}
+#p-integrations .ig-mcp li.on{opacity:1;height:52px;margin:0 -20px;background:#18181c;border-color:rgba(255,255,255,.28);box-shadow:0 12px 24px rgba(0,0,0,.4)}
+@media(max-width:860px){#p-integrations .ig-3{gap:48px}#p-integrations .ig-way h3,#p-integrations .ig-way p{margin-left:0}}
+/* v227: access principles, smaller type with numbers */
+#p-integrations .ig-pr button{grid-template-columns:26px minmax(0,1fr) minmax(0,1.25fr);gap:14px;padding:17px 0}
+#p-integrations .ig-pr button i{font:500 11px/1.6 var(--mono);font-style:normal;letter-spacing:.06em;color:#a5a5a1}
+#p-integrations .ig-pr button b{font-size:clamp(17px,1.35vw,19px);line-height:1.2}
+#p-integrations .ig-pr button span{font-size:14px;line-height:1.45}
+#p-integrations .ig-acc__g{align-items:start}
+@media(max-width:1100px){#p-integrations .ig-pr button{grid-template-columns:26px minmax(0,1fr);gap:6px 14px}#p-integrations .ig-pr button span{grid-column:2}}

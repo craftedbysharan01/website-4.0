@@ -34,8 +34,8 @@ function setF(f){tabs.forEach(function(b){b.setAttribute('aria-selected',b.datas
   if(r.dataset.mcp){$$('[data-all]',r).forEach(function(el){var t=el.dataset[on?f:'all']||el.dataset.all;if(el.textContent===t)return;el.classList.add('sw');setTimeout(function(){el.textContent=t;el.classList.remove('sw')},180)})}})}
 tabs.forEach(function(b){b.addEventListener('click',function(){setF(b.dataset.f)})});
 /* MCP list: the allowlisted connection moves through the list */
-var li=$$('.ig-mcp li'),mi=2;
-if(li.length&&!reduce)setInterval(function(){if(document.hidden)return;li[mi].classList.remove('on');mi=(mi+1)%li.length;li[mi].classList.add('on')},2400);
+var li=$$('.ig-mcp li'),mi=2;function mcp(){li.forEach(function(l,k){var d=Math.abs(k-mi);l.classList.toggle('on',d===0);l.classList.toggle('far',d>1)})}if(li.length)mcp();
+if(li.length&&!reduce)setInterval(function(){if(document.hidden)return;mi=(mi+1)%li.length;mcp()},2400);
 /* access principles: list drives the connection panel */
 var pr=$('.ig-pr'),pb=$$('.ig-pr button'),win=$('.ig-win'),pi=0,timer=null,seen=false;
 function setP(i){pi=i;pb.forEach(function(b,k){b.setAttribute('aria-pressed',k===i?'true':'false')});
