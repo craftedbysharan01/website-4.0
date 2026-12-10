@@ -387,3 +387,23 @@
 #p-workflows .wf-tabs{border-bottom:0}
 body:has(.nav:not(.away)) #p-workflows .wf-bar{top:60px}
 @media(max-width:860px){#p-workflows .wf-bar::before{display:none}#p-workflows .wf-tabs{border-bottom:1px solid rgba(255,255,255,.1)}}
+/* hero search is the centrepiece */
+#p-workflows .wf-find{width:min(980px,100%);gap:12px;margin-top:40px}
+#p-workflows .wf-find__bar{flex:1;min-width:0;display:flex;align-items:center;gap:8px;height:76px;padding:0 10px 0 24px;background:#fff;border:1px solid #cfcfcb;border-radius:8px;transition:border-color .2s,outline-color .2s;outline:4px solid rgba(17,17,16,.05)}
+#p-workflows .wf-find__bar:focus-within{border-color:var(--ink);outline-color:rgba(17,17,16,.1)}
+#p-workflows .wf-find__bar .wf-find__f{height:auto;padding:0;border:0;background:none;gap:14px;color:var(--ink)}
+#p-workflows .wf-find__bar .wf-ic{width:24px;height:24px}
+#p-workflows .wf-find__bar input{font-size:21px}
+#p-workflows .wf-find__bar input::-webkit-search-cancel-button{display:none}
+#p-workflows .wf-find__bar .wf-btn{height:56px;padding:0 24px;font-size:16px}
+#p-workflows .wf-find>.wf-btn{height:76px;padding:0 26px;font-size:16px;border-radius:8px;background:#fff}
+#p-workflows .wf-chips{margin-top:22px}
+@media(max-width:860px){
+#p-workflows .wf-find{margin-top:28px}
+#p-workflows .wf-find__bar{flex:1 0 100%;height:60px;padding:0 6px 0 16px}
+#p-workflows .wf-find__bar .wf-ic{width:20px;height:20px}
+#p-workflows .wf-find__bar input{font-size:17px}
+#p-workflows .wf-find__bar .wf-btn{flex:none;height:48px;padding:0 14px;font-size:14.5px}
+#p-workflows .wf-find>.wf-btn{flex:1 0 100%;height:48px}
+}
+#p-workflows .wf-find__bar .wf-find__f{flex:1 1 0;min-width:0}

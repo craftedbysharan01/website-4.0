@@ -92,8 +92,8 @@ body=f'''{SPRITE}
 <h1 class="wf-h1">Start from a workflow <br class="wf-br"/>that already works<span class="fs">.</span></h1>
 <p class="wf-lede">Pick a workflow for the job in front of you, from refining an epic to fixing a defect or migrating a COBOL program. Each one comes with its triggers, approvals and exit paths already designed, so your team can run it as it is or shape it to fit.</p>
 <form class="wf-find" id="wf-find" role="search">
-<label class="wf-find__f">{ic('search')}<span class="wf-sr">Search</span><input autocomplete="off" id="wf-hq" placeholder="Search" type="search"/></label>
-<button class="wf-btn wf-btn--k" type="submit">Browse the library {ARROW}</button>
+<div class="wf-find__bar"><label class="wf-find__f">{ic('search')}<span class="wf-sr">Search</span><input autocomplete="off" id="wf-hq" placeholder="Search" type="search"/></label>
+<button class="wf-btn wf-btn--k" type="submit">Browse the library {ARROW}</button></div>
 <a class="wf-btn wf-btn--o" href="#wl-own">Build your own</a>
 </form>
 <div class="wf-chips" id="wf-chips">{chips}</div>
