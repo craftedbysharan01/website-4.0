@@ -344,3 +344,5 @@
 @media(max-width:860px){#p-integrations .ig-acc__g{grid-template-columns:1fr}}
 #p-integrations .ig-acct i{color:#161614}
 @media(max-width:1100px){#p-integrations .ig-pr button{gap:4px 14px}}
+/* v233: run table, narrower Tool column */
+@media(min-width:861px){#p-integrations .ig-flow__h,#p-integrations .ig-fr{grid-template-columns:minmax(0,1.5fr) minmax(0,3fr) minmax(0,3fr) minmax(0,3.4fr)}}

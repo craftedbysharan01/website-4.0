@@ -2543,3 +2543,5 @@ main .hero .bg.p-sand{bottom:-360px!important;-webkit-mask-image:linear-gradient
 .hero{padding-top:132px!important}
 .hero .h-chip,.hero .wrap>.h-chip{margin-bottom:22px}
 @media(max-width:560px){.hero{padding-top:104px!important}.hero .h-chip,.hero .wrap>.h-chip{margin-bottom:16px}}
+/* v233: hero logos sit a fixed distance under the prompt instead of being pushed to the bottom */
+@media(min-width:761px){.hero>.wrap>.h-chip:first-child,.hero>.wrap>:first-child{margin-top:clamp(0px,calc((100svh - 815px)*.35),140px)}.hero>.wrap::after{content:"";flex:1 0 0}.hero>.wrap>.h-tl{margin-top:0!important;padding-top:64px}}
