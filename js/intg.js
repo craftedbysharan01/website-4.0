@@ -1,0 +1,49 @@
+/* All-integrations hub: reveals, hero lines, definition reveal, stack filter, MCP cycle, access principles */
+(function(){
+var root=document.getElementById('p-integrations');if(!root)return;
+var $=function(s,c){return (c||root).querySelector(s)},$$=function(s,c){return [].slice.call((c||root).querySelectorAll(s))};
+var reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+/* reveal on scroll */
+var io='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px',threshold:.08}):null;
+$$('.ig-rv,.ig-eco').forEach(function(el){io?io.observe(el):el.classList.add('in')});
+/* hero: curves from each tool card to the Revolte pill */
+var eco=$('.ig-eco'),svg=$('.ig-eco__ln');
+function lines(){if(!eco||!svg||getComputedStyle(svg).display==='none')return;
+ var b=eco.getBoundingClientRect(),hub=$('.ig-eco__hub').getBoundingClientRect(),out='';
+ svg.setAttribute('viewBox','0 0 '+b.width+' '+b.height);
+ var hy=hub.top+hub.height/2-b.top;
+ $$('.ig-tool',eco).forEach(function(t,i){var r=t.getBoundingClientRect(),left=r.left<hub.left;
+  var sx=(left?r.right:r.left)-b.left,sy=r.top+r.height/2-b.top,ex=(left?hub.left:hub.right)-b.left,dx=(ex-sx)*.55;
+  var d=left?'M'+sx+' '+sy+'C'+(sx+dx)+' '+sy+' '+(ex-dx)+' '+hy+' '+ex+' '+hy:'M'+ex+' '+hy+'C'+(ex-dx)+' '+hy+' '+(sx+dx)+' '+sy+' '+sx+' '+sy;
+  out+='<path data-i="'+i+'" d="'+d+'"/><path class="p" pathLength="100" style="--pd:'+(i*.55)+'s" d="'+d+'"/>'});
+ svg.innerHTML=out}
+if(eco){lines();addEventListener('resize',lines);addEventListener('load',lines);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(lines);
+ $$('.ig-tool',eco).forEach(function(t,i){var f=function(on){var p=svg.querySelector('path[data-i="'+i+'"]');if(p)p.classList.toggle('hot',on)};
+  t.addEventListener('mouseenter',function(){f(true)});t.addEventListener('mouseleave',function(){f(false)})})}
+/* definition: words darken as the paragraph scrolls through the viewport */
+var dp=$('.ig-def__p');
+if(dp&&!reduce){dp.innerHTML=dp.textContent.trim().split(/\s+/).map(function(w){return '<span class="w">'+w+'</span>'}).join(' ');
+ var ws=$$('.w',dp),tick=false;
+ var upd=function(){tick=false;var r=dp.getBoundingClientRect(),vh=innerHeight,p=(vh*.86-r.top)/(r.height+vh*.36);p=Math.max(0,Math.min(1,p));var n=Math.round(p*ws.length);
+  ws.forEach(function(w,i){w.classList.toggle('on',i<n)})};
+ addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(upd)}},{passive:true});upd()}
+/* check your stack: filter the directory */
+var tabs=$$('.ig-tabs button'),rows=$$('.ig-row');
+function setF(f){tabs.forEach(function(b){b.setAttribute('aria-selected',b.dataset.f===f?'true':'false')});
+ rows.forEach(function(r){var on=f==='all'||(' '+r.dataset.c+' ').indexOf(' '+f+' ')>-1;r.classList.toggle('off',!on);
+  if(r.dataset.mcp){$$('[data-all]',r).forEach(function(el){var t=el.dataset[on?f:'all']||el.dataset.all;if(el.textContent===t)return;el.classList.add('sw');setTimeout(function(){el.textContent=t;el.classList.remove('sw')},180)})}})}
+tabs.forEach(function(b){b.addEventListener('click',function(){setF(b.dataset.f)})});
+/* MCP list: the allowlisted connection moves through the list */
+var li=$$('.ig-mcp li'),mi=2;
+if(li.length&&!reduce)setInterval(function(){if(document.hidden)return;li[mi].classList.remove('on');mi=(mi+1)%li.length;li[mi].classList.add('on')},2400);
+/* access principles: list drives the connection panel */
+var pr=$('.ig-pr'),pb=$$('.ig-pr button'),win=$('.ig-win'),pi=0,timer=null,seen=false;
+function setP(i){pi=i;pb.forEach(function(b,k){b.setAttribute('aria-pressed',k===i?'true':'false')});
+ var p=pb[i].dataset.p;$$('.ig-win__r',win).forEach(function(r){r.classList.toggle('hot',r.dataset.p===p)})}
+function auto(){if(reduce||!pr)return;stop();pr.classList.add('auto');timer=setInterval(function(){if(!document.hidden)setP((pi+1)%pb.length)},5000)}
+function stop(){clearInterval(timer);timer=null;if(pr)pr.classList.remove('auto')}
+if(pr){setP(0);
+ pb.forEach(function(b,i){b.addEventListener('click',function(){stop();setP(i)});b.addEventListener('mouseenter',function(){stop();setP(i)});b.addEventListener('focus',function(){stop();setP(i)})});
+ pr.addEventListener('mouseleave',function(){if(seen)auto()});
+ if(io){new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){if(!seen){seen=true;setP(0)}auto()}else stop()})},{threshold:.3}).observe(pr)}}
+})();
