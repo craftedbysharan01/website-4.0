@@ -279,7 +279,7 @@ def steps(s):
         l=f'<span class="ig-st__l">{lab}</span>' if lab else ''
         g=f'<em>{tag}</em>' if tag else ''
         arr=f'<i aria-hidden="true" class="ig-fs__ar">{ARROW}</i>' if i<n-1 else ''
-        vis=f'<div aria-hidden="true" class="ig-fs__v"><i class="ig-ph" style="background-image:url(assets/dw/ig-{CUR["logo"]}.jpg)"></i>{v[i]}</div>' if v else ''
+        vis=f'<div aria-hidden="true" class="ig-fs__v"><i class="ig-ph" style="background-image:url(assets/dw/ig-{CUR["logo"]}-s.jpg)"></i>{v[i]}</div>' if v else ''
         it+=f'<li class="ig-fs ig-rv" style="--d:{i}">{vis}{arr}<div class="ig-fs__t">{l}<b>{t}</b><span>{d}</span>{g}</div></li>'
     return f"""<section class="ig-sec ig-steps ig-steps--v">
 <div class="ps-w">
