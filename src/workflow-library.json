@@ -1,0 +1,516 @@
+[
+ {
+  "sol": "ps",
+  "role": "pm,arch",
+  "start": "ticket",
+  "tools": "Jira",
+  "q": "requirement grooming and decomposition turns an epic into stories and acceptance criteria grounded in the code that exists today. plan and specify",
+  "solname": "Plan and specify",
+  "t": "Requirement grooming and decomposition",
+  "d": "Turns an epic into stories and acceptance criteria grounded in the code that exists today.",
+  "chips": [
+   "Jira"
+  ],
+  "when": "An epic reaches Ready for refinement",
+  "feat": false
+ },
+ {
+  "sol": "ps",
+  "role": "arch,lead",
+  "start": "manual",
+  "tools": "Jira",
+  "q": "solution blueprint compares two or three ways to build a change, scored on cost, blast radius and risk, with diagrams. plan and specify",
+  "solname": "Plan and specify",
+  "t": "Solution blueprint",
+  "d": "Compares two or three ways to build a change, scored on cost, blast radius and risk, with diagrams.",
+  "chips": [
+   "Jira"
+  ],
+  "when": "Started from a ticket or epic",
+  "feat": false
+ },
+ {
+  "sol": "fe",
+  "role": "dev",
+  "start": "ticket",
+  "tools": "Jira,GitHub,Figma",
+  "q": "full stack feature development takes a ready story through every layer it touches and returns one tested pull request. forward engineering",
+  "solname": "Forward engineering",
+  "t": "Full stack feature development",
+  "d": "Takes a ready story through every layer it touches and returns one tested pull request.",
+  "chips": [
+   "Jira",
+   "GitHub",
+   "Figma"
+  ],
+  "when": "A story reaches Ready for development",
+  "feat": false
+ },
+ {
+  "sol": "fe",
+  "role": "dev",
+  "start": "ticket",
+  "tools": "Jira,GitHub,Figma",
+  "q": "mobile app development builds a mobile feature and checks it on every device and os version you support. forward engineering",
+  "solname": "Forward engineering",
+  "t": "Mobile app development",
+  "d": "Builds a mobile feature and checks it on every device and OS version you support.",
+  "chips": [
+   "Jira",
+   "GitHub",
+   "Figma"
+  ],
+  "when": "A story on a mobile component",
+  "feat": false
+ },
+ {
+  "sol": "fe",
+  "role": "dev,sre",
+  "start": "ticket",
+  "tools": "Jira,GitHub,MCP",
+  "q": "triage and defect resolution reproduces a reported bug first, then fixes it and proves the fix with a regression test. forward engineering",
+  "solname": "Forward engineering",
+  "t": "Triage and defect resolution",
+  "d": "Reproduces a reported bug first, then fixes it and proves the fix with a regression test.",
+  "chips": [
+   "Jira",
+   "GitHub",
+   "MCP tools"
+  ],
+  "when": "A defect is assigned in Jira",
+  "feat": true
+ },
+ {
+  "sol": "fe",
+  "role": "dev,arch",
+  "start": "ticket",
+  "tools": "Jira,GitHub",
+  "q": "api and integration development changes an interface and verifies every known consumer before the change can merge. forward engineering",
+  "solname": "Forward engineering",
+  "t": "API and integration development",
+  "d": "Changes an interface and verifies every known consumer before the change can merge.",
+  "chips": [
+   "Jira",
+   "GitHub"
+  ],
+  "when": "A ticket on an API component",
+  "feat": false
+ },
+ {
+  "sol": "fe",
+  "role": "data",
+  "start": "ticket",
+  "tools": "Jira,GitHub",
+  "q": "data pipeline development changes a dbt model or pipeline and checks who really reads the columns it touches. forward engineering",
+  "solname": "Forward engineering",
+  "t": "Data pipeline development",
+  "d": "Changes a dbt model or pipeline and checks who really reads the columns it touches.",
+  "chips": [
+   "Jira",
+   "GitHub"
+  ],
+  "when": "A ticket on a data component",
+  "feat": false
+ },
+ {
+  "sol": "fe",
+  "role": "plat",
+  "start": "schedule",
+  "tools": "GitHub",
+  "q": "pipeline optimisation finds what slows ci in each repository and raises the changes that win the time back. forward engineering",
+  "solname": "Forward engineering",
+  "t": "Pipeline optimisation",
+  "d": "Finds what slows CI in each repository and raises the changes that win the time back.",
+  "chips": [
+   "GitHub"
+  ],
+  "when": "On a schedule",
+  "feat": false
+ },
+ {
+  "sol": "qe",
+  "role": "qe,dev",
+  "start": "event",
+  "tools": "GitHub",
+  "q": "regression test automation writes or repairs tests for changed code, keeping only tests that catch a real failure. quality engineering",
+  "solname": "Quality engineering",
+  "t": "Regression test automation",
+  "d": "Writes or repairs tests for changed code, keeping only tests that catch a real failure.",
+  "chips": [
+   "GitHub"
+  ],
+  "when": "A pull request opens, or main goes red",
+  "feat": false
+ },
+ {
+  "sol": "qe",
+  "role": "qe,dev",
+  "start": "event",
+  "tools": "GitHub",
+  "q": "accessibility testing tests interfaces against wcag and fixes what fails, leaving a short list for manual audit. quality engineering",
+  "solname": "Quality engineering",
+  "t": "Accessibility testing",
+  "d": "Tests interfaces against WCAG and fixes what fails, leaving a short list for manual audit.",
+  "chips": [
+   "GitHub"
+  ],
+  "when": "A release candidate is built",
+  "feat": false
+ },
+ {
+  "sol": "qe",
+  "role": "qe,dev",
+  "start": "schedule",
+  "tools": "GitHub",
+  "q": "flaky test triage separates real failures from noise, repairs unstable tests or parks them with a named owner and an end date. quality engineering",
+  "solname": "Quality engineering",
+  "t": "Flaky test triage",
+  "d": "Separates real failures from noise, repairs unstable tests or parks them with a named owner and an end date.",
+  "chips": [
+   "GitHub"
+  ],
+  "when": "On a schedule",
+  "feat": false
+ },
+ {
+  "sol": "qe",
+  "role": "qe",
+  "start": "manual",
+  "tools": "GitHub",
+  "q": "test case migration moves tests to a new framework in batches, proving each one asserts the same behaviour. quality engineering",
+  "solname": "Quality engineering",
+  "t": "Test case migration",
+  "d": "Moves tests to a new framework in batches, proving each one asserts the same behaviour.",
+  "chips": [
+   "GitHub"
+  ],
+  "when": "Assigned to a migration phase",
+  "feat": false
+ },
+ {
+  "sol": "qe",
+  "role": "qe,lead",
+  "start": "schedule",
+  "tools": "GitHub",
+  "q": "test case rationalisation removes duplicate and dead tests with evidence, without touching the only test that covers a risk. quality engineering",
+  "solname": "Quality engineering",
+  "t": "Test case rationalisation",
+  "d": "Removes duplicate and dead tests with evidence, without touching the only test that covers a risk.",
+  "chips": [
+   "GitHub"
+  ],
+  "when": "On a schedule or by programme",
+  "feat": false
+ },
+ {
+  "sol": "nf",
+  "role": "sre,qe",
+  "start": "event",
+  "tools": "GitHub,MCP",
+  "q": "performance testing load-tests a release candidate against your profile and traces any slowdown to the component behind it. non-functional assurance",
+  "solname": "Non-functional assurance",
+  "t": "Performance testing",
+  "d": "Load-tests a release candidate against your profile and traces any slowdown to the component behind it.",
+  "chips": [
+   "GitHub",
+   "MCP tools"
+  ],
+  "when": "A release candidate is built",
+  "feat": false
+ },
+ {
+  "sol": "nf",
+  "role": "sec,dev",
+  "start": "event",
+  "tools": "GitHub,MCP",
+  "q": "security testing and remediation takes scanner findings to fixes, and closes each one only when a re-scan comes back clean. non-functional assurance",
+  "solname": "Non-functional assurance",
+  "t": "Security testing and remediation",
+  "d": "Takes scanner findings to fixes, and closes each one only when a re-scan comes back clean.",
+  "chips": [
+   "GitHub",
+   "MCP tools"
+  ],
+  "when": "A scan finishes, or an advisory lands",
+  "feat": false
+ },
+ {
+  "sol": "nf",
+  "role": "sec",
+  "start": "manual",
+  "tools": "GitHub",
+  "q": "vapt testing and remediation maps pen-test findings to code, fixes them and packages the evidence for your retest. non-functional assurance",
+  "solname": "Non-functional assurance",
+  "t": "VAPT testing and remediation",
+  "d": "Maps pen-test findings to code, fixes them and packages the evidence for your retest.",
+  "chips": [
+   "GitHub"
+  ],
+  "when": "A pen-test report is uploaded",
+  "feat": false
+ },
+ {
+  "sol": "nf",
+  "role": "sre,plat",
+  "start": "schedule",
+  "tools": "AWS,Google Cloud,MCP",
+  "q": "resilience testing injects failure against your recovery objectives, only in windows you have approved. non-functional assurance",
+  "solname": "Non-functional assurance",
+  "t": "Resilience testing",
+  "d": "Injects failure against your recovery objectives, only in windows you have approved.",
+  "chips": [
+   "AWS",
+   "Google Cloud",
+   "MCP tools"
+  ],
+  "when": "On a schedule, inside an approved window",
+  "feat": false
+ },
+ {
+  "sol": "nf",
+  "role": "sec,lead",
+  "start": "schedule",
+  "tools": "GitHub,Jira",
+  "q": "soc 2 evidence capture builds an audit evidence pack for a control set from your delivery record, listing every gap. non-functional assurance",
+  "solname": "Non-functional assurance",
+  "t": "SOC 2 evidence capture",
+  "d": "Builds an audit evidence pack for a control set from your delivery record, listing every gap.",
+  "chips": [
+   "GitHub",
+   "Jira"
+  ],
+  "when": "On a schedule, or an audit request",
+  "feat": false
+ },
+ {
+  "sol": "nf",
+  "role": "sec,lead",
+  "start": "event",
+  "tools": "GitHub",
+  "q": "open-source compliance generates an sbom per release and blocks licences your policy does not allow. non-functional assurance",
+  "solname": "Non-functional assurance",
+  "t": "Open-source compliance",
+  "d": "Generates an SBOM per release and blocks licences your policy does not allow.",
+  "chips": [
+   "GitHub"
+  ],
+  "when": "A release is built",
+  "feat": false
+ },
+ {
+  "sol": "mg",
+  "role": "dev,plat",
+  "start": "manual",
+  "tools": "GitHub",
+  "q": "framework upgrades upgrades a service to a new framework or runtime, proven by your existing tests running unchanged. modernisation and migration",
+  "solname": "Modernisation and migration",
+  "t": "Framework upgrades",
+  "d": "Upgrades a service to a new framework or runtime, proven by your existing tests running unchanged.",
+  "chips": [
+   "GitHub"
+  ],
+  "when": "Assigned to an upgrade phase",
+  "feat": false
+ },
+ {
+  "sol": "mg",
+  "role": "arch,dev",
+  "start": "manual",
+  "tools": "GitHub",
+  "q": "legacy code migration translates cobol, pl/i or rpg programs and proves equivalence field by field. modernisation and migration",
+  "solname": "Modernisation and migration",
+  "t": "Legacy code migration",
+  "d": "Translates COBOL, PL/I or RPG programs and proves equivalence field by field.",
+  "chips": [
+   "GitHub"
+  ],
+  "when": "Assigned to a migration phase",
+  "feat": false
+ },
+ {
+  "sol": "mg",
+  "role": "data,arch",
+  "start": "manual",
+  "tools": "GitHub",
+  "q": "database migration moves schemas and stored logic to a new engine, reconciling every batch before it is accepted. modernisation and migration",
+  "solname": "Modernisation and migration",
+  "t": "Database migration",
+  "d": "Moves schemas and stored logic to a new engine, reconciling every batch before it is accepted.",
+  "chips": [
+   "GitHub"
+  ],
+  "when": "Assigned to a migration phase",
+  "feat": false
+ },
+ {
+  "sol": "fo",
+  "role": "sec,plat",
+  "start": "event",
+  "tools": "GitHub",
+  "q": "vulnerability remediation maps an advisory to each affected repository, rolls out patches wave by wave and verifies every one. fleet operations",
+  "solname": "Fleet operations",
+  "t": "Vulnerability remediation",
+  "d": "Maps an advisory to each affected repository, rolls out patches wave by wave and verifies every one.",
+  "chips": [
+   "GitHub"
+  ],
+  "when": "An advisory above your severity threshold",
+  "feat": false
+ },
+ {
+  "sol": "fo",
+  "role": "sec,plat",
+  "start": "schedule",
+  "tools": "GitHub",
+  "q": "sbom maintenance keeps bills of materials current across repositories, so exposure is known before the next advisory. fleet operations",
+  "solname": "Fleet operations",
+  "t": "SBOM maintenance",
+  "d": "Keeps bills of materials current across repositories, so exposure is known before the next advisory.",
+  "chips": [
+   "GitHub"
+  ],
+  "when": "On a schedule and every release",
+  "feat": false
+ },
+ {
+  "sol": "fo",
+  "role": "dev,arch",
+  "start": "schedule",
+  "tools": "GitHub",
+  "q": "documentation refresh finds where documentation no longer matches the code and raises the corrections. fleet operations",
+  "solname": "Fleet operations",
+  "t": "Documentation refresh",
+  "d": "Finds where documentation no longer matches the code and raises the corrections.",
+  "chips": [
+   "GitHub"
+  ],
+  "when": "On a schedule, or when documented code changes",
+  "feat": false
+ },
+ {
+  "sol": "fo",
+  "role": "plat,lead",
+  "start": "schedule",
+  "tools": "AWS,Google Cloud",
+  "q": "cloud resource finops finds waste and right-sizing, applies the change on approval and measures the real saving. fleet operations",
+  "solname": "Fleet operations",
+  "t": "Cloud resource FinOps",
+  "d": "Finds waste and right-sizing, applies the change on approval and measures the real saving.",
+  "chips": [
+   "AWS",
+   "Google Cloud"
+  ],
+  "when": "On a schedule, or a cost anomaly",
+  "feat": false
+ },
+ {
+  "sol": "fo",
+  "role": "data,plat",
+  "start": "schedule",
+  "tools": "MCP",
+  "q": "snowflake cost optimisation tunes warehouses, auto-suspend and costly queries, then measures the credit saving. fleet operations",
+  "solname": "Fleet operations",
+  "t": "Snowflake cost optimisation",
+  "d": "Tunes warehouses, auto-suspend and costly queries, then measures the credit saving.",
+  "chips": [
+   "MCP tools"
+  ],
+  "when": "On a schedule, or a credit spike",
+  "feat": false
+ },
+ {
+  "sol": "ro",
+  "role": "sre",
+  "start": "event",
+  "tools": "MCP,GitHub",
+  "q": "incident management narrows an incident to its likely cause and readies a fix, with a human commander approving every action. run and operate",
+  "solname": "Run and operate",
+  "t": "Incident management",
+  "d": "Narrows an incident to its likely cause and readies a fix, with a human commander approving every action.",
+  "chips": [
+   "MCP tools",
+   "GitHub"
+  ],
+  "when": "An incident is raised",
+  "feat": false
+ },
+ {
+  "sol": "ro",
+  "role": "sre,dev",
+  "start": "ticket",
+  "tools": "Jira,MCP",
+  "q": "automated production support investigates l2 and l3 tickets against the live system, then resolves or escalates with context. run and operate",
+  "solname": "Run and operate",
+  "t": "Automated production support",
+  "d": "Investigates L2 and L3 tickets against the live system, then resolves or escalates with context.",
+  "chips": [
+   "Jira",
+   "MCP tools"
+  ],
+  "when": "A support ticket is assigned",
+  "feat": false
+ },
+ {
+  "sol": "ro",
+  "role": "sre,plat",
+  "start": "event",
+  "tools": "GitHub,MCP",
+  "q": "production support runbook generation keeps runbooks true to the live system, with every step executed before it is published. run and operate",
+  "solname": "Run and operate",
+  "t": "Production support runbook generation",
+  "d": "Keeps runbooks true to the live system, with every step executed before it is published.",
+  "chips": [
+   "GitHub",
+   "MCP tools"
+  ],
+  "when": "A service is registered, or its code changes",
+  "feat": false
+ },
+ {
+  "sol": "ro",
+  "role": "lead,plat",
+  "start": "event",
+  "tools": "GitHub,Jira,MCP",
+  "q": "release notes generation assembles release notes by audience, approval evidence and a rollback plan for the change record. run and operate",
+  "solname": "Run and operate",
+  "t": "Release notes generation",
+  "d": "Assembles release notes by audience, approval evidence and a rollback plan for the change record.",
+  "chips": [
+   "GitHub",
+   "Jira",
+   "MCP tools"
+  ],
+  "when": "A release candidate is promoted",
+  "feat": false
+ },
+ {
+  "sol": "oo",
+  "role": "plat,arch",
+  "start": "manual",
+  "tools": "AWS",
+  "q": "aws well-architected review reviews aws accounts against the pillars and returns a ranked backlog tied to workloads. one-off assessments",
+  "solname": "One-off assessments",
+  "t": "AWS Well-Architected review",
+  "d": "Reviews AWS accounts against the pillars and returns a ranked backlog tied to workloads.",
+  "chips": [
+   "AWS"
+  ],
+  "when": "Started for an account or workload",
+  "feat": false
+ },
+ {
+  "sol": "oo",
+  "role": "arch,lead",
+  "start": "manual",
+  "tools": "GitHub",
+  "q": "vendor code assessment checks a supplier's handover for quality, security, licences and whether it builds at all. one-off assessments",
+  "solname": "One-off assessments",
+  "t": "Vendor code assessment",
+  "d": "Checks a supplier's handover for quality, security, licences and whether it builds at all.",
+  "chips": [
+   "GitHub"
+  ],
+  "when": "Started at handover",
+  "feat": false
+ }
+]
