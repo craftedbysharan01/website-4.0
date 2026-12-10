@@ -258,28 +258,54 @@ def guards(s):
 </div>
 </section>
 """
+OKI='<svg aria-hidden="true" viewBox="0 0 16 16"><path d="m4 8.3 2.6 2.6L12 5.400"/></svg>'
+NOI='<svg aria-hidden="true" viewBox="0 0 16 16"><path d="m5 5 6 6M11 5l-6 6"/></svg>'
+WIRE='<span class="igv-wf"><i class="t"></i><i class="f"></i><i class="f"></i><i class="b"></i></span>'
+SV={
+'figma':[
+ f'<div class="igv-c igv-ref"><div class="igv-hd">{lg("figma")}Checkout · frame</div><div class="igv-ref__g">{WIRE}<ul class="igv-ck"><li>{OKI}Empty state</li><li>{OKI}Error state</li><li>{OKI}Success state</li><li>{OKI}Pay disabled until valid</li></ul></div></div>',
+ '<div class="igv-c igv-code"><div class="igv-hd"><i class="igv-dot"></i>Checkout.tsx</div><pre><span class="ln"><em>&lt;Checkout&gt;</em></span><span class="ln">  <em>&lt;CardInput</em> <u>state</u>=<s>{state}</s><em>/&gt;</em></span><span class="ln">  <em>&lt;ErrorText</em> <u>when</u>=<s>"invalid"</s><em>/&gt;</em></span><span class="ln">  <em>&lt;PayButton</em> <u>disabled</u>=<s>{!valid}</s><em>/&gt;</em></span><span class="ln"><em>&lt;/Checkout&gt;</em></span></pre></div>',
+ f'<div class="igv-c igv-pr"><div class="igv-hd">{lg("github")}#1182 · Draft pull request</div><div class="igv-pr__lk">{lg("figma")}<span>Linked frame<b>Checkout</b></span></div><div class="igv-pr__cmp"><span><em>Design</em>{WIRE}</span><span><em>Built</em>{WIRE}</span></div><div class="igv-ok">{OKI}Matches the frame</div></div>',
+ f'<div class="igv-c igv-a11"><div class="igv-hd"><i class="igv-dot"></i>Accessibility checks</div><ul class="igv-ck igv-ck--r"><li>{OKI}Colour contrast<b>Pass</b></li><li>{OKI}Labels on inputs<b>Pass</b></li><li>{OKI}Focus order<b>Pass</b></li><li>{OKI}Screen reader names<b>Pass</b></li></ul><div class="igv-bar"><i></i></div></div>'],
+'mcp':[
+ f'<div class="igv-c igv-al"><div class="igv-hd"><i class="igv-dot"></i>incident-management · allowlist</div><ul class="igv-ck igv-ck--r"><li>{OKI}datadog<b>read</b></li><li>{OKI}slack<b>post</b></li><li>{OKI}deploy-api<b>rollback</b></li><li class="no">{NOI}anything else<b>not reachable</b></li></ul></div>',
+ '<div class="igv-c igv-tok"><div class="igv-hd"><i class="igv-dot"></i>Credential · run-2041</div><code>scope: datadog.read, slack.post</code><div class="igv-tok__t"><span>Issued at run start</span><span>Expires with the run</span></div><div class="igv-bar igv-bar--dn"><i></i></div></div>',
+ '<div class="igv-c igv-gate"><div class="igv-hd"><i class="igv-dot igv-dot--w"></i>Approval needed</div><b class="igv-gate__a">deploy-api · rollback</b><span class="igv-gate__w">Write action. Waiting for the incident commander.</span><div class="igv-gate__b"><i>Approve</i><i>Decline</i></div></div>',
+ '<div class="igv-c igv-log"><div class="igv-hd"><i class="igv-dot"></i>Run audit trail</div><ol><li><time>11:02</time>datadog.read<b>200</b></li><li><time>11:03</time>slack.post<b>200</b></li><li><time>11:05</time>rollback approved<b>ok</b></li><li><time>11:06</time>deploy-api.rollback<b>200</b></li></ol></div>']}
 def steps(s):
-    it=''
+    it='';v=SV.get(CUR['logo'])
+    n=len(s['steps'])
     for i,(lab,t,d,tag) in enumerate(s['steps']):
         l=f'<span class="ig-st__l">{lab}</span>' if lab else ''
         g=f'<em>{tag}</em>' if tag else ''
-        it+=f'<li class="ig-st ig-rv" style="--d:{i}"><i aria-hidden="true"></i>{l}<b>{t}</b><span>{d}</span>{g}</li>'
-    return f"""<section class="ig-sec ig-steps">
+        arr=f'<i aria-hidden="true" class="ig-fs__ar">{ARROW}</i>' if i<n-1 else ''
+        vis=f'<div aria-hidden="true" class="ig-fs__v"><i class="ig-ph" style="background-image:url(assets/dw/ig-{CUR["logo"]}.jpg)"></i>{v[i]}</div>' if v else ''
+        it+=f'<li class="ig-fs ig-rv" style="--d:{i}">{vis}{arr}<div class="ig-fs__t">{l}<b>{t}</b><span>{d}</span>{g}</div></li>'
+    return f"""<section class="ig-sec ig-steps ig-steps--v">
 <div class="ps-w">
 {head(s['h2'],s.get('intro'),s.get('eb'))}
-<ol class="ig-sts" style="--n:{len(s['steps'])}">{it}</ol>
+<ol class="ig-fsg" style="--n:{n}">{it}</ol>
 </div>
 </section>
 """
+WV={
+'aws':[
+ '<div class="w-acct"><span class="w-cap">Your AWS account</span><div class="w-vpc"><span class="w-cap">Your VPC · your IAM policies · your region</span><div class="w-sbx"><span><i></i>run-2042<em>running</em></span><span><i></i>run-2043<em>running</em></span><span class="gone"><i></i>run-2041<em>destroyed at run end</em></span></div></div><div class="w-gov"><span>Approvals</span><span>Audit trail</span><span>Same as Revolte Cloud</span></div></div>',
+ '<div class="w-wa"><div class="w-hd"><span>Pillar scorecard</span><em>Example</em></div>'+''.join(f'<div class="w-p"><span>{n}</span><i style="--v:{v}%"></i><b>{t}</b></div>' for n,v,t in [('Security',72,'8 findings'),('Reliability',64,'11 findings'),('Cost',58,'14 findings'),('Performance',81,'5 findings'),('Operations',69,'9 findings')])+'<div class="w-p w-p--x"><span>Sustainability</span><i></i><b>Evidence thin · flagged</b></div></div>',
+ '<div class="w-cost"><div class="w-hd"><span>Spend on a right-sized service</span><em>Example</em></div><div class="w-ch">'+''.join(f'<i style="--h:{h}%"{" class=a" if k>5 else ""}></i>' for k,h in enumerate([92,95,90,94,93,91,64,61,63,60,62,61]))+'<span class="w-mk">Change applied</span><span class="w-win">Full window measured</span></div><div class="w-flow"><span>Change as code</span><span>Approved</span><span>Applied by your pipeline</span><span class="ok">Saving reported</span></div></div>']}
 def ways(s):
-    cards=''
+    tabs='';pans=''
+    v=WV.get(CUR['logo'],[])
     for i,(lab,t,d,(href,lt),pts) in enumerate(s['ways']):
-        li=''.join(f'<li><b>{a}</b><span>{b}</span></li>' for a,b in pts)
-        cards+=f'<article class="ig-wy ig-rv" style="--d:{i}"><span class="ig-wy__l">{lab}</span><h3>{t}</h3><p>{d}</p><ul>{li}</ul><a href="{href}">{lt} {ARROW}</a></article>'
+        li=''.join(f'<li>{OKI}<span><b>{a}</b> {b}</span></li>' for a,b in pts)
+        on='true' if i==0 else 'false'
+        tabs+=f'<button aria-selected="{on}" class="ig-tb" data-t="{i}" role="tab" type="button"><span class="ig-tb__l">{lab}</span><i class="ig-tb__p"></i></button>'
+        vis=f'<div aria-hidden="true" class="ig-tp__v"><i class="ig-ph" style="background-image:url(assets/dw/ig-{CUR["logo"]}-d.jpg)"></i>{v[i]}</div>' if i<len(v) else ''
+        pans+=f'<div class="ig-tp{" on" if i==0 else ""}" data-t="{i}" role="tabpanel"><div class="ig-tp__c"><h3>{t}</h3><p>{d}</p><ul>{li}</ul><a href="{href}">{lt} {ARROW}</a></div>{vis}</div>'
     return f"""<section class="ig-sec ig-wys dark">
 <div class="ps-w">
 {head(s['h2'],s.get('intro'),s.get('eb'))}
-<div class="ig-wyg">{cards}</div>
+<div class="ig-wt ig-rv" style="--d:1"><div class="ig-tbr" role="tablist">{tabs}</div><div class="ig-tps">{pans}</div></div>
 </div>
 </section>
 """

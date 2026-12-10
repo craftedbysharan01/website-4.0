@@ -47,3 +47,28 @@ if(pr){setP(0);
  pr.addEventListener('mouseleave',function(){if(seen)auto()});
  if(io){new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){if(!seen){seen=true;setP(0)}auto()}else stop()})},{threshold:.3}).observe(pr)}}
 })();
+/* v239: illustrated steps cycle, ways tabs */
+(function(){
+var root=document.getElementById('p-integrations');if(!root)return;
+var reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+var g=root.querySelector('.ig-fsg');
+if(g){var it=[].slice.call(g.children),k=-1,t=null;
+ function step(){if(k>=0)it[k].classList.remove('on');k=(k+1)%it.length;it[k].classList.add('on','seen');}
+ if(reduce){it.forEach(function(e){e.classList.add('seen')})}
+ else if('IntersectionObserver' in window){new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){if(!t){step();t=setInterval(step,2600)}}else if(t){clearInterval(t);t=null}})},{threshold:.35}).observe(g)}
+ else{it.forEach(function(e){e.classList.add('seen')})}
+ it.forEach(function(e,i){e.addEventListener('mouseenter',function(){if(t){clearInterval(t);t=null}if(k>=0)it[k].classList.remove('on');k=i;e.classList.add('on','seen')})});
+}
+var tb=root.querySelector('.ig-wt');
+if(tb){var bs=[].slice.call(tb.querySelectorAll('.ig-tb')),ps=[].slice.call(tb.querySelectorAll('.ig-tp')),cur=0,tm=null,DUR=8000,vis=false;
+ tb.style.setProperty('--tt',DUR/1000+'s');
+ function show(i){cur=i;bs.forEach(function(b,j){b.setAttribute('aria-selected',j===i?'true':'false')});ps.forEach(function(p,j){p.classList.toggle('on',j===i)});
+  var b=bs[i];b.querySelector('.ig-tb__p').offsetWidth;}
+ function restart(){var p=bs[cur].querySelector('.ig-tb__p');bs[cur].setAttribute('aria-selected','false');p.offsetWidth;bs[cur].setAttribute('aria-selected','true')}
+ function go(){clearTimeout(tm);if(reduce||tb.classList.contains('held')||!vis)return;tm=setTimeout(function(){show((cur+1)%bs.length);go()},DUR)}
+ bs.forEach(function(b,i){b.addEventListener('click',function(){tb.classList.add('held');clearTimeout(tm);show(i)});
+  b.addEventListener('keydown',function(e){var d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(d){e.preventDefault();var n=(cur+d+bs.length)%bs.length;tb.classList.add('held');show(n);bs[n].focus()}})});
+ if(reduce)tb.classList.add('held');
+ if('IntersectionObserver' in window){new IntersectionObserver(function(es){es.forEach(function(e){vis=e.isIntersecting;if(vis){restart();go()}else clearTimeout(tm)})},{threshold:.3}).observe(tb)}
+}
+})();
