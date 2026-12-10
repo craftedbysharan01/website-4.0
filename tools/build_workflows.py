@@ -87,7 +87,6 @@ chips=''.join(f'<button data-s="{k}" type="button">{ic(k)}{n}</button>' for k,n 
 
 body=f'''{SPRITE}
 <section class="wf-hero">
-<i aria-hidden="true" class="wf-hero__bg" style="background-image:url(assets/dw/wf-hero.jpg)"></i>
 <div class="ps-w wf-hero__in">
 <nav aria-label="Breadcrumb" class="wf-crumb"><a href="index.html">Home</a><span>/</span><span>Workflows</span></nav>
 <p class="wf-kick"><i></i>AI engineering workflow library · Ready-to-run workflows across the software lifecycle</p>
