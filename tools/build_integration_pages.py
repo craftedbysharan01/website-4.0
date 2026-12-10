@@ -324,7 +324,7 @@ def ways(s):
         on='true' if i==0 else 'false'
         tabs+=f'<button aria-selected="{on}" class="ig-tb" data-t="{i}" role="tab" type="button"><span class="ig-tb__l">{lab}</span><i class="ig-tb__p"></i></button>'
         vis=f'<div aria-hidden="true" class="ig-tp__v"><i class="ig-ph" style="background-image:url(assets/dw/ig-{CUR["logo"]}-d.jpg)"></i>{v[i]}</div>' if i<len(v) else ''
-        pans+=f'<div class="ig-tp{" on" if i==0 else ""}" data-t="{i}" role="tabpanel"><div class="ig-tp__c"><h3>{t}</h3><p>{d}</p><ul>{li}</ul><a href="{href}">{lt} {ARROW}</a></div>{vis}</div>'
+        pans+=f'<div class="ig-tp{" on" if i==0 else ""}" data-t="{i}" role="tabpanel"><div class="ig-tp__c"><p>{d}</p><ul>{li}</ul><a href="{href}">{lt} {ARROW}</a></div>{vis}</div>'
     return f"""<section class="ig-sec ig-wys dark">
 <div class="ps-w">
 {head(s['h2'],s.get('intro'),s.get('eb'))}

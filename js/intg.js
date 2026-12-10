@@ -30,7 +30,7 @@ if(dp&&!reduce){dp.innerHTML=dp.textContent.trim().split(/\s+/).map(function(w){
 /* check your stack: filter the directory */
 var tabs=$$('.ig-tabs button'),rows=$$('.ig-row');
 function setF(f){tabs.forEach(function(b){b.setAttribute('aria-selected',b.dataset.f===f?'true':'false')});
- rows.forEach(function(r){var on=f==='all'||(' '+r.dataset.c+' ').indexOf(' '+f+' ')>-1;r.classList.toggle('off',!on);
+ rows.forEach(function(r){var on=f==='all'||(' '+r.dataset.c+' ').indexOf(' '+f+' ')>-1;var was=r.classList.contains('off');r.classList.toggle('off',!on);if(on&&f!==r._f){r.classList.remove('pop');void r.offsetWidth;r.classList.add('pop')}r._f=f;
   if(r.dataset.mcp){$$('[data-all]',r).forEach(function(el){var t=el.dataset[on?f:'all']||el.dataset.all;if(el.textContent===t)return;el.classList.add('sw');setTimeout(function(){el.textContent=t;el.classList.remove('sw')},180)})}})}
 tabs.forEach(function(b){b.addEventListener('click',function(){setF(b.dataset.f)})});
 /* MCP list: the allowlisted connection moves through the list */

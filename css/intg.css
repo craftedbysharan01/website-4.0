@@ -731,3 +731,9 @@
 #p-integrations .ig-jvs{min-height:220px}
 #p-integrations .ig-jg li{font-size:9px;gap:4px}}
 @media(prefers-reduced-motion:reduce){#p-integrations .ig-jv,#p-integrations .ig-js{transition:none}}
+/* v242 hub filter shows only matching tools; AWS tab panels lead with the description */
+#p-integrations .ig-row.off{display:none!important}
+#p-integrations .ig-row.pop{animation:ig-pop .5s cubic-bezier(.2,.7,.2,1) both}
+@keyframes ig-pop{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+#p-integrations .ig-tp__c>p:first-child{margin-top:0;font:400 clamp(17px,1.4vw,19px)/1.6 var(--body);color:rgba(255,255,255,.8)}
+@media(prefers-reduced-motion:reduce){#p-integrations .ig-row.pop{animation:none}}
