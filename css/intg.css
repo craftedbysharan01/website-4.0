@@ -335,3 +335,12 @@
 @media(prefers-reduced-motion:reduce){#p-integrations .ig-in,#p-integrations .ig-orb,#p-integrations .ig-slow{display:none}}
 @media(max-width:860px){#p-integrations .ig-cd>.ig-chip--gh{--s:100px!important}}
 #p-integrations .ig-slow path{animation-fill-mode:backwards}
+
+/* v230: connection panel. Bare GitHub logo, no caption, narrower card */
+#p-integrations .ig-win__t i{width:auto;height:auto;background:none;border:0;border-radius:0;color:#fff}
+#p-integrations .ig-win__t i .ig-lg{width:20px;height:20px}
+#p-integrations .ig-acc__g{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}
+#p-integrations .ig-pol{padding:clamp(20px,2.4vw,32px)}
+@media(max-width:860px){#p-integrations .ig-acc__g{grid-template-columns:1fr}}
+#p-integrations .ig-acct i{color:#161614}
+@media(max-width:1100px){#p-integrations .ig-pr button{gap:4px 14px}}
