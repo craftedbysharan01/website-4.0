@@ -182,4 +182,4 @@ def build(slug):
     html=html.replace('</body>','\n'.join(TAIL_JS+([JR_JS] if 'ps-jr' in html else [])+([CYC_JS] if ('a-cyc--v' in html or 'ps-sav' in html or 'class="rf"' in html or 'ps-xw' in html or 'ps-gt' in html or 'ps-tl' in html or 'oo-uc' in html or 'ps-rt' in html or 'oo-fx' in html) else []))+'\n</body>')
     open(ROOT+'/'+f,'w').write(html)
     print(f,len(out),'sections')
-for p in PAGES+[k for k in INT if k!='integrations']: build(p)  # the hub is built by tools/build_integrations_hub.py
+for p in PAGES+[k for k in INT if k not in('integrations','integrations-github','integrations-jira')]: build(p)  # the hub is built by tools/build_integrations_hub.py

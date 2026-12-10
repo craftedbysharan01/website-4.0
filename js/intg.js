@@ -37,9 +37,9 @@ tabs.forEach(function(b){b.addEventListener('click',function(){setF(b.dataset.f)
 var li=$$('.ig-mcp li'),mi=2;function mcp(){li.forEach(function(l,k){var d=Math.abs(k-mi);l.classList.toggle('on',d===0);l.classList.toggle('far',d>1)})}if(li.length)mcp();
 if(li.length&&!reduce)setInterval(function(){if(document.hidden)return;mi=(mi+1)%li.length;mcp()},2400);
 /* access principles: list drives the connection panel */
-var pr=$('.ig-pr'),pb=$$('.ig-pr button'),win=$('.ig-win'),pi=0,timer=null,seen=false;
+var pr=$('.ig-pr'),pb=$$('.ig-pr button'),win=$('.ig-acc .ig-win'),pi=0,timer=null,seen=false;
 function setP(i){pi=i;pb.forEach(function(b,k){b.setAttribute('aria-pressed',k===i?'true':'false')});
- var p=pb[i].dataset.p;$$('.ig-win__r',win).forEach(function(r){r.classList.toggle('hot',r.dataset.p===p)})}
+ var p=pb[i].dataset.p;$$('.ig-win__r',win).forEach(function(r){r.classList.toggle('hot',(' '+r.dataset.p+' ').indexOf(' '+p+' ')>-1)})}
 function auto(){if(reduce||!pr)return;stop();pr.classList.add('auto');timer=setInterval(function(){if(!document.hidden)setP((pi+1)%pb.length)},5000)}
 function stop(){clearInterval(timer);timer=null;if(pr)pr.classList.remove('auto')}
 if(pr){setP(0);
