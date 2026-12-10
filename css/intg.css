@@ -293,3 +293,14 @@
 #p-integrations .ig-pr button span{font-size:14px;line-height:1.45}
 #p-integrations .ig-acc__g{align-items:start}
 @media(max-width:1100px){#p-integrations .ig-pr button{grid-template-columns:26px minmax(0,1fr);gap:6px 14px}#p-integrations .ig-pr button span{grid-column:2}}
+
+/* v228: three ways as filled cards; native traces toned down */
+#p-integrations .ig-3{gap:20px}
+#p-integrations .ig-way{background:#141416;border:1px solid rgba(255,255,255,.08);border-radius:6px;padding:8px 0 36px;overflow:hidden}
+#p-integrations .ig-way h3,#p-integrations .ig-way p{margin-left:36px;margin-right:36px}
+#p-integrations .ig-pt circle{fill:#141416}
+#p-integrations .ig-v1 .ig-pt circle{stroke:rgba(255,255,255,.4)}
+#p-integrations .ig-v1 .ig-pl path{opacity:.3}
+@media(max-width:860px){#p-integrations .ig-3{gap:16px}#p-integrations .ig-way h3,#p-integrations .ig-way p{margin-left:24px;margin-right:24px}#p-integrations .ig-way{padding-bottom:28px}}
+#p-integrations .ig-mcp__hub{flex:none}
+@media(max-width:860px){#p-integrations .ig-v3{aspect-ratio:auto;height:384px}}
