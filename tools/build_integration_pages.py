@@ -293,6 +293,29 @@ WV={
  '<div class="w-acct"><span class="w-cap">Your AWS account</span><div class="w-vpc"><span class="w-cap">Your VPC · your IAM policies · your region</span><div class="w-sbx"><span><i></i>run-2042<em>running</em></span><span><i></i>run-2043<em>running</em></span><span class="gone"><i></i>run-2041<em>destroyed at run end</em></span></div></div><div class="w-gov"><span>Approvals</span><span>Audit trail</span><span>Same as Revolte Cloud</span></div></div>',
  '<div class="w-wa"><div class="w-hd"><span>Pillar scorecard</span><em>Example</em></div>'+''.join(f'<div class="w-p"><span>{n}</span><i style="--v:{v}%"></i><b>{t}</b></div>' for n,v,t in [('Security',72,'8 findings'),('Reliability',64,'11 findings'),('Cost',58,'14 findings'),('Performance',81,'5 findings'),('Operations',69,'9 findings')])+'<div class="w-p w-p--x"><span>Sustainability</span><i></i><b>Evidence thin · flagged</b></div></div>',
  '<div class="w-cost"><div class="w-hd"><span>Spend on a right-sized service</span><em>Example</em></div><div class="w-ch">'+''.join(f'<i style="--h:{h}%"{" class=a" if k>5 else ""}></i>' for k,h in enumerate([92,95,90,94,93,91,64,61,63,60,62,61]))+'<span class="w-mk">Change applied</span><span class="w-win">Full window measured</span></div><div class="w-flow"><span>Change as code</span><span>Approved</span><span>Applied by your pipeline</span><span class="ok">Saving reported</span></div></div>']}
+def journey(s):
+    v=SV[CUR['logo']];n=len(s['steps'])
+    st='';seg='';vw=''
+    for i,(lab,t,d,tag) in enumerate(s['steps']):
+        num,word=lab.split(' · ')
+        on=' on' if i==0 else ''
+        st+=f'<li class="ig-js{on}" data-j="{i}"><span class="ig-js__l"><i>{int(num):02d}</i>{word}</span><h3>{t}</h3><p>{d}</p></li>'
+        seg+=f'<li class="{"on" if i==0 else ""}" data-j="{i}"><b>{int(num):02d}</b>{word}</li>'
+        vw+=f'<div class="ig-jv ig-fs in seen{on}" data-j="{i}">{v[i]}</div>'
+    w=s['win']
+    return f"""<section class="ig-sec ig-jrs">
+<div class="ps-w">
+{head(s['h2'],s.get('intro'),s.get('eb'))}
+<div class="ig-jr">
+<ol class="ig-jss">{st}</ol>
+<div class="ig-jp"><i aria-hidden="true" class="ig-ph" style="background-image:url(assets/dw/ig-{CUR['logo']}.jpg)"></i>
+<div aria-hidden="true" class="ig-jw"><div class="ig-jw__h"><span class="ig-dots"><i></i><i></i><i></i></span><span class="ig-jw__t"><b>{w[0]}</b><small>{w[1]}</small></span></div>
+<ol class="ig-jg">{seg}</ol><div class="ig-jvs">{vw}</div></div>
+</div>
+</div>
+</div>
+</section>
+"""
 def ways(s):
     tabs='';pans=''
     v=WV.get(CUR['logo'],[])
@@ -396,7 +419,7 @@ MCP=dict(file='integrations-mcp',name='MCP connections',logo='mcp',tool='Observa
  q='What is MCP, and how does Revolte use it?',
  a='MCP, the Model Context Protocol, is an open standard for connecting AI agents to tools and data. Revolte uses MCP to connect workflows to tools beyond its native integrations, such as observability, chat, ticketing, ITSM and your internal systems, with per-workflow allowlists, scoped credentials and every call recorded.',
  close=dict(h2='Connect the rest <br/>of your stack',labels=['Observability','Chat','Trackers','Internal systems'],next=('integrations.html','Back to all integrations')))
-MCP['body']=lambda p:(steps(dict(h2='How an MCP call is governed.',intro='Open to any tool. Never open-ended.',steps=[
+MCP['body']=lambda p:(journey(dict(win=('MCP call · deploy-api','incident-management · run 2041'),h2='How an MCP call is governed.',intro='Open to any tool. Never open-ended.',steps=[
   ('1 · Declare','Allowlist per workflow','Each workflow lists the tools and actions it may use. Nothing else is reachable.',None),
   ('2 · Scope','Credentials per run','Access is issued for the run and expires with it.',None),
   ('3 · Gate','Approval for risky actions','Write actions can require a named approver before they run.',None),

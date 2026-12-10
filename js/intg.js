@@ -34,7 +34,7 @@ function setF(f){tabs.forEach(function(b){b.setAttribute('aria-selected',b.datas
   if(r.dataset.mcp){$$('[data-all]',r).forEach(function(el){var t=el.dataset[on?f:'all']||el.dataset.all;if(el.textContent===t)return;el.classList.add('sw');setTimeout(function(){el.textContent=t;el.classList.remove('sw')},180)})}})}
 tabs.forEach(function(b){b.addEventListener('click',function(){setF(b.dataset.f)})});
 /* MCP list: the allowlisted connection moves through the list */
-var li=$$('.ig-mcp li'),mi=2;function mcp(){li.forEach(function(l,k){var d=Math.abs(k-mi);l.classList.toggle('on',d===0);l.classList.toggle('far',d>1)})}if(li.length)mcp();
+var li=$$(':scope .ig-mcp li'),mi=2;function mcp(){li.forEach(function(l,k){var d=Math.abs(k-mi);l.classList.toggle('on',d===0);l.classList.toggle('far',d>1)})}if(li.length)mcp();
 if(li.length&&!reduce)setInterval(function(){if(document.hidden)return;mi=(mi+1)%li.length;mcp()},2400);
 /* access principles: list drives the connection panel */
 var pr=$('.ig-pr'),pb=$$('.ig-pr button'),win=$('.ig-acc .ig-win'),pi=0,timer=null,seen=false;
@@ -71,4 +71,20 @@ if(tb){var bs=[].slice.call(tb.querySelectorAll('.ig-tb')),ps=[].slice.call(tb.q
  if(reduce)tb.classList.add('held');
  if('IntersectionObserver' in window){new IntersectionObserver(function(es){es.forEach(function(e){vis=e.isIntersecting;if(vis){restart();go()}else clearTimeout(tm)})},{threshold:.3}).observe(tb)}
 }
+})();
+/* v241: MCP scroll journey */
+(function(){
+var root=document.getElementById('p-integrations');if(!root)return;
+var jr=root.querySelector('.ig-jr');if(!jr)return;
+var st=[].slice.call(jr.querySelectorAll('.ig-js')),sg=[].slice.call(jr.querySelectorAll('.ig-jg li')),vw=[].slice.call(jr.querySelectorAll('.ig-jv')),cur=-1;
+function set(i){if(i===cur)return;cur=i;[st,sg,vw].forEach(function(a){a.forEach(function(e,j){e.classList.toggle('on',j===i)})});
+ var v=vw[i];v.classList.remove('seen');void v.offsetWidth;v.classList.add('seen')}
+var mq=matchMedia('(max-width:860px)');
+if('IntersectionObserver' in window){
+ var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)set(+e.target.dataset.j)})},{rootMargin:'-45% 0px -45% 0px'});
+ var io2=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&e.intersectionRatio>.6)set(+e.target.dataset.j)})},{root:jr.querySelector('.ig-jss'),threshold:[.6]});
+ st.forEach(function(e){(mq.matches?io2:io).observe(e)});
+}
+sg.forEach(function(e,i){e.addEventListener('click',function(){set(i)})});
+set(0);
 })();
