@@ -39,26 +39,20 @@ def ic(k): return f'<svg aria-hidden="true" viewBox="0 0 24 24">{IC[k]}</svg>'
 def lg(k): return f'<svg aria-hidden="true" class="ig-lg" viewBox="0 0 18 18"><use href="#lg-{k}"></use></svg>'
 
 def hero(p):
-    OK=' class="ok"'
-    rows=''.join(f'<div class="ig-win__r" style="--i:{i}"><span>{a}</span><b{OK if ok else ""}>{b}</b></div>' for i,(a,b,ok) in enumerate(p['card']['rows']))
-    c=p['card']
+    c2=p.get('cta2',('integrations.html','Back to all integrations'))
     return f'''<section class="ig-hero">
 <div class="ps-w">
 <nav aria-label="Breadcrumb" class="ig-crumb"><a href="index.html">Home</a><span>/</span><a href="integrations.html">Integrations</a><span>/</span><span>{p['name']}</span></nav>
 <div class="ig-hero__g">
 <h1 class="ig-h1">{p['h1']}<span class="fs">.</span></h1>
 <div class="ig-hero__r"><p class="ig-lede">{p['lede']}</p>
-<div class="ig-ctas"><a class="ig-btn ig-btn--k" href="#">Start free {ARROW}</a><a class="ig-btn ig-btn--o" href="{p.get('cta2',('integrations.html','Back to all integrations'))[0]}">{p.get('cta2',('integrations.html','Back to all integrations'))[1]}</a></div></div>
+<div class="ig-ctas"><a class="ig-btn ig-btn--k" href="#">Start free {ARROW}</a><a class="ig-btn ig-btn--o" href="{c2[0]}">{c2[1]}</a></div></div>
 </div>
-<div class="ig-stage ig-rv">
+<div class="ig-pair" role="img" aria-label="{p['name']} connected to Revolte">
 <i aria-hidden="true" class="ig-ph" style="background-image:url(assets/dw/ig-{p['logo']}.jpg)"></i>
-<div class="ig-tool"><span class="ig-tile">{lg(p['logo'])}</span><span><b>{p['name']}</b><em>{p['tool']}</em></span></div>
-<i aria-hidden="true" class="ig-stage__ln"></i>
-<div aria-hidden="true" class="ig-win ig-win--card">
-<div class="ig-win__h"><span class="ig-dots"><i></i><i></i><i></i></span><span class="ig-win__t"><i>{lg(p['logo'])}</i>{c['title']}</span><span class="ig-win__s">{c['status']}</span></div>
-<div class="ig-win__hd"><b>{c['big']}</b><code>{c['sub']}</code></div>
-{rows}
-</div>
+<span aria-hidden="true" class="ig-pl ig-pl--{p['logo']}">{lg(p['logo'])}</span>
+<i aria-hidden="true" class="ig-pair__ln"></i>
+<span aria-hidden="true" class="ig-pl ig-pl--rv">{MARK}</span>
 </div>
 </div>
 </section>

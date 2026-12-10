@@ -5,7 +5,7 @@ var $=function(s,c){return (c||root).querySelector(s)},$$=function(s,c){return [
 var reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
 /* reveal on scroll */
 var io='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px',threshold:.08}):null;
-$$('.ig-rv,.ig-eco').forEach(function(el){io?io.observe(el):el.classList.add('in')});
+$$('.ig-rv,.ig-eco,.ig-pair').forEach(function(el){io?io.observe(el):el.classList.add('in')});
 /* hero: curves from each tool card to the Revolte pill */
 var eco=$('.ig-eco'),svg=$('.ig-eco__ln');
 function lines(){if(!eco||!svg||getComputedStyle(svg).display==='none')return;
