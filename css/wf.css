@@ -380,3 +380,10 @@
 #p-workflows .wf-tw td+td{margin-top:6px;font-size:15px!important;line-height:1.5!important}
 #p-workflows .wf-tw td:last-child{color:var(--ink)!important}
 }
+/* library filter bar: sticks to the top, full page width, solid background */
+#p-workflows .wf-lib{overflow-x:clip}
+#p-workflows .wf-bar{top:0;z-index:20;background:none;backdrop-filter:none;-webkit-backdrop-filter:none;transition:top .3s ease}
+#p-workflows .wf-bar::before{content:"";position:absolute;top:0;bottom:0;left:-100vw;right:-100vw;background:var(--dk);border-bottom:1px solid rgba(255,255,255,.1);z-index:-1}
+#p-workflows .wf-tabs{border-bottom:0}
+body:has(.nav:not(.away)) #p-workflows .wf-bar{top:60px}
+@media(max-width:860px){#p-workflows .wf-bar::before{display:none}#p-workflows .wf-tabs{border-bottom:1px solid rgba(255,255,255,.1)}}
