@@ -90,7 +90,6 @@ body=f'''{SPRITE}
 <i aria-hidden="true" class="wf-hero__bg" style="background-image:url(assets/dw/wf-hero.jpg)"></i>
 <div class="ps-w wf-hero__in">
 <nav aria-label="Breadcrumb" class="wf-crumb"><a href="index.html">Home</a><span>/</span><span>Workflows</span></nav>
-<p class="wf-kick"><i></i>AI engineering workflow library · Ready-to-run workflows across the software lifecycle</p>
 <h1 class="wf-h1">Start from a workflow <br class="wf-br"/>that already works<span class="fs">.</span></h1>
 <p class="wf-lede">Pick a workflow for the job in front of you, from refining an epic to fixing a defect or migrating a COBOL program. Each one comes with its triggers, approvals and exit paths already designed, so your team can run it as it is or shape it to fit.</p>
 <form class="wf-find" id="wf-find" role="search">
