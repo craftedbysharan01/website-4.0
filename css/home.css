@@ -2543,3 +2543,8 @@ main .hero .bg.p-sand{bottom:-360px!important;-webkit-mask-image:linear-gradient
 .hero{padding-top:132px!important}
 .hero .h-chip,.hero .wrap>.h-chip{margin-bottom:22px}
 @media(max-width:560px){.hero{padding-top:104px!important}.hero .h-chip,.hero .wrap>.h-chip{margin-bottom:16px}}
+/* v224: compliance row under the hero logos */
+.hero .h-cert{position:relative;z-index:3;display:flex;justify-content:center;flex-wrap:wrap;gap:10px 36px;margin:-6px 0 0;padding:0;list-style:none}
+.hero .h-cert li{display:flex;align-items:center;gap:8px;color:rgba(255,255,255,.82);font-size:13px;font-weight:500;letter-spacing:.01em}
+.hero .h-cert svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:560px){.hero .h-cert{gap:10px 20px;margin-top:20px}.hero .h-cert li{font-size:12px}}
