@@ -19,6 +19,7 @@ sym=''
 for k,v in LOGOS.items():
     inner=re.sub(r'^<svg[^>]*>|</svg>$','',v)
     if k in('github','mcp'): inner=re.sub(r'fill="(#161614|black)"','fill="currentColor"',inner)
+    if k=='aws': inner=inner.replace('fill="#252F3E"','fill="currentColor"')
     sym+=f'<symbol id="lg-{k}" viewBox="0 0 18 18">{inner}</symbol>'
 SPRITE=f'<svg aria-hidden="true" class="rv-sprite" height="0" style="position:absolute" width="0">{sym}</svg>'
 logo=doc.select_one('#nav .logo svg')

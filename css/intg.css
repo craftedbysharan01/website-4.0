@@ -304,3 +304,34 @@
 @media(max-width:860px){#p-integrations .ig-3{gap:16px}#p-integrations .ig-way h3,#p-integrations .ig-way p{margin-left:24px;margin-right:24px}#p-integrations .ig-way{padding-bottom:28px}}
 #p-integrations .ig-mcp__hub{flex:none}
 @media(max-width:860px){#p-integrations .ig-v3{aspect-ratio:auto;height:384px}}
+
+/* v229: access principles with icons (numbers removed) */
+#p-integrations .ig-pr button{grid-template-columns:22px minmax(0,1fr) minmax(0,1.25fr);gap:14px;align-items:start}
+#p-integrations .ig-pr button i{display:block;width:20px;height:20px;margin-top:1px;color:#a5a5a1;transition:color .3s}
+#p-integrations .ig-pr button i svg{display:block;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+#p-integrations .ig-pr button[aria-pressed=true] i,#p-integrations .ig-pr button:hover i{color:var(--ink)}
+#p-integrations .ig-pr button span{padding-top:2px}
+@media(max-width:1100px){#p-integrations .ig-pr button{grid-template-columns:22px minmax(0,1fr)}}
+/* v229: run table without the hover line, header arrows or logo tiles */
+#p-integrations .ig-fr::after{display:none}
+#p-integrations .ig-flow__h span+span+span::before{display:none}
+#p-integrations .ig-fr__n{gap:10px}
+#p-integrations .ig-fr__n .ig-tile{width:auto;height:auto;background:none;border:0;border-radius:0;color:#fff}
+#p-integrations .ig-fr__n .ig-tile:last-of-type{margin-right:2px}
+#p-integrations .ig-fr__n .ig-lg{width:20px;height:20px}
+/* v229: closing diagram. Fast line in from GitHub, a light that circles the Revolte chip, slow lines out to the chips */
+#p-integrations .ig-cd{container-type:inline-size}
+#p-integrations .ig-cd .ig-tr path{stroke:rgba(255,255,255,.16)}
+#p-integrations .ig-cd .ig-tr path[stroke]{stroke:url(#ig-gc)}
+#p-integrations .ig-ring{fill:none;stroke:rgba(255,255,255,.1);stroke-width:1}
+#p-integrations .ig-in{fill:none;stroke:#fff;stroke-width:1.6;stroke-linecap:round;stroke-dasharray:34 166;animation:ig-in 1.5s cubic-bezier(.5,0,.6,1) infinite}
+@keyframes ig-in{from{stroke-dashoffset:34}to{stroke-dashoffset:-100}}
+#p-integrations .ig-orb rect{fill:none;stroke:#fff;stroke-width:1.5;stroke-linecap:round;stroke-dasharray:16 84;animation:ig-orb 4.5s linear infinite}
+#p-integrations .ig-orb rect.g{stroke-width:5;stroke-dasharray:9 91;opacity:.35;filter:blur(4px)}
+@keyframes ig-orb{from{stroke-dashoffset:-37}to{stroke-dashoffset:-137}}
+#p-integrations .ig-slow path{fill:none;stroke:rgba(255,255,255,.75);stroke-width:1.3;stroke-linecap:round;stroke-dasharray:9 191;animation:ig-outp 9s linear infinite;animation-delay:var(--pd,0s)}
+@keyframes ig-outp{from{stroke-dashoffset:9}to{stroke-dashoffset:-191}}
+#p-integrations .ig-cd .ig-lab{position:absolute;z-index:1}
+@media(prefers-reduced-motion:reduce){#p-integrations .ig-in,#p-integrations .ig-orb,#p-integrations .ig-slow{display:none}}
+@media(max-width:860px){#p-integrations .ig-cd>.ig-chip--gh{--s:100px!important}}
+#p-integrations .ig-slow path{animation-fill-mode:backwards}
