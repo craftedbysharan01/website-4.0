@@ -2539,3 +2539,7 @@ main .hero .bg.p-sand{bottom:-360px!important;-webkit-mask-image:linear-gradient
 .hero .h-chip i{width:7px;height:7px;border-radius:1px;background:#fff}
 .hero h1{margin-top:14px!important}
 @media(max-width:560px){.hero{padding-top:88px!important}.hero .h-chip{font-size:12px;padding:0}}
+/* v223: more room around the hero chip (below nav, above headline) */
+.hero{padding-top:132px!important}
+.hero .h-chip,.hero .wrap>.h-chip{margin-bottom:22px}
+@media(max-width:560px){.hero{padding-top:104px!important}.hero .h-chip,.hero .wrap>.h-chip{margin-bottom:16px}}
