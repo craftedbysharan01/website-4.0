@@ -50,9 +50,9 @@ def hero(p):
 </div>
 <div class="ig-pair" role="img" aria-label="{p['name']} connected to Revolte">
 <i aria-hidden="true" class="ig-ph" style="background-image:url(assets/dw/ig-{p['logo']}.jpg)"></i>
-<span aria-hidden="true" class="ig-pl ig-pl--{p['logo']}">{lg(p['logo'])}</span>
+<span aria-hidden="true" class="ig-lt ig-lt--{p['logo']}">{lg(p['logo'])}</span>
 <i aria-hidden="true" class="ig-pair__ln"></i>
-<span aria-hidden="true" class="ig-pl ig-pl--rv">{MARK}</span>
+<span aria-hidden="true" class="ig-lt ig-lt--rv">{MARK}</span>
 </div>
 </div>
 </section>
