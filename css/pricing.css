@@ -515,3 +515,5 @@ header.nav:not(.away)~main#p-gloss.prc .pz-tbl:not(.pz-tbl--mx) thead th{top:60p
 #p-gloss.prc .pz-rec .x-rec__w{flex:0 1 auto;margin:0}
 #p-gloss.prc .pz-rec .x-rec__t small{margin:0 0 0 auto;flex:none}
 @media (max-width:480px){#p-gloss.prc .pz-rec .x-rec__h{gap:10px;padding:14px}#p-gloss.prc .pz-rec .x-rec__w{font-size:13.5px;overflow:visible}#p-gloss.prc .pz-rec .x-rec__id{margin-left:6px;padding:4px 6px;font-size:10px}#p-gloss.prc .pz-rec .x-rec__t small{font-size:9.5px;letter-spacing:0}#p-gloss.prc .pz-rec .x-rec__t{gap:8px}}
+#p-gloss.prc .pz-cards .pz-price{margin-top:14px}
+#p-gloss.prc .pz-cards .pz-btn{margin-top:18px}
