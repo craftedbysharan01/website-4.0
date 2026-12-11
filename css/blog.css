@@ -287,11 +287,3 @@
 #p-blog .bl-th__i{display:grid;place-items:center;background:#f1f2f4;color:var(--ink)}
 #p-blog .bl-th__i .bl-ic{width:20px;height:20px}
 #p-blog .bl-th:hover .bl-th__i{background:#fff;box-shadow:inset 0 0 0 1px var(--hair)}
-/* v287: featured card in a warm orange, pale and yellow zone */
-#p-blog .bl-feat{background:#fdf1e1}
-#p-blog .bl-feat:hover{background:#fcebd5}
-#p-blog .bl-cv--xl{background:#f6c98f}
-#p-blog .bl-cv--xl>i:first-child{background-size:cover!important;background-position:center!important;transform:none}
-#p-blog .bl-cv--xl .bl-cv__t{color:#111110;text-shadow:none}
-#p-blog .bl-cv--xl .bl-cv__l{stroke:#111110;opacity:.16}
-#p-blog .bl-cv--xl>.bl-cv__g{opacity:.75}
