@@ -15,6 +15,9 @@ PAGE='blog-'+TEMPLATE+'.html'
 ARROW='<svg aria-hidden="true" class="bl-ar" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>'
 SEARCH='<svg aria-hidden="true" class="bl-ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg>'
 CHEV='<svg aria-hidden="true" class="bl-ic bl-chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>'
+# cover colours rotate post by post so a run of one category is not one colour
+PAL=['why-we-build-it-this-way','leadership-and-operating-model','governance-and-trust','agentic-sdlc','evidence-and-quality','platform-and-context']
+IDX={p['slug']:i for i,p in enumerate(POSTS)}
 def h(s): return int(hashlib.md5(s.encode()).hexdigest(),16)
 def _wave(i):
     y0=75+i*8.5;a=i*1.9
@@ -34,7 +37,8 @@ def cover(p,cls=''):
     long=' is-long' if len(p['t'])>46 else ''
     art=LINES if v=='l' else ''
     if v=='c': art=f'<span aria-hidden="true" class="bl-cv__c"><span class="bl-cv__p"><em>Trigger</em><u class="is-box"></u><em>Steps</em>{_steps(k)}</span></span>'
-    return (f'<span class="bl-cv bl-cv--{v}{flip}{long} {cls}"><i style="background-image:url(assets/blog/cv-{p["cat"]}.jpg);background-position:{x}% {y}%"></i>'
+    img=PAL[IDX[p['slug']]%len(PAL)]
+    return (f'<span class="bl-cv bl-cv--{v}{flip}{long} {cls}"><i style="background-image:url(assets/blog/cv-{img}.jpg);background-position:{x}% {y}%"></i>'
             f'<i aria-hidden="true" class="bl-cv__g"></i>{art}<b aria-hidden="true" class="bl-cv__t">{p["t"]}</b></span>')
 def esc(s): return s.replace('&','&amp;').replace('"','&quot;')
 def data(p): return f'data-cat="{p["cat"]}" data-aud="{esc(p["aud"])}" data-q="{esc((p["t"]+" "+p["d"]).lower())}"'
