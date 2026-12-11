@@ -412,3 +412,6 @@ body:has(.nav:not(.away)) #p-workflows .wf-bar{top:60px}
 #p-workflows .wf-find__bar .wf-btn:hover{background:none;color:#000}
 #p-workflows .wf-find__bar{padding-right:8px}
 @media(max-width:860px){#p-workflows .wf-find__bar .wf-btn{height:32px;padding:0 10px}}
+/* search bar: no stroke */
+#p-workflows .wf-find__bar{border-color:transparent;outline:0}
+#p-workflows .wf-find__bar:focus-within{border-color:transparent;outline:2px solid rgba(17,17,16,.28)}
