@@ -268,7 +268,6 @@ body=f'''{SPRITE}
 <div class="wf-o wf-o--ji"><div class="wf-o__h"><span>{lg('jira')}PAY-1047 · Jira</span></div>
 <div class="wf-o__c"><i>{MARK}</i><div><em>Comment from Revolte</em><p>Reproduced at 8f3c21a and fixed. Root cause: rounding before conversion in <code>refunds/calc.py</code>. Regression test added. Pull request #1209 is ready for review.</p><a href="delivery-intelligence.html">Run record {ARROW}</a></div></div></div>
 </div>
-<p class="wf-note">Illustrative outputs.</p>
 </div>
 </section>
 <section class="wf-sec wf-tune dark">
