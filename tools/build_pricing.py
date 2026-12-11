@@ -113,9 +113,9 @@ body=f'''
 <div class="ps-w">
 <div class="pz-hero__t"><span class="pz-pill">Outcome-based pricing</span>
 <h1 class="gx-h1">Priced per service. <br/>Unlimited users<span class="fs">.</span></h1></div>
-<div class="pz-bill"><p>Prices in USD. Annual billing saves 20%.</p>
+<div class="pz-panel"><div class="pz-bill"><p>Prices in USD. Annual billing saves 20%.</p>
 <div aria-label="Billing period" class="pz-tg" role="group"><button aria-pressed="false" data-bill="m" type="button">Monthly</button><button aria-pressed="true" data-bill="a" type="button">Annual <em>Save 20%</em></button></div></div>
-<div class="pz-cards">{"".join(card(p,i) for i,p in enumerate(PLANS))}</div>
+<div class="pz-cards">{"".join(card(p,i) for i,p in enumerate(PLANS))}</div></div>
 </div>
 </section>
 <section class="gx-sec pz-cmp">

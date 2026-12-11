@@ -219,3 +219,18 @@
 #p-gloss.prc .pz-card.is-hl{box-shadow:none}
 #p-gloss.prc .pz-tg em{opacity:1;color:#1d7a3a}
 #p-gloss.prc .pz-tg button[aria-pressed=true] em{color:#3fb950}
+/* v329 (Partha's comment): grey container behind the billing bar and cards; all four cards white; Growth marked only by an orange top line */
+#p-gloss.prc .pz-panel{padding:clamp(16px,2vw,28px);border-radius:8px;background:#f3f4f6}
+#p-gloss.prc .pz-pill,#p-gloss.prc .pz-tg{background:#fff;border-color:#e6e8eb}
+#p-gloss.prc .pz-tg{background:#fff}
+#p-gloss.prc .pz-card,#p-gloss.prc .pz-card.is-hl{position:relative;overflow:hidden;background:#fff;border-color:#e6e8eb;color:var(--ink)}
+#p-gloss.prc .pz-card .pz-lim div,#p-gloss.prc .pz-card.is-hl .pz-lim div{border-color:var(--hair)}
+#p-gloss.prc .pz-card.is-hl :is(.pz-tag,.pz-lim dt){color:var(--mut)}
+#p-gloss.prc .pz-card.is-hl :is(.pz-sh,.pz-inc h4,.pz-nt,.pz-price small){color:var(--mut2)}
+#p-gloss.prc .pz-card.is-hl .pz-inc .pz-ck{color:#1d7a3a}
+#p-gloss.prc .pz-card:not(.is-hl) .pz-btn{background:#fff;border-color:#d4d4d0}
+#p-gloss.prc .pz-card.is-hl .pz-btn{background:var(--dk);border-color:var(--dk);color:#fff}
+#p-gloss.prc .pz-card.is-hl .pz-btn:hover{background:#000}
+#p-gloss.prc .pz-card.is-hl::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:#FF473A}
+#p-gloss.prc .pz-sh{min-height:3em}
+@media (max-width:640px){#p-gloss.prc .pz-sh{min-height:0}}
