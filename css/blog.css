@@ -376,3 +376,7 @@
 #p-blog .bl-tail__t>b{margin:0;font-size:clamp(26px,2.3vw,32px);line-height:1.1;max-width:none}
 #p-blog .bl-tail__t>span:last-child{margin-top:10px;font-size:16px}
 @media (max-width:760px){#p-blog .bl-tail{align-items:flex-start;padding:28px 24px;gap:24px}}
+
+/* v306: line covers use a workflow-graph pattern (step nodes and right-angle connectors) instead of waves */
+#p-blog .bl-cv__g2{opacity:.3;stroke-width:1}
+#p-blog .bl-row .bl-cv__g2{opacity:.42}

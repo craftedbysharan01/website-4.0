@@ -23,7 +23,21 @@ def _wave(i):
     y0=75+i*8.5;a=i*1.9
     pts=' '.join(f'{x},{y0+a*math.sin(x/240*math.pi*3):.1f}' for x in range(0,241,6))
     return f'<polyline points="{pts}"/>'
-LINES='<svg aria-hidden="true" class="bl-cv__l" preserveAspectRatio="xMidYMid slice" viewBox="0 0 240 150">'+''.join(_wave(i) for i in range(-10,11))+'<path d="M120 0v150"/></svg>'
+def graph(k):
+    # workflow-graph pattern: rows of step nodes joined by right-angle connectors, varied per post
+    cols=[18,66,114,162,210];rows=[22,52,82,112,142]
+    out=[]
+    for r,y in enumerate(rows):
+        for c,x in enumerate(cols):
+            on=((k>>(r*5+c))&3)!=0
+            if not on: continue
+            out.append(f'<rect x="{x-9}" y="{y-5}" width="18" height="10" rx="2.5"/>')
+            if c<4:
+                y2=rows[(r+((k>>(r+c))%3)-1)%5]
+                x1,x2=x+9,cols[c+1]-9;mx=(x1+x2)/2
+                out.append(f'<path d="M{x1} {y}H{mx}V{y2}H{x2}"/>')
+    return '<svg aria-hidden="true" class="bl-cv__l bl-cv__g2" preserveAspectRatio="xMidYMid slice" viewBox="0 0 228 164">'+''.join(out)+'</svg>'
+
 STEP=[('Agent','b'),('Check','g'),('Approval','n'),('Exit','n')]
 def _steps(k):
     out=''
@@ -35,7 +49,7 @@ def cover(p,cls=''):
     v=['t','l','c'][(k//50)%3]
     if 'bl-cv--hero' in cls: v='l'
     long=' is-long' if len(p['t'])>46 else ''
-    art=LINES if v=='l' else ''
+    art=graph(k) if v=='l' else ''
     if v=='c': art=f'<span aria-hidden="true" class="bl-cv__c"><span class="bl-cv__p"><em>Trigger</em><u class="is-box"></u><em>Steps</em>{_steps(k)}</span></span>'
     img=PAL[IDX[p['slug']]%len(PAL)]
     return (f'<span class="bl-cv bl-cv--{v}{flip}{long} {cls}"><i style="background-image:url(assets/blog/cv-{img}.jpg);background-position:{x}% {y}%"></i>'
