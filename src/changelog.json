@@ -1,0 +1,620 @@
+{
+ "h1": "Changelog",
+ "lead": "What changed in Revolte, the AI SDLC Platform, and when.",
+ "latest": {
+  "ey": "Latest release",
+  "h": "Revolte 2.0",
+  "p": "Released <time datetime=\"2026-12-11\">11 December 2026</time>. The web app is redesigned, every project has Workflows and Runs tabs, and you can build your own agents, try workflows from chat and use the CLI.",
+  "go": "See what changed",
+  "href": "#2026-12"
+ },
+ "shift": {
+  "ey": "The shift",
+  "h": "What Revolte took on, and when",
+  "p": "Revolte began with the path to production, added review and agent-led build, and now runs engineering workflows across the lifecycle. Your team defines intent and governs outcomes.",
+  "cols": [
+   {
+    "d": "November 2024",
+    "h": "Ship to production",
+    "p": "Builds, deployments and environments on your own AWS account."
+   },
+   {
+    "d": "September 2025",
+    "h": "Review every change",
+    "p": "Automated code review on every pull request you open."
+   },
+   {
+    "d": "March 2026",
+    "h": "Build with agents",
+    "p": "Agents plan with you and act only with your approval."
+   },
+   {
+    "d": "October 2026",
+    "h": "Run the whole workflow",
+    "p": "The trigger, the agents and a record of every step."
+   }
+  ],
+  "cap": "Every stage is still running. All four are what a team hands over to Revolte today.",
+  "desc": "A rising line with four points. November 2024, Revolte ships your code to production. September 2025, it adds change review. March 2026, it adds agent-led build. October 2026, it runs whole workflows. The line continues beyond the last point."
+ },
+ "eras": [
+  {
+   "id": "workflows",
+   "k": "Live now, from October 2026",
+   "h": "Workflows",
+   "p": "Work runs as a <a href=\"workflows-and-agents.html\">workflow</a> now, and the agents run inside it. The workflow holds the trigger, the agents doing the work, a branch for each outcome and the record of every step. Teams build their own and change them without writing code. <b>Context Studio</b> grounds each agent run in your codebase, architecture decisions, standards and prior work.",
+   "rows": [
+    {
+     "id": "2026-12",
+     "d": "December 2026",
+     "sub": "Revolte 2.0",
+     "e": [
+      {
+       "t": "A simpler app that gets you to your first result faster",
+       "tag": "Improved",
+       "k": "imp",
+       "p": [
+        "The web app is redesigned with clearer screens. The home page shows the next step to take. Studio is where you customize a workflow's settings."
+       ],
+       "lk": []
+      },
+      {
+       "t": "Environments have their own tab",
+       "tag": "Added",
+       "k": "new",
+       "p": [
+        "Find Environments in its own entry in the sidebar."
+       ],
+       "lk": []
+      },
+      {
+       "t": "Get started in four steps",
+       "tag": "Added",
+       "k": "new",
+       "p": [
+        "A Get Started popup appears after you log in. It walks you through four steps: connect GitHub, create an application, link a Jira project and run a workflow. You can skip GitHub or close the popup at any time."
+       ],
+       "lk": []
+      },
+      {
+       "t": "Your website prompt goes straight into chat",
+       "tag": "Improved",
+       "k": "imp",
+       "p": [
+        "Enter a request on the website and sign up. Revolte keeps your request and opens chat with it already submitted, so you do not need to type it again."
+       ],
+       "lk": []
+      },
+      {
+       "t": "Agent Studio: find and build your own agents",
+       "tag": "Added",
+       "k": "new",
+       "p": [
+        "Browse the system agents and your custom agents. Create a custom agent with its own name, instructions, model, effort, tool groups and shared skills. Use it in chat and in workflows."
+       ],
+       "lk": []
+      },
+      {
+       "t": "Software Engineer, Quality Engineer and General agents",
+       "tag": "Added",
+       "k": "new",
+       "p": [
+        "Software Engineer plans and builds software changes. Quality Engineer (QA) reads your requirements, writes and runs tests, and reports defects with screenshots. General Agent plans and carries out other tasks. You review each agent's result before you continue."
+       ],
+       "lk": []
+      },
+      {
+       "t": "One workflow for a whole project",
+       "tag": "Added",
+       "k": "new",
+       "p": [
+        "Start one coding workflow from a project. It coordinates work across the project's applications and repositories, shares context, and creates the pull requests. You follow progress for the whole project in one place."
+       ],
+       "lk": []
+      },
+      {
+       "t": "Workflows and Runs tabs in every project",
+       "tag": "Added",
+       "k": "new",
+       "p": [
+        "Workflows lists each workflow's version, trigger, last run status, success rate and on or off state. Runs lists every run with its status, duration and who started it. Search and filter both lists, and stop a run from the Runs tab."
+       ],
+       "lk": []
+      },
+      {
+       "t": "Run a published workflow from its Published tab",
+       "tag": "Added",
+       "k": "new",
+       "p": [
+        "Open a workflow's Published tab and choose Run. Check the published version, trigger and steps, enter your request, and start the run. If an agent needs more detail, the run pauses and asks you in the run details."
+       ],
+       "lk": []
+      },
+      {
+       "t": "Try a workflow built from your chat",
+       "tag": "Added",
+       "k": "new",
+       "p": [
+        "When a chat request finishes and shows a preview or result, Revolte offers a workflow built from that chat. Review its steps and settings, change or delete a step, then choose Try workflow. A workflow with no setup left shows Ready to run."
+       ],
+       "lk": []
+      },
+      {
+       "t": "Plan First mode: review the plan before work starts",
+       "tag": "Added",
+       "k": "new",
+       "p": [
+        "Turn on Plan First and the agent writes a plan before it changes anything. Read the full plan in a side panel, add feedback, then approve or reject it. Software Engineer plans can also run as a workflow."
+       ],
+       "lk": []
+      },
+      {
+       "t": "Use Revolte from your terminal with the CLI",
+       "tag": "Added",
+       "k": "new",
+       "p": [
+        "Choose Download CLI in the sidebar to get the install steps. Install with npm i @revolte.ai/cli, then start workflows, check runs and open sandboxes from the command line. The same popup links to the docs."
+       ],
+       "lk": []
+      },
+      {
+       "t": "A knowledge base for each project",
+       "tag": "Added",
+       "k": "new",
+       "p": [
+        "Upload documents and images to a project. Agents use them to answer questions and show their sources. If the answer is not in your files, the agent says so. Each project's files stay separate, and secrets are removed before files are stored. Image text can be searched when the vision option is on."
+       ],
+       "lk": []
+      },
+      {
+       "t": "Dark, light or system appearance",
+       "tag": "Added",
+       "k": "new",
+       "p": [
+        "Choose Dark, Light or System. System follows your device setting."
+       ],
+       "lk": []
+      }
+     ]
+    },
+    {
+     "id": "2026-11",
+     "d": "November 2026",
+     "sub": "Revolte 1.1",
+     "e": [
+      {
+       "t": "Start from a catalogue of AI workflows, and save the agents you reuse",
+       "tag": "Added",
+       "k": "new",
+       "p": [
+        "A catalogue of production-ready AI workflows covers work across the software development lifecycle. <b>Saved Agents</b> and Workflow Studio let you adapt it to your team."
+       ],
+       "lk": []
+      },
+      {
+       "t": "Change how a workflow runs, without writing code",
+       "tag": "Added",
+       "k": "new",
+       "p": [
+        "Open a workflow template in <b>Workflow Studio</b> and rearrange it to match how your team actually works. You can add, remove, reorder and configure Trigger, Action, Agent and If/Else nodes. If something is not set up properly, Revolte tells you when you publish or run it, not halfway through."
+       ],
+       "lk": [
+        "For more information, see <a href=\"https://docs.revolte.ai/\" rel=\"noopener\" target=\"_blank\">Build and edit workflows</a>."
+       ]
+      },
+      {
+       "t": "One workflow now handles the exceptions too",
+       "tag": "Added",
+       "k": "new",
+       "p": [
+        "Drop in an <b>If/Else</b> node and the workflow follows whichever path matches a result from an earlier step. One workflow can cover the clean run and the messy cases around it. If nothing matches it falls back to the default path, which is why that path is required. Anything it skips is marked as skipped in the run record."
+       ],
+       "lk": []
+      },
+      {
+       "t": "Get a code review without running a workflow",
+       "tag": "Added",
+       "k": "new",
+       "p": [
+        "Sometimes you want a second opinion, not a change. Ask Revolte to review a branch or a pull request on its own and you get findings with a priority and the file and line they point to. The agent will not touch your code or post comments unless you tell it to."
+       ],
+       "lk": []
+      },
+      {
+       "t": "A malformed agent result stops the run on the spot",
+       "tag": "Improved",
+       "k": "imp",
+       "p": [
+        "Revolte now checks what an agent hands back against the format the next step is expecting. If it is good, the run carries on. If something is missing or the shape is wrong, the run stops there and the error says what went wrong."
+       ],
+       "lk": []
+      }
+     ]
+    },
+    {
+     "id": "2026-10",
+     "d": "October 2026",
+     "sub": "Revolte 1.0",
+     "e": [
+      {
+       "t": "Take work from issue to deployment inside Revolte",
+       "tag": "Milestone",
+       "k": "mile",
+       "p": [
+        "Revolte 1.0 is live. Workflow templates, MCP servers you control, guided setup and a Figma connection all land together, and from this release a team can carry a piece of work from an issue to a deployment without leaving Revolte."
+       ],
+       "lk": [
+        "For more information, see <a href=\"https://docs.revolte.ai/overview\" rel=\"noopener\" target=\"_blank\">Get started with Revolte</a>."
+       ]
+      },
+      {
+       "t": "Start a workflow from a ready-made template",
+       "tag": "Added",
+       "k": "new",
+       "p": [
+        "Pick a template from the <b>Template Library</b>, open it in Workflow Studio and save it under a project and an application. Start from a Jira issue on Jira Cloud, or from chat for work that never gets a ticket."
+       ],
+       "lk": []
+      },
+      {
+       "t": "Agents reach only the tools you turn on",
+       "tag": "Added",
+       "k": "new",
+       "p": [
+        "Administrators register <a href=\"integrations.html\">MCP servers</a> for the organization and every tool arrives switched off. You turn on what a project or an organization actually needs. A chat can use up to 60 tools, and anything over 50 KB of tool output gets trimmed."
+       ],
+       "lk": []
+      },
+      {
+       "t": "Run your first workflow during setup",
+       "tag": "Added",
+       "k": "new",
+       "p": [
+        "A new workspace opens into a guided setup that connects your tools and walks you through your first workflow."
+       ],
+       "lk": []
+      },
+      {
+       "t": "Build the design your team approved",
+       "tag": "Added",
+       "k": "new",
+       "p": [
+        "Connect Figma and a developer workflow builds against the design that was signed off, not somebody’s description of it. View access to the files is enough."
+       ],
+       "lk": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "agents",
+   "k": "March to July 2026",
+   "h": "Agents",
+   "p": "Agents stopped reading code and started writing it. They work the plan out with you, stop for your approval and run in a <a href=\"harness.html\">live sandbox</a> on your own cloud account. How closely you watch them is up to you.",
+   "rows": [
+    {
+     "id": "2026-07",
+     "d": "July 2026",
+     "sub": "",
+     "e": [
+      {
+       "t": "Run a task end to end in one workspace",
+       "tag": "Added",
+       "k": "new",
+       "p": [
+        "AI Workspace holds the whole task: plan it, approve it, run it, look at what happened, deploy. The run lists every tool call with the model and the agent behind it, and a scope guardrail keeps the agent inside what you approved."
+       ],
+       "lk": []
+      },
+      {
+       "t": "A Jira issue starts the work",
+       "tag": "Added",
+       "k": "new",
+       "p": [
+        "Connect Jira and a Jira event sets the work going in Revolte. Nothing to describe twice."
+       ],
+       "lk": []
+      },
+      {
+       "t": "Decide how often the agent checks in",
+       "tag": "Added",
+       "k": "new",
+       "p": [
+        "Two ways to work with a Revolte agent. <b>Autopilot</b> gets on with it and barely interrupts. <b>Interrupt</b> stops and asks. Pick whichever suits the task in front of you."
+       ],
+       "lk": []
+      },
+      {
+       "t": "Sign in your way, and work as a team",
+       "tag": "Added",
+       "k": "new",
+       "p": [
+        "Sign up with an email code, with Google or with GitHub, or join from an invitation someone has already sent you. You can start an organization or join one, and manage its profile from there."
+       ],
+       "lk": []
+      },
+      {
+       "t": "Keep everything inside your own AWS account",
+       "tag": "Added",
+       "k": "new",
+       "p": [
+        "Run Revolte in your own cloud account and manage your environments there, so the code and the services stay inside your boundary. At this release, on AWS."
+       ],
+       "lk": []
+      }
+     ]
+    },
+    {
+     "id": "2026-06",
+     "d": "June 2026",
+     "sub": "",
+     "e": [
+      {
+       "t": "Stop repeating the brief to the agent",
+       "tag": "Improved",
+       "k": "imp",
+       "p": [
+        "A Revolte agent now starts out knowing something about the task it has been given, so there is less to restate before it gets going."
+       ],
+       "lk": []
+      }
+     ]
+    },
+    {
+     "id": "2026-05",
+     "d": "May 2026",
+     "sub": "",
+     "e": [
+      {
+       "t": "Every pull request is reviewed the moment it opens",
+       "tag": "Added",
+       "k": "new",
+       "p": [
+        "Open a pull request and the review starts on its own. You decide how strict it is, and Revolte can write up what changed for whoever is reviewing it."
+       ],
+       "lk": []
+      }
+     ]
+    },
+    {
+     "id": "2026-04",
+     "d": "April 2026",
+     "sub": "",
+     "e": [
+      {
+       "t": "Agree the plan before any code is written",
+       "tag": "Added",
+       "k": "new",
+       "p": [
+        "A planning assistant talks the approach through with you first, so you settle the approach before the agent writes code."
+       ],
+       "lk": []
+      },
+      {
+       "t": "The agent asks before it acts",
+       "tag": "Added",
+       "k": "new",
+       "p": [
+        "The agent stops for your approval before it takes action."
+       ],
+       "lk": []
+      },
+      {
+       "t": "Let the agent carry a task through, under your governance",
+       "tag": "Added",
+       "k": "new",
+       "p": [
+        "<b>Autonomous</b> mode provides governed autonomous execution, and <b>Loop</b> mode keeps the agent on a task beyond a single pass."
+       ],
+       "lk": []
+      }
+     ]
+    },
+    {
+     "id": "2026-03",
+     "d": "March 2026",
+     "sub": "",
+     "e": [
+      {
+       "t": "Watch the agent run what it writes",
+       "tag": "Added",
+       "k": "new",
+       "p": [
+        "Work with a Revolte agent in a chat-first workspace. It runs in a live sandbox and installs its own dependencies, so it can actually run the code it just wrote. You choose the sandbox."
+       ],
+       "lk": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "platform",
+   "k": "November 2024 to January 2026",
+   "h": "The platform",
+   "p": "Before any of the agents, Revolte ran the path from code to production: repositories, builds, deployments, environments, secrets, <a href=\"governance.html\">access</a>, logs and billing, all on your own AWS account. That platform is what everything above sits on.",
+   "rows": [
+    {
+     "id": "2026-01",
+     "d": "January 2026",
+     "sub": "",
+     "e": [
+      {
+       "t": "Deeper support for AWS environments",
+       "tag": "Milestone",
+       "k": "mile",
+       "p": [
+        "Environments, networking and cost follow how AWS works."
+       ],
+       "lk": []
+      }
+     ]
+    },
+    {
+     "id": "2025-09",
+     "d": "September 2025",
+     "sub": "July to September 2025",
+     "e": [
+      {
+       "t": "Revolte starts reading your code",
+       "tag": "Milestone",
+       "k": "mile",
+       "p": [
+        "Automated code review begins here, alongside a faster CI pipeline and a set of developer workflow tools called Code-Ops. Up to this point Revolte shipped your code. From here it reads it."
+       ],
+       "lk": []
+      },
+      {
+       "t": "Databases, storage, access and cost in one place",
+       "tag": "Milestone",
+       "k": "mile",
+       "p": [
+        "Managed databases, Redis and S3 storage, security, cost management, logs and alerting, and role-based access control, built as one set of services rather than a pile of add-ons."
+       ],
+       "lk": []
+      }
+     ]
+    },
+    {
+     "id": "2025-06",
+     "d": "June 2025",
+     "sub": "April to June 2025",
+     "e": [
+      {
+       "t": "See which step failed while it is still running",
+       "tag": "Improved",
+       "k": "imp",
+       "p": [
+        "A failed step shows its error in a popover now, and deployment progress updates as it happens."
+       ],
+       "lk": []
+      },
+      {
+       "t": "Trace any change across your environments",
+       "tag": "Added",
+       "k": "new",
+       "p": [
+        "A new <b>Activity</b> tab keeps an audit trail of what happened across your environments."
+       ],
+       "lk": []
+      },
+      {
+       "t": "Deploy any public repository",
+       "tag": "Added",
+       "k": "new",
+       "p": [
+        "Point Revolte at a public repository and create an application from it."
+       ],
+       "lk": []
+      },
+      {
+       "t": "Run your own steps around a deployment",
+       "tag": "Added",
+       "k": "new",
+       "p": [
+        "Service configuration takes a pre-script and a post-script, so whatever your deployment needs on either side runs as part of it."
+       ],
+       "lk": []
+      },
+      {
+       "t": "Change your plan and pay without leaving Revolte",
+       "tag": "Added",
+       "k": "new",
+       "p": [
+        "Plans and payment go through Stripe. If payment details are missing, or an environment has hit its limit, Revolte holds the deployment rather than letting it start."
+       ],
+       "lk": []
+      },
+      {
+       "t": "Catch a bad configuration before you deploy",
+       "tag": "Added",
+       "k": "new",
+       "p": [
+        "Revolte checks your service configuration file before anything runs, including variable references and whether the CPU and memory combination you asked for is valid."
+       ],
+       "lk": []
+      },
+      {
+       "t": "Bring code from any Git provider",
+       "tag": "Added",
+       "k": "new",
+       "p": [
+        "Connect a custom Git provider, not just the ones on a list. Token expiry is handled for you, and long repository lists are paginated."
+       ],
+       "lk": []
+      },
+      {
+       "t": "Review a deployment after it finishes",
+       "tag": "Improved",
+       "k": "imp",
+       "p": [
+        "The status tree stays put once a deployment finishes, so you can go back over it. Environments also say when they are initializing rather than looking broken."
+       ],
+       "lk": []
+      },
+      {
+       "t": "Read deploy logs and health at a glance",
+       "tag": "Improved",
+       "k": "imp",
+       "p": [
+        "Reworked fonts and text sizes, a new loading animation in the deploy logs, and a clearer application health table."
+       ],
+       "lk": []
+      },
+      {
+       "t": "Product website and documentation go live",
+       "tag": "Milestone",
+       "k": "mile",
+       "p": [
+        "The Revolte website goes live, with public documentation behind it."
+       ],
+       "lk": []
+      },
+      {
+       "t": "Your cloud is ready when you sign up",
+       "tag": "Added",
+       "k": "new",
+       "p": [
+        "Sign up, connect GitHub, and your cloud resources are created for you. The infrastructure gets prepared up front, so the first deployment does not sit waiting."
+       ],
+       "lk": []
+      }
+     ]
+    },
+    {
+     "id": "2025-03",
+     "d": "March 2025",
+     "sub": "January to March 2025",
+     "e": [
+      {
+       "t": "Revolte gets one name and one identity",
+       "tag": "Milestone",
+       "k": "mile",
+       "p": [
+        "The product becomes Revolte. One name, one logo and one look across the console, the website and the docs."
+       ],
+       "lk": []
+      }
+     ]
+    },
+    {
+     "id": "2024-12",
+     "d": "December 2024",
+     "sub": "October to December 2024",
+     "e": [
+      {
+       "t": "One platform from code to production",
+       "tag": "Milestone",
+       "k": "mile",
+       "p": [
+        "Revolte starts as a single platform covering the path from code to production: installation, onboarding, builds, deployments, secrets, user management and billing. Designed together rather than bolted on a piece at a time."
+       ],
+       "lk": []
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
