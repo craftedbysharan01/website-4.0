@@ -16,21 +16,21 @@ def sw(a,m): return f'<span data-a="{a}" data-m="{m}">{a}</span>'
 PLANS=[
  dict(n='Free',tag='For hobbyists &amp; solo builders exploring AI-native DevOps',price='<sup>$</sup>0',per='Free forever',sh='No credit card · Hard-capped',
       cta='Start Building',lim=[('Credits','20'),('Cloud','Free hosting'),('Projects','1'),('Apps','2'),('Preview','1')],inc_h='Product includes',
-      inc=['Core agents - scaffold, build &amp; basic PR review','Platform - CI/CD, IaC basics, basic observability','DORA &amp; Flow dashboards (read-only)'],
+      inc=['Core agents &amp; basic PR review','CI/CD, IaC &amp; observability basics','DORA &amp; Flow dashboards, read-only'],
       note='No overages. Usage pauses at your cap. Never billed without a card on file.',pz='$0 · Free forever'),
  dict(n='Starter',tag='For indie devs &amp; small teams shipping their first services to production.',price='<sup>$</sup>'+sw('20','25'),per='/ month',
       sh=sw('Base Free + · Billed annually','Base Free + · Cloud pay-as-you-go'),
       cta='Get Started',lim=[('Credits','50'),('Cloud','Pay-as-you-go'),('Projects','2'),('Apps','2'),('Preview','1')],inc_h='Product includes',
-      inc=['Full agents &amp; automation workflows','Platform - full CI/CD, IaC &amp; observability','Delivery Intelligence - DORA, Flow &amp; Insights'],
+      inc=['Full agents &amp; automation workflows','Full CI/CD, IaC &amp; observability','DORA, Flow &amp; Insights'],
       note='PAYG: cloud · credits $0.04 · CI $0.01/min · logs $0.50/GB. Free hosting · hard spend cap included.',pz=sw('$20 / month · billed annually','$25 / month')),
  dict(n='Growth',hl=1,tag='For scaling teams running many services across multiple environments.',price='<sup>$</sup>'+sw('199','249'),per='/ month',
       sh=sw('Base Starter + · Billed annually','Base Starter + · Volume rates'),
       cta='Get Started',lim=[('Credits','500'),('Cloud','Pay-as-you-go'),('Projects','5'),('Apps','5'),('Preview','3')],inc_h='Product includes',
-      inc=['Custom agent config &amp; advanced workflows','Advanced pipelines, full IaC &amp; observability','AI Security &amp; Efficiency guardrails'],
+      inc=['Custom agents &amp; advanced workflows','Advanced pipelines &amp; full IaC','AI security &amp; efficiency guardrails'],
       note='Extra credits $0.03 · cloud pay-as-you-go. 25% below Starter\'s rate. Hard spend cap included.',pz=sw('$199 / month · billed annually','$249 / month')),
  dict(n='Enterprise',tag='For larger orgs with custom infrastructure, compliance &amp; scale requirements.',price='Custom',per='',sh='Volume pricing · Annual contract',
       cta='Talk to Sales',lim=[('Credits','Committed'),('Cloud','Cloud / BYOC'),('Projects','Unlimited'),('Apps','Unlimited*'),('Preview','Custom')],inc_h='Capabilities',
-      inc=['Revolte Cloud at volume rates, or BYOC / private / on-prem','Custom contracts, MSA &amp; data residency','SOC 2, GDPR &amp; custom compliance'],
+      inc=['Volume Cloud, BYOC or on-prem','Custom MSA &amp; data residency','SOC 2, GDPR &amp; custom compliance'],
       note='Custom caps &amp; committed-use discounts. <b>Talk to sales for a quote.</b>',pz='Custom'),
 ]
 ENT='<ul>'+''.join(f'<li>{x}</li>' for x in PLANS[3]['inc'])+'</ul>'
@@ -134,6 +134,13 @@ ben=''.join(f'<li class="gx-rv" style="--d:{i}"><span class="pz-ic">{ic}</span><
 faq=''.join(f'<div class="q"><button aria-expanded="false" type="button">{q}{PLUS}</button><div class="a" role="region"><p>{a}</p></div></div>' for q,a in FAQ)
 pick=''.join(f'<button aria-pressed="{"true" if i==2 else "false"}" data-p="{i}" type="button">{p["n"]}</button>' for i,p in enumerate(PLANS))
 
+REFRESH='<svg aria-hidden="true" viewBox="0 0 24 24" class="pz-rf"><path d="M3 12a9 9 0 0 1 15.5-6.3L21 8M21 3v5h-5M21 12a9 9 0 0 1-15.5 6.3L3 16M3 21v-5h5"/></svg>'
+JST=[('Unit','A credit is your AI usage, normalized',"One credit is Revolte's single unit of AI consumption, metered on the actual model usage an agent spends as it works. You never do token math. Billing works in three parts:",f'<p class="pz-tk">{CHECK}Credits never expire and roll over with your plan.</p>')]+[(['Included','Extra','Cloud'][i],h,pp,lk) for i,(n,h,pp,bk,lk) in enumerate(STEPS)]
+jsteps=''.join(f'<li class="x-step{" is-on" if i==0 else ""}"><span class="mono"><i>0{i+1}</i>{t}</span><h3>{h}</h3><p>{pp}</p>{x}</li>' for i,(t,h,pp,x) in enumerate(JST))
+sg=''.join(f'<li><b>0{i+1}</b>{t}</li>' for i,(t,_,_,_) in enumerate(JST))
+BKW={'20':4,'50':10,'500':100,'Committed':100}
+bkt=''.join(f'<li class="{"is-g" if a=="Growth" else ""}"><span>{a}</span><div class="pz-bb"><i style="--w:{BKW[v]}%"></i></div><b>{v}</b></li>' for a,v in STEPS[0][3])
+xr=''.join(f'<li class="{"is-g" if a=="Growth" else ""}"><span>{a}</span><b>{v}</b></li>' for a,v in STEPS[1][3])
 body=f'''
 <section class="pz-hero">
 <div class="ps-w">
@@ -155,16 +162,22 @@ body=f'''
 <div class="pz-tw gx-rv">{table()}</div>
 </div>
 </section>
-<section class="gx-sec pz-cr dark">
+<section class="gx-sec pz-cr pz-jr dark">
 <div class="ps-w">
 <div class="pz-hd gx-rv"><div><span class="gx-eb">AI credits</span><h2 class="gx-h2">How AI credits work</h2></div><p class="gx-lede">One simple unit powers every agent – no tokens, runs or GB to model in your head before you start.</p></div>
-<div class="pz-crg">
-<div class="pz-crl">
-<div class="pz-def gx-rv"><div><h3>A credit is your AI usage, normalized</h3><p class="pz-tk">{CHECK}Credits never expire and roll over with your plan.</p></div>
-<p class="pz-ex">One credit is Revolte's single unit of AI consumption, metered on the actual model usage an agent spends as it works. <span>You never do token math. Billing works in three parts:</span></p></div>
-<div class="pz-costs gx-rv"><h3>What typical work costs</h3><ul>{costs}</ul></div>
+<div class="x-jr__g x">
+<ol class="x-steps" id="crs">{jsteps}</ol>
+<div class="x-recw x-plate"><div class="x-rec pz-rec" id="crr" aria-hidden="true">
+<div class="x-rec__h"><span class="x-tl x-rec__tl"><i></i><i></i><i></i></span><div class="x-rec__t"><span class="x-rec__w">AI credits<em class="x-rec__id">Growth</em></span><small>500 credits · <span id="crst">Unit</span></small></div></div>
+<ol class="x-sg pz-sg">{sg}</ol>
+<div class="x-sv pz-sv">
+<div class="x-st pz-s1"><p class="pz-sh4">What typical work costs</p><ul class="pz-cb">{costs}</ul></div>
+<div class="x-st pz-s2"><p class="pz-sh4">Monthly credit bucket <em>{REFRESH}Refreshes every cycle</em></p><ul class="pz-bkt">{bkt}</ul></div>
+<div class="x-st pz-s3"><p class="pz-sh4">Beyond the bucket <em>Pay-as-you-go</em></p><div class="pz-ov"><div class="pz-ovb"><i class="pz-ovi"></i><i class="pz-ovx"></i><u></u></div><div class="pz-ovl"><span>Bucket</span><span>Cap</span><span>Extra credits</span></div></div><ul class="pz-xr">{xr}</ul></div>
+<div class="x-st pz-s4"><p class="pz-sh4">Two meters, billed separately</p><div class="pz-m2"><div class="pz-mt"><span>AI credits</span><div class="pz-mb"><i></i></div><b>Your plan</b></div><div class="pz-mt pz-mt--c"><span>Revolte Cloud</span><div class="pz-mb"><i></i></div><b>On consumption</b></div></div><a class="pz-lk" href="#cloud">See Revolte Cloud rates {ARROW}</a></div>
 </div>
-<ol class="pz-rail">{"".join(step(s) for s in STEPS)}</ol>
+<div class="x-rec__f"><span>Credits never expire</span><span>Roll over with your plan</span></div>
+</div></div>
 </div>
 </div>
 </section>
@@ -206,6 +219,7 @@ doc=BS(open(ROOT+'/src/wf-base/workflows.html').read(),'html.parser')
 main=doc.find('main');main['id']='p-gloss';main['class']=['pg','ax','ps5','gx','prc']
 for l in doc.find_all('link',href='css/parts-workflows.css'): l.decompose()
 rv=doc.find('link',href='css/rv.css')
+if not doc.find('link',href='css/stage.css'): rv.insert_after(doc.new_tag('link',rel='stylesheet',href='css/stage.css'))
 if not doc.find('link',href='css/ps5.css'): rv.insert_after(doc.new_tag('link',rel='stylesheet',href='css/ps5.css'))
 g=doc.new_tag('link',rel='stylesheet',href='css/gloss.css');doc.find('link',href='css/ps5.css').insert_after(g)
 g.insert_after(doc.new_tag('link',rel='stylesheet',href='css/pricing.css'))
