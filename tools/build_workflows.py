@@ -207,7 +207,15 @@ for i,(k,ty,t,d,rd,pr,ex) in enumerate(STEPS):
            f'<dl class="wf-pan__io"><div><dt>Reads</dt><dd>{rd}</dd></div><div><dt>Produces</dt><dd>{pr}</dd></div></dl>{exh}</div>')
 ends=''.join(f'<tr><td>{a}</td><td>{b}</td><td>{c}</td></tr>' for a,b,c in ENDS)
 tune=''.join(f'<li><i>{ic(k)}</i><div><b>{t}</b><span>{d}</span></div></li>' for k,t,d in TUNE)
-scope=''.join(f'<div class="wf-sc wf-rv" style="--d:{i}"><h3>{ic(k)}{t}</h3><ul>'+''.join(f'<li>{x}</li>' for x in L)+'</ul></div>' for i,(t,k,L) in enumerate(SCOPE))
+def scopehtml():
+    # three stroked cards, each with a small visual on the soft workflow image, then the list
+    sk=lambda w:f'<span class="wf-sv__ln" style="--w:{w}"></span>'
+    vis=[
+      f'<div class="wf-sv wf-sv--box"><div class="wf-sv__p"><div class="wf-sv__ph"><i>{ic("fe")}</i>{sk(46)}</div>'+''.join(f'<div class="wf-sv__r"><b>{ic("ok")}</b>{sk(w)}</div>' for w in (78,62,70))+'</div></div>',
+      f'<div class="wf-sv wf-sv--hand"><span class="wf-sv__t wf-sv__t--k">{MARK}</span><span class="wf-sv__d"></span><span class="wf-sv__t">{ic("person")}<b>{ic("ok")}</b></span></div>',
+      f'<div class="wf-sv wf-sv--con"><div class="wf-sv__st">'+''.join(f'<span class="wf-sv__t">{lg(k)}</span>' for k in ('jira','github','mcp'))+f'</div><span class="wf-sv__d"></span><span class="wf-sv__t wf-sv__t--k">{MARK}</span></div>']
+    mk=['ok','person','ok']
+    return ''.join(f'<div class="wf-sc wf-sc--{i} wf-rv" style="--d:{i}"><div class="wf-sc__v"><i aria-hidden="true" class="wf-ph" style="background-image:url(assets/dw/wf-soft.jpg)"></i>{vis[i]}</div><div class="wf-sc__b"><h3>{t}</h3><ul>'+''.join(f'<li><i>{ic(mk[i])}</i><span>{x}</span></li>' for x in L)+'</ul></div></div>' for i,(t,k,L) in enumerate(SCOPE))
 meas=''.join(f'<div class="wf-me wf-rv" style="--d:{i}"><i>{ic(k)}</i><h3>{t}</h3><p>{d}</p></div>' for i,(k,t,d) in enumerate(MEAS))
 rel=''.join(f'<a class="wf-card wf-card--rel" href="workflows-triage-and-defect-resolution.html"><div class="wf-card__h"><span class="wf-card__s"><i class="wf-card__i">{ic(k)}</i>{dict(SOL)[k]}</span></div><h3>{t}</h3><p>{d}</p></a>' for k,t,d in REL)
 runrows=''.join(f'<li style="--i:{i}"><i>{ic("ok")}</i><span><b>{a}</b><em>{b}</em></span></li>' for i,(a,b) in enumerate(RUN))
@@ -280,7 +288,7 @@ body=f'''{SPRITE}
 <section class="wf-sec wf-scope">
 <div class="ps-w">
 <div class="wf-head wf-rv"><div><span class="wf-eb">Scope</span><h2 class="wf-h2">Where it works, <br class="wf-br"/>and where it hands over.</h2></div></div>
-<div class="wf-scg">{scope}</div>
+<div class="wf-scg">{scopehtml()}</div>
 </div>
 </section>
 <section class="wf-sec wf-meas">
