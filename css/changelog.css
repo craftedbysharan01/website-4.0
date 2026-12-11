@@ -68,3 +68,28 @@
 #p-gloss.clg .cl-l h4.cl-tag--new{background:#e6f0ff;color:#1f5fd6}
 #p-gloss.clg .cl-l h4.cl-tag--improved{background:#fdf3d4;color:#8a6200}
 #p-gloss.clg .cl-l h4.cl-tag--fixed{background:#e3f5e8;color:#1d7a3a}
+
+/* v323: Partha's content. Items are a title with one line under it; more visual kinds in the same dark-card-on-photo style. */
+#p-gloss.clg .cl-l li strong{display:block;margin-bottom:4px;font:500 17px/1.35 var(--body);color:var(--ink)}
+#p-gloss.clg .cl-l li span{font:400 16px/1.55 var(--body);color:var(--mut);text-wrap:pretty}
+#p-gloss.clg .cl-l ul{gap:0}
+#p-gloss.clg .cl-l li{padding:14px 0;border-bottom:1px solid var(--hair)}
+#p-gloss.clg .cl-l li:last-child{border-bottom:0}
+#p-gloss.clg .cl-l li .gx-ic{margin-top:4px}
+#p-gloss.clg .cl-l h4.cl-tag--milestone{background:#e3f5e8;color:#1d7a3a}
+#p-gloss.clg .cl-ls>.cl-vis{margin-top:0}
+#p-gloss.clg .cl-e:nth-of-type(3n) .cl-vis{background-image:url(../assets/dw/ig-jira-d.jpg)}
+#p-gloss.clg .cl-flow>div{padding:14px 16px}
+#p-gloss.clg .cl-set{max-width:520px;margin:0 auto;padding:18px;border-radius:6px;background:#141416;border:1px solid rgba(255,255,255,.1);color:#fff}
+#p-gloss.clg .cl-set>span{display:block;margin-bottom:14px;font:500 10.5px/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:rgba(255,255,255,.45)}
+#p-gloss.clg .cl-set>div{display:flex;flex-wrap:wrap;gap:8px}
+#p-gloss.clg .cl-set b{padding:10px 14px;border-radius:6px;background:#1b1b1e;border:1px solid rgba(255,255,255,.1);font:500 14px/1.2 var(--body)}
+#p-gloss.clg .cl-term{max-width:480px;margin:0 auto;padding:0 0 14px;border-radius:6px;background:#141416;border:1px solid rgba(255,255,255,.1);color:#fff;font:400 13.5px/1.5 var(--mono)}
+#p-gloss.clg .cl-term__h{display:flex;gap:6px;padding:14px 18px;border-bottom:1px solid rgba(255,255,255,.08);margin-bottom:12px}
+#p-gloss.clg .cl-term__h i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.18)}
+#p-gloss.clg .cl-term p{margin:0;padding:3px 18px;color:rgba(255,255,255,.6)}
+#p-gloss.clg .cl-term p:first-of-type{color:#fff}
+#p-gloss.clg .cl-term p span{display:inline-block;width:18px;color:rgba(255,255,255,.4)}
+#p-gloss.clg .cl-term p span:empty::before{content:"›"}
+#p-gloss.clg .cl-flow b{font-size:14px;overflow-wrap:anywhere}
+@media(min-width:761px){#p-gloss.clg .cl-flow>div:nth-child(9)~*,#p-gloss.clg .cl-flow:has(>div:nth-child(9))>div{padding:12px 12px}#p-gloss.clg .cl-flow:has(>div:nth-child(9)) u{flex-basis:12px}}

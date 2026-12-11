@@ -1,43 +1,42 @@
 #!/usr/bin/env python3
-"""Build changelog.html. Layout reference from Partha (Dec 11): a hero, filter tabs with search, then a dated release timeline.
-The ENTRIES below are SAMPLE copy written to show the template; replace them with real releases before launch.
+"""Build changelog.html. The template (hero, filter tabs with search, dated timeline with sticky dates, chips, title,
+dark product visual on a photo, tagged lists) was approved by Partha on Dec 11 and must not change.
+Content is his file "Changelog-new-layout" (Dec 11), stored in src/changelog.json: 13 releases, each with groups
+(Added / Improved / Milestone) of items (title + one line). His file had no visuals; the visuals in VIS below were added
+at his request and only reuse words from the entries they sit in.
 Head, nav and footer come from src/wf-base/workflows.html. The page reuses the glossary hub's base styles
 (main id p-gloss, css/gloss.css) and adds css/changelog.css (cl- classes) and js/changelog.js. Do not hand-edit changelog.html."""
+import json
 from bs4 import BeautifulSoup as BS
 ROOT=__file__.rsplit('/tools/',1)[0]
 ARROW='<svg aria-hidden="true" class="gx-ar" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>'
 SEARCH='<svg aria-hidden="true" class="gx-ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg>'
 CHECK='<svg aria-hidden="true" class="gx-ic" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>'
-CATS=[('all','All'),('feature','New features'),('improvement','Improvements'),('integration','Integrations'),('security','Security'),('fix','Fixes')]
-NAME=dict(CATS)|{'feature':'New feature','improvement':'Improvement','integration':'Integration','fix':'Fix'}
+CATS=[('all','All'),('feature','New features'),('improvement','Improvements'),('milestone','Milestones')]
+KEY={'New feature':'feature','Improvement':'improvement','Milestone':'milestone'}
+TAG={'Added':'new','Improved':'improved','Milestone':'milestone'}
+ENTRIES=json.load(open(ROOT+'/src/changelog.json'))
 
-V_STUDIO='''<div class="cl-vis" aria-hidden="true"><div class="cl-ui"><div class="cl-ui__h"><b>Triage and defect resolution</b><span>Workflow Studio</span></div>
-<div class="cl-ui__r"><span>Approval before merge</span><i class="on"></i></div>
-<div class="cl-ui__r"><span>Run tests in a sandbox</span><i class="on"></i></div>
-<div class="cl-ui__r"><span>Open pull request as draft</span><i></i></div>
-<div class="cl-ui__f"><span>Saved to your library</span><em>Version 3</em></div></div></div>'''
-V_FLOW='''<div class="cl-vis" aria-hidden="true"><div class="cl-flow"><div><span>Source</span><b>Figma frame</b></div><u></u><div><span>Context</span><b>Tokens and components</b></div><u></u><div><span>Result</span><b>Pull request</b></div></div></div>'''
-
-ENTRIES=[
- dict(d='8 December 2026',c=['feature'],t='Tune any template in Workflow Studio',
-  p='Every workflow template can now be adjusted before it runs. Change approvals, test steps and how the pull request is opened, then save the result to your own library.',
-  v=V_STUDIO,l=[('New',['Edit the steps of any library template','Save a tuned workflow as your own version']),('Improved',['Templates open faster in the Studio'])]),
- dict(d='24 November 2026',c=['integration','feature'],t='Figma designs as context',
-  p='Connect Figma and a workflow reads the frame, its tokens and its components before it writes code, so the pull request matches the design.',
-  v=V_FLOW,l=[('New',['Link a Figma frame to a run','Design tokens are read as context'])]),
- dict(d='10 November 2026',c=['security'],t='Named sign-off on every run',
-  p='Each run now records who approved it and when. The record sits in the audit trail beside what the agent read and what it changed.',
-  l=[('New',['Named approver on the run record','Export the audit trail for a run']),('Fixed',['Approval requests no longer expire while a run is paused'])]),
- dict(d='27 October 2026',c=['improvement'],t='Faster context for large repositories',
-  p='Context Studio builds its map of a large repository in less time, and only reads what changed on later runs.',
-  l=[('Improved',['Shorter first index on large repositories','Later runs read only changed files']),('Fixed',['Renamed files keep their history in the context map'])]),
- dict(d='13 October 2026',c=['integration'],t='Connect any tool with MCP',
-  p='Add an MCP server and its tools become available to your workflows, with the same access rules as the built-in integrations.',
-  l=[('New',['Add MCP servers from the Integrations page','Set which workflows may call each tool'])]),
- dict(d='29 September 2026',c=['feature','improvement'],t='Delivery Intelligence dashboards',
-  p='See what your AI workflows return: runs completed, time saved and where people stepped in.',
-  l=[('New',['Dashboards by team and by workflow']),('Improved',['Run history loads more quickly']),('Fixed',['Totals now match the run list when a filter is set'])]),
-]
+def ui(h,k,rows,f1,f2): return ('<div class="cl-vis" aria-hidden="true"><div class="cl-ui"><div class="cl-ui__h"><b>'+h+'</b><span>'+k+'</span></div>'
+    +''.join(f'<div class="cl-ui__r"><span>{t}</span><i{" class=on" if on else ""}></i></div>' for t,on in rows)+f'<div class="cl-ui__f"><span>{f1}</span><em>{f2}</em></div></div></div>')
+def flow(steps): return '<div class="cl-vis" aria-hidden="true"><div class="cl-flow">'+'<u></u>'.join(f'<div><span>{a}</span><b>{b}</b></div>' for a,b in steps)+'</div></div>'
+def nset(h,items): return f'<div class="cl-vis" aria-hidden="true"><div class="cl-set"><span>{h}</span><div>'+''.join(f'<b>{x}</b>' for x in items)+'</div></div></div>'
+def term(lines): return '<div class="cl-vis" aria-hidden="true"><div class="cl-term"><div class="cl-term__h"><i></i><i></i><i></i></div>'+''.join(f'<p><span>{a}</span>{b}</p>' for a,b in lines)+'</div></div>'
+VIS={ # release title -> (visual after the title, visual after the first list)
+ 'Revolte 2.0':(ui('Get Started','Four steps',[('Connect GitHub',1),('Create an application',1),('Link a Jira project',1),('Run a workflow',0)],'Appearance','Dark · Light · System'),
+                term([('$','npm i @revolte.ai/cli'),('','Start workflows'),('','Check runs'),('','Open sandboxes')])),
+ 'Revolte 1.1':(flow([('Node','Trigger'),('Node','Action'),('Node','Agent'),('Node','If/Else')]),''),
+ 'Revolte 1.0':(flow([('Start','Jira issue or chat'),('Template','Template Library'),('Tools','MCP servers you turn on'),('Result','Deployment')]),''),
+ 'Updates in July 2026':(flow([('01','Planning'),('02','Approval'),('03','Runs'),('04','Review'),('05','Deployment')]),''),
+ 'Updates in May 2026':(flow([('01','Pull request opens'),('02','Review starts'),('03','Summary for reviewers')]),''),
+ 'Updates in April 2026':(ui('Agent','Your approval',[('Agree the plan first',1),('Ask before acting',1),('Autonomous mode',1),('Loop mode',1)],'Governed','Autonomous execution'),''),
+ 'Updates in March 2026':(flow([('01','Chat-first workspace'),('02','Live sandbox you choose'),('03','Installs its own dependencies')]),''),
+ 'Updates in January 2026':(nset('AWS environments',['Environments','Networking','Cost']),''),
+ 'July to September 2025':(nset('One set of services',['Managed databases','Redis','S3 storage','Security','Cost management','Logs','Alerting','Role-based access control']),''),
+ 'April to June 2025':(flow([('Service configuration','Pre-script'),('Runs','Deployment'),('Service configuration','Post-script')]),''),
+ 'January to March 2025':(nset('One name, one logo, one look',['Console','Website','Docs']),''),
+ 'October to December 2024':(nset('One platform from code to production',['Installation','Onboarding','Builds','Deployments','Secrets','User management','Billing']),''),
+}
 
 def shell(title,desc):
     doc=BS(open(ROOT+'/src/wf-base/workflows.html').read(),'html.parser')
@@ -54,10 +53,13 @@ def shell(title,desc):
     return doc,main
 
 def entry(e,i):
-    chips=''.join(f'<em>{NAME[c]}</em>' for c in e['c'])
-    lists=''.join(f'<div class="cl-l"><h4 class="cl-tag cl-tag--{h.lower()}">{h}</h4><ul>'+''.join(f'<li>{CHECK}<span>{x}</span></li>' for x in xs)+'</ul></div>' for h,xs in e['l'])
-    return (f'<article class="cl-e gx-rv" data-cat="{" ".join(e["c"])}"><div class="cl-e__d"><time>{e["d"]}</time></div>'
-            f'<div class="cl-e__b"><div class="cl-chips">{chips}</div><h3>{e["t"]}</h3><p>{e["p"]}</p>{e.get("v","")}<div class="cl-ls">{lists}</div></div></article>')
+    chips=''.join(f'<em>{c}</em>' for c in e['chips']);v1,v2=VIS.get(e['t'],('',''))
+    lists=''
+    for n,(h,xs) in enumerate(e['g']):
+        lists+=f'<div class="cl-l"><h4 class="cl-tag cl-tag--{TAG[h]}">{h}</h4><ul>'+''.join(f'<li>{CHECK}<span><strong>{t}</strong>{d}</span></li>' for t,d in xs)+'</ul></div>'
+        if n==0 and v2: lists+=v2
+    return (f'<article class="cl-e gx-rv" data-cat="{" ".join(KEY[c] for c in e["chips"])}"><div class="cl-e__d"><time>{e["d"]}</time></div>'
+            f'<div class="cl-e__b"><div class="cl-chips">{chips}</div><h3>{e["t"]}</h3>{v1}<div class="cl-ls">{lists}</div></div></article>')
 
 tabs=''.join(f'<button aria-selected="{"true" if i==0 else "false"}" data-cat="{k}" role="tab" type="button">{n}</button>' for i,(k,n) in enumerate(CATS))
 body=f'''
