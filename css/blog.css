@@ -349,3 +349,6 @@
 /* v296: article meta values shown as chips */
 #p-blog .bl-ah__g .bl-meta dd{display:inline-flex;align-items:center;margin-top:2px;padding:7px 12px;border:1px solid var(--hair);border-radius:999px;font:400 13.5px/1 var(--body);color:var(--ink);background:#fff}
 #p-blog .bl-ah__g .bl-meta dt{margin-bottom:10px}
+/* v297: no divider lines around the article meta */
+#p-blog .bl-ah__g .bl-meta,#p-blog .bl-ah__g .bl-meta>div{border:0!important}
+#p-blog .bl-ah__g .bl-meta>div{padding:10px 0}
