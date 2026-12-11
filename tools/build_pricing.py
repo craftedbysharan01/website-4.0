@@ -104,7 +104,7 @@ def card(p,i):
         if a=='Credits':
             w={'20':'14','50':'28','500':'72'}.get(b,'100'); return f'<i class="pz-cbar"><u style="width:{w}%"></u></i>'
         return ''
-    lim=''.join(f'<div><dt>{LIMI[a]}{a}</dt><dd>{meter(a,b)}{b}</dd></div>' for a,b in p['lim'])
+    lim=''.join(f'<div><dt>{LIMI[a]}{a}</dt><dd>{b}</dd></div>' for a,b in p['lim'])
     inc=''.join(f'<li>{CHECK}<span>{x}</span></li>' for x in p['inc'])
     per=f'<small>{p["per"]}</small>' if p['per'] else ''
     return (f'<article class="pz-card{hl} gx-rv" style="--d:{i}"><div class="pz-ch"><span class="pz-pi">{PICON[i]}</span><h3>{p["n"]}</h3></div><p class="pz-tag">{p["tag"]}</p>'

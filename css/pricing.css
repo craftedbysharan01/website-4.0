@@ -310,3 +310,14 @@
 #p-gloss.prc .pz-inc ul{gap:5px}
 #p-gloss.prc .pz-nt{padding-top:12px}
 @media (max-width:1180px){#p-gloss.prc .pz-sh{flex-wrap:wrap}}
+/* v334 (Partha's comment): icon, name and description each on their own row; no meters; tighter icon gaps; roomier includes list; square cards */
+#p-gloss.prc .pz-ch{display:block;margin-bottom:0}
+#p-gloss.prc .pz-pi{margin-bottom:16px}
+#p-gloss.prc .pz-card h3{margin:0 0 8px}
+#p-gloss.prc .pz-lim dt{gap:6px}
+#p-gloss.prc .pz-inc ul{gap:12px}
+#p-gloss.prc .pz-card,#p-gloss.prc .pz-card.is-hl{border-radius:0}
+#p-gloss.prc .pz-pi{margin-bottom:12px}
+#p-gloss.prc .pz-tag{min-height:4.2em}
+#p-gloss.prc .pz-price{margin:8px 0 10px}
+#p-gloss.prc .pz-plans{padding-top:20px}
