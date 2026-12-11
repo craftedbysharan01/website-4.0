@@ -631,3 +631,8 @@ body:has(.nav:not(.away)) #p-workflows .wf-bar{top:60px}
 #p-workflows .wf-hero .wf-chips button{background:rgba(255,255,255,.6);color:#111110}
 #p-workflows .wf-hero .wf-chips button:hover{background:rgba(255,255,255,.9)}
 #p-workflows .wf-hero .wf-chips .wf-ic{color:#111110}
+/* v304: Workflow Studio tab icons sit bare, no tile */
+#p-workflows .wf-tn>i,#p-workflows .wf-tn[aria-selected=true]>i{width:22px;height:22px;background:none!important;border:0;border-radius:0}
+#p-workflows .wf-tn>i{color:rgba(255,255,255,.5)}
+#p-workflows .wf-tn[aria-selected=true]>i{color:#fff}
+#p-workflows .wf-tn>i{margin-top:2px}
