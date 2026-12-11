@@ -537,3 +537,54 @@ body:has(.nav:not(.away)) #p-workflows .wf-bar{top:60px}
 #p-workflows .wf-sv__ln{display:block;height:7px;width:calc(var(--w)*1.4px);flex:0 0 auto;border-radius:4px;background:#ececea}
 #p-workflows .wf-sv__ph .wf-sv__ln{background:#d9d9d6}
 @media(max-width:1100px){#p-workflows .wf-scg{grid-template-columns:1fr}#p-workflows .wf-sc__v{height:180px}}
+/* window dots (macOS style) */
+#p-workflows .wf-dots{display:inline-flex;gap:6px;flex:none}
+#p-workflows .wf-dots i{width:11px;height:11px;border-radius:50%;background:#ff5f57}
+#p-workflows .wf-dots i:nth-child(2){background:#febc2e}#p-workflows .wf-dots i:nth-child(3){background:#28c840}
+#p-workflows .wf-runc__h{gap:14px}#p-workflows .wf-runc__h>span:nth-child(2){margin-right:auto}
+/* make it yours: settings list + Workflow Studio window */
+#p-workflows .wf-tune__hd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:end}
+#p-workflows .wf-tune__hd .wf-own__p{margin:0;max-width:460px;justify-self:end}
+#p-workflows .wf-tune__x{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:24px;margin-top:56px;align-items:stretch}
+#p-workflows .wf-tn__l{display:flex;flex-direction:column;gap:6px}
+#p-workflows .wf-tn{display:flex;gap:16px;align-items:flex-start;width:100%;padding:18px 20px;text-align:left;background:none;border:1px solid transparent;border-radius:6px;color:#fff;cursor:pointer;transition:background .25s,border-color .25s}
+#p-workflows .wf-tn:hover{background:rgba(255,255,255,.04)}
+#p-workflows .wf-tn[aria-selected=true]{background:rgba(20,20,22,.72);border-color:rgba(255,255,255,.14);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+#p-workflows .wf-tn>i{display:grid;place-items:center;width:36px;height:36px;border-radius:6px;background:rgba(255,255,255,.08);flex:none;color:rgba(255,255,255,.7);transition:background .25s,color .25s}
+#p-workflows .wf-tn[aria-selected=true]>i{background:#fff;color:#0e0e0f}
+#p-workflows .wf-tn .wf-ic{width:17px;height:17px}
+#p-workflows .wf-tn b{display:block;padding-top:7px;font:400 19px/1.25 var(--head);letter-spacing:-.02em;color:rgba(255,255,255,.6);transition:color .25s}
+#p-workflows .wf-tn[aria-selected=true] b{color:#fff}
+#p-workflows .wf-tn em{display:grid;grid-template-rows:0fr;font:400 15px/1.5 var(--body);font-style:normal;color:rgba(255,255,255,.62);transition:grid-template-rows .35s ease,margin .35s ease;overflow:hidden}
+#p-workflows .wf-tn[aria-selected=true] em{grid-template-rows:1fr;margin-top:6px}
+#p-workflows .wf-st{display:flex;flex-direction:column;background:#141416;border:1px solid rgba(255,255,255,.12);border-radius:8px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.35)}
+#p-workflows .wf-st__h{position:relative;display:flex;align-items:center;justify-content:center;height:44px;padding:0 16px;border-bottom:1px solid rgba(255,255,255,.08);font:500 12.5px/1 var(--body);color:rgba(255,255,255,.55)}
+#p-workflows .wf-st__h .wf-dots{position:absolute;left:16px}
+#p-workflows .wf-st__b{flex:1;display:grid;padding:clamp(24px,3vw,44px);background:#0b0b0c radial-gradient(rgba(255,255,255,.09) 1px,transparent 1.2px) 0 0/14px 14px}
+#p-workflows .wf-st__p{grid-area:1/1;align-self:center;width:100%;max-width:440px;justify-self:center;padding:22px;background:#1b1b1e;border:1px solid rgba(255,255,255,.1);border-radius:8px;opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .3s,transform .3s,visibility 0s .3s}
+#p-workflows .wf-st__p.on{opacity:1;visibility:visible;transform:none;transition:opacity .4s .05s,transform .4s .05s}
+#p-workflows .wf-st__k{display:flex;align-items:center;gap:10px;padding-bottom:14px;margin-bottom:6px;border-bottom:1px solid rgba(255,255,255,.08);font:500 14px/1.2 var(--body);color:#fff}
+#p-workflows .wf-st__k .wf-ic{width:16px;height:16px;color:rgba(255,255,255,.6)}
+#p-workflows .wf-st__r{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 0;font:400 14px/1.3 var(--body);color:rgba(255,255,255,.72)}
+#p-workflows .wf-st__r>span{display:inline-flex;align-items:center;gap:9px}
+#p-workflows .wf-st__r .wf-ic,#p-workflows .wf-st__r .wf-lg{width:15px;height:15px;color:rgba(255,255,255,.6)}
+#p-workflows .wf-st__pl{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 10px;border:1px solid rgba(255,255,255,.14);border-radius:6px;font:500 13px/1 var(--body);color:#fff}
+#p-workflows .wf-st__pl .wf-ic{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:1.8;color:rgba(255,255,255,.5)}
+#p-workflows .wf-tg{position:relative;width:34px;height:20px;border-radius:10px;background:rgba(255,255,255,.16);flex:none}
+#p-workflows .wf-tg i{position:absolute;top:3px;left:3px;width:14px;height:14px;border-radius:50%;background:rgba(255,255,255,.7);transition:transform .25s}
+#p-workflows .wf-tg.on{background:#fff}#p-workflows .wf-tg.on i{transform:translateX(14px);background:#0e0e0f}
+#p-workflows .wf-st__big{display:flex;align-items:center;justify-content:space-between;padding:18px 0 8px;font:400 14px/1 var(--body);color:rgba(255,255,255,.72)}
+#p-workflows .wf-st__step{display:inline-flex;align-items:center;border:1px solid rgba(255,255,255,.14);border-radius:6px;overflow:hidden}
+#p-workflows .wf-st__step i{display:grid;place-items:center;width:34px;height:34px;font-style:normal;color:rgba(255,255,255,.6)}
+#p-workflows .wf-st__step em{display:grid;place-items:center;width:40px;height:34px;border-inline:1px solid rgba(255,255,255,.14);font:400 18px/1 var(--head);font-style:normal;color:#fff}
+#p-workflows .wf-st__lp{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;padding:12px 0 4px}
+#p-workflows .wf-st__lp i{height:6px;border-radius:3px;background:rgba(255,255,255,.12)}#p-workflows .wf-st__lp i.on{background:#fff}
+#p-workflows .wf-st__fl{display:flex;align-items:center;padding:16px 0 12px}
+#p-workflows .wf-st__fl span{display:inline-flex;align-items:center;gap:7px;height:34px;padding:0 11px;border:1px solid rgba(255,255,255,.14);border-radius:6px;font:500 12.5px/1 var(--body);color:rgba(255,255,255,.75);white-space:nowrap}
+#p-workflows .wf-st__fl span .wf-ic{width:14px;height:14px}
+#p-workflows .wf-st__fl span.is-new{border:1px dashed #fff;color:#fff;background:rgba(255,255,255,.06)}
+#p-workflows .wf-st__fl s{flex:1;min-width:10px;height:0;border-top:1px dashed rgba(255,255,255,.3)}
+@media(max-width:1100px){#p-workflows .wf-tune__hd{grid-template-columns:1fr;gap:16px}#p-workflows .wf-tune__hd .wf-own__p{justify-self:start}#p-workflows .wf-tune__x{grid-template-columns:1fr;margin-top:36px}#p-workflows .wf-st__b{min-height:320px}}
+@media(max-width:560px){#p-workflows .wf-tn{padding:14px}#p-workflows .wf-st__p{padding:16px}#p-workflows .wf-st__fl span{padding:0 8px;font-size:11.5px}#p-workflows .wf-st__fl span .wf-ic{display:none}}
+#p-workflows .wf-tn em>span{min-height:0;overflow:hidden}
+#p-workflows .wf-tn:not([aria-selected=true]) em{margin-top:0}

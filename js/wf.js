@@ -49,3 +49,11 @@ $$('#wf-chips button').forEach(function(b){b.addEventListener('click',function()
 $$('.wf-tile[data-pick]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();q.value=a.dataset.pick;r.value='';t.value='';w.value='';sol='';apply();go()})});
 apply();
 })();
+/* detail page, Make it yours: settings switch the Workflow Studio window; auto-advance while in view until clicked */
+(function(){var r=document.getElementById('p-workflows');if(!r)return;var tn=[].slice.call(r.querySelectorAll('.wf-tn')),sp=[].slice.call(r.querySelectorAll('.wf-st__p'));if(!tn.length)return;
+var cur=0,held=false,tm=null,red=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function go(i){cur=i;tn.forEach(function(b,k){b.setAttribute('aria-selected',k===i?'true':'false');b.tabIndex=k===i?0:-1});sp.forEach(function(p,k){p.classList.toggle('on',k===i)})}
+tn.forEach(function(b,i){b.addEventListener('click',function(){held=true;clearInterval(tm);go(i)});
+ b.addEventListener('keydown',function(e){var d=e.key==='ArrowDown'||e.key==='ArrowRight'?1:e.key==='ArrowUp'||e.key==='ArrowLeft'?-1:0;if(!d)return;e.preventDefault();held=true;clearInterval(tm);var k=(i+d+tn.length)%tn.length;go(k);tn[k].focus()})});
+go(0);var x=r.querySelector('.wf-tune__x');
+if(x&&'IntersectionObserver' in window&&!red)new IntersectionObserver(function(es){es.forEach(function(e){clearInterval(tm);if(e.isIntersecting&&!held)tm=setInterval(function(){if(!document.hidden)go((cur+1)%tn.length)},4200)})},{threshold:.35}).observe(x)})();

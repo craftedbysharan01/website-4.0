@@ -206,7 +206,23 @@ for i,(k,ty,t,d,rd,pr,ex) in enumerate(STEPS):
     pans+=(f'<div class="wf-pan{" on" if i==0 else ""}" data-i="{i}" role="tabpanel"><div class="wf-pan__m"><h3>{t}</h3><p>{d}</p></div>'
            f'<dl class="wf-pan__io"><div><dt>Reads</dt><dd>{rd}</dd></div><div><dt>Produces</dt><dd>{pr}</dd></div></dl>{exh}</div>')
 ends=''.join(f'<tr><td>{a}</td><td>{b}</td><td>{c}</td></tr>' for a,b,c in ENDS)
-tune=''.join(f'<li><i>{ic(k)}</i><div><b>{t}</b><span>{d}</span></div></li>' for k,t,d in TUNE)
+def tunehtml():
+    tg=lambda on=True:f'<span class="wf-tg{" on" if on else ""}"><i></i></span>'
+    lp='<i class="on"></i>'*3+'<i></i>'*2
+    row=lambda a,b:f'<div class="wf-st__r"><span>{a}</span>{b}</div>'
+    pill=lambda t:f'<b class="wf-st__pl">{t}{ic("chev")}</b>'
+    panes=[
+      row('Projects',pill('PAY'))+row('Priorities',pill('P1 · P2'))+row('Labels',pill('bug'))+row('Components',pill('refunds')),
+      f'<div class="wf-st__big"><span>Retry limit</span><b class="wf-st__step"><i>−</i><em>3</em><i>+</i></b></div><div class="wf-st__lp">{lp}</div>',
+      f'<div class="wf-st__fl"><span>{ic("loop")}Fix</span><s></s><span class="is-new">{ic("approval")}Approval</span><s></s><span>{ic("action")}Pull request review</span></div>'+row('Critical services only',tg()),
+      row(f'{lg("mcp")}Logs',tg())+row(f'{lg("mcp")}Traces',tg())+row(f'{ic("ps")}Runbooks',tg())+row(f'{ic("ps")}Known issues',tg(False)),
+      row('Triage',pill('Model'))+row('Reproduction',pill('Model'))+row('Fixing',pill('Model')),
+    ]
+    tabs=''.join(f'<button aria-selected="{"true" if i==0 else "false"}" class="wf-tn" data-i="{i}" role="tab" type="button"><i>{ic(k)}</i><span><b>{t}</b><em><span>{d}</span></em></span></button>' for i,(k,t,d) in enumerate(TUNE))
+    ps=''.join(f'<div class="wf-st__p{" on" if i==0 else ""}" data-i="{i}" role="tabpanel"><div class="wf-st__k">{ic(TUNE[i][0])}{TUNE[i][1]}</div>{x}</div>' for i,x in enumerate(panes))
+    return (f'<div class="wf-tn__l" role="tablist" aria-label="Settings">{tabs}</div>'
+            f'<div class="wf-st"><div class="wf-st__h"><span class="wf-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>Workflow Studio</span></div><div class="wf-st__b">{ps}</div></div>')
+
 def scopehtml():
     # three stroked cards, each with a small visual on the soft workflow image, then the list
     sk=lambda w:f'<span class="wf-sv__ln" style="--w:{w}"></span>'
@@ -217,7 +233,7 @@ def scopehtml():
     mk=['ok','person','ok']
     return ''.join(f'<div class="wf-sc wf-sc--{i} wf-rv" style="--d:{i}"><div class="wf-sc__v"><i aria-hidden="true" class="wf-ph" style="background-image:url(assets/dw/wf-soft.jpg)"></i>{vis[i]}</div><div class="wf-sc__b"><h3>{t}</h3><ul>'+''.join(f'<li><i>{ic(mk[i])}</i><span>{x}</span></li>' for x in L)+'</ul></div></div>' for i,(t,k,L) in enumerate(SCOPE))
 meas=''.join(f'<div class="wf-me wf-rv" style="--d:{i}"><i>{ic(k)}</i><h3>{t}</h3><p>{d}</p></div>' for i,(k,t,d) in enumerate(MEAS))
-rel=''.join(f'<a class="wf-card wf-card--rel" href="workflows-triage-and-defect-resolution.html"><div class="wf-card__h"><span class="wf-card__s"><i class="wf-card__i">{ic(k)}</i>{dict(SOL)[k]}</span></div><h3>{t}</h3><p>{d}</p></a>' for k,t,d in REL)
+rel=''.join(card(next(w for w in W if w['t']==t)) for _,t,_ in REL)
 runrows=''.join(f'<li style="--i:{i}"><i>{ic("ok")}</i><span><b>{a}</b><em>{b}</em></span></li>' for i,(a,b) in enumerate(RUN))
 facts=''.join(f'<div><dt>{a}</dt><dd>{b}</dd></div>' for a,b in [('Solution','Forward engineering'),('Starts when','A defect is assigned in Jira'),('Hands back','A tested pull request and a root-cause record'),('People decide','The engineer who reviews and merges'),('Works with','Jira, GitHub, observability tools via MCP')])
 
@@ -240,7 +256,7 @@ body=f'''{SPRITE}
 <div class="wf-dh__c"><a class="wf-btn wf-btn--k" href="#">Start free {ARROW}</a><a class="wf-btn wf-btn--o" href="#run">Walk through a run</a></div>
 </div>
 <figure class="wf-runc">
-<div class="wf-runc__h"><span>{lg('jira')}Run · PAY-1047 · Refund total wrong on partial capture</span><b>Fixed</b></div>
+<div class="wf-runc__h"><span class="wf-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>{lg('jira')}Run · PAY-1047 · Refund total wrong on partial capture</span><b>Fixed</b></div>
 <ol>{runrows}</ol>
 </figure>
 </div>
@@ -280,9 +296,9 @@ body=f'''{SPRITE}
 </section>
 <section class="wf-sec wf-tune dark">
 <i aria-hidden="true" class="wf-ph" style="background-image:url(assets/dw/wf-hero-d.jpg)"></i>
-<div class="ps-w wf-tune__g">
-<div class="wf-rv"><span class="wf-eb">Make it yours</span><h2 class="wf-h2">Tune it in Workflow Studio.</h2><p class="wf-own__p">Start with the template as designed, then adjust it to your projects, your risk and your stack.</p></div>
-<ul class="wf-tune__l wf-rv" style="--d:1">{tune}</ul>
+<div class="ps-w">
+<div class="wf-tune__hd wf-rv"><div><span class="wf-eb">Make it yours</span><h2 class="wf-h2">Tune it in Workflow Studio.</h2></div><p class="wf-own__p">Start with the template as designed, then adjust it to your projects, your risk and your stack.</p></div>
+<div class="wf-tune__x wf-rv" style="--d:1">{tunehtml()}</div>
 </div>
 </section>
 <section class="wf-sec wf-scope">
