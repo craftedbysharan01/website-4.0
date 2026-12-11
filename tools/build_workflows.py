@@ -59,7 +59,7 @@ def shelf():
 def card(w):
     # homepage "Start from a workflow template" card (.tcard.tpx): icon tile, title, description, round tool logos
     tools=''.join(f'<b title="{c}">{lg(TOOL[c])}<span class="wf-sr">{c}</span></b>' for c in w['chips'])
-    href=DETAIL.get(w['t'])
+    href=DETAIL.get(w["t"],"workflows-triage-and-defect-resolution.html")  # every card opens the workflow template page until each workflow has its own
     data=f'data-sol="{w["sol"]}" data-role="{w["role"]}" data-start="{w["start"]}" data-tools="{w["tools"]}" data-q="{esc(w["q"])}"'
     go=f'<span class="wf-tc__go" aria-hidden="true">{ic("ne")}</span>' if href else ''
     inner=(f'<div class="wf-tc__h"><span class="wf-tc__i" title="{w["solname"]}">{ic(w["sol"])}</span>{go}</div>'
@@ -209,7 +209,7 @@ ends=''.join(f'<tr><td>{a}</td><td>{b}</td><td>{c}</td></tr>' for a,b,c in ENDS)
 tune=''.join(f'<li><i>{ic(k)}</i><div><b>{t}</b><span>{d}</span></div></li>' for k,t,d in TUNE)
 scope=''.join(f'<div class="wf-sc wf-rv" style="--d:{i}"><h3>{ic(k)}{t}</h3><ul>'+''.join(f'<li>{x}</li>' for x in L)+'</ul></div>' for i,(t,k,L) in enumerate(SCOPE))
 meas=''.join(f'<div class="wf-me wf-rv" style="--d:{i}"><i>{ic(k)}</i><h3>{t}</h3><p>{d}</p></div>' for i,(k,t,d) in enumerate(MEAS))
-rel=''.join(f'<a class="wf-card wf-card--rel" href="workflows.html#lib"><div class="wf-card__h"><span class="wf-card__s"><i class="wf-card__i">{ic(k)}</i>{dict(SOL)[k]}</span></div><h3>{t}</h3><p>{d}</p></a>' for k,t,d in REL)
+rel=''.join(f'<a class="wf-card wf-card--rel" href="workflows-triage-and-defect-resolution.html"><div class="wf-card__h"><span class="wf-card__s"><i class="wf-card__i">{ic(k)}</i>{dict(SOL)[k]}</span></div><h3>{t}</h3><p>{d}</p></a>' for k,t,d in REL)
 runrows=''.join(f'<li style="--i:{i}"><i>{ic("ok")}</i><span><b>{a}</b><em>{b}</em></span></li>' for i,(a,b) in enumerate(RUN))
 facts=''.join(f'<div><dt>{a}</dt><dd>{b}</dd></div>' for a,b in [('Solution','Forward engineering'),('Starts when','A defect is assigned in Jira'),('Hands back','A tested pull request and a root-cause record'),('People decide','The engineer who reviews and merges'),('Works with','Jira, GitHub, observability tools via MCP')])
 
