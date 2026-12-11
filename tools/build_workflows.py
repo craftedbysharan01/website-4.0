@@ -287,7 +287,6 @@ body=f'''{SPRITE}
 <div class="ps-w">
 <div class="wf-head wf-rv"><div><span class="wf-eb">Measure it</span><h2 class="wf-h2">See what it does <br class="wf-br"/>to your bug backlog.</h2></div></div>
 <div class="wf-meg">{meas}</div>
-<p class="wf-note">Tracked in <a href="delivery-intelligence.html">Delivery Intelligence</a>.</p>
 </div>
 </section>
 <section class="wf-sec wf-rel dark">
