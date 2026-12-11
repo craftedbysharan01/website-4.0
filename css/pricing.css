@@ -239,3 +239,27 @@
 #p-gloss.prc .pz-hero__t{margin-bottom:0}
 #p-gloss.prc .pz-plans{padding:clamp(40px,4vw,56px) 0 var(--sec);background:#f3f4f6}
 #p-gloss.prc .pz-panel{padding:0;border-radius:0;background:none}
+/* v331 (Partha's comment, from revolte.ai/pricing): icons on the plan cards */
+#p-gloss.prc .pz-li{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+#p-gloss.prc .pz-pi{display:grid;place-items:center;width:40px;height:40px;margin-bottom:22px;border-radius:var(--r);background:#f3f4f6;color:var(--ink)}
+#p-gloss.prc .pz-pi .pz-li{width:20px;height:20px}
+#p-gloss.prc .pz-card.is-hl .pz-pi{color:#FF473A}
+#p-gloss.prc .pz-price{margin-top:26px;margin-bottom:22px}
+#p-gloss.prc .pz-sh{display:grid;gap:10px;min-height:0;margin:22px 0 0;padding:0 0 20px;list-style:none;border-bottom:1px solid var(--hair);font:400 14.5px/1.3 var(--body);letter-spacing:0;text-transform:none;color:var(--ink)}
+#p-gloss.prc .pz-sh li{display:flex;align-items:center;gap:10px}
+#p-gloss.prc .pz-sh .pz-li,#p-gloss.prc .pz-lim dt .pz-li{color:var(--mut2)}
+#p-gloss.prc .pz-lim{margin-top:8px}
+#p-gloss.prc .pz-lim div{border-bottom:0;padding:9px 0}
+#p-gloss.prc .pz-lim dt{display:flex;align-items:center;gap:10px}
+#p-gloss.prc .pz-lim{padding-bottom:14px;border-bottom:1px solid var(--hair)}
+#p-gloss.prc .pz-inc h4{font:500 16px/1.2 var(--body);letter-spacing:0;text-transform:none;color:var(--ink)}
+#p-gloss.prc .pz-card.is-hl .pz-inc h4{color:var(--ink)}
+#p-gloss.prc .pz-nt{display:block;margin:auto 0 0;padding-top:24px;border-top:1px solid var(--hair)}
+#p-gloss.prc .pz-inc{padding-bottom:24px}
+#p-gloss.prc .pz-nti{display:grid;place-items:center;width:34px;height:34px;margin-bottom:14px;border-radius:var(--r);background:#f3f4f6;color:var(--mut)}
+#p-gloss.prc .pz-nt p{margin:0;font:400 14px/1.55 var(--body);color:var(--ink)}
+#p-gloss.prc .pz-card.is-hl .pz-nt p{color:var(--ink)}
+#p-gloss.prc .pz-card.is-hl .pz-sh{color:var(--ink)}
+#p-gloss.prc .pz-inc{flex:1}
+#p-gloss.prc .pz-nt{margin-top:0}
+#p-gloss.prc .pz-cards .pz-card.is-hl ul.pz-sh{color:var(--ink)}

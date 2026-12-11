@@ -76,15 +76,35 @@ FAQ=[('Why is pricing per service rather than per seat?','Most engineering tools
  ('Can I start on Free and upgrade later without losing data?','Yes. All your pipelines, configurations, and historical data carry over automatically when you upgrade. There is no migration step – the plan change takes effect immediately.'),
  ('Is there an annual discount on Pro?','Yes. Paying annually brings the Pro plan to $119 / mo (billed as $1,428 / year), saving roughly 20% compared to monthly billing.')]
 
+LI=lambda d:f'<svg aria-hidden="true" class="pz-li" viewBox="0 0 24 24">{d}</svg>'
+PICON=[LI('<path d="M4 7h7M4 12h5M4 17h7"/><circle cx="16" cy="11" r="4"/><path d="m19 14 2.5 2.5"/>'),
+ LI('<path d="M12 3.5c3 2 4.5 5.200 4.5 8.500L14.500 15h-5L7.500 12c0-3.300 1.500-6.500 4.500-8.500z"/><circle cx="12" cy="9.500" r="1.500"/><path d="M9.500 15 8 19.500l2.500-1.500M14.500 15l1.500 4.500-2.500-1.500"/>'),
+ LI('<path d="M4 16a8 8 0 1 1 16 0"/><path d="m12 16 4-5"/><path d="M6.300 10.300 7.500 11.300M12 8v1.500M17.700 10.300 16.500 11.300"/>'),
+ LI('<path d="M5 20.500V5.500l7-2v17M12 9h7v11.500M3.500 20.500h17"/><path d="M8 8.500h1M8 12h1M8 15.500h1M15 12.500h1M15 16h1"/>')]
+LIMI={'Credits':LI('<ellipse cx="12" cy="8" rx="7" ry="3"/><path d="M5 8v4c0 1.700 3.100 3 7 3s7-1.300 7-3V8M5 12v4c0 1.700 3.100 3 7 3s7-1.300 7-3v-4"/>'),
+ 'Cloud':LI('<path d="M7 18.500h10a4 4 0 0 0 .500-8A6 6 0 0 0 6 11a3.800 3.800 0 0 0 1 7.500z"/>'),
+ 'Projects':LI('<path d="M3.500 7.500a2 2 0 0 1 2-2h4l2 2h7a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/>'),
+ 'Apps':LI('<rect x="4" y="4" width="6.500" height="6.500" rx="1"/><rect x="13.500" y="4" width="6.500" height="6.500" rx="1"/><rect x="4" y="13.500" width="6.500" height="6.500" rx="1"/><rect x="13.500" y="13.500" width="6.500" height="6.500" rx="1"/>'),
+ 'Preview':LI('<path d="M2.500 12S6 5.500 12 5.500 21.500 12 21.500 12 18 18.500 12 18.500 2.500 12 2.500 12z"/><circle cx="12" cy="12" r="2.800"/>')}
+SHI=[LI('<rect x="3.500" y="6" width="17" height="12" rx="2"/><path d="M3.500 10h17M7 14.500h3"/>'),LI('<path d="M12 3.500 5 6.500v5c0 4.300 2.900 7.600 7 9 4.100-1.400 7-4.700 7-9v-5z"/>')]
+NTI=LI('<rect x="3.500" y="6" width="17" height="12" rx="2"/><path d="M3.500 10h17"/><circle cx="16.500" cy="14.500" r="2"/>')
+def shl(p):
+    # the designer's "a · b" line, shown as two icon rows (as on revolte.ai/pricing)
+    sh=p['sh']
+    if sh.startswith('<span data-a='):
+        A=sh.split('data-a="')[1].split('"')[0].split(' · ');M=sh.split('data-m="')[1].split('"')[0].split(' · ')
+        parts=[f'<span data-a="{x}" data-m="{y}">{x}</span>' for x,y in zip(A,M)]
+    else: parts=sh.split(' · ')
+    return '<ul class="pz-sh">'+''.join(f'<li>{SHI[k]}{t}</li>' for k,t in enumerate(parts))+'</ul>'
 def card(p,i):
     hl=' is-hl' if p.get('hl') else ''
-    lim=''.join(f'<div><dt>{a}</dt><dd>{b}</dd></div>' for a,b in p['lim'])
+    lim=''.join(f'<div><dt>{LIMI[a]}{a}</dt><dd>{b}</dd></div>' for a,b in p['lim'])
     inc=''.join(f'<li>{CHECK}<span>{x}</span></li>' for x in p['inc'])
     per=f'<small>{p["per"]}</small>' if p['per'] else ''
-    return (f'<article class="pz-card{hl} gx-rv" style="--d:{i}"><h3>{p["n"]}</h3><p class="pz-tag">{p["tag"]}</p>'
-            f'<div class="pz-price"><b>{p["price"]}</b>{per}</div><p class="pz-sh">{p["sh"]}</p>'
-            f'<a class="pz-btn" href="#">{p["cta"]} {ARROW}</a><dl class="pz-lim">{lim}</dl>'
-            f'<div class="pz-inc"><h4>{p["inc_h"]}</h4><ul>{inc}</ul></div><p class="pz-nt">{p["note"]}</p></article>')
+    return (f'<article class="pz-card{hl} gx-rv" style="--d:{i}"><span class="pz-pi">{PICON[i]}</span><h3>{p["n"]}</h3><p class="pz-tag">{p["tag"]}</p>'
+            f'<div class="pz-price"><b>{p["price"]}</b>{per}</div>'
+            f'<a class="pz-btn" href="#">{p["cta"]} {ARROW}</a>{shl(p)}<dl class="pz-lim">{lim}</dl>'
+            f'<div class="pz-inc"><h4>{p["inc_h"]}</h4><ul>{inc}</ul></div><div class="pz-nt"><span class="pz-nti">{NTI}</span><p>{p["note"]}</p></div></article>')
 def table():
     th=''.join(f'<th class="{"x-us" if p.get("hl") else ""}" data-c="{i}" scope="col"><span class="nm">{p["n"]}</span><span class="pz">{p["pz"]}</span><a class="pz-btn" href="#">{p["cta"]}</a></th>' for i,p in enumerate(PLANS))
     out=''
