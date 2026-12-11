@@ -343,3 +343,6 @@
 #p-blog .bl-toc__r b{width:40px}
 #p-blog .bl-toc__m{width:52px}
 }
+/* v295: featured card text starts at the top (no chip), link pinned to the bottom */
+#p-blog .bl-feat__b>b{margin:0 0 16px!important;padding-top:0!important}
+#p-blog .bl-feat__b>i{margin-top:auto!important;padding-top:32px}
