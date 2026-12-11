@@ -491,3 +491,21 @@ header.nav:not(.away)~main#p-gloss.prc .pz-tbl:not(.pz-tbl--mx) thead th{top:60p
 #p-gloss.prc .pz-c3r b small{display:none}
 #p-gloss.prc .pz-c3f{justify-content:flex-start;align-items:flex-start}
 }
+/* v340 plan cards: more breathing room between items */
+#p-gloss.prc .pz-cards .pz-card{padding:32px 28px 30px}
+#p-gloss.prc .pz-cards .pz-ch .pz-pi{margin-bottom:20px}
+#p-gloss.prc .pz-cards .pz-ch h3{margin:0}
+#p-gloss.prc .pz-cards .pz-tag{margin-top:10px}
+#p-gloss.prc .pz-cards .pz-price{margin-top:28px}
+#p-gloss.prc .pz-cards .pz-btn{margin-top:24px}
+#p-gloss.prc .pz-cards .pz-sh{margin-top:20px}
+#p-gloss.prc .pz-cards .pz-lim{margin-top:28px;padding-top:24px;row-gap:14px}
+#p-gloss.prc .pz-cards .pz-inc{margin-top:28px;padding-top:24px;padding-bottom:28px}
+#p-gloss.prc .pz-cards .pz-inc h4{margin-bottom:16px}
+#p-gloss.prc .pz-cards .pz-inc ul{gap:14px}
+#p-gloss.prc .pz-cards .pz-nt{padding-top:24px}
+#p-gloss.prc .pz-cards .pz-nti{margin-bottom:14px}
+#p-gloss.prc .pz-cards .pz-sh{padding-bottom:24px}
+#p-gloss.prc .pz-cards .pz-lim{margin-top:24px;padding-top:0;padding-bottom:24px}
+#p-gloss.prc .pz-cards .pz-inc{margin-top:24px;padding-top:0}
+#p-gloss.prc .pz-cards .pz-card{padding-left:26px;padding-right:26px}
