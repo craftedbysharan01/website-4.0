@@ -189,8 +189,7 @@ body=f'''
 <div class="ps-w pz-dep__g">
 <div class="pz-dep__l gx-rv"><span class="gx-eb">Revolte Cloud</span><h2 class="gx-h2">Deploy on Revolte Cloud</h2>
 <p class="gx-sub">One click to production – no cloud account, no DevOps. Frontend hosting is free; everything else is metered consumption, never bundled into your subscription, with a spend cap you control.</p>
-<ul class="pz-pts"><li>{CHECK}Frontend hosting always free</li><li>{CHECK}Spend caps on every plan</li><li>{CHECK}Pay only for what runs</li><li>{CHECK}BYOC &amp; on-prem on Enterprise</li></ul>
-<div class="pz-by"><span class="gx-eb">By plan</span><ul>{"".join(f"<li><b>{a}</b><span>{b}</span></li>" for a,b in TIERS)}</ul></div></div>
+<ul class="pz-pts"><li>{CHECK}Frontend hosting always free</li><li>{CHECK}Spend caps on every plan</li><li>{CHECK}Pay only for what runs</li><li>{CHECK}BYOC &amp; on-prem on Enterprise</li></ul></div>
 <div class="pz-svc">{svc}</div>
 </div>
 </section>
