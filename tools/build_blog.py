@@ -173,8 +173,9 @@ body=f'''<article class="bl-art">
 </header>
 <div class="ps-w bl-ag">
 <aside class="bl-toc"><span class="bl-eb">In this article</span><nav aria-label="In this article">{toc}</nav></aside>
-<div class="bl-body">{secs}</div>
-<aside class="bl-side"><a class="bl-next" href="workflows-triage-and-defect-resolution.html"><span class="bl-eb">Next step</span><b>See the workflow this explains</b><span>Regression test automation</span><i>Open the workflow {ARROW}</i></a></aside>
+<div class="bl-body">{secs}
+<a class="bl-tail" href="workflows-triage-and-defect-resolution.html"><i aria-hidden="true" class="bl-ph" style="background-image:url(assets/dw/wf-hero.jpg)"></i><span class="bl-tail__t"><span class="bl-eb">Next step</span><b>See the workflow this explains</b><span>Regression test automation</span></span><span class="bl-btn bl-btn--k">Open the workflow {ARROW}</span></a>
+</div>
 </div>
 </article>
 <section class="bl-sec bl-expl">
