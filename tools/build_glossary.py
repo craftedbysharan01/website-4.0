@@ -46,34 +46,38 @@ az=''.join(f'<a href="#az-{c}">{c}</a>' if c in have else f'<span>{c}</span>' fo
 groups=''.join(f'<section class="gx-g" id="az-{l}"><b aria-hidden="true">{l}</b><div>{"".join(entry(t) for t in ts)}</div></section>' for l,ts in letters)
 opts=''.join(f'<option value="{v}">{n}</option>' for v,n in D['cats'])
 ent=''.join(f'<div><dt>{k}</dt><dd>{v}</dd></div>' for k,v in D['entity'])
-cmap=''.join(f'<div class="gx-cm gx-rv" style="--d:{i}"><span class="gx-cm__n">0{i+1}</span><span class="gx-eb">{c["lv"]}</span><h3>{c["h"]}</h3><p>{c["p"]}</p><nav>'
-             +''.join(f'<a href="#{a}">{n}{ARROW}</a>' for a,n in c['a'])+'</nav></div>' for i,c in enumerate(D['cmap']))
+cmap=('<div class="gx-tabs" role="tablist">'+''.join(f'<button aria-selected="{"true" if i==0 else "false"}" class="gx-tab{" is-on" if i==0 else ""}" role="tab" type="button"><i>0{i+1}</i><b>{c["h"]}</b></button>' for i,c in enumerate(D['cmap']))+'</div>'
+      +''.join(f'<div class="gx-pane{" is-on" if i==0 else ""}" role="tabpanel"{"" if i==0 else " hidden"}><div><span class="gx-eb">{c["lv"]}</span><h3>{c["h"]}</h3><p>{c["p"]}</p></div><nav>'
+             +''.join(f'<a href="#{a}"><i>{j+1:02d}</i><b>{n}</b>{ARROW}</a>' for j,(a,n) in enumerate(c['a']))+'</nav></div>' for i,c in enumerate(D['cmap'])))
 F=BY['t-ai-sdlc']
 guides=''.join(f'<a href="{t["guide"]}"><b>{t["n"]}</b>{ARROW}</a>' for t in T if t.get('guide') and t['id']!='t-ai-sdlc-platform')
 
 body=f'''
-<section class="gx-hero">
+<section class="gx-dh dark">
 <div class="ps-w">
-<div class="gx-hero__t"><div><h1 class="gx-h1">The language of AI software delivery, explained in practice<span class="fs">.</span></h1></div>
-<p class="gx-lede">What each term means, how it shows up in real engineering work, how Revolte applies it, and what it's often confused with.</p></div>
-<div class="gx-show gx-rv">
-<a class="gx-card" href="#{F['id']}"><span class="gx-card__l" aria-hidden="true">{F['n'][0]}</span><span class="gx-card__h"><b>{F['n']}</b><em>{F['catn']}</em></span>
-<span class="gx-card__d">{F['def']}</span><dl>{rows(F)}</dl></a>
-<nav aria-label="Guides" class="gx-gd"><span class="gx-eb">Read the guide</span>{guides}</nav>
+<nav aria-label="Breadcrumb" class="gx-crumb"><span>Resources</span><span>/</span><span>Glossary</span></nav>
+<div class="gx-dh__g"><h1 class="gx-h1">The language of AI software delivery, explained in practice<span class="fs">.</span></h1>
+<div class="gx-dh__r"><p class="gx-lede">What each term means, how it shows up in real engineering work, how Revolte applies it, and what it's often confused with.</p>
+<form class="gx-hq" id="ghf" role="search">{SEARCH}<label class="gx-sr" for="ghq">Search terms</label><input autocomplete="off" id="ghq" placeholder='Search terms, such as "MCP" or "flaky"' type="search"/><button aria-label="Search" type="submit">{ARROW}</button></form></div></div>
 </div>
-</div>
+<div class="gx-band"><div aria-hidden="true" class="gx-band__ph" style="background-image:url(assets/img/tx-platform.jpg)"></div>
+<div class="gx-band__in">
+<a class="gx-fc gx-rv" href="#{F['id']}"><span class="gx-fc__top"><span class="gx-fc__k">{F['catn']}</span><span class="gx-fc__dots" aria-hidden="true"><i></i><i></i><i></i></span></span>
+<b>{F['n']}</b><span class="gx-fc__d">{F['def']}</span><dl>{rows(F)}</dl></a>
+<nav aria-label="Guides" class="gx-gdk gx-rv" style="--d:1"><span class="gx-eb">Read the guide</span>{guides}</nav>
+</div></div>
 </section>
 <section class="gx-sec gx-about dark">
-<div class="ps-w gx-about__g">
-<div class="gx-rv"><span class="gx-eb">About Revolte</span><h2 class="gx-h2">Revolte is an AI SDLC platform.</h2>
-<p class="gx-sub">Revolte runs engineering work as governed AI workflows. Long-running agents plan, build, test, secure, modernise and operate software, around the clock, in Revolte's cloud, the customer's cloud or locally. People define the intent, approve the outcomes and sign off every run.</p></div>
+<div class="ps-w">
+<div class="gx-ab gx-rv"><span class="gx-eb">About Revolte</span><div><h2>Revolte is an AI SDLC platform.</h2>
+<p>Revolte runs engineering work as governed AI workflows. <span>Long-running agents plan, build, test, secure, modernise and operate software, around the clock, in Revolte's cloud, the customer's cloud or locally. People define the intent, approve the outcomes and sign off every run.</span></p></div></div>
 <dl class="gx-ent gx-rv" style="--d:1">{ent}</dl>
 </div>
 </section>
 <section class="gx-sec gx-map">
 <div class="ps-w">
 <div class="gx-head gx-rv"><span class="gx-eb">How the terms fit together</span><h2 class="gx-h2">From category to components.</h2></div>
-<div class="gx-cmg">{cmap}</div>
+<div class="gx-cmx gx-rv" id="gcm">{cmap}</div>
 </div>
 </section>
 <section class="gx-sec gx-all" id="all">
