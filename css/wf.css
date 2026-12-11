@@ -415,3 +415,18 @@ body:has(.nav:not(.away)) #p-workflows .wf-bar{top:60px}
 /* search bar: no stroke */
 #p-workflows .wf-find__bar{border-color:transparent;outline:0}
 #p-workflows .wf-find__bar:focus-within{border-color:transparent;outline:2px solid rgba(17,17,16,.28)}
+/* one tidy search surface: search, then two text actions */
+#p-workflows .wf-find{width:min(900px,100%)}
+#p-workflows .wf-find__bar{height:72px;padding:0 14px 0 24px;gap:0;border-radius:8px}
+#p-workflows .wf-find__a{display:flex;align-items:center;flex:none}
+#p-workflows .wf-find__a .wf-btn{height:32px;padding:0 20px;border:0;border-left:1px solid var(--hair);border-radius:0;background:none;color:var(--ink);font:500 15.5px/1 var(--body)}
+#p-workflows .wf-find__a .wf-btn--o{color:var(--mut)}
+#p-workflows .wf-find__a .wf-btn:hover{background:none;color:#000}
+#p-workflows .wf-find__a .wf-btn:last-child{padding-right:10px}
+@media(max-width:860px){
+#p-workflows .wf-find__bar{flex-wrap:wrap;height:auto;padding:0;overflow:hidden}
+#p-workflows .wf-find__bar .wf-find__f{flex:1 0 100%;height:56px;padding:0 16px}
+#p-workflows .wf-find__a{flex:1 0 100%;border-top:1px solid var(--hair)}
+#p-workflows .wf-find__a .wf-btn{flex:1;height:48px;padding:0 8px;font-size:14.5px;border-left:0}
+#p-workflows .wf-find__a .wf-btn+.wf-btn{border-left:1px solid var(--hair)}
+}
