@@ -271,7 +271,6 @@
 #p-workflows .wf-node[aria-selected=true]{background:#202024;border-color:rgba(255,255,255,.6)}
 #p-workflows .wf-node[aria-selected=true] i{background:#fff;color:#0e0e0f}
 #p-workflows .wf-node[aria-selected=true] b{color:#fff}
-#p-workflows .wf-node[aria-selected=true]::after{content:"";position:absolute;left:-1px;right:-1px;bottom:-1px;height:2px;background:#FF473A;border-radius:0 0 6px 6px}
 #p-workflows .wf-pans{display:grid}
 #p-workflows .wf-pan{grid-area:1/1;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(32px,5vw,80px);padding:clamp(28px,3vw,44px);opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .4s,transform .4s,visibility 0s .4s}
 #p-workflows .wf-pan.on{opacity:1;visibility:visible;transform:none;transition:opacity .45s .1s,transform .45s .1s}
