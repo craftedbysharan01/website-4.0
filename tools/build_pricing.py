@@ -202,7 +202,7 @@ body=f'''
 </section>
 <section class="gx-sec pz-ben dark">
 <div class="ps-w">
-<div class="pz-hd gx-rv"><div><span class="gx-eb">Why it's priced this way</span><h2 class="gx-h2">Pricing that rewards momentum</h2></div><p class="gx-lede">The more you scale, the higher your savings. Get better pricing as your usage and impact grow.</p></div>
+<div class="pz-hd gx-rv"><div><h2 class="gx-h2">Pricing that rewards momentum</h2></div><p class="gx-lede">The more you scale, the higher your savings. Get better pricing as your usage and impact grow.</p></div>
 <ol class="pz-bl">{ben}</ol>
 </div>
 </section>
