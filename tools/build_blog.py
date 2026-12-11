@@ -34,7 +34,8 @@ def cover(p,cls=''):
     long=' is-long' if len(p['t'])>46 else ''
     art=LINES if v=='l' else ''
     if v=='c': art=f'<span aria-hidden="true" class="bl-cv__c"><span class="bl-cv__p"><em>Trigger</em><u class="is-box"></u><em>Steps</em>{_steps(k)}</span></span>'
-    return (f'<span class="bl-cv bl-cv--{v}{flip}{long} {cls}"><i style="background-image:url(assets/blog/cv-{p["cat"]}.jpg);background-position:{x}% {y}%"></i>'
+    img='feature' if 'bl-cv--xl' in cls else p["cat"]
+    return (f'<span class="bl-cv bl-cv--{v}{flip}{long} {cls}"><i style="background-image:url(assets/blog/cv-{img}.jpg);background-position:{x}% {y}%"></i>'
             f'<i aria-hidden="true" class="bl-cv__g"></i>{art}<b aria-hidden="true" class="bl-cv__t">{p["t"]}</b></span>')
 def esc(s): return s.replace('&','&amp;').replace('"','&quot;')
 def data(p): return f'data-cat="{p["cat"]}" data-aud="{esc(p["aud"])}" data-q="{esc((p["t"]+" "+p["d"]).lower())}"'
