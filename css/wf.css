@@ -597,3 +597,5 @@ body:has(.nav:not(.away)) #p-workflows .wf-bar{top:60px}
 @media (max-width:760px){#p-workflows .wf-runc__h>span:nth-child(2){white-space:normal}}
 /* v279: no line under the window dots */
 #p-workflows .wf-runc__h>.wf-dots{border-bottom:0;padding:14px 0 0;margin-bottom:12px}
+/* v281: fluted glass background; keep the bright centre behind the detail hero text */
+@media (min-width:901px){#p-workflows .wf-dh__bg{background-size:165% 100%!important;background-position:12% 50%!important}}
