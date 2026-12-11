@@ -217,3 +217,5 @@
 #p-gloss.prc .pz-card:not(.is-hl) .pz-btn{background:#fff;border-color:#fff}
 #p-gloss.prc .pz-card:not(.is-hl) .pz-btn:hover{border-color:var(--ink)}
 #p-gloss.prc .pz-card.is-hl{box-shadow:none}
+#p-gloss.prc .pz-tg em{opacity:1;color:#1d7a3a}
+#p-gloss.prc .pz-tg button[aria-pressed=true] em{color:#3fb950}
