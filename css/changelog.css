@@ -51,3 +51,15 @@
 /* v312: close has a photo background, buttons centred against the text */
 #p-gloss.clg .gx-close{background:#0e0e0f url(../assets/dw/ig-jira-d.jpg) center/cover no-repeat}
 #p-gloss.clg .gx-close__g{align-items:center}
+/* v315: product visuals are dark cards on a gradient photo */
+#p-gloss.clg .cl-vis{background:#0e0e0f url(../assets/dw/ig-github-d.jpg) center/cover no-repeat}
+#p-gloss.clg .cl-e:nth-of-type(2n) .cl-vis{background-image:url(../assets/dw/ig-mcp-d.jpg)}
+#p-gloss.clg .cl-ui,#p-gloss.clg .cl-flow>div{background:#141416;border-color:rgba(255,255,255,.1);color:#fff}
+#p-gloss.clg .cl-ui>div{border-bottom-color:rgba(255,255,255,.08)}
+#p-gloss.clg .cl-ui__r span{color:rgba(255,255,255,.66)}
+#p-gloss.clg .cl-ui__h span,#p-gloss.clg .cl-ui__f,#p-gloss.clg .cl-flow span{color:rgba(255,255,255,.45)}
+#p-gloss.clg .cl-ui__f em{color:#fff}
+#p-gloss.clg .cl-ui__r i{background:#2a2a2e}
+#p-gloss.clg .cl-ui__r i.on{background:#fff}
+#p-gloss.clg .cl-ui__r i.on::after{background:#141416}
+#p-gloss.clg .cl-flow u{background:rgba(255,255,255,.3)}
