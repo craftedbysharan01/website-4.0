@@ -234,3 +234,8 @@
 #p-gloss.prc .pz-card.is-hl::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:#FF473A}
 #p-gloss.prc .pz-sh{min-height:3em}
 @media (max-width:640px){#p-gloss.prc .pz-sh{min-height:0}}
+/* v330 (Partha's comment): the grey container runs full width, as its own band */
+#p-gloss.prc .pz-hero{padding-bottom:clamp(56px,5vw,72px)}
+#p-gloss.prc .pz-hero__t{margin-bottom:0}
+#p-gloss.prc .pz-plans{padding:clamp(40px,4vw,56px) 0 var(--sec);background:#f3f4f6}
+#p-gloss.prc .pz-panel{padding:0;border-radius:0;background:none}
