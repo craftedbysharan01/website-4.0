@@ -494,3 +494,8 @@ body:has(.nav:not(.away)) #p-workflows .wf-bar{top:60px}
 #p-workflows .wf-sel.is-on select{color:#fff}
 @media(max-width:860px){#p-workflows .wf-tools{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}#p-workflows .wf-tools .wf-q{grid-column:1/-1}#p-workflows .wf-sel{height:44px;padding:0 10px}#p-workflows .wf-sel select{font-size:13.5px;padding-right:18px}#p-workflows .wf-sel__c{right:8px;width:14px;height:14px}}
 #p-workflows .wf-card.wf-tc h3{max-width:none;text-wrap:pretty}
+/* hero: no empty shelf space, no rule above the definition */
+#p-workflows .wf-shelf--empty{display:none}
+#p-workflows .wf-hero{padding-bottom:clamp(96px,9vw,140px)!important}
+#p-workflows .wf-hero__bg{inset:0;-webkit-mask-image:linear-gradient(#000 62%,transparent);mask-image:linear-gradient(#000 62%,transparent)}
+#p-workflows .wf-def__g::before{display:none}
