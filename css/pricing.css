@@ -525,3 +525,6 @@ header.nav:not(.away)~main#p-gloss.prc .pz-tbl:not(.pz-tbl--mx) thead th{top:60p
 #p-gloss.prc .pz-xw .xw-c h3{white-space:normal}
 @media (max-width:900px){#p-gloss.prc .pz-xw{grid-template-columns:1fr 1fr}}
 @media (max-width:560px){#p-gloss.prc .pz-xw{grid-template-columns:1fr}}
+/* v347 light gradient hero image */
+#p-gloss.prc .pz-hero{background:#fff url(../assets/img/pz-hero-light.jpg) center top/cover no-repeat}
+#p-gloss.prc .pz-hero{background-position:center bottom}
