@@ -195,11 +195,6 @@ body=f'''
 <div class="ps-w">
 <div class="gx-close__g"><div class="gx-rv"><h2 class="gx-h2">Bring AI Execution To Your <br/>Engineering Team</h2></div>
 <div class="gx-close__c gx-rv" style="--d:1"><a class="gx-btn gx-btn--w" href="#">Book a Demo</a></div></div>
-<form aria-labelledby="pz-news-h" class="pz-news gx-rv" novalidate onsubmit="return false">
-<div><span class="gx-eb">Newsletter</span><h3 id="pz-news-h">Get smarter about AI systems</h3></div>
-<p>Weekly insights on automation, AI workflows, and real builds.</p>
-<label><span class="gx-sr">Email address</span><input autocomplete="email" name="email" placeholder="Email address" required type="email"/><button aria-label="Subscribe" type="submit">{ARROW}</button></label>
-</form>
 </div>
 </section>
 '''
