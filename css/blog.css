@@ -278,3 +278,8 @@
 #p-blog .bl-cv__l{opacity:.26}
 #p-blog .bl-row .bl-cv__t{display:none}
 #p-blog .bl-row .bl-cv__l{opacity:.4}
+/* v284: featured card is a filled light panel */
+#p-blog .bl-feat{border:0;background:#f3f5f8}
+#p-blog .bl-feat:hover{background:#eef1f5}
+#p-blog .bl-feat .bl-pill{background:#fff;border-color:transparent}
+#p-blog .bl-cv__t{text-shadow:0 1px 18px rgba(10,30,60,.28)}
