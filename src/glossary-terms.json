@@ -1,0 +1,1866 @@
+{
+"cats": [
+[
+"",
+"All categories"
+],
+[
+"category",
+"Category and concepts"
+],
+[
+"agents",
+"AI agents"
+],
+[
+"revolte",
+"Revolte platform"
+],
+[
+"governance",
+"Security and governance"
+],
+[
+"practice",
+"Engineering practice"
+]
+],
+"entity": [
+[
+"Category",
+"AI SDLC platform · AI software factory"
+],
+[
+"Tagline",
+"Your always-on Software Factory"
+],
+[
+"Components",
+"AI Workflows and Agents (Workflow Studio, Saved Agents) · Context Studio · Revolte Harness · Revolte IDP and Platform · Governance · Delivery Intelligence"
+],
+[
+"Runs",
+"Revolte Cloud · BYOC on AWS and Google Cloud · Locally · On-prem coming soon"
+],
+[
+"Integrations",
+"GitHub, Jira and Figma natively · Other tools through MCP"
+],
+[
+"Models",
+"A choice of leading models, including Anthropic, OpenAI and xAI, set per workflow step"
+],
+[
+"Security",
+"SOC 2 Type 2 · GDPR · Zero code retention · Customer code never used for training"
+],
+[
+"Is not",
+"A coding assistant, a code generator, a DevOps or CI/CD tool, or a consulting firm"
+]
+],
+"cmap": [
+{
+"lv": "The category",
+"h": "What Revolte is",
+"p": "The kind of system and the market it belongs to.",
+"a": [
+[
+"t-ai-sdlc",
+"AI SDLC"
+],
+[
+"t-ai-sdlc-platform",
+"AI SDLC platform"
+],
+[
+"t-agentic-sdlc",
+"Agentic SDLC"
+],
+[
+"t-ai-software-factory",
+"AI software factory"
+]
+]
+},
+{
+"lv": "The unit of work",
+"h": "How work runs",
+"p": "Engineering jobs as defined, repeatable workflows run by agents.",
+"a": [
+[
+"t-ai-engineering-workflow",
+"AI engineering workflow"
+],
+[
+"t-trigger",
+"Trigger"
+],
+[
+"t-declared-exit",
+"Declared exit"
+],
+[
+"t-expected-artefacts",
+"Expected artefacts"
+],
+[
+"t-long-running-agent",
+"Long-running agent"
+]
+]
+},
+{
+"lv": "The controls",
+"h": "How it stays safe",
+"p": "Where people decide, what agents can reach and what is recorded.",
+"a": [
+[
+"t-agent-governance",
+"Agent governance"
+],
+[
+"t-approval-gate",
+"Approval gate"
+],
+[
+"t-named-sign-off",
+"Named sign-off"
+],
+[
+"t-agent-sandbox",
+"Agent sandbox"
+],
+[
+"t-audit-trail",
+"Audit trail"
+]
+]
+},
+{
+"lv": "The platform",
+"h": "Revolte's components",
+"p": "The six parts of Revolte that deliver the above.",
+"a": [
+[
+"t-workflow-library",
+"Workflow library"
+],
+[
+"t-context-studio",
+"Context Studio"
+],
+[
+"t-revolte-harness",
+"Revolte Harness"
+],
+[
+"t-revolte-idp-and-platform",
+"Revolte IDP and Platform"
+],
+[
+"t-governance-revolte",
+"Governance (Revolte)"
+],
+[
+"t-delivery-intelligence",
+"Delivery Intelligence"
+]
+]
+}
+],
+"terms": [
+{
+"id": "t-agent-governance",
+"cat": "governance",
+"n": "Agent governance",
+"catn": "Security and governance",
+"def": "Agent governance is the set of controls an organisation uses to decide where AI agents run, what they can access, what they may do without approval, and how their actions are recorded.",
+"rows": [
+[
+"In practice",
+"As agents take actions rather than make suggestions, organisations apply to them the controls they already apply to people and services: identity, least privilege, approvals and audit."
+],
+[
+"In Revolte",
+"Revolte applies governance per workflow, team or risk level, with a sandbox per run and named sign-off."
+],
+[
+"Not the same as",
+"AI usage policy, which sets rules without enforcing them."
+]
+],
+"guide": "glossary-agent-governance.html",
+"rel": [
+[
+"t-approval-gate",
+"Approval gate"
+],
+[
+"t-least-privilege-for-ai-agents",
+"Least privilege for AI agents"
+],
+[
+"t-audit-trail",
+"Audit trail"
+]
+]
+},
+{
+"id": "t-agent-sandbox",
+"cat": "governance",
+"n": "Agent sandbox",
+"catn": "Security and governance",
+"def": "An agent sandbox is an isolated environment where an AI agent works, separated from other systems and from other runs, and removed when the work ends.",
+"rows": [
+[
+"In practice",
+"Sandboxes limit what an agent can reach and make sure nothing persists between runs."
+],
+[
+"In Revolte",
+"Revolte Harness provides a sandbox per run."
+]
+],
+"rel": [
+[
+"t-revolte-harness",
+"Revolte Harness"
+]
+]
+},
+{
+"id": "t-agentic-sdlc",
+"cat": "category",
+"n": "Agentic SDLC",
+"catn": "Category and concepts",
+"def": "The agentic SDLC is a software lifecycle in which AI agents carry out multi-step work, taking actions with tools rather than only suggesting code, while people set intent and approve outcomes.",
+"rows": [
+[
+"In practice",
+"The difference from AI-assisted development is who does the steps: in an agentic SDLC, agents plan, change code, run tests and open pull requests, and humans review at defined points."
+],
+[
+"In Revolte",
+"Revolte runs agentic work as defined workflows with gates and named sign-off."
+],
+[
+"Not the same as",
+"Fully autonomous development with no human review."
+]
+],
+"guide": "glossary-agentic-sdlc.html",
+"rel": [
+[
+"t-ai-sdlc",
+"AI SDLC"
+],
+[
+"t-ai-agent",
+"AI agent"
+],
+[
+"t-human-in-the-loop",
+"Human in the loop"
+]
+]
+},
+{
+"id": "t-ai-agent",
+"cat": "agents",
+"n": "AI agent",
+"catn": "AI agents",
+"def": "An AI agent is software that uses a language model to plan and complete a task by taking actions with tools, such as reading files, running commands or calling APIs, rather than only answering a question.",
+"rows": [
+[
+"In practice",
+"Agents differ in how long they work, how much they may do without approval, and what they can access."
+],
+[
+"In Revolte",
+"In Revolte, agents run inside workflows, in a sandbox per run, with access scoped by the workflow."
+],
+[
+"Not the same as",
+"A chatbot, which responds but does not act."
+]
+],
+"rel": [
+[
+"t-coding-agent",
+"Coding agent"
+],
+[
+"t-long-running-agent",
+"Long-running agent"
+]
+]
+},
+{
+"id": "t-ai-coding-assistant",
+"cat": "category",
+"n": "AI coding assistant",
+"catn": "Category and concepts",
+"def": "An AI coding assistant helps a developer write and edit code inside an editor or terminal, through suggestions, chat or interactive agent sessions.",
+"rows": [
+[
+"In practice",
+"Assistants make individual developers faster, but the work around the code, such as testing, upgrades and releases, still depends on people."
+],
+[
+"In Revolte",
+"Revolte is not a coding assistant. It works alongside them, running recurring work in the background."
+],
+[
+"Not the same as",
+"An AI SDLC platform."
+]
+],
+"rel": [
+[
+"t-ai-sdlc",
+"AI SDLC"
+],
+[
+"t-coding-agent",
+"Coding agent"
+]
+]
+},
+{
+"id": "t-ai-engineering-workflow",
+"cat": "category",
+"n": "AI engineering workflow",
+"catn": "Category and concepts",
+"def": "An AI engineering workflow is a defined, repeatable process that carries one engineering job from a trigger to a reviewed result, using AI agents for the steps and people for the approvals.",
+"rows": [
+[
+"In practice",
+"Each workflow declares what starts it, what context it needs, which steps it runs, where people approve, how it can end and what evidence it leaves."
+],
+[
+"In Revolte",
+"Revolte ships a library of these workflows and lets teams change or build them in Workflow Studio."
+],
+[
+"Not the same as",
+"A prompt, which has no defined trigger, gates or evidence."
+]
+],
+"guide": "glossary-ai-engineering-workflows.html",
+"rel": [
+[
+"t-workflow-library",
+"Workflow library"
+],
+[
+"t-declared-exit",
+"Declared exit"
+],
+[
+"t-approval-gate",
+"Approval gate"
+]
+]
+},
+{
+"id": "t-ai-sdlc",
+"cat": "category",
+"n": "AI SDLC",
+"catn": "Category and concepts",
+"def": "AI SDLC is the use of AI, and increasingly AI agents, across every stage of the software development lifecycle: planning, building, testing, securing, releasing and operating software.",
+"rows": [
+[
+"In practice",
+"It shifts AI from helping one developer write code to running the recurring work around the code, such as tests, upgrades, security fixes and release records, under organisational rules."
+],
+[
+"In Revolte",
+"Revolte describes itself as an AI SDLC platform."
+],
+[
+"Not the same as",
+"AI coding assistant, which covers only the coding step."
+]
+],
+"guide": "glossary-ai-sdlc.html",
+"rel": [
+[
+"t-agentic-sdlc",
+"Agentic SDLC"
+],
+[
+"t-ai-sdlc-platform",
+"AI SDLC platform"
+],
+[
+"t-ai-software-factory",
+"AI software factory"
+]
+]
+},
+{
+"id": "t-ai-sdlc-platform",
+"cat": "category",
+"n": "AI SDLC platform",
+"catn": "Category and concepts",
+"def": "An AI SDLC platform is software that runs engineering work across the lifecycle as governed AI workflows, rather than offering AI help inside a single tool.",
+"rows": [
+[
+"In practice",
+"A complete platform typically combines ready-made workflows, organisational context, isolated execution, approval and audit controls, delivery integration and measurement of outcomes."
+],
+[
+"In Revolte",
+"Revolte's six components map to these needs: AI Workflows and Agents, Context Studio, Revolte Harness, Revolte IDP and Platform, Governance and Delivery Intelligence."
+],
+[
+"Not the same as",
+"DevOps or CI/CD tools, which automate fixed pipelines rather than agent-run work."
+]
+],
+"guide": "glossary-ai-sdlc.html",
+"rel": [
+[
+"t-ai-sdlc",
+"AI SDLC"
+],
+[
+"t-revolte",
+"Revolte"
+]
+]
+},
+{
+"id": "t-ai-software-factory",
+"cat": "category",
+"n": "AI software factory",
+"catn": "Category and concepts",
+"def": "An AI software factory is an approach to delivery in which AI agents produce and maintain software through repeatable, governed processes, with humans defining intent and approving outcomes.",
+"rows": [
+[
+"In practice",
+"The factory idea is repeatability: the same kind of work runs the same way every time, with quality checks built into the line rather than added at the end."
+],
+[
+"In Revolte",
+"Revolte's tagline is \"Your always-on Software Factory\"."
+],
+[
+"Not the same as",
+"A software factory in the older sense of a fixed CI/CD toolchain."
+]
+],
+"guide": "glossary-ai-software-factory.html",
+"rel": [
+[
+"t-ai-sdlc",
+"AI SDLC"
+],
+[
+"t-ai-engineering-workflow",
+"AI engineering workflow"
+]
+]
+},
+{
+"id": "t-approval-gate",
+"cat": "revolte",
+"n": "Approval gate",
+"catn": "Revolte platform",
+"def": "An approval gate is a point in a workflow where work stops until a named person approves it, typically before higher-risk actions such as merging, touching production or applying infrastructure changes.",
+"rows": [
+[
+"In practice",
+"Gates let low-risk steps run freely while keeping people in control of consequential ones."
+],
+[
+"In Revolte",
+"In Revolte, gates are set per workflow, team or risk level."
+],
+[
+"Not the same as",
+"A code review, which is one kind of gate."
+]
+],
+"rel": [
+[
+"t-named-sign-off",
+"Named sign-off"
+],
+[
+"t-governance-revolte",
+"Governance (Revolte)"
+]
+]
+},
+{
+"id": "t-architecture-decision-record-adr",
+"cat": "practice",
+"n": "Architecture decision record (ADR)",
+"catn": "Engineering practice",
+"def": "An architecture decision record documents an important architecture decision, its context and its consequences.",
+"rows": [
+[
+"In practice",
+"ADRs only shape code if the people and agents writing it actually work from them."
+],
+[
+"In Revolte",
+"ADRs can live in Context Studio so every agent starts from them."
+]
+],
+"rel": [
+[
+"t-context-studio",
+"Context Studio"
+],
+[
+"t-context-engineering",
+"Context engineering"
+]
+]
+},
+{
+"id": "t-audit-trail",
+"cat": "governance",
+"n": "Audit trail",
+"catn": "Security and governance",
+"def": "An audit trail is a time-ordered record of every action in a system, who or what took it, and who approved it.",
+"rows": [
+[
+"In practice",
+"For agents, it shows what was read, what changed and who signed off, which is the evidence auditors and security teams ask for."
+],
+[
+"In Revolte",
+"Every Revolte run has an audit trail."
+]
+],
+"rel": [
+[
+"t-run-record",
+"Run record"
+],
+[
+"t-named-sign-off",
+"Named sign-off"
+]
+]
+},
+{
+"id": "t-autonomy-you-can-audit",
+"cat": "category",
+"n": "Autonomy you can audit",
+"catn": "Category and concepts",
+"def": "Autonomy you can audit is Revolte's term for letting agents work unattended while keeping every action visible, attributable and approved where it matters.",
+"rows": [
+[
+"In practice",
+"It answers the trade-off between speed and control: agents run without supervision, but approvals, logs and evidence make every outcome reviewable."
+],
+[
+"In Revolte",
+"It is delivered through approval gates, named sign-off, audit trails and Delivery Intelligence."
+],
+[
+"Not the same as",
+"Full autonomy with no oversight."
+]
+],
+"rel": [
+[
+"t-agent-governance",
+"Agent governance"
+],
+[
+"t-audit-trail",
+"Audit trail"
+]
+]
+},
+{
+"id": "t-aws-well-architected-review",
+"cat": "practice",
+"n": "AWS Well-Architected review",
+"catn": "Engineering practice",
+"def": "An AWS Well-Architected review assesses workloads against AWS's pillars: operational excellence, security, reliability, performance efficiency, cost optimisation and sustainability.",
+"rows": [
+[
+"In Revolte",
+"Revolte maps findings to the workloads that carry them, and marks pillars where evidence is insufficient."
+]
+]
+},
+{
+"id": "t-background-agent",
+"cat": "agents",
+"n": "Background agent",
+"catn": "AI agents",
+"def": "A background agent is an AI agent that works on a task without a person guiding it, and returns results such as a pull request when it finishes.",
+"rows": [
+[
+"In practice",
+"Background agents let developers delegate and move on, but each task still needs review, and organisations need visibility into what agents are running."
+],
+[
+"In Revolte",
+"Revolte's workflows run in the background from triggers such as tickets, schedules or pipeline events."
+],
+[
+"Not the same as",
+"An interactive agent session in an editor."
+]
+],
+"rel": [
+[
+"t-long-running-agent",
+"Long-running agent"
+],
+[
+"t-ai-agent",
+"AI agent"
+]
+]
+},
+{
+"id": "t-blast-radius",
+"cat": "practice",
+"n": "Blast radius",
+"catn": "Engineering practice",
+"def": "Blast radius is the extent of systems or users affected if a change goes wrong.",
+"rows": [
+[
+"In Revolte",
+"Revolte orders estate-wide changes in waves by criticality and blast radius."
+]
+],
+"rel": [
+[
+"t-wave",
+"Wave"
+]
+]
+},
+{
+"id": "t-bring-your-own-cloud-byoc",
+"cat": "governance",
+"n": "Bring your own cloud (BYOC)",
+"catn": "Security and governance",
+"def": "Bring your own cloud is a deployment model in which a vendor's software runs inside the customer's own cloud account, under the customer's network, identity and data-residency controls.",
+"rows": [
+[
+"In Revolte",
+"Revolte offers BYOC on AWS and Google Cloud. On-prem deployment is coming soon."
+]
+],
+"rel": [
+[
+"t-hybrid-agents",
+"Hybrid agents"
+],
+[
+"t-zero-code-retention",
+"Zero code retention"
+]
+]
+},
+{
+"id": "t-change-record",
+"cat": "practice",
+"n": "Change record",
+"catn": "Engineering practice",
+"def": "A change record documents a production change: what changed, the evidence it was tested and approved, and how to roll it back.",
+"rows": [
+[
+"In Revolte",
+"Revolte assembles change records at release and blocks the release when evidence is missing."
+]
+],
+"rel": [
+[
+"t-runbook",
+"Runbook"
+],
+[
+"t-evidence-pack",
+"Evidence pack"
+]
+]
+},
+{
+"id": "t-coding-agent",
+"cat": "category",
+"n": "Coding agent",
+"catn": "Category and concepts",
+"def": "A coding agent is an AI agent that takes a coding task, works through it with tools such as an editor, terminal and test runner, and returns a change, often as a pull request.",
+"rows": [
+[
+"In practice",
+"Coding agents can work interactively or in the background, and they usually handle one task at a time."
+],
+[
+"In Revolte",
+"In Revolte, coding steps run inside workflows that add context, approvals and evidence around them."
+],
+[
+"Not the same as",
+"An AI engineering workflow, which may contain many agent steps plus checks and approvals."
+]
+],
+"rel": [
+[
+"t-ai-agent",
+"AI agent"
+],
+[
+"t-ai-engineering-workflow",
+"AI engineering workflow"
+]
+]
+},
+{
+"id": "t-context-engineering",
+"cat": "agents",
+"n": "Context engineering",
+"catn": "AI agents",
+"def": "Context engineering is the practice of deciding what information an AI agent receives before it works, such as code structure, decisions, standards and prior work, and keeping that information accurate.",
+"rows": [
+[
+"In practice",
+"Most poor agent output traces back to missing or stale context. For teams, the challenge is sharing one governed source rather than every developer maintaining their own."
+],
+[
+"In Revolte",
+"Revolte's Context Studio manages context for every workflow, and a run won't start without the context it requires."
+],
+[
+"Not the same as",
+"Prompt engineering, which tunes the instruction rather than the information."
+]
+],
+"guide": "glossary-context-engineering.html",
+"rel": [
+[
+"t-context-studio",
+"Context Studio"
+],
+[
+"t-context-health",
+"Context health"
+]
+]
+},
+{
+"id": "t-context-health",
+"cat": "revolte",
+"n": "Context health",
+"catn": "Revolte platform",
+"def": "Context health is a measure of how complete, current and relevant the context available to AI agents is.",
+"rows": [
+[
+"In practice",
+"Stale or missing context leads to inconsistent agent output, so context needs the same upkeep as code."
+],
+[
+"In Revolte",
+"Context Studio shows context health so teams can see where agents lack what they need."
+]
+],
+"rel": [
+[
+"t-context-studio",
+"Context Studio"
+]
+]
+},
+{
+"id": "t-context-studio",
+"cat": "revolte",
+"n": "Context Studio",
+"catn": "Revolte platform",
+"def": "Context Studio is the part of Revolte that captures an organisation's codebase knowledge, architecture decisions, standards and prior work as governed, reusable context.",
+"rows": [
+[
+"In practice",
+"Every run starts from this shared context, so agents across teams follow the same decisions, and workflows can require specific context before they start."
+],
+[
+"In Revolte",
+"It is Revolte's main differentiator, and makes context something an organisation manages rather than something each developer maintains."
+],
+[
+"Not the same as",
+"A documentation wiki."
+]
+],
+"rel": [
+[
+"t-context-engineering",
+"Context engineering"
+],
+[
+"t-context-health",
+"Context health"
+]
+]
+},
+{
+"id": "t-cve-remediation",
+"cat": "practice",
+"n": "CVE remediation",
+"catn": "Engineering practice",
+"def": "CVE remediation is fixing a publicly disclosed vulnerability everywhere it appears and confirming the fix.",
+"rows": [
+[
+"In practice",
+"In large estates the hard parts are finding every affected repository and proving each one is fixed."
+],
+[
+"In Revolte",
+"Revolte closes each repository only when a re-scan confirms the fix, and lists residual exposure."
+]
+],
+"rel": [
+[
+"t-sbom",
+"SBOM"
+],
+[
+"t-wave",
+"Wave"
+]
+]
+},
+{
+"id": "t-data-lineage",
+"cat": "practice",
+"n": "Data lineage",
+"catn": "Engineering practice",
+"def": "Data lineage traces where data comes from and which models, reports and queries use it.",
+"rows": [
+[
+"In practice",
+"Declared lineage often misses ad-hoc queries and BI usage, so changes can break consumers no one knew about."
+],
+[
+"In Revolte",
+"Revolte compares declared lineage from the dbt manifest with consumers observed in warehouse query history."
+]
+],
+"rel": [
+[
+"t-reconciliation",
+"Reconciliation"
+]
+]
+},
+{
+"id": "t-declared-exit",
+"cat": "revolte",
+"n": "Declared exit",
+"catn": "Revolte platform",
+"def": "A declared exit is a defined way for a workflow run to stop when it cannot finish, such as when a bug cannot be reproduced or a parity check fails, handing back what it found instead of guessing.",
+"rows": [
+[
+"In practice",
+"Declared exits make failure useful: the next person starts from the findings, not from scratch."
+],
+[
+"In Revolte",
+"Every Revolte workflow defines its exit paths. Gaps are listed, never inferred."
+]
+],
+"rel": [
+[
+"t-ai-engineering-workflow",
+"AI engineering workflow"
+],
+[
+"t-expected-artefacts",
+"Expected artefacts"
+]
+]
+},
+{
+"id": "t-delivery-intelligence",
+"cat": "revolte",
+"n": "Delivery Intelligence",
+"catn": "Revolte platform",
+"def": "Delivery Intelligence is the part of Revolte that shows what agents did, why, and what happened after, from each run's record to the delivery outcomes AI contributed to.",
+"rows": [
+[
+"In practice",
+"It helps leaders see the return on AI in delivery, not only how often it was used."
+],
+[
+"Not the same as",
+"Usage analytics."
+]
+],
+"rel": [
+[
+"t-run-record",
+"Run record"
+],
+[
+"t-audit-trail",
+"Audit trail"
+]
+]
+},
+{
+"id": "t-evidence-pack",
+"cat": "governance",
+"n": "Evidence pack",
+"catn": "Security and governance",
+"def": "An evidence pack is the set of artefacts that proves work is complete and correct, such as test results, scans, approvals and change records.",
+"rows": [
+[
+"In practice",
+"Reviewers and auditors use it instead of taking a closed ticket on trust."
+],
+[
+"In Revolte",
+"Revolte workflows end with the evidence their template defines."
+]
+],
+"rel": [
+[
+"t-expected-artefacts",
+"Expected artefacts"
+],
+[
+"t-audit-trail",
+"Audit trail"
+]
+]
+},
+{
+"id": "t-expected-artefacts",
+"cat": "revolte",
+"n": "Expected artefacts",
+"catn": "Revolte platform",
+"def": "Expected artefacts are the specific outputs a workflow must produce to count as complete, such as a pull request, test results, a scan, a reconciliation report or an evidence pack.",
+"rows": [
+[
+"In practice",
+"Defining outputs up front makes \"done\" checkable rather than a matter of opinion."
+],
+[
+"In Revolte",
+"In Revolte, a run is complete only with its expected artefacts and a named sign-off."
+]
+],
+"rel": [
+[
+"t-evidence-pack",
+"Evidence pack"
+],
+[
+"t-named-sign-off",
+"Named sign-off"
+]
+]
+},
+{
+"id": "t-finops",
+"cat": "practice",
+"n": "FinOps",
+"catn": "Engineering practice",
+"def": "FinOps is the practice of managing cloud spend through shared ownership, measurement and continuous optimisation.",
+"rows": [
+[
+"In practice",
+"Savings are often estimated rather than measured."
+],
+[
+"In Revolte",
+"Revolte applies changes on approval and measures the saving after a full window."
+]
+]
+},
+{
+"id": "t-flaky-test",
+"cat": "practice",
+"n": "Flaky test",
+"catn": "Engineering practice",
+"def": "A flaky test sometimes passes and sometimes fails on the same code, usually because of timing, ordering or shared state.",
+"rows": [
+[
+"In practice",
+"Flaky tests train teams to ignore red builds, which lets real regressions through."
+],
+[
+"In Revolte",
+"Revolte's flaky test triage re-runs suspects under varied conditions, then fixes them or quarantines them with an owner and expiry."
+]
+],
+"rel": [
+[
+"t-test-quarantine",
+"Test quarantine"
+],
+[
+"t-regression-test",
+"Regression test"
+]
+]
+},
+{
+"id": "t-golden-path",
+"cat": "practice",
+"n": "Golden path",
+"catn": "Engineering practice",
+"def": "A golden path, or paved road, is the supported, recommended way to do a common task inside an organisation.",
+"rows": [
+[
+"In Revolte",
+"Revolte workflow templates can serve as the golden path for how teams use AI agents."
+]
+],
+"rel": [
+[
+"t-internal-developer-platform-idp",
+"Internal developer platform (IDP)"
+]
+]
+},
+{
+"id": "t-governance-revolte",
+"cat": "revolte",
+"n": "Governance (Revolte)",
+"catn": "Revolte platform",
+"def": "Governance in Revolte is the set of controls that decides when agents act on their own and when they ask: approval gates per workflow, team or risk level, and named sign-off on every run.",
+"rows": [
+[
+"In practice",
+"It lets organisations set autonomy by risk rather than allowing or banning AI wholesale."
+],
+[
+"In Revolte",
+"Every agent action is logged and auditable."
+]
+],
+"rel": [
+[
+"t-agent-governance",
+"Agent governance"
+],
+[
+"t-approval-gate",
+"Approval gate"
+]
+]
+},
+{
+"id": "t-human-in-the-loop",
+"cat": "category",
+"n": "Human in the loop",
+"catn": "Category and concepts",
+"def": "Human in the loop means people review or approve an AI system's work at defined points before it takes effect.",
+"rows": [
+[
+"In practice",
+"In software delivery, it usually means people approve plans, merges, production actions and releases, while agents do the work in between."
+],
+[
+"In Revolte",
+"Every Revolte run ends with a named person's sign-off, and higher-risk actions can require approval mid-run."
+],
+[
+"Not the same as",
+"Manual work with AI suggestions."
+]
+],
+"rel": [
+[
+"t-approval-gate",
+"Approval gate"
+],
+[
+"t-named-sign-off",
+"Named sign-off"
+]
+]
+},
+{
+"id": "t-hybrid-agents",
+"cat": "agents",
+"n": "Hybrid agents",
+"catn": "AI agents",
+"def": "Hybrid agents can run in different places depending on the need, such as a vendor's cloud, the customer's own cloud or a developer's machine, with the same controls.",
+"rows": [
+[
+"In practice",
+"Hybrid execution lets teams keep sensitive work in their own environment without changing how workflows are defined."
+],
+[
+"In Revolte",
+"Revolte agents run in Revolte Cloud, in the customer's AWS or Google Cloud account (BYOC), or locally."
+]
+],
+"rel": [
+[
+"t-bring-your-own-cloud-byoc",
+"Bring your own cloud (BYOC)"
+],
+[
+"t-revolte-harness",
+"Revolte Harness"
+]
+]
+},
+{
+"id": "t-internal-developer-platform-idp",
+"cat": "practice",
+"n": "Internal developer platform (IDP)",
+"catn": "Engineering practice",
+"def": "An internal developer platform is the set of self-service tools and workflows a platform team provides so developers can build, deploy and run software.",
+"rows": [],
+"rel": [
+[
+"t-golden-path",
+"Golden path"
+],
+[
+"t-revolte-idp-and-platform",
+"Revolte IDP and Platform"
+]
+]
+},
+{
+"id": "t-least-privilege-for-ai-agents",
+"cat": "governance",
+"n": "Least privilege for AI agents",
+"catn": "Security and governance",
+"def": "Least privilege for AI agents means giving an agent only the access it needs for a specific task, for only as long as it needs it.",
+"rows": [
+[
+"In practice",
+"It limits the damage if an agent makes a mistake or is manipulated through its inputs."
+],
+[
+"In Revolte",
+"Revolte scopes connections per workflow and is read-only by default where tools allow it."
+]
+],
+"rel": [
+[
+"t-agent-governance",
+"Agent governance"
+],
+[
+"t-non-human-identity",
+"Non-human identity"
+]
+]
+},
+{
+"id": "t-legacy-modernisation",
+"cat": "practice",
+"n": "Legacy modernisation",
+"catn": "Engineering practice",
+"def": "Legacy modernisation moves older systems, such as COBOL programs, outdated frameworks or databases, onto current technology while keeping behaviour unchanged.",
+"rows": [
+[
+"In practice",
+"Programmes stall when equivalence can't be shown, so proof matters as much as translation."
+],
+[
+"In Revolte",
+"Revolte proves equivalence with parity harnesses and per-batch reconciliation."
+]
+],
+"rel": [
+[
+"t-parity-testing",
+"Parity testing"
+],
+[
+"t-reconciliation",
+"Reconciliation"
+]
+]
+},
+{
+"id": "t-long-running-agent",
+"cat": "agents",
+"n": "Long-running agent",
+"catn": "AI agents",
+"def": "A long-running agent is an AI agent that keeps working on a task for hours, across many steps or on a schedule, without a person watching.",
+"rows": [
+[
+"In practice",
+"Long-running work needs things interactive sessions don't: durable execution, pause points for approval, isolation and a record of what happened."
+],
+[
+"In Revolte",
+"Revolte runs long-running agents 24/7 in Revolte Cloud, the customer's cloud or locally."
+],
+[
+"Not the same as",
+"A background job or script, which follows fixed steps."
+]
+],
+"guide": "glossary-long-running-agents.html",
+"rel": [
+[
+"t-background-agent",
+"Background agent"
+],
+[
+"t-hybrid-agents",
+"Hybrid agents"
+]
+]
+},
+{
+"id": "t-model-context-protocol-mcp",
+"cat": "agents",
+"n": "Model Context Protocol (MCP)",
+"catn": "AI agents",
+"def": "The Model Context Protocol is an open standard for connecting AI agents to tools and data sources through a common interface.",
+"rows": [
+[
+"In practice",
+"MCP lets one agent platform reach many tools, but each connection needs scoped access and logging."
+],
+[
+"In Revolte",
+"Revolte connects to tools beyond its native integrations through MCP, with per-workflow allowlists and every call logged."
+]
+],
+"rel": [
+[
+"t-native-integrations",
+"Native integrations"
+],
+[
+"t-least-privilege-for-ai-agents",
+"Least privilege for AI agents"
+]
+]
+},
+{
+"id": "t-model-routing",
+"cat": "agents",
+"n": "Model routing",
+"catn": "AI agents",
+"def": "Model routing is choosing which AI model handles each step of a task, based on what the step needs, such as reasoning depth, speed or cost.",
+"rows": [
+[
+"In practice",
+"Routing avoids using the largest model for every step and can make results more consistent."
+],
+[
+"In Revolte",
+"Revolte lets teams choose from leading models, including those from Anthropic, OpenAI and xAI, and set the model for each workflow step."
+]
+],
+"rel": [
+[
+"t-multi-agent-workflow",
+"Multi-agent workflow"
+]
+]
+},
+{
+"id": "t-multi-agent-workflow",
+"cat": "agents",
+"n": "Multi-agent workflow",
+"catn": "AI agents",
+"def": "A multi-agent workflow uses several specialised AI agents for different steps of a job, such as one to triage, one to change code and one to verify, coordinated by the workflow.",
+"rows": [
+[
+"In practice",
+"Specialised steps are easier to check and to give the right model, context and permissions."
+],
+[
+"In Revolte",
+"Revolte workflows can use different agents and different models for each step."
+]
+],
+"rel": [
+[
+"t-ai-engineering-workflow",
+"AI engineering workflow"
+],
+[
+"t-model-routing",
+"Model routing"
+]
+]
+},
+{
+"id": "t-named-sign-off",
+"cat": "revolte",
+"n": "Named sign-off",
+"catn": "Revolte platform",
+"def": "Named sign-off is approval of a piece of work by an identified person, recorded with their name and the time.",
+"rows": [
+[
+"In practice",
+"It makes accountability explicit: someone accepted the result, and the record shows who."
+],
+[
+"In Revolte",
+"Every Revolte run ends with a named person's sign-off."
+]
+],
+"rel": [
+[
+"t-approval-gate",
+"Approval gate"
+],
+[
+"t-audit-trail",
+"Audit trail"
+]
+]
+},
+{
+"id": "t-native-integrations",
+"cat": "revolte",
+"n": "Native integrations",
+"catn": "Revolte platform",
+"def": "Native integrations are connections built into a product rather than added through a general mechanism.",
+"rows": [
+[
+"In Revolte",
+"Revolte's native integrations are GitHub, Jira and Figma. Other tools connect through MCP."
+]
+],
+"rel": [
+[
+"t-model-context-protocol-mcp",
+"Model Context Protocol (MCP)"
+]
+]
+},
+{
+"id": "t-non-human-identity",
+"cat": "governance",
+"n": "Non-human identity",
+"catn": "Security and governance",
+"def": "A non-human identity is an account or credential used by software rather than a person, such as a service account, an API token or an AI agent.",
+"rows": [
+[
+"In practice",
+"Security teams increasingly inventory and govern AI agents the way they govern other non-human identities."
+]
+],
+"rel": [
+[
+"t-least-privilege-for-ai-agents",
+"Least privilege for AI agents"
+]
+]
+},
+{
+"id": "t-parity-testing",
+"cat": "practice",
+"n": "Parity testing",
+"catn": "Engineering practice",
+"def": "Parity testing proves a new implementation behaves like the old one by running both on the same inputs and comparing outputs.",
+"rows": [
+[
+"In Revolte",
+"Revolte's legacy migration compares outputs field by field against a generated parity harness."
+]
+],
+"rel": [
+[
+"t-legacy-modernisation",
+"Legacy modernisation"
+],
+[
+"t-reconciliation",
+"Reconciliation"
+]
+]
+},
+{
+"id": "t-prompt-injection",
+"cat": "governance",
+"n": "Prompt injection",
+"catn": "Security and governance",
+"def": "Prompt injection is an attack in which instructions hidden in content an agent reads, such as code comments, tickets or web pages, try to make it act outside its task.",
+"rows": [
+[
+"In practice",
+"The defence is to limit what an agent can do, not only what it is told."
+],
+[
+"In Revolte",
+"Revolte limits agents to the tools and actions their workflow declares, gates higher-risk actions and logs every call."
+]
+],
+"rel": [
+[
+"t-least-privilege-for-ai-agents",
+"Least privilege for AI agents"
+],
+[
+"t-agent-governance",
+"Agent governance"
+]
+]
+},
+{
+"id": "t-reconciliation",
+"cat": "practice",
+"n": "Reconciliation",
+"catn": "Engineering practice",
+"def": "Reconciliation in a data migration compares source and target data, such as row counts, aggregates and referential integrity, to confirm they match.",
+"rows": [
+[
+"In Revolte",
+"Revolte reconciles every batch and rolls back a batch that doesn't match."
+]
+],
+"rel": [
+[
+"t-parity-testing",
+"Parity testing"
+]
+]
+},
+{
+"id": "t-regression-test",
+"cat": "practice",
+"n": "Regression test",
+"catn": "Engineering practice",
+"def": "A regression test checks that existing behaviour still works after a change. A useful one fails when the behaviour breaks.",
+"rows": [
+[
+"In practice",
+"AI-generated tests that pass whether or not the code is correct add coverage without protection."
+],
+[
+"In Revolte",
+"Revolte discards generated tests that do not fail against the unpatched code."
+]
+],
+"rel": [
+[
+"t-flaky-test",
+"Flaky test"
+]
+]
+},
+{
+"id": "t-revolte",
+"cat": "revolte",
+"n": "Revolte",
+"catn": "Revolte platform",
+"def": "Revolte is an AI SDLC platform that runs engineering work as governed AI workflows, with long-running agents that work 24/7 in Revolte's cloud, the customer's cloud or locally.",
+"rows": [
+[
+"In practice",
+"Humans define intent and approve outcomes. Revolte's agents do the work across planning, building, testing, security, modernisation and operations."
+],
+[
+"In Revolte",
+"Six components: AI Workflows and Agents, Context Studio, Revolte Harness, Revolte IDP and Platform, Governance and Delivery Intelligence. SOC 2 Type 2 and GDPR compliant, with zero code retention."
+],
+[
+"Not the same as",
+"A coding assistant, a DevOps tool, a cloud provider or a consulting firm."
+]
+],
+"rel": [
+[
+"t-ai-sdlc-platform",
+"AI SDLC platform"
+],
+[
+"t-workflow-library",
+"Workflow library"
+]
+]
+},
+{
+"id": "t-revolte-harness",
+"cat": "revolte",
+"n": "Revolte Harness",
+"catn": "Revolte platform",
+"def": "Revolte Harness is the execution environment for Revolte's agents: a sandboxed, permissioned environment created for each run and torn down when it ends.",
+"rows": [
+[
+"In practice",
+"Isolation per run means no shared state between runs and nothing left behind afterwards."
+],
+[
+"In Revolte",
+"It runs in Revolte Cloud, in the customer's cloud (BYOC) or locally."
+]
+],
+"rel": [
+[
+"t-agent-sandbox",
+"Agent sandbox"
+],
+[
+"t-hybrid-agents",
+"Hybrid agents"
+]
+]
+},
+{
+"id": "t-revolte-idp-and-platform",
+"cat": "revolte",
+"n": "Revolte IDP and Platform",
+"catn": "Revolte platform",
+"def": "Revolte IDP and Platform connects the work agents produce to environments, CI/CD pipelines and infrastructure.",
+"rows": [
+[
+"In practice",
+"It is the link between a reviewed change and the systems that build, deploy and run it."
+],
+[
+"Not the same as",
+"An internal developer portal."
+]
+],
+"rel": [
+[
+"t-internal-developer-platform-idp",
+"Internal developer platform (IDP)"
+]
+]
+},
+{
+"id": "t-run-record",
+"cat": "revolte",
+"n": "Run record",
+"catn": "Revolte platform",
+"def": "A run record is the full record of one workflow run: its trigger, context, steps, tool calls, approvals, outputs and how it ended.",
+"rows": [],
+"rel": [
+[
+"t-audit-trail",
+"Audit trail"
+],
+[
+"t-delivery-intelligence",
+"Delivery Intelligence"
+]
+]
+},
+{
+"id": "t-runbook",
+"cat": "practice",
+"n": "Runbook",
+"catn": "Engineering practice",
+"def": "A runbook is a documented procedure for operating or recovering a service.",
+"rows": [
+[
+"In Revolte",
+"Revolte generates runbooks from the real system, executes every step in non-production and lists the gaps."
+]
+],
+"rel": [
+[
+"t-change-record",
+"Change record"
+]
+]
+},
+{
+"id": "t-sast-dast-and-sca",
+"cat": "practice",
+"n": "SAST, DAST and SCA",
+"catn": "Engineering practice",
+"def": "SAST analyses source code for vulnerabilities, DAST tests a running application, and SCA checks third-party dependencies.",
+"rows": [
+[
+"In practice",
+"Findings from these scanners pile up faster than teams can fix them."
+],
+[
+"In Revolte",
+"Revolte's security remediation workflow triages findings, fixes them and verifies by re-scan."
+]
+],
+"rel": [
+[
+"t-cve-remediation",
+"CVE remediation"
+]
+]
+},
+{
+"id": "t-saved-agents",
+"cat": "revolte",
+"n": "Saved Agents",
+"catn": "Revolte platform",
+"def": "Saved Agents are configured agents in Revolte that a team trusts and reuses across workflows.",
+"rows": [
+[
+"In practice",
+"Reuse means a proven agent setup doesn't have to be rebuilt for each new workflow."
+]
+],
+"rel": [
+[
+"t-workflow-studio",
+"Workflow Studio"
+]
+]
+},
+{
+"id": "t-sbom",
+"cat": "practice",
+"n": "SBOM",
+"catn": "Engineering practice",
+"def": "A software bill of materials lists every component and dependency in a piece of software.",
+"rows": [
+[
+"In practice",
+"An accurate SBOM turns \"are we affected?\" from days of searching into a lookup."
+],
+[
+"In Revolte",
+"Revolte keeps SBOMs current on every release build, flagging components it can't resolve."
+]
+],
+"rel": [
+[
+"t-cve-remediation",
+"CVE remediation"
+],
+[
+"t-blast-radius",
+"Blast radius"
+]
+]
+},
+{
+"id": "t-segregation-of-duties",
+"cat": "governance",
+"n": "Segregation of duties",
+"catn": "Security and governance",
+"def": "Segregation of duties is the control that no single actor both makes and approves a change.",
+"rows": [
+[
+"In practice",
+"Applied to AI, it means an agent cannot approve or merge its own work."
+],
+[
+"In Revolte",
+"Revolte agents never merge their own changes. People approve."
+]
+],
+"rel": [
+[
+"t-approval-gate",
+"Approval gate"
+]
+]
+},
+{
+"id": "t-soc-2-evidence",
+"cat": "practice",
+"n": "SOC 2 evidence",
+"catn": "Engineering practice",
+"def": "SOC 2 evidence is the proof an organisation collects to show its controls operated over an audit period, such as approvals, reviews, tests and change records.",
+"rows": [
+[
+"In Revolte",
+"Revolte's SOC 2 evidence workflow assembles evidence from the delivery record and lists gaps."
+]
+],
+"rel": [
+[
+"t-evidence-pack",
+"Evidence pack"
+],
+[
+"t-audit-trail",
+"Audit trail"
+]
+]
+},
+{
+"id": "t-test-quarantine",
+"cat": "practice",
+"n": "Test quarantine",
+"catn": "Engineering practice",
+"def": "Test quarantine temporarily removes an unreliable test from the set that can fail a build, while keeping it tracked for repair.",
+"rows": [
+[
+"In Revolte",
+"Revolte quarantines only with a named owner and an expiry date."
+]
+],
+"rel": [
+[
+"t-flaky-test",
+"Flaky test"
+]
+]
+},
+{
+"id": "t-toil",
+"cat": "category",
+"n": "Toil",
+"catn": "Category and concepts",
+"def": "Toil is repetitive, manual engineering work that scales with the system and adds no lasting value, such as rerunning flaky builds, chasing upgrades or assembling release records.",
+"rows": [
+[
+"In practice",
+"Toil grows with every new service and repository, and competes with product work for the same engineers."
+],
+[
+"In Revolte",
+"Most of Revolte's workflows target recurring toil in testing, security, upgrades and operations."
+]
+],
+"rel": [
+[
+"t-ai-engineering-workflow",
+"AI engineering workflow"
+]
+]
+},
+{
+"id": "t-trigger",
+"cat": "revolte",
+"n": "Trigger",
+"catn": "Revolte platform",
+"def": "A trigger is the event that starts a workflow run, such as a Jira status change, a pull request, a schedule, a scan result, an advisory or a person starting it.",
+"rows": [
+[
+"In practice",
+"Triggers let workflows run when the work appears, without someone remembering to start them."
+]
+],
+"rel": [
+[
+"t-ai-engineering-workflow",
+"AI engineering workflow"
+]
+]
+},
+{
+"id": "t-vapt",
+"cat": "practice",
+"n": "VAPT",
+"catn": "Engineering practice",
+"def": "VAPT (vulnerability assessment and penetration testing) combines automated scanning with manual attack testing to find exploitable weaknesses.",
+"rows": [
+[
+"In Revolte",
+"Revolte maps pen-test findings to code, fixes them and packages evidence for retest."
+]
+],
+"rel": [
+[
+"t-sast-dast-and-sca",
+"SAST, DAST and SCA"
+]
+]
+},
+{
+"id": "t-wave",
+"cat": "revolte",
+"n": "Wave",
+"catn": "Revolte platform",
+"def": "A wave is one phase of a change rolled out across many services or repositories, ordered from lower to higher risk.",
+"rows": [
+[
+"In practice",
+"Waves limit the blast radius of an estate-wide change and give a natural point to stop if something goes wrong."
+],
+[
+"In Revolte",
+"In Revolte, a wave halts automatically if its failure rate passes your threshold."
+]
+],
+"rel": [
+[
+"t-blast-radius",
+"Blast radius"
+],
+[
+"t-cve-remediation",
+"CVE remediation"
+]
+]
+},
+{
+"id": "t-workflow-library",
+"cat": "revolte",
+"n": "Workflow library",
+"catn": "Revolte platform",
+"def": "The workflow library is Revolte's catalogue of production-ready AI workflows across the SDLC, grouped into eight solution areas.",
+"rows": [
+[
+"In practice",
+"Teams start from a template rather than a blank page, then adapt it to their repositories, rules and risk."
+],
+[
+"In Revolte",
+"Solution areas: plan and specify, forward engineering, quality engineering, non-functional assurance, modernisation and migration, fleet operations, run and operate, and one-off assessments."
+]
+],
+"rel": [
+[
+"t-ai-engineering-workflow",
+"AI engineering workflow"
+],
+[
+"t-workflow-studio",
+"Workflow Studio"
+]
+]
+},
+{
+"id": "t-workflow-studio",
+"cat": "revolte",
+"n": "Workflow Studio",
+"catn": "Revolte platform",
+"def": "Workflow Studio is Revolte's editor for building and changing AI workflows: their triggers, steps, approval gates, exit paths, tools and the model for each step.",
+"rows": [
+[
+"In practice",
+"It lets a platform or engineering team turn a template into the organisation's own way of working."
+],
+[
+"Not the same as",
+"A visual CI pipeline editor."
+]
+],
+"rel": [
+[
+"t-workflow-library",
+"Workflow library"
+],
+[
+"t-saved-agents",
+"Saved Agents"
+]
+]
+},
+{
+"id": "t-zero-code-retention",
+"cat": "governance",
+"n": "Zero code retention",
+"catn": "Security and governance",
+"def": "Zero code retention means a vendor does not keep a customer's source code after using it for the requested work.",
+"rows": [
+[
+"In Revolte",
+"Revolte does not retain customer code after a run and never uses it to train models."
+]
+],
+"rel": [
+[
+"t-bring-your-own-cloud-byoc",
+"Bring your own cloud (BYOC)"
+]
+]
+}
+]
+}
