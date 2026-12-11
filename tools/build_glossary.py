@@ -54,8 +54,7 @@ guides=''.join(f'<a href="{t["guide"]}"><b>{t["n"]}</b>{ARROW}</a>' for t in T i
 body=f'''
 <section class="gx-hero">
 <div class="ps-w">
-<div class="gx-hero__t"><div><h1 class="gx-eb">AI SDLC glossary · Terms for AI agents, AI workflows and governed software delivery</h1>
-<p class="gx-h1">The language of AI software delivery, explained in practice<span class="fs">.</span></p></div>
+<div class="gx-hero__t"><div><h1 class="gx-h1">The language of AI software delivery, explained in practice<span class="fs">.</span></h1></div>
 <p class="gx-lede">What each term means, how it shows up in real engineering work, how Revolte applies it, and what it's often confused with.</p></div>
 <div class="gx-show gx-rv">
 <a class="gx-card" href="#{F['id']}"><span class="gx-card__l" aria-hidden="true">{F['n'][0]}</span><span class="gx-card__h"><b>{F['n']}</b><em>{F['catn']}</em></span>
