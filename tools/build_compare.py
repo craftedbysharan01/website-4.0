@@ -15,6 +15,24 @@ def _mark():
     ps=['<path fill-rule="evenodd" d="'+''.join(m for m in subs if float(re.match(r'M\s*(-?[\d.]+)',m).group(1))<26)+'"/>']
     return '<svg aria-hidden="true" viewBox="0 0 26 21" fill="currentColor">'+''.join(ps)+'</svg>'
 MARK=_mark()
+import json
+LOGOS=json.load(open(ROOT+'/src/compare-logos.json'))
+ALIAS=[('GitHub Copilot','GitHub Copilot'),('Claude Code','Claude Code'),('Copilot','GitHub Copilot'),('Claude','Claude Code'),('Devin','Devin'),('Factory','Factory'),('Ona','Ona'),('Port','Port')]
+def lg(n): return f'<i class="cp-lg" aria-hidden="true">{LOGOS[n]}</i>'
+def brand_of(t):
+    for k,n in ALIAS:
+        if re.search(r'\b'+re.escape(k)+r'\b',t): return n
+def add_logos(doc):
+    """Partha (Dec 11): every brand slot shows its logo; tables show logos with the names."""
+    sel='.cp-vt__h [role=columnheader]:not(.is-rv), .cp-them__h, .cp-tbl thead th, .cp-pick a > span, .cp-ld__t a, .cp-us--links nav a b, .cp-card__v b'
+    for el in doc.select(sel):
+        if el.find(class_='cp-lg') or 'x-us' in (el.get('class') or []): continue
+        n=brand_of(el.get_text(' ',strip=True))
+        if not n: continue
+        el.insert(0,BS(lg(n),'html.parser'))
+        el['class']=list(dict.fromkeys((el.get('class') or [])+['cp-bl']))
+    for el in doc.select('.cp-ld__t'):
+        if el.get_text(strip=True)=='Revolte': el.clear();el.append(BS(f'<span class="cp-chip"><i class="cp-lg" aria-hidden="true">{MARK}</i>Revolte</span>','html.parser'))
 P={ # page -> (competitor name, photo key)
  'compare':(None,'jira'),'compare-devin':('Devin','jira'),'compare-factory':('Factory','aws'),'compare-ona':('Ona','google-cloud'),
  'compare-port':('Port','github'),'compare-claude-code':('Claude Code','figma'),'compare-copilot':('GitHub Copilot','mcp')}
@@ -178,6 +196,7 @@ def build(key):
             sid=f' id="{s["id"]}"' if s.get('id') else ''
             new=f'<section class="cp-sec {k}{" dark" if dark else ""}"{sid}><div class="cp-w">{body}</div></section>'
         s.replace_with(BS(new,'html.parser'))
+    add_logos(doc)
     html=str(doc)
     if 'js/cmp.js' not in html: html=html.replace('</body>','<script src="js/cmp.js"></script>\n</body>')
     open(f'{ROOT}/{key}.html','w').write(html);print(key,'built')

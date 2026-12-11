@@ -275,3 +275,14 @@ main.cp .dark .cp-vt__h>span:not(:first-child){background:var(--dk2)}
 main.cp .dark .cp-vt__h>span.is-rv{background:#fff;color:var(--ink)}
 main.cp .dark .cp-vt__h .cp-rvh{color:var(--ink)}
 main.cp .dark .cp-vt__h .cp-rvh i{background:var(--ink);color:#fff}
+/* Dec 11: brand logos next to every competitor name */
+main.cp .cp-lg{display:inline-grid;place-items:center;flex:none;width:26px;height:26px;margin-right:9px;border-radius:6px;vertical-align:middle;background:#f3f4f6;color:#111;box-shadow:inset 0 0 0 1px rgba(0,0,0,.06)}
+main.cp .cp-lg svg{width:15px;height:15px}
+main.cp .dark .cp-lg,main.cp .cp-band .cp-lg,main.cp .cp-card__v .cp-lg{background:#1b1b1e;color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+main.cp .cp-bl{white-space:nowrap}
+main.cp .cp-them__h.cp-bl,main.cp .cp-card__v b.cp-bl,main.cp .cp-us--links nav a b.cp-bl,main.cp .cp-pick a>span.cp-bl,main.cp .cp-ld__t a.cp-bl,main.cp .cp-vt__h .cp-bl{display:inline-flex;align-items:center}
+main.cp .cp-card__v b.cp-bl .cp-lg{width:34px;height:34px}
+main.cp .cp-card__v b.cp-bl .cp-lg svg{width:19px;height:19px}
+main.cp .cp-ld__t{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
+main.cp .cp-chip{display:inline-flex;align-items:center}
+main.cp .cp-tbl thead th .cp-lg{display:grid;margin:0 0 8px}
