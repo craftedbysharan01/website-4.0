@@ -313,3 +313,21 @@
 #p-blog .bl-pills button[aria-selected=true]::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:#FF473A}
 #p-blog .bl-pills button:focus-visible{outline-offset:-2px}
 @media(max-width:760px){#p-blog .bl-head--tools{display:block}#p-blog .bl-head--tools .bl-tools{margin-top:18px;width:100%;justify-content:flex-start}#p-blog .bl-pills{gap:22px}}
+/* v293: article meta sits on the right of the header, beside the title */
+#p-blog .bl-ah__g{display:grid;grid-template-columns:minmax(0,1fr) minmax(200px,260px);gap:40px clamp(40px,6vw,96px);align-items:end;margin-bottom:clamp(40px,4.4vw,64px)}
+#p-blog .bl-ah__g .bl-meta{display:grid;gap:0;margin:0;padding:0;border-top:1px solid var(--hair)}
+#p-blog .bl-ah__g .bl-meta>div{padding:16px 0;border-bottom:1px solid var(--hair)}
+@media(max-width:860px){#p-blog .bl-ah__g{grid-template-columns:minmax(0,1fr);gap:32px}#p-blog .bl-ah__g .bl-meta{grid-template-columns:1fr 1fr;border-bottom:1px solid var(--hair)}#p-blog .bl-ah__g .bl-meta>div{border-bottom:0}}
+/* v293: contents list as a ruler: hairline ticks on the left, a longer dark tick on the active section */
+@media (min-width:1101px){#p-blog .bl-ag{grid-template-columns:minmax(0,232px) minmax(0,880px)!important}}
+#p-blog .bl-toc nav{position:relative;gap:14px;padding-left:44px;border-left:0}
+#p-blog .bl-toc a,#p-blog .bl-toc a.on{margin:0;padding:0;border:0;font:400 15px/1.4 var(--body);color:var(--mut);text-wrap:pretty}
+#p-blog .bl-toc a:hover,#p-blog .bl-toc a.on{color:var(--ink)}
+#p-blog .bl-toc__r{position:absolute;left:0;top:0;bottom:0;width:20px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;pointer-events:none}
+#p-blog .bl-toc__r b{flex:none;display:block;height:1px;background:#e2e2df}
+#p-blog .bl-toc__r{display:grid;grid-auto-rows:1px;row-gap:11px;align-content:start}
+#p-blog .bl-toc__m{position:absolute;left:0;top:0;width:32px;height:1px;background:var(--ink);transition:transform .35s cubic-bezier(.2,.7,.2,1);pointer-events:none}
+@media (max-width:760px){#p-blog .bl-toc nav{padding-left:36px}#p-blog .bl-toc a,#p-blog .bl-toc a.on{font-size:14px}}
+@media (prefers-reduced-motion:reduce){#p-blog .bl-toc__m{transition:none}}
+#p-blog .bl-toc__r{grid-template-columns:20px}
+#p-blog .bl-toc__r b{width:20px;background:#d9d9d6}

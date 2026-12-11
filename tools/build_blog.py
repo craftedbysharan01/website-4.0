@@ -165,14 +165,14 @@ body=f'''<article class="bl-art">
 <header class="bl-ah">
 <div class="ps-w bl-ah__w">
 <nav aria-label="Breadcrumb" class="bl-crumb"><a href="blog.html">Blog</a><span>/</span><a href="blog.html#all">{CN[P['cat']]}</a></nav>
-<h1 class="bl-h1 bl-h1--a">{P['t']}</h1>
-<p class="bl-lede">{P['d']}</p>
-<dl class="bl-meta"><div><dt>Category</dt><dd>{CN[P['cat']]}</dd></div><div><dt>Format</dt><dd>Point-of-view essay</dd></div></dl>
+<div class="bl-ah__g"><div><h1 class="bl-h1 bl-h1--a">{P['t']}</h1>
+<p class="bl-lede">{P['d']}</p></div>
+<dl class="bl-meta"><div><dt>Category</dt><dd>{CN[P['cat']]}</dd></div><div><dt>Format</dt><dd>Point-of-view essay</dd></div></dl></div>
 </div>
 <div class="ps-w">{cover(P,'bl-cv--hero')}</div>
 </header>
 <div class="ps-w bl-ag">
-<aside class="bl-toc"><span class="bl-eb">In this article</span><nav aria-label="In this article">{toc}</nav></aside>
+<aside class="bl-toc"><span class="bl-eb">In this article</span><nav aria-label="In this article"><i aria-hidden="true" class="bl-toc__r">{"<b></b>"*48}</i><i aria-hidden="true" class="bl-toc__m"></i>{toc}</nav></aside>
 <div class="bl-body">{secs}
 <a class="bl-tail" href="workflows-triage-and-defect-resolution.html"><i aria-hidden="true" class="bl-ph" style="background-image:url(assets/dw/wf-hero.jpg)"></i><span class="bl-tail__t"><span class="bl-eb">Next step</span><b>See the workflow this explains</b><span>Regression test automation</span></span><span class="bl-btn bl-btn--k">Open the workflow {ARROW}</span></a>
 </div>

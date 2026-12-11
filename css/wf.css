@@ -608,3 +608,15 @@ body:has(.nav:not(.away)) #p-workflows .wf-bar{top:60px}
 @keyframes wf-tnload{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 @media(max-width:560px){#p-workflows .wf-tn{padding:16px 0}}
 @media (prefers-reduced-motion:reduce){#p-workflows .wf-tune__x.is-auto .wf-tn[aria-selected=true]::after{animation:none}}
+/* v293: Workflows heroes and close use the site's dark photographic backgrounds (same family as Platform) */
+#p-workflows .wf-hero,#p-workflows .wf-dh,#p-workflows .wf-close{background:#0e0e0f}
+#p-workflows .wf-hero__bg,#p-workflows .wf-dh__bg{inset:0!important;transform:none;background-size:cover!important;background-position:50% 30%!important;-webkit-mask-image:linear-gradient(#000 45%,transparent 96%);mask-image:linear-gradient(#000 45%,transparent 96%)}
+#p-workflows .wf-hero__bg::after,#p-workflows .wf-dh__bg::after{content:"";position:absolute;inset:0;background:rgba(8,10,16,.28)}
+#p-workflows .wf-hero .wf-h1,#p-workflows .wf-dh .wf-h1,#p-workflows .wf-close h2{color:#fff}
+#p-workflows .wf-hero .wf-lede,#p-workflows .wf-dh .wf-lede{color:rgba(255,255,255,.78)}
+#p-workflows .wf-dh .wf-crumb{color:rgba(255,255,255,.6)}
+#p-workflows .wf-dh .wf-crumb a:hover,#p-workflows .wf-dh .wf-crumb span:last-child{color:#fff}
+#p-workflows .wf-hero .wf-chips button{background:rgba(255,255,255,.14);color:#fff}
+#p-workflows .wf-hero .wf-chips button:hover{background:rgba(255,255,255,.24)}
+#p-workflows .wf-hero .wf-chips .wf-ic{color:#fff}
+#p-workflows .wf-close>.wf-ph::after{content:"";position:absolute;inset:0;background:rgba(8,10,16,.3)}

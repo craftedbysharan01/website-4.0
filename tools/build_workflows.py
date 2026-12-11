@@ -88,7 +88,7 @@ tabs='<button aria-selected="true" data-s="" role="tab" type="button">All</butto
 chips=''.join(f'<button data-s="{k}" type="button">{ic(k)}{n}</button>' for k,n in SOL)
 
 body=f'''{SPRITE}
-<section class="wf-hero">
+<section class="wf-hero dark">
 <i aria-hidden="true" class="wf-hero__bg" style="background-image:url(assets/dw/wf-hero.jpg)"></i>
 <div class="ps-w wf-hero__in">
 <h1 class="wf-h1">Start from a workflow <br class="wf-br"/>that already works<span class="fs">.</span></h1>
@@ -152,11 +152,11 @@ body=f'''{SPRITE}
 </div>
 </section>
 {faq}
-<section class="wf-close">
+<section class="wf-close dark">
 <i aria-hidden="true" class="wf-ph" style="background-image:url(assets/dw/wf-hero.jpg)"></i>
 <div class="ps-w">
 <h2 class="wf-rv">Run your first workflow this week<span class="fs">.</span></h2>
-<div class="wf-close__c wf-rv" style="--d:1"><a class="wf-btn wf-btn--k" href="#">Start free {ARROW}</a><a class="wf-btn wf-btn--o" href="workflows-triage-and-defect-resolution.html">Open triage and defect resolution</a></div>
+<div class="wf-close__c wf-rv" style="--d:1"><a class="wf-btn wf-btn--w" href="#">Start free {ARROW}</a><a class="wf-btn wf-btn--od" href="workflows-triage-and-defect-resolution.html">Open triage and defect resolution</a></div>
 </div>
 </section>
 '''
@@ -246,14 +246,14 @@ if not doc.find('link',href='css/wf.css'): doc.find('link',href='css/ps5.css').i
 faq=str(main.select_one('section.pg-faq'))
 MARK='<svg aria-hidden="true" viewBox="1.4 2 27.4 17" fill="none">'+str(doc.select_one('#nav .logo svg').find('path'))+'</svg>'
 body=f'''{SPRITE}
-<section class="wf-dh">
+<section class="wf-dh dark">
 <i aria-hidden="true" class="wf-dh__bg" style="background-image:url(assets/dw/wf-hero.jpg)"></i>
 <div class="ps-w wf-dh__g">
 <div class="wf-dh__t">
 <nav aria-label="Breadcrumb" class="wf-crumb"><a href="workflows.html">Workflows</a><span>/</span><span>Triage and defect resolution</span></nav>
 <h1 class="wf-h1">Bugs come back fixed, with the proof attached<span class="fs">.</span></h1>
 <p class="wf-lede">Assign a defect in Jira and Revolte takes it from there. It checks the bug is new, reproduces it in a sandbox, fixes the fault and proves the fix with a regression test. Your engineer reviews one pull request instead of starting an investigation.</p>
-<div class="wf-dh__c"><a class="wf-btn wf-btn--k" href="#">Start free {ARROW}</a><a class="wf-btn wf-btn--o" href="#run">Walk through a run</a></div>
+<div class="wf-dh__c"><a class="wf-btn wf-btn--w" href="#">Start free {ARROW}</a><a class="wf-btn wf-btn--od" href="#run">Walk through a run</a></div>
 </div>
 <figure class="wf-runc">
 <div class="wf-runc__h"><span class="wf-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>{lg('jira')}Run · PAY-1047 · Refund total wrong on partial capture</span><b>Fixed</b></div>
@@ -319,11 +319,11 @@ body=f'''{SPRITE}
 </div>
 </section>
 {faq}
-<section class="wf-close">
+<section class="wf-close dark">
 <i aria-hidden="true" class="wf-ph" style="background-image:url(assets/dw/wf-hero.jpg)"></i>
 <div class="ps-w">
 <h2 class="wf-rv">Hand Revolte your next bug<span class="fs">.</span></h2>
-<div class="wf-close__c wf-rv" style="--d:1"><a class="wf-btn wf-btn--k" href="#">Start free {ARROW}</a><a class="wf-btn wf-btn--o" href="workflows.html">Back to the library</a></div>
+<div class="wf-close__c wf-rv" style="--d:1"><a class="wf-btn wf-btn--w" href="#">Start free {ARROW}</a><a class="wf-btn wf-btn--od" href="workflows.html">Back to the library</a></div>
 </div>
 </section>
 '''
