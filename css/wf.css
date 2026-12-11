@@ -460,3 +460,11 @@ body:has(.nav:not(.away)) #p-workflows .wf-bar{top:60px}
 /* hero shelf removed: keep the space empty */
 #p-workflows .wf-shelf--empty{height:302px;margin-top:0;padding:0}
 @media(max-width:860px){#p-workflows .wf-shelf--empty{height:220px}}
+/* hero chips: same as homepage hero chips (frosted white pill, white text and icons) */
+#p-workflows .wf-chips{gap:8px}
+#p-workflows .wf-chips button{height:auto;padding:7px 13px 7px 11px;border:0;border-radius:999px;background:rgba(255,255,255,.2);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);font:400 13px/1.2 var(--body);color:#fff;transition:background .2s,transform .2s}
+#p-workflows .wf-chips button:hover{background:rgba(255,255,255,.3);border:0}
+#p-workflows .wf-chips .wf-ic{width:15px;height:15px;color:#fff}
+#p-workflows .wf-chips button{background:rgba(255,255,255,.55);color:#111110;font-weight:400}
+#p-workflows .wf-chips button:hover{background:rgba(255,255,255,.85)}
+#p-workflows .wf-chips .wf-ic{color:#111110}
