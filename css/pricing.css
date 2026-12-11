@@ -322,3 +322,14 @@
 #p-gloss.prc .pz-price{margin:8px 0 10px}
 #p-gloss.prc .pz-plans{padding-top:20px}
 #p-gloss.prc .pz-tag{min-height:4.4em}
+/* v336 (Partha's comment): compare table header sticks while scrolling; no black Growth column, only an orange line on top of its header */
+#p-gloss.prc .pz-tbl:not(.pz-tbl--mx) thead th{position:sticky;top:0;z-index:3;background:#fff!important;transition:top .3s ease;box-shadow:inset 0 -1px 0 var(--hair)!important}
+header.nav:not(.away)~main .pz-tbl:not(.pz-tbl--mx) thead th{top:60px}
+#p-gloss.prc .pz-tbl.pz-tbl :is(th,td).x-us{background:none!important;color:inherit!important;border-color:inherit!important}
+#p-gloss.prc .pz-tbl.pz-tbl thead th.x-us{background:#fff!important}
+#p-gloss.prc .pz-tbl.pz-tbl :is(th,td).x-us :is(.nm,b){color:var(--ink)!important}
+#p-gloss.prc .pz-tbl.pz-tbl tbody td.x-us{color:color-mix(in srgb,currentColor 55%,transparent)!important}
+#p-gloss.prc .pz-tbl.pz-tbl th.x-us .pz{color:var(--mut)}
+#p-gloss.prc .pz-tbl.pz-tbl th.x-us .pz-btn{background:var(--dk);border-color:var(--dk);color:#fff}
+#p-gloss.prc .pz-tbl.pz-tbl thead th.x-us{box-shadow:inset 0 3px 0 #FF473A,inset 0 -1px 0 var(--hair)!important;border-radius:0}
+header.nav:not(.away)~main#p-gloss.prc .pz-tbl:not(.pz-tbl--mx) thead th{top:60px}
