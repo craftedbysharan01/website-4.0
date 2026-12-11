@@ -331,3 +331,15 @@
 @media (prefers-reduced-motion:reduce){#p-blog .bl-toc__m{transition:none}}
 #p-blog .bl-toc__r{grid-template-columns:20px}
 #p-blog .bl-toc__r b{width:20px;background:#d9d9d6}
+
+/* v294: contents list pulled out to the page's left edge, ruler starts at the edge, more room between items */
+#p-blog .bl-toc nav{gap:26px}
+@media (min-width:1101px){
+#p-blog .bl-ag{grid-template-columns:minmax(0,200px) minmax(0,880px)!important}
+#p-blog .bl-toc{margin-left:calc(var(--tx,120px)*-1);width:calc(200px + var(--tx,120px))}
+#p-blog .bl-toc>.bl-eb{display:block;padding-left:64px}
+#p-blog .bl-toc nav{padding-left:64px}
+#p-blog .bl-toc__r{width:40px;grid-template-columns:40px}
+#p-blog .bl-toc__r b{width:40px}
+#p-blog .bl-toc__m{width:52px}
+}

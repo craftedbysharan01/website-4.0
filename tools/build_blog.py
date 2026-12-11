@@ -84,7 +84,7 @@ doc,main=shell('Blog | Revolte',"Point-of-view writing on why Revolte's golden w
 body=f'''<section class="bl-hero">
 <div class="ps-w">
 <div class="bl-hero__t"><h1 class="bl-h1">Blog</h1><p class="bl-lede">Point-of-view writing on why Revolte's golden workflows are designed the way they are, plus essays on governance, evidence and the operating model.</p></div>
-<a class="bl-feat bl-rv" href="{PAGE}">{cover(feat,'bl-cv--xl')}<span class="bl-feat__b"><em class="bl-pill">{CN[feat['cat']]}</em><b>{feat['t']}</b><span>{feat['d']}</span><i>Read article {ARROW}</i></span></a>
+<a class="bl-feat bl-rv" href="{PAGE}">{cover(feat,'bl-cv--xl')}<span class="bl-feat__b"><b>{feat['t']}</b><span>{feat['d']}</span><i>Read article {ARROW}</i></span></a>
 </div>
 </section>
 <section class="bl-sec bl-themes">

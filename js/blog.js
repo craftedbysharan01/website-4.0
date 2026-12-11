@@ -28,6 +28,7 @@ if(grid){
 }
 
 var links=$$('.bl-toc a');
+var ag=document.querySelector('.bl-ag');function tx(){if(ag)ag.style.setProperty('--tx',Math.round(ag.getBoundingClientRect().left+parseFloat(getComputedStyle(ag).paddingLeft))+'px')}tx();window.addEventListener('resize',tx);
 if(links.length&&'IntersectionObserver' in window){
  var secs=links.map(function(a){return document.getElementById(a.getAttribute('href').slice(1))});
  function mark(){var y=window.innerHeight*.35,cur=0;secs.forEach(function(s,i){if(s.getBoundingClientRect().top<=y)cur=i});links.forEach(function(a,i){a.classList.toggle('on',i===cur)});var m=document.querySelector('.bl-toc__m');if(m){var l=links[cur];m.style.transform='translateY('+(l.offsetTop+Math.round(parseFloat(getComputedStyle(l).paddingTop))+9)+'px)'}}
