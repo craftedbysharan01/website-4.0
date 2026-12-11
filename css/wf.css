@@ -447,3 +447,13 @@ body:has(.nav:not(.away)) #p-workflows .wf-bar{top:60px}
 }
 /* no divider before Browse the library */
 #p-workflows .wf-find__a .wf-btn:first-child{border-left:0}
+
+/* Build your own: Platform "Why it compounds" layout (.xw from rv.css), three columns */
+#p-workflows .wf-own .wf-own__g{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);align-items:start;row-gap:0}
+#p-workflows .wf-own__r{padding-top:6px}
+#p-workflows .wf-own .xw{grid-column:1/-1;grid-template-columns:repeat(3,minmax(0,1fr))}
+#p-workflows .wf-own .xw-c h3{white-space:normal}
+@media(min-width:901px){#p-workflows .wf-own .xw{margin-top:120px}}
+@media(max-width:900px){#p-workflows .wf-own .xw{grid-template-columns:1fr 1fr}#p-workflows .wf-own .xw-c:nth-child(3)::before{display:none}}
+@media(max-width:860px){#p-workflows .wf-own .wf-own__g{grid-template-columns:1fr;row-gap:24px}}
+@media(max-width:560px){#p-workflows .wf-own .xw{grid-template-columns:1fr}}

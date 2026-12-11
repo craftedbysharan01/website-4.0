@@ -21,6 +21,10 @@ if(nodes.length){nodes.forEach(function(n,i){n.addEventListener('click',function
   n.addEventListener('keydown',function(e){var d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(!d)return;e.preventDefault();held=true;clearInterval(gt);var k=(i+d+nodes.length)%nodes.length;step(k);nodes[k].focus()})});
  var g=$('.wf-graph');
  if(g&&'IntersectionObserver' in window&&!reduce)new IntersectionObserver(function(es){es.forEach(function(e){clearInterval(gt);if(e.isIntersecting&&!held)gt=setInterval(function(){if(!document.hidden)step((gi+1)%nodes.length)},4200)})},{threshold:.4}).observe(g)}
+/* build your own: line drawings draw in when the row enters view (same as Platform "Why it compounds") */
+var xw=$('.wf-xw');
+if(xw&&'IntersectionObserver' in window&&!reduce){$$('.xw-a *',xw).forEach(function(e){try{e.style.setProperty('--l',Math.ceil(e.getTotalLength()+2))}catch(_){}});xw.classList.add('is-wait');
+ new IntersectionObserver(function(en,o){if(en[0].isIntersecting){xw.classList.remove('is-wait');o.disconnect()}},{threshold:.3}).observe(xw)}
 /* library filters */
 var q=$('#lq'),r=$('#lr'),t=$('#lt'),w=$('#lw'),tabs=$$('#ls button'),msg=$('#lm'),clr=$('#lx'),empty=$('#le'),cards=$$('.wf-card'),grps=$$('.wf-grp'),sol='';
 if(!q)return;

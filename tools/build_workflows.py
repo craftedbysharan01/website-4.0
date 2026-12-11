@@ -142,11 +142,11 @@ body=f'''{SPRITE}
 <div class="wf-rv"><span class="wf-eb">Not in the library?</span><h2 class="wf-h2">Build the workflow your team actually needs.</h2></div>
 <div class="wf-own__r wf-rv" style="--d:1"><p class="wf-own__p">Compose agents, checks and approvals into your own workflow in Workflow Studio, or save an agent you trust and reuse it across workflows. If the job is common, tell us and we may add it to the library.</p>
 <div class="wf-own__c"><a class="wf-btn wf-btn--w" href="workflows-and-agents.html">See Workflow Studio {ARROW}</a><a class="wf-btn wf-btn--od" href="#">Request a workflow</a></div></div>
-<ul class="wf-own__l wf-rv" style="--d:2">
-<li><b>Same building blocks</b><span>Your workflows use the same steps, approvals and audit trail as the library.</span></li>
-<li><b>Your context</b><span>They draw on the context you manage in Context Studio.</span></li>
-<li><b>Your models</b><span>Pick a model per step, matched to the work.</span></li>
-</ul>
+<ol class="xw wf-xw">
+<li class="xw-c"><span class="xw-n">01</span><svg aria-hidden="true" class="xw-a" viewBox="0 0 140 120"><rect x="30" y="74" width="80" height="22" rx="4"/><rect x="40" y="48" width="60" height="22" rx="4"/><rect x="50" y="22" width="40" height="22" rx="4"/><circle cx="70" cy="33" r="3"/><circle cx="58" cy="59" r="3"/><circle cx="82" cy="59" r="3"/><circle cx="46" cy="85" r="3"/><circle cx="70" cy="85" r="3"/><circle cx="94" cy="85" r="3"/></svg><h3>Same building blocks</h3><p>Your workflows use the same steps, approvals and audit trail as the library.</p></li>
+<li class="xw-c"><span class="xw-n">02</span><svg aria-hidden="true" class="xw-a" viewBox="0 0 140 120"><circle cx="70" cy="62" r="12"/><circle cx="28" cy="32" r="6"/><circle cx="112" cy="32" r="6"/><circle cx="28" cy="94" r="6"/><circle cx="112" cy="94" r="6"/><circle cx="70" cy="18" r="5"/><path d="M33 36l27 18M107 36l-27 18M33 90l27-19M107 90l-27-19M70 23v27"/></svg><h3>Your context</h3><p>They draw on the context you manage in Context Studio.</p></li>
+<li class="xw-c"><span class="xw-n">03</span><svg aria-hidden="true" class="xw-a" viewBox="0 0 140 120"><rect x="16" y="46" width="28" height="28" rx="5"/><rect x="56" y="46" width="28" height="28" rx="5"/><rect x="96" y="46" width="28" height="28" rx="5"/><path d="M44 60h12M84 60h12"/><path d="M30 46V28h80v18"/><circle cx="70" cy="28" r="4"/><circle cx="30" cy="60" r="3"/><circle cx="70" cy="60" r="3"/><circle cx="110" cy="60" r="3"/><path d="M22 94h96" stroke-dasharray="2 4"/></svg><h3>Your models</h3><p>Pick a model per step, matched to the work.</p></li>
+</ol>
 </div>
 </section>
 {faq}
