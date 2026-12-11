@@ -97,7 +97,7 @@ body=f'''{SPRITE}
 </form>
 <div class="wf-chips" id="wf-chips">{chips}</div>
 </div>
-<div aria-hidden="true" class="wf-shelf">{shelf()}</div>
+<div aria-hidden="true" class="wf-shelf wf-shelf--empty"></div>
 </section>
 <section class="wf-def">
 <div class="ps-w wf-def__g">

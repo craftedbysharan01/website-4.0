@@ -457,3 +457,6 @@ body:has(.nav:not(.away)) #p-workflows .wf-bar{top:60px}
 @media(max-width:900px){#p-workflows .wf-own .xw{grid-template-columns:1fr 1fr}#p-workflows .wf-own .xw-c:nth-child(3)::before{display:none}}
 @media(max-width:860px){#p-workflows .wf-own .wf-own__g{grid-template-columns:1fr;row-gap:24px}}
 @media(max-width:560px){#p-workflows .wf-own .xw{grid-template-columns:1fr}}
+/* hero shelf removed: keep the space empty */
+#p-workflows .wf-shelf--empty{height:302px;margin-top:0;padding:0}
+@media(max-width:860px){#p-workflows .wf-shelf--empty{height:220px}}
