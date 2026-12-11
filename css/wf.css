@@ -499,3 +499,8 @@ body:has(.nav:not(.away)) #p-workflows .wf-bar{top:60px}
 #p-workflows .wf-hero__bg{inset:0;-webkit-mask-image:linear-gradient(#000 62%,transparent);mask-image:linear-gradient(#000 62%,transparent)}
 #p-workflows .wf-def__g::before{display:none}
 #p-workflows .wf-runc li:last-child{border-bottom:0;padding-bottom:0}
+#p-workflows .wf-pan{align-content:start;row-gap:28px}
+#p-workflows .wf-pan h3{margin-top:0}
+#p-workflows .wf-pan__x{grid-column:1/-1;max-width:none;margin-top:0;align-items:center;padding:14px 18px}
+#p-workflows .wf-pan__x .wf-ic{margin-top:0;flex:none}
+@media(max-width:860px){#p-workflows .wf-pan__x{align-items:flex-start}#p-workflows .wf-pan__x .wf-ic{margin-top:3px}}

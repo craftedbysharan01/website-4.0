@@ -203,8 +203,8 @@ nodes=''.join(f'<button aria-selected="{"true" if i==0 else "false"}" class="wf-
 pans=''
 for i,(k,ty,t,d,rd,pr,ex) in enumerate(STEPS):
     exh=f'<div class="wf-pan__x">{ic("exit")}<p><b>Exit path.</b> {ex}</p></div>' if ex else ''
-    pans+=(f'<div class="wf-pan{" on" if i==0 else ""}" data-i="{i}" role="tabpanel"><div class="wf-pan__m"><h3>{t}</h3><p>{d}</p>{exh}</div>'
-           f'<dl class="wf-pan__io"><div><dt>Reads</dt><dd>{rd}</dd></div><div><dt>Produces</dt><dd>{pr}</dd></div></dl></div>')
+    pans+=(f'<div class="wf-pan{" on" if i==0 else ""}" data-i="{i}" role="tabpanel"><div class="wf-pan__m"><h3>{t}</h3><p>{d}</p></div>'
+           f'<dl class="wf-pan__io"><div><dt>Reads</dt><dd>{rd}</dd></div><div><dt>Produces</dt><dd>{pr}</dd></div></dl>{exh}</div>')
 ends=''.join(f'<tr><td>{a}</td><td>{b}</td><td>{c}</td></tr>' for a,b,c in ENDS)
 tune=''.join(f'<li><i>{ic(k)}</i><div><b>{t}</b><span>{d}</span></div></li>' for k,t,d in TUNE)
 scope=''.join(f'<div class="wf-sc wf-rv" style="--d:{i}"><h3>{ic(k)}{t}</h3><ul>'+''.join(f'<li>{x}</li>' for x in L)+'</ul></div>' for i,(t,k,L) in enumerate(SCOPE))
