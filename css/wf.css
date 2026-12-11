@@ -430,3 +430,6 @@ body:has(.nav:not(.away)) #p-workflows .wf-bar{top:60px}
 #p-workflows .wf-find__a .wf-btn{flex:1;height:48px;padding:0 8px;font-size:14.5px;border-left:0}
 #p-workflows .wf-find__a .wf-btn+.wf-btn{border-left:1px solid var(--hair)}
 }
+/* search field: no line on focus */
+#p-workflows .wf-find__bar:focus-within{outline:0}
+#p-workflows .wf-find input,#p-workflows .wf-find input:focus,#p-workflows .wf-find input:focus-visible{outline:0!important;border:0!important;box-shadow:none!important}
