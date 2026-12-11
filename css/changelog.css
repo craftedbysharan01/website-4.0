@@ -93,3 +93,4 @@
 #p-gloss.clg .cl-term p span:empty::before{content:"›"}
 #p-gloss.clg .cl-flow b{font-size:14px;overflow-wrap:anywhere}
 @media(min-width:761px){#p-gloss.clg .cl-flow>div:nth-child(9)~*,#p-gloss.clg .cl-flow:has(>div:nth-child(9))>div{padding:12px 12px}#p-gloss.clg .cl-flow:has(>div:nth-child(9)) u{flex-basis:12px}}
+#p-gloss.clg .cl-hero{padding-top:clamp(104px,8vw,124px);padding-bottom:clamp(32px,3.4vw,48px)}
