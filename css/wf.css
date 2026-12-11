@@ -433,3 +433,15 @@ body:has(.nav:not(.away)) #p-workflows .wf-bar{top:60px}
 /* search field: no line on focus */
 #p-workflows .wf-find__bar:focus-within{outline:0}
 #p-workflows .wf-find input,#p-workflows .wf-find input:focus,#p-workflows .wf-find input:focus-visible{outline:0!important;border:0!important;box-shadow:none!important}
+/* build your own: heading left, description and buttons right, three points in a row below */
+#p-workflows .wf-own__g{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:end;row-gap:clamp(44px,5vw,72px)}
+#p-workflows .wf-own__r .wf-own__p{margin-top:0}
+#p-workflows .wf-own__l{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:0}
+#p-workflows .wf-own__l li{padding:26px 28px;border-top:0;border-left:1px solid rgba(255,255,255,.1)}
+#p-workflows .wf-own__l li:first-child{border-left:0}
+@media(max-width:860px){
+#p-workflows .wf-own__g{grid-template-columns:1fr;row-gap:28px}
+#p-workflows .wf-own__l{grid-template-columns:1fr}
+#p-workflows .wf-own__l li{padding:20px 18px;border-left:0;border-top:1px solid rgba(255,255,255,.1)}
+#p-workflows .wf-own__l li:first-child{border-top:0}
+}
