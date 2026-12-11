@@ -499,3 +499,4 @@ body:has(.nav:not(.away)) #p-workflows .wf-bar{top:60px}
 #p-workflows .wf-hero{padding-bottom:clamp(96px,9vw,140px)!important}
 #p-workflows .wf-hero__bg{inset:0;-webkit-mask-image:linear-gradient(#000 62%,transparent);mask-image:linear-gradient(#000 62%,transparent)}
 #p-workflows .wf-def__g::before{display:none}
+#p-workflows .wf-runc li:last-child{border-bottom:0;padding-bottom:0}

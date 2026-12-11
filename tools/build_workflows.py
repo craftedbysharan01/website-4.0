@@ -234,7 +234,6 @@ body=f'''{SPRITE}
 <figure class="wf-runc">
 <div class="wf-runc__h"><span>{lg('jira')}Run · PAY-1047 · Refund total wrong on partial capture</span><b>Fixed</b></div>
 <ol>{runrows}</ol>
-<figcaption>Illustrative run.</figcaption>
 </figure>
 </div>
 </section>
