@@ -207,3 +207,13 @@
 #p-gloss.prc .pz-tbl--mx tr>:first-child{width:46%!important}
 #p-gloss.prc .pz-tbl--mx :is(th,td){padding-right:12px!important}
 }
+/* v326 (Partha's comment): white hero, plan cards on a light grey fill */
+#p-gloss.prc .pz-hero{background:#fff}
+#p-gloss.prc .pz-hero__t .gx-lede,#p-gloss.prc .pz-bill p{color:var(--mut)}
+#p-gloss.prc .pz-pill{background:#f3f4f6;border-color:#e6e8eb;backdrop-filter:none;color:var(--mut)}
+#p-gloss.prc .pz-tg{background:#f3f4f6;border-color:#e6e8eb;backdrop-filter:none}
+#p-gloss.prc .pz-card{background:#f3f4f6;border-color:#f3f4f6}
+#p-gloss.prc .pz-card .pz-lim div{border-color:#e2e4e8}
+#p-gloss.prc .pz-card:not(.is-hl) .pz-btn{background:#fff;border-color:#fff}
+#p-gloss.prc .pz-card:not(.is-hl) .pz-btn:hover{border-color:var(--ink)}
+#p-gloss.prc .pz-card.is-hl{box-shadow:none}
