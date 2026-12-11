@@ -98,10 +98,16 @@ def shl(p):
     return '<ul class="pz-sh">'+''.join(f'<li>{SHI[k]}{t}</li>' for k,t in enumerate(parts))+'</ul>'
 def card(p,i):
     hl=' is-hl' if p.get('hl') else ''
-    lim=''.join(f'<div><dt>{LIMI[a]}{a}</dt><dd>{b}</dd></div>' for a,b in p['lim'])
+    def meter(a,b):
+        # small visual next to each limit: pips for counts, a bar for credits
+        if a in('Projects','Apps','Preview') and b.isdigit(): return '<i class="pz-pips">'+''.join(f'<u class="{"on" if k<int(b) else ""}"></u>' for k in range(5))+'</i>'
+        if a=='Credits':
+            w={'20':'14','50':'28','500':'72'}.get(b,'100'); return f'<i class="pz-cbar"><u style="width:{w}%"></u></i>'
+        return ''
+    lim=''.join(f'<div><dt>{LIMI[a]}{a}</dt><dd>{meter(a,b)}{b}</dd></div>' for a,b in p['lim'])
     inc=''.join(f'<li>{CHECK}<span>{x}</span></li>' for x in p['inc'])
     per=f'<small>{p["per"]}</small>' if p['per'] else ''
-    return (f'<article class="pz-card{hl} gx-rv" style="--d:{i}"><span class="pz-pi">{PICON[i]}</span><h3>{p["n"]}</h3><p class="pz-tag">{p["tag"]}</p>'
+    return (f'<article class="pz-card{hl} gx-rv" style="--d:{i}"><div class="pz-ch"><span class="pz-pi">{PICON[i]}</span><h3>{p["n"]}</h3></div><p class="pz-tag">{p["tag"]}</p>'
             f'<div class="pz-price"><b>{p["price"]}</b>{per}</div>'
             f'<a class="pz-btn" href="#">{p["cta"]} {ARROW}</a>{shl(p)}<dl class="pz-lim">{lim}</dl>'
             f'<div class="pz-inc"><h4>{p["inc_h"]}</h4><ul>{inc}</ul></div><div class="pz-nt"><span class="pz-nti">{NTI}</span><p>{p["note"]}</p></div></article>')

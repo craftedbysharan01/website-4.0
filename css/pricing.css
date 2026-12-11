@@ -265,3 +265,48 @@
 #p-gloss.prc .pz-cards .pz-card.is-hl ul.pz-sh{color:var(--ink)}
 #p-gloss.prc .pz-nt p{min-height:4.65em}
 @media (max-width:640px){#p-gloss.prc .pz-nt p{min-height:0}}
+/* v332 (Partha's comment): plans fit in one view, more visual */
+#p-gloss.prc .pz-hero{padding-bottom:clamp(44px,4vw,56px)}
+#p-gloss.prc .pz-plans{padding:28px 0 clamp(56px,5vw,72px)}
+#p-gloss.prc .pz-bill{margin-bottom:12px}
+#p-gloss.prc .pz-card{padding:22px 22px 20px}
+#p-gloss.prc .pz-ch{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+#p-gloss.prc .pz-pi{width:34px;height:34px;margin:0}
+#p-gloss.prc .pz-pi .pz-li{width:18px;height:18px}
+#p-gloss.prc .pz-card h3{margin:0;font-size:22px}
+#p-gloss.prc .pz-tag{min-height:4.35em;font-size:14px;line-height:1.45}
+#p-gloss.prc .pz-price{margin:16px 0 14px;min-height:52px}
+#p-gloss.prc .pz-price b{font-size:clamp(40px,3.4vw,50px)}
+#p-gloss.prc .pz-card .pz-btn{height:42px}
+#p-gloss.prc .pz-sh{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px;padding-bottom:14px;font-size:13px}
+#p-gloss.prc .pz-sh li{gap:6px;height:28px;padding:0 10px 0 8px;border-radius:999px;background:#f3f4f6}
+#p-gloss.prc .pz-sh .pz-li{width:14px;height:14px}
+#p-gloss.prc .pz-lim{margin-top:6px;padding-bottom:8px}
+#p-gloss.prc .pz-lim div{padding:6px 0;font-size:14px;align-items:center}
+#p-gloss.prc .pz-lim dt .pz-li{width:16px;height:16px}
+#p-gloss.prc .pz-lim dd{display:flex;align-items:center;gap:10px}
+#p-gloss.prc .pz-pips{display:inline-flex;gap:3px}
+#p-gloss.prc .pz-pips u{width:6px;height:10px;border-radius:1.5px;background:#e3e5e9}
+#p-gloss.prc .pz-pips u.on{background:var(--ink)}
+#p-gloss.prc .pz-cbar{display:inline-block;width:42px;height:6px;border-radius:2px;background:#e3e5e9;overflow:hidden}
+#p-gloss.prc .pz-cbar u{display:block;height:100%;background:#1d7a3a}
+#p-gloss.prc .pz-card.is-hl .pz-pips u.on{background:#FF473A}
+#p-gloss.prc .pz-inc{margin-top:14px;padding-bottom:14px}
+#p-gloss.prc .pz-inc h4{margin-bottom:10px;font-size:14.5px}
+#p-gloss.prc .pz-inc ul{gap:7px}
+#p-gloss.prc .pz-inc li{font-size:13.5px;line-height:1.4}
+#p-gloss.prc .pz-nt{display:flex;gap:12px;align-items:flex-start;padding-top:14px}
+#p-gloss.prc .pz-nti{width:30px;height:30px;margin:0;flex:none}
+#p-gloss.prc .pz-nt p{min-height:4.2em;font-size:12.5px;line-height:1.4;color:var(--mut)}
+#p-gloss.prc .pz-card.is-hl .pz-nt p{color:var(--mut)}
+#p-gloss.prc .pz-nt p b{color:var(--ink)}
+@media (max-width:640px){#p-gloss.prc .pz-tag,#p-gloss.prc .pz-nt p{min-height:0}}
+#p-gloss.prc .pz-sh .pz-li{display:none}
+#p-gloss.prc .pz-sh{flex-wrap:nowrap;gap:5px}
+#p-gloss.prc .pz-sh li{padding:0 10px;white-space:nowrap;font-size:12.5px}
+#p-gloss.prc .pz-card{padding-top:20px}
+#p-gloss.prc .pz-price{margin:12px 0 12px}
+#p-gloss.prc .pz-lim div{padding:5px 0}
+#p-gloss.prc .pz-inc ul{gap:5px}
+#p-gloss.prc .pz-nt{padding-top:12px}
+@media (max-width:1180px){#p-gloss.prc .pz-sh{flex-wrap:wrap}}
