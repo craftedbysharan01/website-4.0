@@ -235,3 +235,7 @@
 #p-blog .bl-sel select{max-width:100%;text-overflow:ellipsis}
 }
 #p-blog .bl-pills,#p-blog .bl-tools,#p-blog .bl-q{min-width:0}
+/* v277: narrower table of contents */
+@media (min-width:1101px){#p-blog .bl-ag{grid-template-columns:minmax(0,176px) minmax(0,720px) minmax(0,240px)}}
+@media (min-width:761px) and (max-width:1100px){#p-blog .bl-ag{grid-template-columns:minmax(0,168px) minmax(0,1fr)}}
+#p-blog .bl-toc a{font-size:13.5px;padding-left:14px}
