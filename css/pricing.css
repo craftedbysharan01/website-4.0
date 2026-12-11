@@ -263,3 +263,5 @@
 #p-gloss.prc .pz-inc{flex:1}
 #p-gloss.prc .pz-nt{margin-top:0}
 #p-gloss.prc .pz-cards .pz-card.is-hl ul.pz-sh{color:var(--ink)}
+#p-gloss.prc .pz-nt p{min-height:4.65em}
+@media (max-width:640px){#p-gloss.prc .pz-nt p{min-height:0}}
