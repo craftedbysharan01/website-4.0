@@ -352,3 +352,13 @@
 /* v297: no divider lines around the article meta */
 #p-blog .bl-ah__g .bl-meta,#p-blog .bl-ah__g .bl-meta>div{border:0!important}
 #p-blog .bl-ah__g .bl-meta>div{padding:10px 0}
+/* v298: smaller ruler; only the active item stands out */
+@media (min-width:1101px){
+#p-blog .bl-toc__r{width:18px;grid-template-columns:18px;row-gap:9px}
+#p-blog .bl-toc__r b{width:18px;background:#e6e6e3}
+#p-blog .bl-toc__m{width:30px}
+#p-blog .bl-toc nav,#p-blog .bl-toc>.bl-eb{padding-left:44px}
+}
+#p-blog .bl-toc a,#p-blog .bl-toc a.on{font-size:14px}
+#p-blog .bl-toc a{color:#a9a9a5}
+#p-blog .bl-toc a.on{color:var(--ink)}
