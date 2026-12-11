@@ -138,6 +138,10 @@ CIC=[I('<circle cx="12" cy="8" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/>'),I('<p
 PARTS=[('Credits included','A monthly bucket that refreshes every cycle.'),('Extra credits','Pay-as-you-go beyond the bucket. Free pauses at its cap.'),('Cloud is separate',f'Billed on consumption, never bundled in. <a class="pz-lk" href="#cloud">See rates {ARROW}</a>')]
 parts=''.join(f'<li><span>0{i+1}</span><b>{h}</b><p>{t}</p></li>' for i,(h,t) in enumerate(PARTS))
 costs3=''.join(f'<li><span class="pz-c3i">{CIC[i]}</span><p>{t}</p><div class="pz-bar"><i style="--w:{c/MAXC*100:.1f}%"></i></div><b>~{c}<small>credits</small></b></li>' for i,(c,t) in enumerate(COSTS))
+BSVG=['<rect x="16" y="78" width="20" height="22" rx="2"/><rect x="44" y="62" width="20" height="38" rx="2"/><rect x="72" y="44" width="20" height="56" rx="2"/><rect x="100" y="24" width="20" height="76" rx="2"/><path d="M18 30C48 34 80 56 122 72"/><circle cx="122" cy="72" r="4"/>',
+'<path d="M24 92a46 46 0 0 1 92 0"/><path d="M36 92a34 34 0 0 1 68 0" stroke-dasharray="2 4"/><path d="M70 92 94 62"/><circle cx="70" cy="92" r="5"/><path d="M20 104h100"/>',
+'<path d="M16 34h108" stroke-dasharray="2 4"/><path d="M16 100C40 98 52 70 72 50S100 34 124 34"/><circle cx="124" cy="34" r="4"/><path d="M16 104h108"/>']
+benw=''.join(f'<li class="xw-c"><span class="xw-n">0{i+1}</span><svg aria-hidden="true" class="xw-a" viewBox="0 0 140 120">{BSVG[i]}</svg><h3>{h}</h3></li>' for i,(h,ic) in enumerate(BEN))
 REFRESH='<svg aria-hidden="true" viewBox="0 0 24 24" class="pz-rf"><path d="M3 12a9 9 0 0 1 15.5-6.3L21 8M21 3v5h-5M21 12a9 9 0 0 1-15.5 6.3L3 16M3 21v-5h5"/></svg>'
 JST=[('Unit','A credit is your AI usage, normalized',"One credit is Revolte's single unit of AI consumption, metered on the actual model usage an agent spends as it works. You never do token math. Billing works in three parts:",f'<p class="pz-tk">{CHECK}Credits never expire and roll over with your plan.</p>')]+[(['Included','Extra','Cloud'][i],h,pp,lk) for i,(n,h,pp,bk,lk) in enumerate(STEPS)]
 jsteps=''.join(f'<li class="x-step{" is-on" if i==0 else ""}"><span class="mono"><i>0{i+1}</i>{t}</span><h3>{h}</h3><p>{pp}</p>{x}</li>' for i,(t,h,pp,x) in enumerate(JST))
@@ -199,10 +203,10 @@ body=f'''
 <div class="pz-tw gx-rv"><table class="pz-tbl pz-tbl--mx"><caption class="gx-sr">Revolte Cloud rates</caption><thead><tr><th scope="col">Service</th><th scope="col">Rate</th><th scope="col">Unit</th></tr></thead><tbody>{mx}</tbody></table></div>
 </div>
 </section>
-<section class="gx-sec pz-ben dark">
+<section class="gx-sec pz-ben pz-loop dark"><div aria-hidden="true" class="pz-lph" style="background-image:url(assets/img/tx-workflows-and-agents.jpg)"></div>
 <div class="ps-w">
 <div class="pz-hd gx-rv"><div><h2 class="gx-h2">Pricing that rewards momentum</h2></div><p class="gx-lede">The more you scale, the higher your savings. Get better pricing as your usage and impact grow.</p></div>
-<ol class="pz-bl">{ben}</ol>
+<ol class="xw pz-xw is-wait">{benw}</ol>
 </div>
 </section>
 <section class="faq pg-faq pz-faq" id="faq">

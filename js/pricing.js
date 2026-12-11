@@ -26,3 +26,8 @@ set(best)}
 function q(){if(!t)t=requestAnimationFrame(pick)}
 addEventListener('scroll',q,{passive:true});list.addEventListener('scroll',q,{passive:true});addEventListener('resize',q);pick();
 })();
+/* momentum: line drawings draw in once, like Platform "Why it compounds" */
+(function(){var l=document.querySelector('#p-gloss.prc .pz-xw');if(!l)return;
+[].forEach.call(l.querySelectorAll('.xw-a *'),function(e){try{e.style.setProperty('--l',Math.ceil(e.getTotalLength()))}catch(x){}});
+if(!('IntersectionObserver' in window)){l.classList.remove('is-wait');return}
+var o=new IntersectionObserver(function(es){if(es[0].isIntersecting){l.classList.remove('is-wait');o.disconnect()}},{threshold:.3});o.observe(l)})();
