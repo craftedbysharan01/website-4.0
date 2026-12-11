@@ -295,7 +295,6 @@ body=f'''{SPRITE}
 </div>
 </section>
 <section class="wf-sec wf-tune dark">
-<i aria-hidden="true" class="wf-ph" style="background-image:url(assets/dw/wf-hero-d.jpg)"></i>
 <div class="ps-w">
 <div class="wf-tune__hd wf-rv"><div><span class="wf-eb">Make it yours</span><h2 class="wf-h2">Tune it in Workflow Studio.</h2></div><p class="wf-own__p">Start with the template as designed, then adjust it to your projects, your risk and your stack.</p></div>
 <div class="wf-tune__x wf-rv" style="--d:1">{tunehtml()}</div>
