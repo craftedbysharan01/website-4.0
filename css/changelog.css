@@ -63,3 +63,8 @@
 #p-gloss.clg .cl-ui__r i.on{background:#fff}
 #p-gloss.clg .cl-ui__r i.on::after{background:#141416}
 #p-gloss.clg .cl-flow u{background:rgba(255,255,255,.3)}
+/* v316: New / Improved / Fixed as coloured tags */
+#p-gloss.clg .cl-l h4.cl-tag{display:inline-flex;padding:5px 9px;border-radius:4px;letter-spacing:.06em}
+#p-gloss.clg .cl-l h4.cl-tag--new{background:#e6f0ff;color:#1f5fd6}
+#p-gloss.clg .cl-l h4.cl-tag--improved{background:#fdf3d4;color:#8a6200}
+#p-gloss.clg .cl-l h4.cl-tag--fixed{background:#e3f5e8;color:#1d7a3a}

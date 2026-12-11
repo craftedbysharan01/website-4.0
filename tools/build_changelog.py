@@ -55,7 +55,7 @@ def shell(title,desc):
 
 def entry(e,i):
     chips=''.join(f'<em>{NAME[c]}</em>' for c in e['c'])
-    lists=''.join(f'<div class="cl-l"><h4>{h}</h4><ul>'+''.join(f'<li>{CHECK}<span>{x}</span></li>' for x in xs)+'</ul></div>' for h,xs in e['l'])
+    lists=''.join(f'<div class="cl-l"><h4 class="cl-tag cl-tag--{h.lower()}">{h}</h4><ul>'+''.join(f'<li>{CHECK}<span>{x}</span></li>' for x in xs)+'</ul></div>' for h,xs in e['l'])
     return (f'<article class="cl-e gx-rv" data-cat="{" ".join(e["c"])}"><div class="cl-e__d"><time>{e["d"]}</time></div>'
             f'<div class="cl-e__b"><div class="cl-chips">{chips}</div><h3>{e["t"]}</h3><p>{e["p"]}</p>{e.get("v","")}<div class="cl-ls">{lists}</div></div></article>')
 
