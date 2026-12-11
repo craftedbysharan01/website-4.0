@@ -4,7 +4,7 @@ Titles, summaries and categories follow the blog content plan in the sitemap moc
 stored in src/blog-posts.json. The plan holds briefs only: the article body text below is SAMPLE copy for the design.
 Head, nav and footer come from src/wf-base/workflows.html. Styles: css/blog.css. Script: js/blog.js.
 Do not hand-edit blog.html or blog-*.html."""
-import json,hashlib
+import json,hashlib,math
 from bs4 import BeautifulSoup as BS
 ROOT=__file__.rsplit('/tools/',1)[0]
 D=json.load(open(ROOT+'/src/blog-posts.json'));CATS=D['cats'];POSTS=D['posts']
@@ -15,22 +15,27 @@ PAGE='blog-'+TEMPLATE+'.html'
 ARROW='<svg aria-hidden="true" class="bl-ar" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>'
 SEARCH='<svg aria-hidden="true" class="bl-ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg>'
 CHEV='<svg aria-hidden="true" class="bl-ic bl-chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>'
-# line drawings for covers (white strokes on the category image)
-MOTIF=[
-'<circle cx="120" cy="70" r="46"/><circle cx="120" cy="70" r="30"/><circle cx="120" cy="70" r="14"/><path d="M120 8v124M58 70h124"/>',
-'<rect x="64" y="26" width="112" height="88" rx="6"/><rect x="82" y="44" width="76" height="52" rx="4"/><path d="M40 70h24M176 70h24"/>',
-'<path d="M120 26 176 54 120 82 64 54Z"/><path d="m64 72 56 28 56-28M64 90l56 28 56-28"/>',
-'<circle cx="62" cy="44" r="9"/><circle cx="178" cy="40" r="9"/><circle cx="120" cy="74" r="12"/><circle cx="76" cy="108" r="9"/><circle cx="170" cy="104" r="9"/><path d="m70 49 40 19M170 45l-40 22M84 103l27-21M162 99l-32-18"/>',
-'<path d="M30 70h44"/><rect x="74" y="52" width="36" height="36" rx="5"/><path d="M110 70h20"/><path d="m148 52 18 18-18 18-18-18Z"/><path d="M166 70h44M148 88v24h62"/>',
-'<path d="M52 110V74M84 110V48M116 110V62M148 110V34M180 110V56"/><path d="M40 110h160"/><path d="M52 62 84 36l32 14 32-28 32 22" stroke-dasharray="3 5"/>',
-'<path d="m96 44-28 26 28 26M144 44l28 26-28 26M130 34l-20 72"/>',
-'<path d="M120 24 168 42v30c0 22-20 38-48 46-28-8-48-24-48-46V42Z"/><path d="m102 72 13 13 24-26"/>',
-]
 def h(s): return int(hashlib.md5(s.encode()).hexdigest(),16)
+def _wave(i):
+    y0=75+i*8.5;a=i*1.9
+    pts=' '.join(f'{x},{y0+a*math.sin(x/240*math.pi*3):.1f}' for x in range(0,241,6))
+    return f'<polyline points="{pts}"/>'
+LINES='<svg aria-hidden="true" class="bl-cv__l" preserveAspectRatio="xMidYMid slice" viewBox="0 0 240 150">'+''.join(_wave(i) for i in range(-10,11))+'<path d="M120 0v150"/></svg>'
+STEP=[('Agent','b'),('Check','g'),('Approval','n'),('Exit','n')]
+def _steps(k):
+    out=''
+    for j in range(4):
+        n,c=STEP[(k+j)%4];out+=f'<span><i>{j+1}.</i><b class="is-{c}">{n}</b><u style="--w:{38+((k>>j)%5)*11}"></u></span>'
+    return out
 def cover(p,cls=''):
     k=h(p['slug']);x,y=(k%5)*25,((k//5)%5)*25;flip=' is-f' if (k//25)%2 else ''
-    return (f'<span class="bl-cv{flip} {cls}"><i style="background-image:url(assets/dw/{IMG[p["cat"]]}.jpg);background-position:{x}% {y}%"></i>'
-            f'<svg aria-hidden="true" class="bl-cv__m" viewBox="0 0 240 140">{MOTIF[(k//50)%len(MOTIF)]}</svg><em>{CN[p["cat"]]}</em></span>')
+    v=['t','l','c'][(k//50)%3]
+    if 'bl-cv--hero' in cls: v='l'
+    long=' is-long' if len(p['t'])>46 else ''
+    art=LINES if v=='l' else ''
+    if v=='c': art=f'<span aria-hidden="true" class="bl-cv__c"><span class="bl-cv__p"><em>Trigger</em><u class="is-box"></u><em>Steps</em>{_steps(k)}</span></span>'
+    return (f'<span class="bl-cv bl-cv--{v}{flip}{long} {cls}"><i style="background-image:url(assets/blog/cv-{p["cat"]}.jpg);background-position:{x}% {y}%"></i>'
+            f'<i aria-hidden="true" class="bl-cv__g"></i>{art}<b aria-hidden="true" class="bl-cv__t">{p["t"]}</b></span>')
 def esc(s): return s.replace('&','&amp;').replace('"','&quot;')
 def data(p): return f'data-cat="{p["cat"]}" data-aud="{esc(p["aud"])}" data-q="{esc((p["t"]+" "+p["d"]).lower())}"'
 def card(p): return f'<a class="bl-card" {data(p)} href="{PAGE}">{cover(p)}<span class="bl-card__b"><b>{p["t"]}</b><span>{p["d"]}</span><em>{CN[p["cat"]]}</em></span></a>'
@@ -64,7 +69,7 @@ flag=[p for p in POSTS if p['cat']=='why-we-build-it-this-way'][:6]
 feat=flag[0]
 auds=sorted({p['aud'] for p in POSTS if p['aud']})
 pills='<button aria-selected="true" data-c="" role="tab" type="button">All</button>'+''.join(f'<button aria-selected="false" data-c="{c["slug"]}" role="tab" type="button">{c["n"]}</button>' for c in CATS)
-themes=''.join(f'<a class="bl-th bl-rv" data-c="{c["slug"]}" href="#all" style="--d:{i%3}"><span class="bl-th__i"><i style="background-image:url(assets/dw/{IMG[c["slug"]]}.jpg)"></i></span><span><b>{c["n"]}</b><span>{c["d"]}</span></span>{ARROW}</a>' for i,c in enumerate(CATS))
+themes=''.join(f'<a class="bl-th bl-rv" data-c="{c["slug"]}" href="#all" style="--d:{i%3}"><span class="bl-th__i"><i style="background-image:url(assets/blog/cv-{c["slug"]}.jpg)"></i></span><span><b>{c["n"]}</b><span>{c["d"]}</span></span>{ARROW}</a>' for i,c in enumerate(CATS))
 doc,main=shell('Blog | Revolte',"Point-of-view writing on why Revolte's golden workflows are designed the way they are, plus essays on governance, evidence and the operating model.",[])
 body=f'''<section class="bl-hero">
 <div class="ps-w">
