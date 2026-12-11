@@ -140,7 +140,7 @@ body=f'''{SPRITE}
 <i aria-hidden="true" class="wf-ph" style="background-image:url(assets/dw/wf-hero-d.jpg)"></i>
 <div class="ps-w wf-own__g">
 <div class="wf-rv"><span class="wf-eb">Not in the library?</span><h2 class="wf-h2">Build the workflow your team actually needs.</h2></div>
-<div class="wf-own__r wf-rv" style="--d:1"><p class="wf-own__p">Compose agents, checks and approvals into your own workflow in Workflow Studio, or save an agent you trust and reuse it across workflows. If the job is common, tell us and we may add it to the library.</p>
+<div class="wf-own__r wf-rv" style="--d:1"><p class="wf-own__p">Compose agents, checks and approvals into your own workflow in Workflow Studio.</p>
 <div class="wf-own__c"><a class="wf-btn wf-btn--w" href="workflows-and-agents.html">See Workflow Studio {ARROW}</a><a class="wf-btn wf-btn--od" href="#">Request a workflow</a></div></div>
 <ol class="xw wf-xw">
 <li class="xw-c"><span class="xw-n">01</span><svg aria-hidden="true" class="xw-a" viewBox="0 0 140 120"><rect x="30" y="74" width="80" height="22" rx="4"/><rect x="40" y="48" width="60" height="22" rx="4"/><rect x="50" y="22" width="40" height="22" rx="4"/><circle cx="70" cy="33" r="3"/><circle cx="58" cy="59" r="3"/><circle cx="82" cy="59" r="3"/><circle cx="46" cy="85" r="3"/><circle cx="70" cy="85" r="3"/><circle cx="94" cy="85" r="3"/></svg><h3>Same building blocks</h3><p>Your workflows use the same steps, approvals and audit trail as the library.</p></li>
