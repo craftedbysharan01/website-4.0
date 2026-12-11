@@ -30,45 +30,71 @@ def note(w):
     n=w.find('p',class_='a-illu',recursive=False)
     return f'<p class="cp-note">{inner(n)}</p>' if n else ''
 def lis(ul): return ''.join(f'<li>{CK}<span>{inner(li)}</span></li>' for li in ul.find_all('li',recursive=False))
+PHOTO='assets/img/tx-platform.jpg'
+def rvh(t='Revolte'): return f'<span class="cp-rvh"><i aria-hidden="true">{MARK}</i>{t}</span>'
+def hero(s,key,comp,ph):
+    t=s.find(class_='pg-hero__t');v=s.find(class_='pg-hero__v')
+    ctas=''.join(f'<a class="cp-btn {"cp-btn--w" if i==0 else "cp-btn--od"}" href="{a.get("href","#")}">{a.get_text(" ",strip=True)}{AR if i==0 else ""}</a>' for i,a in enumerate(t.find(class_='pg-ctas').find_all('a')))
+    crumb=f'<nav aria-label="Breadcrumb" class="cp-crumb"><a href="compare.html">Compare</a><span>/</span><span>Revolte vs {comp}</span></nav>' if comp else '<nav aria-label="Breadcrumb" class="cp-crumb"><span>Compare</span></nav>'
+    cap=v.find(class_='a-illu')
+    if comp:
+        rows=v.find(class_='a-cx').find_all(class_='a-r',recursive=False)
+        hd=[inner(d) for d in rows[0].find_all('div',recursive=False)]
+        cells=[[inner(d) for d in r.find_all('div',recursive=False)] for r in rows[1:]]
+        them=''.join(f'<div><dt>{c[0]}</dt><dd>{c[1]}</dd></div>' for c in cells)
+        us=''.join(f'<div><dt>{c[0]}</dt><dd>{CK}<span>{c[2]}</span></dd></div>' for c in cells)
+        stage=f'<div class="cp-them cp-rv"><span class="cp-them__h">{hd[1]}</span><dl>{them}</dl></div><div class="cp-us cp-rv"><div class="cp-us__h">{rvh(hd[2])}<span class="cp-dots" aria-hidden="true"><i></i><i></i><i></i></span></div><dl>{us}</dl></div>'
+    else:
+        hh=[inner(x) for x in v.find(class_='a-sfh').find_all('span')]
+        items=''.join(f'<a href="{d.a["href"]}"><span><b>{NAME[d.a["href"]]}</b><em>{inner(d.find(class_="a-lab"))}</em></span>{AR}</a>' for d in v.find(class_='a-sfb').find_all('div',recursive=False))
+        stage=f'<div class="cp-us cp-us--links cp-rv"><div class="cp-us__h">{rvh()}<span class="cp-us__k">{hh[0]}</span></div><nav>{items}</nav></div>'
+    tl=t.find(class_='a-trustline')
+    return f'''<section class="cp-hero dark"><div class="cp-w">{crumb}<h1 class="cp-sr">{inner(t.find("h1"))}</h1>
+<div class="cp-hero__g"><p class="cp-h1">{inner(t.find(class_="x-dh1"))}</p>
+<div class="cp-hero__r"><p class="cp-lede">{inner(t.find(class_="pg-lede"))}</p><div class="cp-ctas">{ctas}</div></div></div></div>
+<div class="cp-band{"" if comp else " cp-band--hub"}"><div aria-hidden="true" class="cp-band__ph" style="background-image:url({PHOTO})"></div><div class="cp-band__in">{stage}</div></div>
+<div class="cp-w cp-hero__f">{f'<p class="cp-trust">{inner(tl)}</p>' if tl else '<span></span>'}{f'<p class="cp-cap">{inner(cap)}</p>' if cap else ''}</div></section>'''
+
+COMP=None
+def answer(w):
+    a=w.find(class_='a-ans2');p=a.find('p');txt=inner(p)
+    if '<' not in txt:
+        names=([COMP,COMP.split()[-1]] if COMP else list(NAME.values())+['Copilot','Coding','The others','Others','Most']);out=[];mut=False
+        for x in re.split(r'(?<=[.?!])\s+',txt):
+            if x.startswith('Revolte'): mut=False
+            elif any(x.startswith(n) for n in names): mut=True
+            out.append(f'<span>{x}</span>' if mut else x)
+        txt=' '.join(out)
+    return f'<div class="cp-ans cp-rv"><h2>{inner(a.find("h2"))}</h2><p>{txt}</p></div>'
+def two(d,ph):
+    out=''
+    for c in d.find_all('div',recursive=False):
+        rv='rv' in c.get('class',[]);li=c.find_all('li')
+        if rv: out+=f'<div class="cp-flow is-rv"><h3>{rvh(inner(c.find(class_="a-th")))}</h3><ol>'+''.join(f'<li><i>{i+1:02d}</i><span>{inner(x)}</span></li>' for i,x in enumerate(li))+'</ol></div>'
+        else: out+=f'<div class="cp-flow"><h3>{inner(c.find(class_="a-th"))}</h3><ol>'+''.join(f'<li><i>{i+1:02d}</i><span>{inner(x)}</span></li>' for i,x in enumerate(li))+'</ol></div>'
+    return f'<div class="cp-two cp-rv">{out}</div>'
+def lab(h): return re.sub(r"<[^>]+>","",h)
+def vt(sc):
+    t=sc.find('table');hs=[inner(x) for x in t.find('tr').find_all(['th','td'])]
+    out=f'<div class="cp-vt__h" role="row"><span></span><span class="is-rv" role="columnheader">{rvh(hs[2])}</span><span role="columnheader">{hs[1]}</span></div>'
+    for r in t.find('tbody').find_all('tr'):
+        c=r.find_all(['th','td'])
+        out+=f'<div class="cp-vt__r" role="row"><h3 role="rowheader">{inner(c[0])}</h3><div class="cp-vt__c is-rv" role="cell">{CK}<p><b class="cp-vt__l">{lab(hs[2])}</b>{inner(c[2])}</p></div><div class="cp-vt__c" role="cell"><p><b class="cp-vt__l">{lab(hs[1])}</b>{inner(c[1])}</p></div></div>'
+    return f'<div class="cp-vt cp-rv" role="table">{out}</div>'
 def table(sc):
-    t=sc.find('table');t.attrs={}
+    t=sc.find('table')
+    if len(t.find('tr').find_all(['th','td']))==3: return vt(sc)
+    t.attrs={}
     for c in t.find_all(['th','td']):
         if 'rv' in c.get('class',[]): c['class']=['x-us']
         elif c.get('class') is not None and not c.get('class'): del c['class']
     return f'<div class="cp-tbl cp-rv">{t}</div>'
-
-def hero(s,key,comp,ph):
-    t=s.find(class_='pg-hero__t');v=s.find(class_='pg-hero__v')
-    ctas=''.join(f'<a class="cp-btn {"cp-btn--k" if i==0 else "cp-btn--o"}" href="{a.get("href","#")}">{a.get_text(" ",strip=True)}{AR if i==0 else ""}</a>' for i,a in enumerate(t.find(class_='pg-ctas').find_all('a')))
-    top=lock(comp) if comp else '<span class="cp-lock"><b><i class="cp-mono cp-mono--rv" aria-hidden="true">'+MARK+'</i>Revolte</b><u>vs</u><b>the alternatives</b></span>'
-    if comp:
-        rows=v.find(class_='a-cx').find_all(class_='a-r',recursive=False)
-        hd=[inner(d) for d in rows[0].find_all('div',recursive=False)]
-        body=''.join('<div class="cp-sum__r">'+''.join(f'<{"dt" if i==0 else "dd"}{" class=rv" if i==2 else ""}>{inner(d)}</{"dt" if i==0 else "dd"}>' for i,d in enumerate(r.find_all('div',recursive=False)))+'</div>' for r in rows[1:])
-        cap=v.find(class_='a-illu')
-        card=f'<div class="cp-sum"><div class="cp-sum__h"><span></span><span>{hd[1]}</span><span class="rv">{hd[2]}</span></div><dl>{body}</dl></div>'+(f'<p class="cp-cap">{inner(cap)}</p>' if cap else '')
-    else:
-        hh=[inner(x) for x in v.find(class_='a-sfh').find_all('span')]
-        items=''.join(f'<a href="{d.a["href"]}">{mono(NAME[d.a["href"]])}<span><b>{NAME[d.a["href"]]}</b><em>{inner(d.find(class_="a-lab"))}</em></span>{AR}</a>' for d in v.find(class_='a-sfb').find_all('div',recursive=False))
-        card=f'<div class="cp-sum cp-sum--links"><div class="cp-sum__h cp-sum__h--2"><span>{hh[0]}</span><span>{hh[1]}</span></div><nav>{items}</nav></div>'
-    tl=t.find(class_='a-trustline')
-    return f'''<section class="cp-hero"><div class="cp-w cp-hero__g">
-<div class="cp-hero__t">{top}<h1 class="cp-eb">{inner(t.find("h1"))}</h1><p class="cp-h1">{inner(t.find(class_="x-dh1"))}</p>
-<p class="cp-lede">{inner(t.find(class_="pg-lede"))}</p><div class="cp-ctas">{ctas}</div>{f'<p class="cp-trust">{inner(tl)}</p>' if tl else ''}</div>
-<div class="cp-panel cp-rv" style="background-image:url(assets/dw/ig-{ph}-d.jpg)">{card}</div></div></section>'''
-
-def answer(w):
-    a=w.find(class_='a-ans2')
-    return f'<div class="cp-ans cp-rv"><div><span class="cp-eb">{inner(a.find(class_="a-lab"))}</span><h2 class="cp-h2">{inner(a.find("h2"))}</h2></div><p>{inner(a.find("p"))}</p></div>'
-def two(d,ph):
-    cols=''.join(f'<div class="cp-steps{" is-rv" if "rv" in c.get("class",[]) else ""}"><h3>{inner(c.find(class_="a-th"))}</h3><ol>'+''.join(f'<li><i>{i+1:02d}</i><span>{inner(li)}</span></li>' for i,li in enumerate(c.find_all('li')))+'</ol></div>' for c in d.find_all('div',recursive=False))
-    return f'<div class="cp-panel cp-panel--2 cp-rv" style="background-image:url(assets/dw/ig-{ph}-d.jpg)">{cols}</div>'
 def choose(d,ph):
     out=''
     for c in d.find_all('div',recursive=False):
         rv='rv' in c.get('class',[]);ct=c.find(class_='a-ctas')
         btn=''.join(f'<a class="cp-btn {"cp-btn--w" if i==0 else "cp-btn--od"}" href="{a.get("href","#")}">{a.get_text(" ",strip=True)}{AR if i==0 else ""}</a>' for i,a in enumerate(ct.find_all('a'))) if ct else ''
-        st=f' style="background-image:url(assets/dw/ig-{ph}-d.jpg)"' if rv else ''
+        st=f' style="background-image:url({PHOTO})"' if rv else ''
         out+=f'<div class="cp-ch{" is-rv" if rv else ""}"{st}><div class="cp-ch__in"><h3>{inner(c.find(class_="a-lab"))}</h3><ul>{lis(c.find("ul"))}</ul>'+(f'<div class="cp-ctas">{btn}</div>' if btn else '')+'</div></div>'
     return f'<div class="cp-choose cp-rv">{out}</div>'
 def split(d):
@@ -79,19 +105,21 @@ def ovl(d,ph):
     out=''
     for c in d.find_all('div',recursive=False):
         k=' is-rv' if 'a-us' in c.get('class',[]) else (' is-mid' if 'a-mid' in c.get('class',[]) else '')
-        st=f' style="background-image:url(assets/dw/ig-{ph}-d.jpg)"' if k==' is-rv' else ''
+        st=''
         out+=f'<div class="cp-ov{k}"{st}><div class="cp-ch__in"><span class="cp-eb">{inner(c.find(class_="a-lab"))}</span><h3>{inner(c.h3)}</h3><ul>{lis(c.ul)}</ul></div></div>'
     return f'<div class="cp-ovl cp-rv">{out}</div>'
 def lay(d):
-    out=''
+    out='';hd=None
     for r in d.find_all(class_='a-row',recursive=False):
         a,b,c=r.find_all('div',recursive=False)
-        def cell(x):
+        def cell(x,rv):
             w=x.find(class_='a-who');f=w.find('b');foc=f'<em>{inner(f)}</em>' if f else ''
             if f: f.extract()
-            return f'<div class="cp-lay__c{" is-focus" if foc else ""}"><span class="cp-who">{w.get_text(strip=True)}{foc}</span><p>{inner(x.p)}</p></div>'
-        out+=f'<div class="cp-lay__r"><div><h3>{inner(a.h3)}</h3><p>{inner(a.p)}</p></div>{cell(b)}{cell(c)}</div>'
-    return f'<div class="cp-lay cp-rv">{out}</div>'
+            return w.get_text(strip=True),f'<div class="cp-vt__c{" is-rv" if rv else ""}" role="cell">{CK if rv else ""}<p><b class="cp-vt__l">{w.get_text(strip=True)}</b>{foc}{inner(x.p)}</p></div>'
+        nb,cb=cell(b,False);nc,cc=cell(c,True)
+        if hd is None: hd=f'<div class="cp-vt__h" role="row"><span></span><span class="is-rv" role="columnheader">{rvh(nc)}</span><span role="columnheader">{nb}</span></div>'
+        out+=f'<div class="cp-vt__r" role="row"><h3 role="rowheader">{inner(a.h3)}<small>{inner(a.p)}</small></h3>{cc}{cb}</div>'
+    return f'<div class="cp-vt cp-vt--lay cp-rv" role="table">{hd}{out}</div>'
 def sources(w):
     m=w.find(class_='a-method');s=''.join(f'<li>{inner(li)}</li>' for li in w.find(class_='a-srcs').find_all('li'))
     return f'<div class="cp-src cp-rv"><div><span class="cp-eb">{inner(w.find(class_="pg-eb"))}</span><h2 class="cp-h3">{inner(w.h2)}</h2><p>{inner(m)}</p></div><ul>{s}</ul></div>'
@@ -99,7 +127,7 @@ def sources(w):
 def land(d):
     out=''
     for c in d.find_all('div',recursive=False):
-        rv='rv' in c.get('class',[]);st=' style="background-image:url(assets/dw/ig-jira-d.jpg)"' if rv else ''
+        rv='rv' in c.get('class',[]);st=f' style="background-image:url({PHOTO})"' if rv else ''
         out+=f'<div class="cp-ld{" is-rv" if rv else ""}"{st}><div class="cp-ch__in"><span class="cp-eb">{inner(c.find(class_="a-who"))}</span><h3>{inner(c.h3)}</h3><p>{inner(c.p)}</p><div class="cp-ld__t">{inner(c.find(class_="a-tools"))}</div></div></div>'
     return f'<div class="cp-land cp-rv">{out}</div>'
 def pick(d):
@@ -109,11 +137,12 @@ def cards(d):
     out=''
     for a in d.find_all('a',recursive=False):
         n=NAME[a['href']]
-        out+=f'<a class="cp-card" href="{a["href"]}"><span class="cp-card__v" style="background-image:url(assets/dw/ig-{PH[n]}-d.jpg)">{lock(n,"cp-lock--d")}</span><span class="cp-card__b"><h3>{inner(a.h3)}</h3><p>{inner(a.p)}</p><span class="cp-card__go">{inner(a.find(class_="a-go")).replace("→","").strip()}{AR}</span></span></a>'
+        out+=f'<a class="cp-card" href="{a["href"]}"><span class="cp-card__v" style="background-image:url({PHOTO})"><small>Revolte vs</small><b>{n}</b></span><span class="cp-card__b"><h3>{inner(a.h3)}</h3><p>{inner(a.p)}</p><span class="cp-card__go">{inner(a.find(class_="a-go")).replace("→","").strip()}{AR}</span></span></a>'
     return f'<div class="cp-cards cp-rv">{out}</div>'
 
 def build(key):
-    comp,ph=P[key];doc=BS(open(f'{ROOT}/src/cmp-base/{key}.html').read(),'html.parser');main=doc.find('main')
+    global COMP
+    comp,ph=P[key];COMP=comp;doc=BS(open(f'{ROOT}/src/cmp-base/{key}.html').read(),'html.parser');main=doc.find('main')
     main['class']=list(dict.fromkeys(main.get('class',[])+['cp']))
     if not doc.find('link',href='css/cmp.css'): doc.find('link',href='css/rv.css').insert_after(doc.new_tag('link',rel='stylesheet',href='css/cmp.css'))
     src=BS(open(f'{ROOT}/src/{key}.html').read().replace('{{AR}}',''),'html.parser').find_all('section')
@@ -124,12 +153,12 @@ def build(key):
         if 'pg-faq' in cl: continue
         if 'pg-close' in cl:
             x=s.find(class_='x-ph')
-            if x: x['style']=f'background-image:url(assets/dw/ig-{ph}-d.jpg)'
+            if x: x['style']=f'background-image:url({PHOTO})'
             s['class']=cl+['cp-close'];continue
         if 'pg-hero' in cl: new=hero(o,key,comp,ph)
         else:
             dark='dark' in cl;body=''
-            if w.find(class_='a-ans2',recursive=False): body=answer(w);k='cp-sec--ans'
+            if w.find(class_='a-ans2',recursive=False): body=answer(w);k='cp-sec--ans';dark=True
             elif w.find(class_='a-split',recursive=False): body=split(w.find(class_='a-split'));k='cp-sec--split'
             elif w.find(class_='a-srcs',recursive=False): body=sources(w);k='cp-sec--src'
             else:
