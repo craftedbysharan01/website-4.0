@@ -468,3 +468,29 @@ body:has(.nav:not(.away)) #p-workflows .wf-bar{top:60px}
 #p-workflows .wf-chips button{background:rgba(255,255,255,.55);color:#111110;font-weight:400}
 #p-workflows .wf-chips button:hover{background:rgba(255,255,255,.85)}
 #p-workflows .wf-chips .wf-ic{color:#111110}
+/* library cards = homepage workflow template card (.tcard.tpx), with more room */
+#p-workflows .wf-grid{gap:16px}
+#p-workflows .wf-card.wf-tc{display:flex;flex-direction:column;min-height:272px;padding:28px;background:#1a1a1c;border:0;border-radius:8px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);color:#f5f5f5;text-decoration:none;transition:background .25s,transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .25s}
+#p-workflows .wf-card.wf-tc:hover{background:#202023;transform:translateY(-4px)}
+#p-workflows .wf-tc__h{display:flex;align-items:center;justify-content:space-between;margin-bottom:28px}
+#p-workflows .wf-tc__i{display:grid;place-items:center;width:44px;height:44px;border-radius:8px;background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);color:#f5f5f5;transition:background .25s,color .25s,transform .35s cubic-bezier(.2,.7,.2,1)}
+#p-workflows .wf-tc__i .wf-ic{width:19px;height:19px;stroke-width:1.6}
+#p-workflows .wf-card.wf-tc:hover .wf-tc__i{background:rgba(255,255,255,.14);color:#fff;transform:scale(1.05)}
+#p-workflows .wf-tc__go{display:grid;place-items:center;width:20px;height:20px;color:#fff;opacity:0;transform:translate(-6px,6px);transition:opacity .25s,transform .35s cubic-bezier(.2,.7,.2,1)}
+#p-workflows .wf-tc__go .wf-ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+#p-workflows .wf-card.wf-tc:hover .wf-tc__go{opacity:1;transform:none}
+#p-workflows .wf-tc__b{display:flex;flex-direction:column;gap:10px}
+#p-workflows .wf-card.wf-tc h3{margin:0;font:500 19px/1.25 var(--head);letter-spacing:-.01em;color:#f5f5f5}
+#p-workflows .wf-card.wf-tc p{margin:0;font:400 14.5px/1.5 var(--body);color:rgba(255,255,255,.62)}
+#p-workflows .wf-tc__t{display:flex;gap:8px;margin-top:auto;padding-top:28px}
+#p-workflows .wf-tc__t b{position:relative;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,.08)}
+#p-workflows .wf-tc__t b svg{width:14px;height:14px;display:block}
+@media(max-width:860px){#p-workflows .wf-card.wf-tc{min-height:0;padding:24px}#p-workflows .wf-tc__h{margin-bottom:22px}#p-workflows .wf-tc__t{padding-top:22px}}
+/* filters: plain selects, no label prefix */
+@media(min-width:1101px){#p-workflows .wf-tools{grid-template-columns:minmax(0,1fr) repeat(3,190px)}}
+#p-workflows .wf-sel{padding:0 14px}
+#p-workflows .wf-sel select{font-size:15px;color:rgba(255,255,255,.85)}
+#p-workflows .wf-sel.is-on{border-color:rgba(255,255,255,.4)}
+#p-workflows .wf-sel.is-on select{color:#fff}
+@media(max-width:860px){#p-workflows .wf-tools{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}#p-workflows .wf-tools .wf-q{grid-column:1/-1}#p-workflows .wf-sel{height:44px;padding:0 10px}#p-workflows .wf-sel select{font-size:13.5px;padding-right:18px}#p-workflows .wf-sel__c{right:8px;width:14px;height:14px}}
+#p-workflows .wf-card.wf-tc h3{max-width:none;text-wrap:pretty}

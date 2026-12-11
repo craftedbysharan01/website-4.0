@@ -30,7 +30,7 @@ var q=$('#lq'),r=$('#lr'),t=$('#lt'),w=$('#lw'),tabs=$$('#ls button'),msg=$('#lm
 if(!q)return;
 function has(list,v){return (','+list+',').indexOf(','+v+',')>-1}
 function apply(){
- var qs=q.value.trim().toLowerCase(),rv=r.value,tv=t.value,wv=w.value,n=0,any=!!(qs||sol||rv||tv||wv);
+ var qs=q.value.trim().toLowerCase(),rv=r.value,tv=t.value,wv=w.value,n=0,any=!!(qs||sol||rv||tv||wv); [r,t,w].forEach(function(s){s.parentNode.classList.toggle("is-on",!!s.value)});
  cards.forEach(function(c){var d=c.dataset,on=(!qs||d.q.indexOf(qs)>-1)&&(!sol||d.sol===sol)&&(!rv||has(d.role,rv))&&(!tv||d.start===tv)&&(!wv||has(d.tools,wv));
   if(on){n++;if(c.classList.contains('off')){c.classList.remove('pop');void c.offsetWidth;c.classList.add('pop')}}
   c.classList.toggle('off',!on)});

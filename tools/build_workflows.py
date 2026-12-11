@@ -34,7 +34,7 @@ IC={
 'manual':'<circle cx="12" cy="8.500" r="3.500"/><path d="M5 19.500c.8-3.200 3.600-5 7-5s6.200 1.800 7 5"/>',
 'search':'<circle cx="11" cy="11" r="6.500"/><path d="m16 16 4.500 4.500"/>',
 'ok':'<path d="m5 12.500 4.500 4.500L19 7.500"/>',
-'chev':'<path d="m6 9 6 6 6-6"/>',
+'ne':'<path d="M7 7h10v10"/><path d="M7 17 17 7"/>','chev':'<path d="m6 9 6 6 6-6"/>',
 }
 def ic(k,c='wf-ic'): return f'<svg aria-hidden="true" class="{c}" viewBox="0 0 24 24">{IC[k]}</svg>'
 SOL=[('ps','Plan and specify'),('fe','Forward engineering'),('qe','Quality engineering'),('nf','Non-functional assurance'),('mg','Modernisation and migration'),('fo','Fleet operations'),('ro','Run and operate'),('oo','One-off assessments')]
@@ -57,23 +57,25 @@ def shelf():
         out+=f'<div class="wf-shelf__r" style="--k:{i}"><div class="wf-shelf__t">{t}{t}</div></div>'
     return out
 def card(w):
-    tools=''.join(f'<i title="{c}">{lg(TOOL[c])}<span class="wf-sr">{c}</span></i>' for c in w['chips'])
+    # homepage "Start from a workflow template" card (.tcard.tpx): icon tile, title, description, round tool logos
+    tools=''.join(f'<b title="{c}">{lg(TOOL[c])}<span class="wf-sr">{c}</span></b>' for c in w['chips'])
     href=DETAIL.get(w['t'])
     data=f'data-sol="{w["sol"]}" data-role="{w["role"]}" data-start="{w["start"]}" data-tools="{w["tools"]}" data-q="{esc(w["q"])}"'
-    inner=(f'<div class="wf-card__h"><span class="wf-card__s"><i class="wf-card__i">{ic(w["sol"])}</i>{w["solname"]}</span><span class="wf-card__tools">{tools}</span></div>'
-           f'<h3>{w["t"]}</h3><p>{w["d"]}</p>'
-           f'<div class="wf-card__f"><span class="wf-card__w">{ic(w["start"])}<span><b>Starts when:</b> {w["when"]}</span></span>')
+    go=f'<span class="wf-tc__go" aria-hidden="true">{ic("ne")}</span>' if href else ''
+    inner=(f'<div class="wf-tc__h"><span class="wf-tc__i" title="{w["solname"]}">{ic(w["sol"])}</span>{go}</div>'
+           f'<div class="wf-tc__b"><h3>{w["t"]}</h3><p>{w["d"]}</p></div>'
+           f'<span class="wf-tc__t">{tools}</span>')
     if href:
-        return f'<a class="wf-card wf-card--open" {data} href="{href}">{inner}<span class="wf-card__go">Open the workflow {ARROW}</span></div></a>'
-    return f'<article class="wf-card" {data}>{inner}</div></article>'
+        return f'<a class="wf-card wf-tc wf-tc--open" {data} href="{href}">{inner}</a>'
+    return f'<article class="wf-card wf-tc" {data}>{inner}</article>'
 def groups():
     out=''
     for k,n in SOL:
         cs=''.join(card(w) for w in W if w['sol']==k)
         out+=cs
     return f'<div class="wf-grid">{out}</div>'
-def opts(o): return '<option value="">All</option>'+''.join(f'<option value="{v}">{t}</option>' for v,t in o)
-def sel(i,label,o): return f'<label class="wf-sel"><span>{label}</span><select id="{i}">{opts(o)}</select>{ic("chev","wf-sel__c")}</label>'
+def opts(o,a): return f'<option value="">{a}</option>'+''.join(f'<option value="{v}">{t}</option>' for v,t in o)
+def sel(i,label,o,a): return f'<label class="wf-sel"><span class="wf-sr">{label}</span><select aria-label="{label}" id="{i}">{opts(o,a)}</select>{ic("chev","wf-sel__c")}</label>'
 
 doc=BS(open(ROOT+'/src/wf-base/workflows.html').read(),'html.parser')
 main=doc.find('main');main['id']='p-workflows';main['class']=['pg','ax','ps5','wf']
@@ -111,7 +113,7 @@ body=f'''{SPRITE}
 <div class="wf-bar" id="wf-bar">
 <div class="wf-tools">
 <label class="wf-q">{ic('search')}<span class="wf-sr">Search</span><input autocomplete="off" id="lq" placeholder="Search" type="search"/></label>
-{sel('lr','Role',ROLE)}{sel('lt','Starts from',START)}{sel('lw','Works with',WITH)}
+{sel('lr','Role',ROLE,'Any role')}{sel('lt','Starts from',START,'Any trigger')}{sel('lw','Works with',WITH,'Any tool')}
 </div>
 <div aria-label="Solution" class="wf-tabs" id="ls" role="tablist">{tabs}</div>
 </div>
