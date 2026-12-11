@@ -51,5 +51,3 @@
 /* v312: close has a photo background, buttons centred against the text */
 #p-gloss.clg .gx-close{background:#0e0e0f url(../assets/dw/ig-jira-d.jpg) center/cover no-repeat}
 #p-gloss.clg .gx-close__g{align-items:center}
-/* v313: light photo behind the hero that fades into white */
-#p-gloss.clg .cl-hero{background:#fff url(../assets/dw/cl-hero.jpg) top center/100% 760px no-repeat}
