@@ -64,12 +64,18 @@ CLOSE=f'''<section class="bl-close">
 <div class="bl-close__c bl-rv"><a class="bl-btn bl-btn--o" href="#">Book a Demo</a><a class="bl-btn bl-btn--k" href="#">Start Free {ARROW}</a></div></div>
 </section>'''
 
+TIC={'why-we-build-it-this-way':'<path d="M12 3 3 8l9 5 9-5-9-5Z"/><path d="m3 12 9 5 9-5"/><path d="m3 16 9 5 9-5"/>',
+'governance-and-trust':'<path d="M12 3 5 6v5c0 4.5 3 8 7 10 4-2 7-5.500 7-10V6l-7-3Z"/><path d="m9 12 2 2 4-4"/>',
+'agentic-sdlc':'<path d="M17 2l4 4-4 4"/><path d="M3 11V9a3 3 0 0 1 3-3h15"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v2a3 3 0 0 1-3 3H3"/>',
+'evidence-and-quality':'<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z"/><path d="M14 3v5h5"/><path d="m9 15 2 2 4-4"/>',
+'platform-and-context':'<ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v6c0 1.700 3.600 3 8 3s8-1.300 8-3V6"/><path d="M4 12v6c0 1.700 3.600 3 8 3s8-1.300 8-3v-6"/>',
+'leadership-and-operating-model':'<circle cx="12" cy="12" r="9"/><path d="m15.500 8.500-2 5-5 2 2-5 5-2Z"/>'}
 # ---------- listing ----------
 flag=[p for p in POSTS if p['cat']=='why-we-build-it-this-way'][:6]
 feat=flag[0]
 auds=sorted({p['aud'] for p in POSTS if p['aud']})
 pills='<button aria-selected="true" data-c="" role="tab" type="button">All</button>'+''.join(f'<button aria-selected="false" data-c="{c["slug"]}" role="tab" type="button">{c["n"]}</button>' for c in CATS)
-themes=''.join(f'<a class="bl-th bl-rv" data-c="{c["slug"]}" href="#all" style="--d:{i%3}"><span class="bl-th__i"><i style="background-image:url(assets/blog/cv-{c["slug"]}.jpg)"></i></span><span><b>{c["n"]}</b><span>{c["d"]}</span></span>{ARROW}</a>' for i,c in enumerate(CATS))
+themes=''.join(f'<a class="bl-th bl-rv" data-c="{c["slug"]}" href="#all" style="--d:{i%3}"><span class="bl-th__i"><svg aria-hidden="true" class="bl-ic" viewBox="0 0 24 24">{TIC[c["slug"]]}</svg></span><span><b>{c["n"]}</b><span>{c["d"]}</span></span>{ARROW}</a>' for i,c in enumerate(CATS))
 doc,main=shell('Blog | Revolte',"Point-of-view writing on why Revolte's golden workflows are designed the way they are, plus essays on governance, evidence and the operating model.",[])
 body=f'''<section class="bl-hero">
 <div class="ps-w">

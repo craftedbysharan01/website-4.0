@@ -283,3 +283,7 @@
 #p-blog .bl-feat:hover{background:#eef1f5}
 #p-blog .bl-feat .bl-pill{background:#fff;border-color:transparent}
 #p-blog .bl-cv__t{text-shadow:0 1px 18px rgba(10,30,60,.28)}
+/* v285: theme tiles use icons */
+#p-blog .bl-th__i{display:grid;place-items:center;background:#f1f2f4;color:var(--ink)}
+#p-blog .bl-th__i .bl-ic{width:20px;height:20px}
+#p-blog .bl-th:hover .bl-th__i{background:#fff;box-shadow:inset 0 0 0 1px var(--hair)}
