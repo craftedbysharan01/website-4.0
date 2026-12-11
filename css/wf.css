@@ -595,3 +595,5 @@ body:has(.nav:not(.away)) #p-workflows .wf-bar{top:60px}
 #p-workflows .wf-runc__h>span:nth-child(2){overflow:hidden;text-overflow:ellipsis;display:block}
 #p-workflows .wf-runc__h>span:nth-child(2) .wf-lg{display:inline-block;vertical-align:-3px;margin-right:10px}
 @media (max-width:760px){#p-workflows .wf-runc__h>span:nth-child(2){white-space:normal}}
+/* v279: no line under the window dots */
+#p-workflows .wf-runc__h>.wf-dots{border-bottom:0;padding:14px 0 0;margin-bottom:12px}
