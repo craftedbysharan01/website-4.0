@@ -588,3 +588,10 @@ body:has(.nav:not(.away)) #p-workflows .wf-bar{top:60px}
 @media(max-width:560px){#p-workflows .wf-tn{padding:14px}#p-workflows .wf-st__p{padding:16px}#p-workflows .wf-st__fl span{padding:0 8px;font-size:11.5px}#p-workflows .wf-st__fl span .wf-ic{display:none}}
 #p-workflows .wf-tn em>span{min-height:0;overflow:hidden}
 #p-workflows .wf-tn:not([aria-selected=true]) em{margin-top:0}
+/* v278: window dots sit in their own top row of the run card */
+#p-workflows .wf-runc__h{flex-wrap:wrap;align-items:center;row-gap:0;padding-top:0}
+#p-workflows .wf-runc__h>.wf-dots{flex:0 0 100%;padding:14px 0;margin-bottom:14px;border-bottom:1px solid var(--hair)}
+#p-workflows .wf-runc__h>span:nth-child(2){flex:1;white-space:nowrap}
+#p-workflows .wf-runc__h>span:nth-child(2){overflow:hidden;text-overflow:ellipsis;display:block}
+#p-workflows .wf-runc__h>span:nth-child(2) .wf-lg{display:inline-block;vertical-align:-3px;margin-right:10px}
+@media (max-width:760px){#p-workflows .wf-runc__h>span:nth-child(2){white-space:normal}}
