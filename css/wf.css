@@ -599,3 +599,12 @@ body:has(.nav:not(.away)) #p-workflows .wf-bar{top:60px}
 #p-workflows .wf-runc__h>.wf-dots{border-bottom:0;padding:14px 0 0;margin-bottom:12px}
 /* v281: fluted glass background; keep the bright centre behind the detail hero text */
 @media (min-width:901px){#p-workflows .wf-dh__bg{background-size:165% 100%!important;background-position:12% 50%!important}}
+/* v288: settings tabs are plain rows with a hairline; the active one shows an orange loader line */
+#p-workflows .wf-tn__l{gap:0}
+#p-workflows .wf-tn{position:relative;padding:20px 0;border:0!important;border-radius:0;background:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;box-shadow:inset 0 -1px 0 rgba(255,255,255,.12)}
+#p-workflows .wf-tn:hover b{color:#fff}
+#p-workflows .wf-tn[aria-selected=true]::after{content:"";position:absolute;left:0;bottom:0;width:100%;height:2px;background:#FF473A;transform-origin:0 50%}
+#p-workflows .wf-tune__x.is-auto .wf-tn[aria-selected=true]::after{animation:wf-tnload 4.2s linear both}
+@keyframes wf-tnload{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media(max-width:560px){#p-workflows .wf-tn{padding:16px 0}}
+@media (prefers-reduced-motion:reduce){#p-workflows .wf-tune__x.is-auto .wf-tn[aria-selected=true]::after{animation:none}}
