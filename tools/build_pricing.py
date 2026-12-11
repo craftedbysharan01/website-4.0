@@ -134,6 +134,10 @@ ben=''.join(f'<li class="gx-rv" style="--d:{i}"><span class="pz-ic">{ic}</span><
 faq=''.join(f'<div class="q"><button aria-expanded="false" type="button">{q}{PLUS}</button><div class="a" role="region"><p>{a}</p></div></div>' for q,a in FAQ)
 pick=''.join(f'<button aria-pressed="{"true" if i==2 else "false"}" data-p="{i}" type="button">{p["n"]}</button>' for i,p in enumerate(PLANS))
 
+CIC=[I('<circle cx="12" cy="8" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/>'),I('<path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/>'),I('<rect x="4" y="8" width="16" height="12" rx="2"/><path d="M12 8V4M9 13v2M15 13v2"/>'),I('<path d="M21 8 12 3 3 8l9 5 9-5zM3 8v8l9 5 9-5V8M12 13v8"/>')]
+PARTS=[('Credits included','A monthly bucket that refreshes every cycle.'),('Extra credits','Pay-as-you-go beyond the bucket. Free pauses at its cap.'),('Cloud is separate',f'Billed on consumption, never bundled in. <a class="pz-lk" href="#cloud">See rates {ARROW}</a>')]
+parts=''.join(f'<li><span>0{i+1}</span><b>{h}</b><p>{t}</p></li>' for i,(h,t) in enumerate(PARTS))
+costs3=''.join(f'<li><span class="pz-c3i">{CIC[i]}</span><p>{t}</p><div class="pz-bar"><i style="--w:{c/MAXC*100:.1f}%"></i></div><b>~{c}<small>credits</small></b></li>' for i,(c,t) in enumerate(COSTS))
 REFRESH='<svg aria-hidden="true" viewBox="0 0 24 24" class="pz-rf"><path d="M3 12a9 9 0 0 1 15.5-6.3L21 8M21 3v5h-5M21 12a9 9 0 0 1-15.5 6.3L3 16M3 21v-5h5"/></svg>'
 JST=[('Unit','A credit is your AI usage, normalized',"One credit is Revolte's single unit of AI consumption, metered on the actual model usage an agent spends as it works. You never do token math. Billing works in three parts:",f'<p class="pz-tk">{CHECK}Credits never expire and roll over with your plan.</p>')]+[(['Included','Extra','Cloud'][i],h,pp,lk) for i,(n,h,pp,bk,lk) in enumerate(STEPS)]
 jsteps=''.join(f'<li class="x-step{" is-on" if i==0 else ""}"><span class="mono"><i>0{i+1}</i>{t}</span><h3>{h}</h3><p>{pp}</p>{x}</li>' for i,(t,h,pp,x) in enumerate(JST))
@@ -162,23 +166,16 @@ body=f'''
 <div class="pz-tw gx-rv">{table()}</div>
 </div>
 </section>
-<section class="gx-sec pz-cr pz-jr dark">
+<section class="gx-sec pz-c3 dark">
 <div class="ps-w">
 <div class="pz-hd gx-rv"><div><span class="gx-eb">AI credits</span><h2 class="gx-h2">How AI credits work</h2></div><p class="gx-lede">One simple unit powers every agent – no tokens, runs or GB to model in your head before you start.</p></div>
-<div class="x-jr__g x">
-<ol class="x-steps" id="crs">{jsteps}</ol>
-<div class="x-recw x-plate"><div class="x-rec pz-rec" id="crr" aria-hidden="true">
-<div class="x-rec__h"><span class="x-tl x-rec__tl"><i></i><i></i><i></i></span><div class="x-rec__t"><span class="x-rec__w">AI credits<em class="x-rec__id">Growth</em></span><small>500 credits · <span id="crst">Unit</span></small></div></div>
-<ol class="x-sg pz-sg">{sg}</ol>
-<div class="x-sv pz-sv">
-<div class="x-st pz-s1"><p class="pz-sh4">What typical work costs</p><ul class="pz-cb">{costs}</ul></div>
-<div class="x-st pz-s2"><p class="pz-sh4">Monthly credit bucket <em>{REFRESH}Refreshes every cycle</em></p><ul class="pz-bkt">{bkt}</ul></div>
-<div class="x-st pz-s3"><p class="pz-sh4">Beyond the bucket <em>Pay-as-you-go</em></p><div class="pz-ov"><div class="pz-ovb"><i class="pz-ovi"></i><i class="pz-ovx"></i><u></u></div><div class="pz-ovl"><span>Bucket</span><span>Cap</span><span>Extra credits</span></div></div><ul class="pz-xr">{xr}</ul></div>
-<div class="x-st pz-s4"><p class="pz-sh4">Two meters, billed separately</p><div class="pz-m2"><div class="pz-mt"><span>AI credits</span><div class="pz-mb"><i></i></div><b>Your plan</b></div><div class="pz-mt pz-mt--c"><span>Revolte Cloud</span><div class="pz-mb"><i></i></div><b>On consumption</b></div></div><a class="pz-lk" href="#cloud">See Revolte Cloud rates {ARROW}</a></div>
+<div class="pz-c3g">
+<div class="pz-c3l gx-rv"><h3>A credit is your AI usage, normalized</h3>
+<p class="pz-ex">One credit is Revolte's single unit of AI consumption, metered on the actual model usage an agent spends as it works. <span>You never do token math. Billing works in three parts:</span></p>
+<ol class="pz-c3p">{parts}</ol></div>
+<div class="pz-c3r gx-rv"><p class="pz-c3h">What typical work costs</p><ul>{costs3}</ul></div>
 </div>
-<div class="x-rec__f"><span>Credits never expire</span><span>Roll over with your plan</span></div>
-</div></div>
-</div>
+<p class="pz-c3f gx-rv">{CHECK}Credits never expire and roll over with your plan.</p>
 </div>
 </section>
 <section class="gx-sec pz-dep" id="cloud">
@@ -219,7 +216,6 @@ doc=BS(open(ROOT+'/src/wf-base/workflows.html').read(),'html.parser')
 main=doc.find('main');main['id']='p-gloss';main['class']=['pg','ax','ps5','gx','prc']
 for l in doc.find_all('link',href='css/parts-workflows.css'): l.decompose()
 rv=doc.find('link',href='css/rv.css')
-if not doc.find('link',href='css/stage.css'): rv.insert_after(doc.new_tag('link',rel='stylesheet',href='css/stage.css'))
 if not doc.find('link',href='css/ps5.css'): rv.insert_after(doc.new_tag('link',rel='stylesheet',href='css/ps5.css'))
 g=doc.new_tag('link',rel='stylesheet',href='css/gloss.css');doc.find('link',href='css/ps5.css').insert_after(g)
 g.insert_after(doc.new_tag('link',rel='stylesheet',href='css/pricing.css'))
