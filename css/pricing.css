@@ -333,3 +333,37 @@ header.nav:not(.away)~main .pz-tbl:not(.pz-tbl--mx) thead th{top:60px}
 #p-gloss.prc .pz-tbl.pz-tbl th.x-us .pz-btn{background:var(--dk);border-color:var(--dk);color:#fff}
 #p-gloss.prc .pz-tbl.pz-tbl thead th.x-us{box-shadow:inset 0 3px 0 #FF473A,inset 0 -1px 0 var(--hair)!important;border-radius:0}
 header.nav:not(.away)~main#p-gloss.prc .pz-tbl:not(.pz-tbl--mx) thead th{top:60px}
+/* v337 (Partha's comment): AI credits section fits one view; left = definition + cost chart, right = the three billing parts as a connected rail */
+#p-gloss.prc .pz-cr{padding:clamp(64px,6vw,88px) 0!important}
+#p-gloss.prc .pz-cr .pz-hd{margin-bottom:clamp(28px,3vw,40px)}
+#p-gloss.prc .pz-crg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(28px,3.4vw,56px);align-items:stretch;padding-top:clamp(28px,3vw,40px);border-top:1px solid rgba(255,255,255,.12)}
+#p-gloss.prc .pz-crl{display:flex;flex-direction:column;gap:32px}
+#p-gloss.prc .pz-cr .pz-def{display:block;padding:0;border:0}
+#p-gloss.prc .pz-cr .pz-def h3{margin-bottom:10px;font-size:clamp(20px,1.7vw,24px)}
+#p-gloss.prc .pz-cr .pz-ex{margin-top:18px;font:400 16px/1.55 var(--body);letter-spacing:0;color:rgba(255,255,255,.8)}
+#p-gloss.prc .pz-cr .pz-ex span{color:rgba(255,255,255,.5)}
+#p-gloss.prc .pz-cr .pz-costs{display:block;margin:0;padding:22px;border:1px solid rgba(255,255,255,.08);border-radius:var(--r);background:var(--dk2)}
+#p-gloss.prc .pz-cr .pz-costs h3{margin-bottom:12px;font-size:18px}
+#p-gloss.prc .pz-cr .pz-costs li{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) 92px;gap:14px;padding:10px 0}
+#p-gloss.prc .pz-cr .pz-costs li:last-child{border-bottom:0;padding-bottom:0}
+#p-gloss.prc .pz-cr .pz-costs p{font-size:14px}
+#p-gloss.prc .pz-cr .pz-costs li b{font-size:22px}
+#p-gloss.prc .pz-cr .pz-costs.in .pz-bar i,#p-gloss.prc .pz-crl.in .pz-bar i{width:var(--w)}
+#p-gloss.prc .pz-cr .pz-rail{position:relative;display:flex;flex-direction:column;gap:12px}
+#p-gloss.prc .pz-cr .pz-rail::before{content:"";position:absolute;left:39px;top:40px;bottom:40px;width:1px;background:rgba(255,255,255,.16)}
+#p-gloss.prc .pz-cr .pz-rail li{position:relative;display:grid;grid-template-columns:30px minmax(0,1fr);column-gap:22px;padding:22px 24px;flex:1}
+#p-gloss.prc .pz-cr .pz-rail li>*{grid-column:2}
+#p-gloss.prc .pz-cr .pz-n{grid-column:1;grid-row:1/span 3;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--dk3);border:1px solid rgba(255,255,255,.18);color:#fff;font-size:10.5px;position:relative;z-index:1}
+#p-gloss.prc .pz-cr .pz-rail h3{margin:4px 0 6px;font-size:20px}
+#p-gloss.prc .pz-cr .pz-rail p{margin:0 0 14px;font-size:14px;line-height:1.5}
+#p-gloss.prc .pz-cr .pz-bk{margin-top:0}
+#p-gloss.prc .pz-cr .pz-bk span{padding:10px}
+#p-gloss.prc .pz-cr .pz-lk{margin-top:0;font-size:14.5px}
+@media (max-width:1180px){#p-gloss.prc .pz-crg{grid-template-columns:1fr}}
+@media (max-width:640px){#p-gloss.prc .pz-cr .pz-rail::before{display:none}#p-gloss.prc .pz-cr .pz-rail li{grid-template-columns:1fr;padding:20px}#p-gloss.prc .pz-cr .pz-n{grid-row:auto;margin-bottom:12px}#p-gloss.prc .pz-cr .pz-rail li>*{grid-column:1}#p-gloss.prc .pz-cr .pz-costs li{grid-template-columns:1fr auto}}
+#p-gloss.prc .pz-cr .pz-rail li>.pz-n{grid-column:1;grid-row:1/span 3}
+#p-gloss.prc .pz-cr .pz-rail li{padding:20px 24px 20px 24px}
+#p-gloss.prc .pz-cr .pz-rail h3{margin-top:2px}
+#p-gloss.prc .pz-cr .pz-costs{flex:1;display:flex;flex-direction:column}
+#p-gloss.prc .pz-cr .pz-costs ul{flex:1;align-content:space-between}
+@media (max-width:640px){#p-gloss.prc .pz-cr .pz-rail li>.pz-n{grid-column:1;grid-row:auto}}

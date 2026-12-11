@@ -158,10 +158,14 @@ body=f'''
 <section class="gx-sec pz-cr dark">
 <div class="ps-w">
 <div class="pz-hd gx-rv"><div><span class="gx-eb">AI credits</span><h2 class="gx-h2">How AI credits work</h2></div><p class="gx-lede">One simple unit powers every agent – no tokens, runs or GB to model in your head before you start.</p></div>
+<div class="pz-crg">
+<div class="pz-crl">
 <div class="pz-def gx-rv"><div><h3>A credit is your AI usage, normalized</h3><p class="pz-tk">{CHECK}Credits never expire and roll over with your plan.</p></div>
 <p class="pz-ex">One credit is Revolte's single unit of AI consumption, metered on the actual model usage an agent spends as it works. <span>You never do token math. Billing works in three parts:</span></p></div>
-<ol class="pz-rail">{"".join(step(s) for s in STEPS)}</ol>
 <div class="pz-costs gx-rv"><h3>What typical work costs</h3><ul>{costs}</ul></div>
+</div>
+<ol class="pz-rail">{"".join(step(s) for s in STEPS)}</ol>
+</div>
 </div>
 </section>
 <section class="gx-sec pz-dep" id="cloud">
