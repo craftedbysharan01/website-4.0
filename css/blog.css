@@ -346,3 +346,6 @@
 /* v295: featured card text starts at the top (no chip), link pinned to the bottom */
 #p-blog .bl-feat__b>b{margin:0 0 16px!important;padding-top:0!important}
 #p-blog .bl-feat__b>i{margin-top:auto!important;padding-top:32px}
+/* v296: article meta values shown as chips */
+#p-blog .bl-ah__g .bl-meta dd{display:inline-flex;align-items:center;margin-top:2px;padding:7px 12px;border:1px solid var(--hair);border-radius:999px;font:400 13.5px/1 var(--body);color:var(--ink);background:#fff}
+#p-blog .bl-ah__g .bl-meta dt{margin-bottom:10px}
