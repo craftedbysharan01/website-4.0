@@ -252,3 +252,26 @@ main.cp .cp-pick a:last-child b{font-size:clamp(24px,2.4vw,34px)}
 main.cp .cp-tbl.cp-tbl table:not(.rv-tbl) tbody td.x-us:not(:first-child),main.cp .cp-tbl.cp-tbl table:not(.rv-tbl) thead th.x-us{color:#fff!important}
 /* same green tick as the homepage comparison table */
 main.cp :is(.cp-us dd,.cp-vt__c,.cp-ch.is-rv li,.cp-ov.is-rv li) .cp-ck{background:#3fb950!important;color:#fff!important}
+/* v320: the whole hero sits on the motion blur landscape photo */
+main.cp .cp-hero{position:relative;isolation:isolate;overflow:hidden;background:#101014;padding-bottom:28px}
+main.cp .cp-hero__ph{position:absolute;inset:0;z-index:-2;background:center/cover no-repeat}
+main.cp .cp-hero::before{content:"";position:absolute;inset:0;z-index:-1;background:rgba(8,9,11,.34)}
+main.cp .cp-band{background:none;overflow:visible}
+main.cp .cp-band__in{padding:0 0 clamp(40px,4.6vw,64px)}
+main.cp .cp-hero__g{padding-bottom:clamp(48px,5vw,72px)}
+main.cp .cp-hero .cp-lede{color:rgba(255,255,255,.86)}
+main.cp .cp-hero .cp-crumb{color:rgba(255,255,255,.85)}
+main.cp .cp-hero__f{padding-top:0}
+main.cp .cp-hero__f p{color:rgba(255,255,255,.72)}
+main.cp .cp-trust b{color:#fff}
+main.cp .cp-btn--od{background:rgba(255,255,255,.16);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+/* versus table headers as column tabs */
+main.cp .cp-vt__h{padding-bottom:0;align-items:stretch}
+main.cp .cp-vt__h>span:not(:first-child){display:flex;align-items:center;min-height:64px;padding:0 22px;border-radius:6px;background:var(--soft)}
+main.cp .cp-vt__h>span.is-rv{background:var(--dk);color:#fff}
+main.cp .cp-vt__h .cp-rvh{color:#fff}
+main.cp .cp-vt__h .cp-rvh i{background:#fff;color:var(--ink)}
+main.cp .dark .cp-vt__h>span:not(:first-child){background:var(--dk2)}
+main.cp .dark .cp-vt__h>span.is-rv{background:#fff;color:var(--ink)}
+main.cp .dark .cp-vt__h .cp-rvh{color:var(--ink)}
+main.cp .dark .cp-vt__h .cp-rvh i{background:var(--ink);color:#fff}

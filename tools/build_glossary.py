@@ -53,19 +53,21 @@ F=BY['t-ai-sdlc']
 guides=''.join(f'<a href="{t["guide"]}"><b>{t["n"]}</b>{ARROW}</a>' for t in T if t.get('guide') and t['id']!='t-ai-sdlc-platform')
 
 body=f'''
-<section class="gx-dh dark">
+<section class="gx-wh">
 <div class="ps-w">
-<nav aria-label="Breadcrumb" class="gx-crumb"><span>Resources</span><span>/</span><span>Glossary</span></nav>
-<div class="gx-dh__g"><h1 class="gx-h1">The language of AI software delivery, explained in practice<span class="fs">.</span></h1>
-<div class="gx-dh__r"><p class="gx-lede">What each term means, how it shows up in real engineering work, how Revolte applies it, and what it's often confused with.</p>
+<div class="gx-wh__g"><h1 class="gx-h1">The language of AI software delivery, explained in practice<span class="fs">.</span></h1>
+<div class="gx-wh__r"><p class="gx-lede">What each term means, how it shows up in real engineering work, how Revolte applies it, and what it's often confused with.</p>
 <form class="gx-hq" id="ghf" role="search">{SEARCH}<label class="gx-sr" for="ghq">Search terms</label><input autocomplete="off" id="ghq" placeholder='Search terms, such as "MCP" or "flaky"' type="search"/><button aria-label="Search" type="submit">{ARROW}</button></form></div></div>
+<div class="gx-ig gx-rv">
+<svg aria-hidden="true" class="gx-ig__w" preserveAspectRatio="none" viewBox="0 0 1200 520"><path d="M344 142 C 392 142 386 215 434 215"/><path d="M344 378 C 392 378 386 305 434 305"/><path d="M856 142 C 808 142 814 215 766 215"/><path d="M856 378 C 808 378 814 305 766 305"/></svg>
+<div class="gx-ig__c gx-ig__c--1"><i>01</i><span>What it means</span><p>{F['def']}</p></div>
+<div class="gx-ig__c gx-ig__c--2"><i>02</i><span>{F['rows'][0][0]}</span><p>{F['rows'][0][1]}</p></div>
+<a class="gx-ig__t" href="#{F['id']}"><span class="gx-ig__k">{F['catn']}</span><b>{F['n']}</b><span class="gx-ig__az" aria-hidden="true">{''.join(f'<u>{c}</u>' for c in 'ABCDEFGHIJKLMNOPQRSTUVWXYZ')}</span></a>
+<div class="gx-ig__c gx-ig__c--3"><i>03</i><span>{F['rows'][1][0]}</span><p>{F['rows'][1][1]}</p></div>
+<div class="gx-ig__c gx-ig__c--4"><i>04</i><span>{F['rows'][2][0]}</span><p>{F['rows'][2][1]}</p></div>
 </div>
-<div class="gx-band"><div aria-hidden="true" class="gx-band__ph" style="background-image:url(assets/img/tx-platform.jpg)"></div>
-<div class="gx-band__in">
-<a class="gx-fc gx-rv" href="#{F['id']}"><span class="gx-fc__top"><span class="gx-fc__k">{F['catn']}</span><span class="gx-fc__dots" aria-hidden="true"><i></i><i></i><i></i></span></span>
-<b>{F['n']}</b><span class="gx-fc__d">{F['def']}</span><dl>{rows(F)}</dl></a>
-<nav aria-label="Guides" class="gx-gdk gx-rv" style="--d:1"><span class="gx-eb">Read the guide</span>{guides}</nav>
-</div></div>
+<nav aria-label="Guides" class="gx-gl gx-rv"><span class="gx-eb">Read the guide</span><div>{guides}</div></nav>
+</div>
 </section>
 <section class="gx-sec gx-about dark">
 <div class="ps-w">

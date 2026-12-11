@@ -49,10 +49,10 @@ def hero(s,key,comp,ph):
         items=''.join(f'<a href="{d.a["href"]}"><span><b>{NAME[d.a["href"]]}</b><em>{inner(d.find(class_="a-lab"))}</em></span>{AR}</a>' for d in v.find(class_='a-sfb').find_all('div',recursive=False))
         stage=f'<div class="cp-us cp-us--links cp-rv"><div class="cp-us__h">{rvh()}<span class="cp-us__k">{hh[0]}</span></div><nav>{items}</nav></div>'
     tl=t.find(class_='a-trustline')
-    return f'''<section class="cp-hero dark"><div class="cp-w">{crumb}<h1 class="cp-sr">{inner(t.find("h1"))}</h1>
+    return f'''<section class="cp-hero dark"><div aria-hidden="true" class="cp-hero__ph" style="background-image:url({PHOTO})"></div><div class="cp-w">{crumb}<h1 class="cp-sr">{inner(t.find("h1"))}</h1>
 <div class="cp-hero__g"><p class="cp-h1">{inner(t.find(class_="x-dh1"))}</p>
 <div class="cp-hero__r"><p class="cp-lede">{inner(t.find(class_="pg-lede"))}</p><div class="cp-ctas">{ctas}</div></div></div></div>
-<div class="cp-band{"" if comp else " cp-band--hub"}"><div aria-hidden="true" class="cp-band__ph" style="background-image:url({PHOTO})"></div><div class="cp-band__in">{stage}</div></div>
+<div class="cp-band{"" if comp else " cp-band--hub"}"><div class="cp-band__in">{stage}</div></div>
 <div class="cp-w cp-hero__f">{f'<p class="cp-trust">{inner(tl)}</p>' if tl else '<span></span>'}{f'<p class="cp-cap">{inner(cap)}</p>' if cap else ''}</div></section>'''
 
 COMP=None
