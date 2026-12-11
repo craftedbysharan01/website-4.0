@@ -102,11 +102,11 @@ body=f'''<section class="bl-hero">
 </section>
 <section class="bl-sec bl-all" id="all">
 <div class="ps-w">
-<div class="bl-head bl-rv"><h2 class="bl-h2">All articles</h2></div>
+<div class="bl-head bl-head--tools bl-rv"><h2 class="bl-h2">All articles</h2><div class="bl-tools"><label class="bl-q">{SEARCH}<span class="bl-sr">Search articles</span><input autocomplete="off" id="bq" placeholder="Search titles and descriptions" type="search"/></label>
+<label class="bl-sel"><span class="bl-sr">Audience</span><select aria-label="Audience" id="ba"><option value="">All audiences</option>{''.join(f'<option>{a}</option>' for a in auds)}</select>{CHEV}</label></div></div>
 <div class="bl-bar">
 <div aria-label="Category" class="bl-pills" id="bp" role="tablist">{pills}</div>
-<div class="bl-tools"><label class="bl-q">{SEARCH}<span class="bl-sr">Search articles</span><input autocomplete="off" id="bq" placeholder="Search titles and descriptions" type="search"/></label>
-<label class="bl-sel"><span class="bl-sr">Audience</span><select aria-label="Audience" id="ba"><option value="">All audiences</option>{''.join(f'<option>{a}</option>' for a in auds)}</select>{CHEV}</label></div>
+
 </div>
 <div class="bl-grid" id="bg">{''.join(card(p) for p in POSTS)}</div>
 <p class="bl-empty" hidden id="be">No articles match. <button id="bx" type="button">Clear filters</button></p>

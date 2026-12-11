@@ -302,3 +302,14 @@
 #p-blog .bl-tail:hover .bl-btn .bl-ar{transform:translateX(4px)}
 @media (max-width:760px){#p-blog .bl-tail{flex-direction:column;align-items:flex-start;min-height:0;margin-top:48px}}
 #p-blog .bl-tail__t>b{max-width:20ch;text-wrap:balance}
+/* v292: search and audience sit beside the heading; category tabs use the site's underline tabs */
+#p-blog .bl-head--tools{display:flex;justify-content:space-between;align-items:flex-end;gap:20px 40px;flex-wrap:wrap;margin-bottom:18px}
+#p-blog .bl-head--tools .bl-tools{flex:0 1 520px;min-width:0;margin:0;justify-content:flex-end}
+#p-blog .bl-bar{display:block!important;margin-bottom:36px}
+#p-blog .bl-pills{display:flex;flex-wrap:nowrap;gap:28px;margin:0;padding:0;max-width:100%;border-bottom:1px solid var(--hair);overflow-x:auto;scrollbar-width:none}
+#p-blog .bl-pills::-webkit-scrollbar{display:none}
+#p-blog .bl-pills button,#p-blog .bl-pills button[aria-selected=true]{position:relative;flex:none;padding:14px 0 16px;border:0;border-radius:0;background:none;font:400 15px/1 var(--body);color:var(--mut);white-space:nowrap}
+#p-blog .bl-pills button:hover,#p-blog .bl-pills button[aria-selected=true]{color:var(--ink)}
+#p-blog .bl-pills button[aria-selected=true]::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:#FF473A}
+#p-blog .bl-pills button:focus-visible{outline-offset:-2px}
+@media(max-width:760px){#p-blog .bl-head--tools{display:block}#p-blog .bl-head--tools .bl-tools{margin-top:18px;width:100%;justify-content:flex-start}#p-blog .bl-pills{gap:22px}}
