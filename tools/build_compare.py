@@ -105,7 +105,9 @@ def two(d,ph):
     return f'<div class="cp-two cp-rv">{out}</div>'
 def lab(h): return re.sub(r"<[^>]+>","",h)
 def vt(sc):
-    t=sc.find('table');hs=[inner(x) for x in t.find('tr').find_all(['th','td'])]
+    t=sc.find('table')
+    for x in t.find_all(class_='a-ck'): x.decompose()  # Partha (Dec 12, v408): no 'You build' / 'Included' labels
+    hs=[inner(x) for x in t.find('tr').find_all(['th','td'])]
     out=f'<div class="cp-vt__h" role="row"><span></span><span role="columnheader">{hs[1]}</span><span class="is-rv" role="columnheader">{rvh(hs[2])}</span></div>'
     for r in t.find('tbody').find_all('tr'):
         c=r.find_all(['th','td'])
