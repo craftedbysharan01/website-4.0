@@ -610,3 +610,10 @@
 #p-gloss .gx-stack i{flex:none;width:20px;height:20px;color:#fff;display:flex}
 #p-gloss .gx-stack i svg{width:20px;height:20px;stroke-width:1.6}
 #p-gloss .gx-stack li:last-child{border-bottom:0}
+/* v439 (Partha): real model and integration logos */
+#p-gloss .gx-logos{gap:8px}
+#p-gloss .gx-logos span{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;font:400 13.5px/1 var(--body);letter-spacing:0;color:#fff;border-radius:6px}
+#p-gloss .gx-logos svg{width:16px;height:16px;flex:none}
+#p-gloss .gx-bc--int .gx-logos span:first-child svg path{fill:#fff}
+#p-gloss .gx-bc--int .gx-logos span:last-child svg [fill]:not([fill="none"]){fill:#fff}#p-gloss .gx-bc--int .gx-logos span:last-child svg [stroke]:not([stroke="none"]){stroke:#fff}
+#p-gloss .gx-bc--int .gx-logos span:last-child svg path{fill:#fff}
