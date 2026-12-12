@@ -26,7 +26,7 @@ def brand_of(t):
         if re.search(r'\b'+re.escape(k)+r'\b',t): return n
 def add_logos(doc):
     """Partha (Dec 11): every brand slot shows its logo; tables show logos with the names."""
-    sel='.cp-vt__h [role=columnheader]:not(.is-rv), .cp-them__h, .cp-tbl thead th, .cp-pick a > span, .cp-pk__n, .cp-ld__t a, .cp-l4__t a, .cp-us--links nav a b, .cp-card__v b'
+    sel='.cp-venn__n, .cp-vt__h [role=columnheader]:not(.is-rv), .cp-them__h, .cp-tbl thead th, .cp-pick a > span, .cp-pk__n, .cp-ld__t a, .cp-l4__t a, .cp-us--links nav a b, .cp-card__v b'
     for el in doc.select(sel):
         if el.find(class_='cp-lg') or 'x-us' in (el.get('class') or []): continue
         n=brand_of(el.get_text(' ',strip=True))
@@ -139,7 +139,9 @@ def ovl(d,ph):
         k=' is-rv' if 'a-us' in c.get('class',[]) else (' is-mid' if 'a-mid' in c.get('class',[]) else '')
         st=''
         out+=f'<div class="cp-ov{k}"{st}><div class="cp-ch__in"><span class="cp-eb">{inner(c.find(class_="a-lab"))}</span><h3>{inner(c.h3)}</h3><ul>{lis(c.ul)}</ul></div></div>'
-    return f'<div class="cp-ovl cp-rv">{out}</div>'
+    nm=re.sub(r'\s+goes further.*$','',d.find(class_='a-lab').get_text(' ',strip=True)) if d.find(class_='a-lab') else ''
+    venn=f'<div class="cp-venn cp-rv" aria-hidden="true"><i class="cp-venn__c cp-venn__c--them"></i><i class="cp-venn__c cp-venn__c--rv"></i><b class="cp-venn__n cp-venn__t">{nm}</b><span class="cp-venn__t cp-venn__t--mid">Both</span><span class="cp-venn__t cp-venn__t--rv">{rvh()}</span></div>'
+    return f'{venn}<div class="cp-ovl cp-rv">{out}</div>'
 def lay(d):
     out='';hd=None
     for r in d.find_all(class_='a-row',recursive=False):
