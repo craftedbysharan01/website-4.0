@@ -39,7 +39,7 @@ inView(map,function(v){seen=v;if(v)play();else{clearInterval(auto);auto=null}},.
 
 /* big statements fill in word by word as they are read (Platform overview, "What is" definitions, Plan and specify) */
 (function(){if(!hasG||!window.ScrollTrigger)return;if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-[].forEach.call(document.querySelectorAll('#state, .a-defq > p, .ps-def p, .ps-proof__h p'),function(st){if(st.dataset.wf)return;st.dataset.wf='1';
+[].forEach.call(document.querySelectorAll('#state, .a-defq > p, .ps-def p, .ps-proof__h p, .cp-ans > p'),function(st){if(st.dataset.wf)return;st.dataset.wf='1';
 (function w(n){[].slice.call(n.childNodes).forEach(function(k){if(k.nodeType===1){w(k);return}if(k.nodeType!==3||!k.textContent.trim())return;var f=document.createDocumentFragment();
 k.textContent.split(/(\s+)/).forEach(function(p){if(!p)return;if(/^\s+$/.test(p)){f.appendChild(document.createTextNode(p));return}var sp=document.createElement('span');sp.className='wf';sp.textContent=p;f.appendChild(sp)});n.replaceChild(f,k)})})(st);
 st.classList.add('wf-on');

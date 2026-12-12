@@ -454,3 +454,5 @@ main.cp .cp-hero--dock>.cp-w{margin-bottom:0}
 main.cp .cp-hero--dock .cp-dk{margin-top:clamp(36px,4.5vw,56px)}
 main.cp .cp-hero--dock .cp-hero__g{padding-bottom:0}
 @media (min-width:761px){main.cp .cp-hero--dock>.cp-w{padding-top:clamp(8px,1.5svh,20px)}}
+/* v373 (Partha): the short-answer statement fills in word by word on scroll, like the Platform statement */
+main.cp .cp-ans p.wf-on,main.cp .cp-ans p.wf-on span{color:#fff}
