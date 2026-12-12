@@ -51,7 +51,7 @@ def hero(h, txt, inner, ARROW, PH):
 <svg aria-hidden="true" class="en-wires"></svg>
 <div class="en-side en-side--l"><span class="ps-mono">Every team</span><ul>{tl}</ul></div>
 <div class="en-hub">
-<div class="en-mk" data-w="core">{ICON("i-mark")}<span>Revolte</span></div>
+<div class="en-mk" data-w="core" aria-label="Revolte"><span class="en-mk__k">{ICON("i-mark")}</span></div>
 <ul class="en-chips2">{lay}</ul>
 </div>
 <div class="en-side en-side--r"><span class="ps-mono">Your systems and cloud</span><ul>{sl}</ul></div>

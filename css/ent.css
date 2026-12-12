@@ -372,3 +372,10 @@
 .aent .en-viz--rel2 .en-flag.is-late{transform:translateX(-100%) scale(0)}
 .aent .en-num.is-in .en-viz--rel2 .en-flag.is-late{transform:translateX(-100%) scale(1)}
 .aent .en-viz--rel2 .en-stage--m{color:#16a34a}
+/* v485: Partha's reference — the Revolte mark as a keycap in a dark bezel, wires leave the tile at spread heights and end in small rings */
+.aent .en-mk{width:236px;height:236px;border-radius:52px;background:#0b0b0c;border:1px solid rgba(255,255,255,.1);padding:22px;box-sizing:border-box;gap:0}
+.aent .en-mk__k{width:100%;height:100%;border-radius:38px;background:#262628;border:1px solid rgba(255,255,255,.14);box-shadow:inset 0 1px 0 rgba(255,255,255,.1);display:grid;place-items:center}
+.aent .en-mk__k .i{width:88px;height:72px;color:#fff}
+.aent .en-wires path{stroke:rgba(255,255,255,.28)}
+.aent .en-wires circle{fill:#141416;stroke:rgba(255,255,255,.45);stroke-width:1}
+@media (max-width:760px){.aent .en-mk{width:160px;height:160px;border-radius:38px;padding:15px}.aent .en-mk__k{border-radius:27px}.aent .en-mk__k .i{width:60px;height:50px}}
