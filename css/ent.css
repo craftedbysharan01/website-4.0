@@ -286,3 +286,7 @@
 .aent .en-tiles li>:first-child{margin-bottom:0}
 .aent .en-h1{margin-top:0}
 .aent .en-side--l li .i{width:16px;height:16px;color:#fff;opacity:.85;flex:none}
+/* v475 (Partha): no box around the hero diagram; it stretches to the full content width */
+.aent .en-arch{border:0;background:none;-webkit-backdrop-filter:none;backdrop-filter:none;padding:0;max-width:none;width:100%;grid-template-columns:minmax(0,1fr) minmax(0,2fr) minmax(0,1fr)}
+@media (max-width:1100px){.aent .en-arch{grid-template-columns:minmax(0,1fr)}}
+.aent .en-illu{width:100%;max-width:none;text-align:center;margin:18px 0 0}
