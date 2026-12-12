@@ -537,3 +537,5 @@ main.cp .cp-l4__c.is-rv{background:linear-gradient(rgba(20,10,4,.18),rgba(20,10,
 /* v384 (Partha): versus pages put the them/us UI cards inside the gradient box; no dock there */
 main.cp .cp-hero--dock .cp-dk--cards{padding:clamp(48px,5.5vw,80px) clamp(16px,3vw,48px)}
 .cp-after:not(.cp-after--hub) .cp-after__in:empty{display:none}
+/* v385: one shade per versus card (Solutions gradients g1 to g6), shown whole */
+main.cp .cp-card .cp-card__v{background-size:cover!important;background-position:50% 50%!important}
