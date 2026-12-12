@@ -2545,3 +2545,5 @@ main .hero .bg.p-sand{bottom:-360px!important;-webkit-mask-image:linear-gradient
 @media(max-width:560px){.hero{padding-top:104px!important}.hero .h-chip,.hero .wrap>.h-chip{margin-bottom:16px}}
 /* v233: hero logos sit a fixed distance under the prompt instead of being pushed to the bottom */
 @media(min-width:761px){.hero>.wrap>.h-chip:first-child,.hero>.wrap>:first-child{margin-top:clamp(0px,calc((100svh - 815px)*.35),140px)}.hero>.wrap::after{content:"";flex:1 0 0}.hero>.wrap>.h-tl{margin-top:0!important;padding-top:64px}}
+/* Dec 12: Solutions menu has only the By job column now (roles moved to Why Revolte), so it is narrower */
+@media (min-width:1101px){.m2{margin-left:-350px}.m2 .mg.mx{width:720px;grid-template-columns:1fr 360px}}
