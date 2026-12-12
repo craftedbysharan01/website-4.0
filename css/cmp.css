@@ -428,3 +428,15 @@ main.cp .cp-hero--dock>.cp-w{margin-top:0;margin-bottom:auto;padding-top:clamp(2
 .cp-hero--dock .cp-btn--od:hover{background:rgba(255,255,255,.18)!important}
 .cp-dk__k{color:rgba(60,32,14,.7)}
 .cp-dk__k{color:rgba(255,255,255,.66)}
+/* v369 (Partha): hero is plain dark; the dock bar itself carries the warm gradient image, no dark overlay
+   (like the Solutions gradient cards). Tiles are frosted white on it. */
+.cp-hero--dock{background:#0e0e0f}
+.cp-dk__bar{background:url(../assets/img/cmp-bar.jpg?v1) 50% 55%/cover no-repeat;box-shadow:inset 0 0 0 1px rgba(255,255,255,.35),0 40px 90px -30px rgba(255,140,80,.35);-webkit-backdrop-filter:none;backdrop-filter:none}
+.cp-dk__t{background:rgba(255,255,255,.4);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.7),0 10px 24px -12px rgba(60,20,0,.35);color:rgba(60,28,10,.7)}
+main.cp .cp-hero a.cp-dk__t{color:rgba(60,28,10,.7)}
+main.cp .cp-hero a.cp-dk__t:hover{background:rgba(255,255,255,.62);color:rgba(40,18,6,.95)}
+.cp-dk__g{background:rgba(255,255,255,.3)}
+.cp-dk__rv{box-shadow:0 0 0 1.5px #fff,0 0 0 8px rgba(255,255,255,.3),0 0 50px 8px rgba(255,236,214,.5),0 30px 50px -22px rgba(60,20,0,.5)}
+.cp-dk__sp{display:none}
+.cp-dk__k{color:rgba(255,255,255,.55)}
+.cp-dk .cp-dk__t.cp-dk__rv{background:#fff;color:#0e0e0f;-webkit-backdrop-filter:none;backdrop-filter:none}
