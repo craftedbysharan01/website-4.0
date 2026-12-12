@@ -360,3 +360,10 @@
 .aent .en-chips2 li{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 14px;border:1px solid var(--en-line);border-radius:999px;background:#141416;font-size:13px;color:#fff;white-space:nowrap}
 .aent .en-chips2 li .i{width:15px;height:15px;opacity:.85}
 @media (max-width:760px){.aent .en-mk{width:128px;height:128px;border-radius:22px}.aent .en-mk .i{width:48px;height:40px}.aent .en-chips2 li{font-size:12px;height:32px;padding:0 12px}}
+/* v483 brand rule: a metric's unit (x, %, +) is much smaller and orange */
+.aent .en-sfx{font-size:.42em;color:#FF473A;letter-spacing:0;margin-left:.06em;vertical-align:.95em}
+/* 70%: same line language as the 3x chart */
+.aent .en-viz--split .en-seg{position:absolute;left:0;top:30px;height:1px;width:0;background:#16a34a;transition:width 1.2s cubic-bezier(.2,.8,.2,1) .2s}
+.aent .en-num.is-in .en-viz--split .en-seg{width:70%}
+.aent .en-viz--split .en-stage--m{color:#16a34a}
+.aent .en-viz--split .en-flag.is-early{transition-delay:1.2s}

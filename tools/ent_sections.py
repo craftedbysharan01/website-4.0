@@ -1,3 +1,4 @@
+import re
 """Enterprise page v2 sections (Dec 12, Partha: the enterprise page is its own homepage).
 
 Built from the same source copy as tools/build_enterprise.py; only the design changes.
@@ -70,7 +71,9 @@ def proof(s, txt, inner):
         '<div class="en-viz en-viz--rel" aria-hidden="true"><div><span class="ps-mono">Before</span><i class="en-tl"><u style="--x:92%"></u></i></div>'
         '<div><span class="ps-mono">With Revolte</span><i class="en-tl">' + ''.join(f'<u style="--x:{8 + k * 12}%;--d:{k}"></u>' for k in range(8)) + '</i></div></div>',
         # 70% less repetitive effort: ring
-        '<div class="en-viz en-viz--ring" aria-hidden="true"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" class="t"/><circle cx="60" cy="60" r="50" class="v" pathLength="100"/></svg><span>70%</span></div>',
+        '<div class="en-viz en-viz--det en-viz--split" aria-hidden="true"><i class="en-line"></i><i class="en-seg"></i>'
+        '<span class="en-stage" style="--x:0%">Handed to Revolte</span><span class="en-stage en-stage--m" style="--x:70%">70%</span><span class="en-stage" style="--x:100%">Your team</span>'
+        '<b class="en-flag is-early" style="--x:70%"></b></div>',
         # 3x earlier detection: where the issue is caught along the delivery line
         '<div class="en-viz en-viz--det" aria-hidden="true"><i class="en-line"></i><span class="en-stage" style="--x:0%">Code</span><span class="en-stage" style="--x:50%">Review</span><span class="en-stage" style="--x:100%">Release</span>'
         '<b class="en-flag is-late" style="--x:90%"></b><b class="en-flag is-early" style="--x:30%"></b></div>',
@@ -79,7 +82,9 @@ def proof(s, txt, inner):
     for i, d in enumerate(st):
         k = txt(d.select_one('.a-k'))
         a, b = k.rsplit(' ', 1)
-        nums += f'<div class="en-num"><span class="ps-mono">{a}</span><b>{b}</b><p>{inner(d.p)}</p>{vis[i]}</div>'
+        m = re.match(r'([0-9.,]+)(.*)', b)
+        bb = f'{m.group(1)}<span class="en-sfx">{m.group(2)}</span>' if m and m.group(2) else b
+        nums += f'<div class="en-num"><span class="ps-mono">{a}</span><b>{bb}</b><p>{inner(d.p)}</p>{vis[i]}</div>'
     rb = {'TiE50': tie(), '#4': phlogo()}
     pat = '<svg class="bl-pat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>'
     tiles = ''.join(f'<li>{rb.get(txt(x.b), pat)}<b>{txt(x.b)}</b><span>{txt(x).replace(txt(x.b), "", 1).strip()}</span></li>' for x in s.select('.a-recog span'))
