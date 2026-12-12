@@ -634,3 +634,8 @@ main.cp .cp-vt__c,main.cp .cp-vt__c.is-rv,main.cp .dark .cp-vt__c,main.cp .dark 
 main.cp .cp-vt__l{display:block;margin-bottom:4px}
 }
 main.cp .cp-vt__c .a-ck{display:block;margin:0 0 6px;font:500 10.5px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#8a8a90}
+/* v393: versus table header sticks to the top while the table scrolls, on a full-width band */
+main.cp section:has(.cp-vt){overflow:visible}
+main.cp .cp-vt__h{position:sticky;top:0;z-index:5;padding-top:22px;background:#f5f5f6;box-shadow:0 0 0 100vmax #f5f5f6;clip-path:inset(0 -100vmax);transition:top .3s ease}
+body:has(#nav:not(.away)) main.cp .cp-vt__h{top:60px}
+main.cp .dark .cp-vt__h{background:#141416;box-shadow:0 0 0 100vmax #141416}
