@@ -42,7 +42,7 @@ def hero(h, txt, inner, ARROW, PH):
     return f'''<section class="en-hero x-dark dark" id="top">
 <div aria-hidden="true" class="en-hero__bg" style="{PH}"></div>
 <div class="ps-w en-hero__c">
-<h1 class="en-h1">{inner(h.h1).replace("engineering. ", "engineering.<br/> ", 1)}</h1>
+<h1 class="en-h1">{inner(h.h1).replace("across ", "across<br/>", 1).replace("engineering. ", "engineering.<br/>", 1)}</h1>
 <p class="en-lede">Revolte turns your delivery standards into AI workflows every team runs the same way, with approvals you define, sandboxed runs and a full audit trail.</p>
 <div class="ps-ctas en-ctas"><a class="ps-btn ps-btn--w" href="#">{txt(ct[0])} {ARROW}</a><a class="ps-btn ps-btn--d" href="#ent-security">{txt(ct[1])}</a></div>
 </div>
