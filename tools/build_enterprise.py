@@ -54,19 +54,19 @@ def build():
     # core, verified results flow out. Chip words all come from the three steps' own copy.
     IN=[('i-tpl','Workflow',9,24,16,9),('i-usercheck','Approvals',22,48,62,7),('i-list','Backlog',7,72,30,18),('i-inbox','Ticket',27,16,80,17),('i-clock','Schedule',25,86,54,25)]
     OUT=[('i-pr','Pull requests',79,16,24,76),('i-check','Tests',93,26,74,78),('i-doc','Reports',76,48,14,87),('i-zap','Speed',92,62,50,86),('i-shield','Quality',73,86,82,91),('i-chart','Cost',90,90,34,96)]
-    chip=lambda k,l:''.join(f'<span class="en-gx__c" data-k="{k}" style="--x:{x}%;--y:{y}%;--mx:{mx}%;--my:{my}%;--d:{i*-1.3:.1f}s">{use(ic)}{t}</span>' for i,(ic,t,x,y,mx,my) in enumerate(l))
+    chip=lambda k,l:''.join(f'<span class="en-hx__c" data-k="{k}" style="--x:{x}%;--y:{y}%;--mx:{mx}%;--my:{my}%;--d:{i*-1.3:.1f}s">{use(ic)}{t}</span>' for i,(ic,t,x,y,mx,my) in enumerate(l))
     orb=''.join(f'<span style="--a:{i*90}deg"><b>{t}</b></span>' for i,t in enumerate(['Plan','Build','Test','Fix']))
-    stage=('<div class="en-gx" aria-hidden="true"><canvas class="en-gx__cv"></canvas>'+'<span class="en-gx__lab is-l"><em>01</em>'+txt(ds[0].select_one('.a-who2'))+'</span><span class="en-gx__lab is-r"><em>03</em>'+txt(ds[2].select_one('.a-who2'))+'</span>'+chip('in',IN)+chip('out',OUT)
-           +f'<div class="en-gx__core"><i class="en-gx__r en-gx__r1"></i><i class="en-gx__r en-gx__r2"></i><div class="en-gx__orb">{orb}</div><div class="en-gx__m">{MARKF}</div></div></div>')
+    stage=('<div class="en-hx" aria-hidden="true"><canvas class="en-hx__cv"></canvas>'+'<span class="en-hx__lab is-l"><em>01</em>'+txt(ds[0].select_one('.a-who2'))+'</span><span class="en-hx__lab is-r"><em>03</em>'+txt(ds[2].select_one('.a-who2'))+'</span>'+chip('in',IN)+chip('out',OUT)
+           +f'<div class="en-hx__core"><i class="en-hx__r en-hx__r1"></i><i class="en-hx__r en-hx__r2"></i><div class="en-hx__orb">{orb}</div><div class="en-hx__m">{MARKF}</div></div></div>')
     cols=''
     for i,d in enumerate(ds):
         who=txt(d.select_one('.a-who2'));rv=who=='Revolte'
-        cols+=(f'<div class="en-gx__col{" is-rv" if rv else ""}"><header><em>{i+1:02d}</em><span>{who}</span>'+('<i class="ae-live"><i></i>Running</i>' if rv else '')
+        cols+=(f'<div class="en-hx__col{" is-rv" if rv else ""}"><header><em>{i+1:02d}</em><span>{who}</span>'+('<i class="ae-live"><i></i>Running</i>' if rv else '')
                +f'</header><h3>{inner(d.h3)}</h3><ol>'+''.join(f'<li>{inner(li)}</li>' for li in d.select('li'))+'</ol></div>')
-    hd=(f'<div class="ps-cx__head en-gx__head"><span class="ps-mono ps-eb">{txt(s.select_one(".pg-eb"))}</span><h2 class="ps-h2">{inner(s.h2)}</h2>'
+    hd=(f'<div class="ps-cx__head en-hx__head"><span class="ps-mono ps-eb">{txt(s.select_one(".pg-eb"))}</span><h2 class="ps-h2">{inner(s.h2)}</h2>'
         f'<p class="ps-cx__lede">{inner(s.select_one(".pg-lede"))}</p></div>')
     nc=s.select_one('.a-notcopilot')
-    out.append(sec(hd+stage+f'<div class="en-gx__cols">{cols}</div><p class="ae-line ae-line--d"><b>{txt(nc.b)}</b><span>{txt(nc.span)}</span></p>',True,'en-how'))
+    out.append(sec(hd+stage+f'<div class="en-hx__cols">{cols}</div><p class="ae-line ae-line--d"><b>{txt(nc.b)}</b><span>{txt(nc.span)}</span></p>',True,'en-how'))
     # 5 programmes (site tabs)
     s=S[4];tabs='';pan=''
     for i,(t,scope,ph,done,sign) in enumerate(CAMPS):

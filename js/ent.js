@@ -31,8 +31,8 @@
 /* v506: "How Revolte works" field. Light rays from the core, plus a thread to every chip with a particle that travels
    inward for inputs (your teams) and outward for outputs (verified results). */
 (function(){
-  var gx=document.querySelector('.aent .en-gx');if(!gx)return;
-  var cv=gx.querySelector('canvas'),ctx=cv.getContext('2d'),core=gx.querySelector('.en-gx__m'),chips=[].slice.call(gx.querySelectorAll('.en-gx__c'));
+  var gx=document.querySelector('.aent .en-hx');if(!gx)return;
+  var cv=gx.querySelector('canvas'),ctx=cv.getContext('2d'),core=gx.querySelector('.en-hx__m'),chips=[].slice.call(gx.querySelectorAll('.en-hx__c'));
   var still=matchMedia('(prefers-reduced-motion:reduce)').matches,W,H,cx,cy,dpr,rays=[],on=false,raf=0;
   function rnd(a,b){return a+Math.random()*(b-a)}
   function size(){
