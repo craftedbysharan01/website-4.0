@@ -566,3 +566,17 @@
 #p-gloss .gx-stack{margin:0;flex:1}
 #p-gloss .gx-stack li{flex:1}
 #p-gloss .gx-nots{flex:1;grid-auto-rows:1fr}
+/* v429 (Partha): guide cards are clickable (they sat under a pointer-events:none layer) and wear the Solutions "Scope" pastel blur gradients */
+#p-gloss .gx-gb--l>.ps-w .gx-gc{pointer-events:auto;cursor:pointer}
+#p-gloss .gx-gb--l .gx-gc{background-image:none!important;background-color:var(--gb,#f2f6f8);color:#141414;box-shadow:inset 0 0 0 1px rgba(20,20,20,.07);isolation:isolate}
+#p-gloss .gx-gb--l .gx-gc::before{inset:-25%;z-index:-1;filter:blur(28px);background:radial-gradient(45% 55% at var(--gx1,15%) var(--gy1,15%),var(--g1),transparent 70%),radial-gradient(50% 60% at var(--gx2,85%) var(--gy2,85%),var(--g2),transparent 70%)}
+#p-gloss .gx-gb--l .gx-gc::after{display:none}
+#p-gloss .gx-gb--l .gx-gc b{color:#141414;text-shadow:none}
+#p-gloss .gx-gb--l .gx-gc:hover{box-shadow:inset 0 0 0 1px rgba(20,20,20,.22)}
+#p-gloss .gx-gc[data-i="0"]{--gb:#f2f6f8;--g1:#c9dcff;--g2:#dfe9f7}
+#p-gloss .gx-gc[data-i="1"]{--gb:#fbf3ee;--g1:#ffd6c4;--g2:#f6e6dc;--gx1:85%;--gx2:15%}
+#p-gloss .gx-gc[data-i="2"]{--gb:#f1f7f2;--g1:#c8ecd2;--g2:#e4f2e7;--gy1:85%;--gy2:15%}
+#p-gloss .gx-gc[data-i="3"]{--gb:#f1f6f7;--g1:#c3e7ec;--g2:#e2f0f2}
+#p-gloss .gx-gc[data-i="4"]{--gb:#f8f5ee;--g1:#f3e2b8;--g2:#efe8da;--gx1:85%;--gx2:15%}
+#p-gloss .gx-gc[data-i="5"]{--gb:#f8f1f2;--g1:#f7cfd6;--g2:#f2e3e6;--gy1:85%;--gy2:15%}
+#p-gloss .gx-gc[data-i="6"]{--gb:#f2f5f9;--g1:#cfd9ea;--g2:#e5eaf2}
