@@ -51,7 +51,7 @@ def hero(h, txt, inner, ARROW, PH):
     BL, BR = 440, 760
     tys = [18, 98, 186, 262, 354]; tox = [0, 150, -64, 214, 58]   # v509 (Partha): deliberately uneven, may leave the page gutter
     lbx = [BL] * 5; rbx = [BR] * 6   # v511: every line meets one point, then separates; only the pills are uneven
-    rys = [12, 80, 162, 216, 302, 360]; rox = [124, 36, 196, 18, -40, 150]
+    rys = [10, 76, 132, 186, 264, 352]; rox = [150, 0, 214, -64, 112, 40]
     def route(y, ex, left, bx):
         sx = CX - CS // 2 if left else CX + CS // 2
         s = -1 if left else 1
@@ -68,7 +68,6 @@ def hero(h, txt, inner, ARROW, PH):
     tools_ = ''.join(f'<span class="ig-lab en-pl en-pl--r" style="left:{e / W * 100:.2f}%;top:{y / H * 100:.2f}%">{logo(n)}<b>{n}</b></span>' for n, y, e in zip(sysn, rys, rend))
     cd = (f'<div class="ig-cd en-cd" role="img" aria-label="Every team\'s work runs through Revolte, connected to GitHub, Jira, AWS, Google Cloud, MCP and Claude.">'
           f'<svg viewBox="0 0 {W} {H}" aria-hidden="true"><g class="ig-tr">{tr_}</g><g class="ig-slow">{slow}</g>'
-          f'<g class="ig-orb"><rect height="{CS}" pathLength="100" rx="48" width="{CS}" x="{CX - CS // 2}" y="{CY - CS // 2}"/><rect class="g" height="{CS}" pathLength="100" rx="48" width="{CS}" x="{CX - CS // 2}" y="{CY - CS // 2}"/></g>'
           f'<g class="ig-pt">{pts}</g></svg>'
           f'{labs}<span class="ig-chip ig-chip--core" style="left:50%;top:50%;--s:17.6cqw">{MARKF}</span>{tools_}</div>')
     return f'''<section class="en-hero x-dark dark" id="top">
