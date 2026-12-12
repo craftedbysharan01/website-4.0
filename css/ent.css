@@ -460,3 +460,21 @@
 .aent .en-rvx{margin-top:clamp(40px,5vw,64px)}
 .aent .en-rvx .rvx-t small{color:#FF473A}
 @media (max-width:900px){.aent .en-rvx{grid-template-columns:1fr}}
+/* v491 (Partha): title left, description and buttons right, content moved up, logos inside the hero */
+.aent .en-hero{padding-top:clamp(112px,9vw,136px)}
+.aent .en-hero__c{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);column-gap:clamp(32px,5vw,96px);align-items:end;text-align:left}
+.aent .en-hero__c .en-h1{grid-column:1;grid-row:1 / span 2;margin:0;font-size:clamp(40px,5.2vw,76px)}
+.aent .en-hero__c .en-lede{grid-column:2;grid-row:1;margin:0;max-width:480px;align-self:end}
+.aent .en-hero__c .en-ctas{grid-column:2;grid-row:2;justify-content:flex-start;margin-top:24px;align-self:end}
+.aent .en-hero .en-arch{margin-top:clamp(40px,4vw,64px)}
+.aent .en-logos--in{position:relative;z-index:1;margin-top:clamp(48px,5vw,72px);padding:clamp(36px,4vw,52px) 0 clamp(44px,5vw,64px)}
+@media (max-width:900px){
+  .aent .en-hero__c{grid-template-columns:1fr}
+  .aent .en-hero__c .en-h1,.aent .en-hero__c .en-lede,.aent .en-hero__c .en-ctas{grid-column:1;grid-row:auto}
+  .aent .en-hero__c .en-lede{margin-top:20px}
+}
+.aent .en-hero__c{grid-template-rows:1fr auto}
+.aent .en-hero__c .en-lede{align-self:end}
+.aent .en-hero .en-trust{margin-bottom:0!important;padding-bottom:0!important}
+.aent .en-logos--in{margin-top:0;border-top:0}
+@media (max-width:900px){.aent .en-hero__c{grid-template-rows:none}}

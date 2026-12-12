@@ -40,8 +40,9 @@ def build():
     meta=dict(re.findall(r'^(title|description): (.*)$',raw,re.M))
     src=BS(raw,'html.parser');m=src.find('main');S=m.find_all('section',recursive=False);out=[]
     # 1 hero (v2: own homepage, architecture infographic) + 2 customer logos + proof
-    out.append(EN.hero(S[0],txt,inner,ARROW,PH))
-    out.append(EN.logos(S[1],txt))
+    # v491 (Partha): logo marquee lives inside the hero, at its foot
+    _h=EN.hero(S[0],txt,inner,ARROW,PH);_l=EN.logos(S[1],txt).replace('<section class="en-logos x-dark dark">','<div class="en-logos en-logos--in">').replace('</section>','</div>')
+    out.append(_h[:_h.rindex('</section>')]+_l+'</section>')
     out.append(EN.proof(S[1],txt,inner))
     # 3 challenge: three problem cards, each with its own infographic
     out.append(EN.challenge(S[2],txt,inner,head))
