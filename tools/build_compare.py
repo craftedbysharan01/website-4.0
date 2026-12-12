@@ -50,6 +50,7 @@ def note(w):
 def lis(ul): return ''.join(f'<li>{CK}<span>{inner(li)}</span></li>' for li in ul.find_all('li',recursive=False))
 PHOTO='assets/img/tx-platform.jpg'
 def rvh(t='Revolte'): return f'<span class="cp-rvh"><i aria-hidden="true">{MARK}</i>{t}</span>'
+DOCK_RV=f'<span class="cp-dk__t cp-dk__rv"><i aria-hidden="true">{MARK}</i><span class="cp-dk__n"><b>Revolte</b></span></span>'
 def hero(s,key,comp,ph):
     t=s.find(class_='pg-hero__t');v=s.find(class_='pg-hero__v')
     ctas=''.join(f'<a class="cp-btn {"cp-btn--w" if i==0 else "cp-btn--od"}" href="{a.get("href","#")}">{a.get_text(" ",strip=True)}{AR if i==0 else ""}</a>' for i,a in enumerate(t.find(class_='pg-ctas').find_all('a')))
@@ -61,19 +62,23 @@ def hero(s,key,comp,ph):
         cells=[[inner(d) for d in r.find_all('div',recursive=False)] for r in rows[1:]]
         them=''.join(f'<div><dt>{c[0]}</dt><dd>{c[1]}</dd></div>' for c in cells)
         us=''.join(f'<div><dt>{c[0]}</dt><dd>{CK}<span>{c[2]}</span></dd></div>' for c in cells)
-        stage=f'<div class="cp-them cp-rv"><span class="cp-them__h">{hd[1]}</span><dl>{them}</dl></div><div class="cp-us cp-rv"><div class="cp-us__h">{rvh(hd[2])}<span class="cp-dots" aria-hidden="true"><i></i><i></i><i></i></span></div><dl>{us}</dl></div>'
+        cards=f'<div class="cp-dk__cards"><div class="cp-them cp-rv"><span class="cp-them__h">{hd[1]}</span><dl>{them}</dl></div><div class="cp-us cp-rv"><div class="cp-us__h">{rvh(hd[2])}<span class="cp-dots" aria-hidden="true"><i></i><i></i><i></i></span></div><dl>{us}</dl></div></div>'
+        g='<span class="cp-dk__t cp-dk__g cp-dk__t--{}" aria-hidden="true"></span>'
+        tiles=g.format('s1')+f'<span class="cp-dk__t cp-dk__t--s3"><i aria-hidden="true">{LOGOS[comp]}</i><span class="cp-dk__n"><b>{comp}</b></span></span>'+DOCK_RV+g.format('s3')+g.format('s1')
+        stage=f'<div class="cp-dk cp-dk--vs"><div class="cp-dk__bar">{tiles}</div></div>{cards}'
     else:
         hh=[inner(x) for x in v.find(class_='a-sfh').find_all('span')]
-        items=''.join(f'<a href="{d.a["href"]}"><span><b>{NAME[d.a["href"]]}</b><em>{inner(d.find(class_="a-lab"))}</em></span>{AR}</a>' for d in v.find(class_='a-sfb').find_all('div',recursive=False))
-        stage=f'<div class="cp-us cp-us--links cp-rv"><div class="cp-us__h">{rvh()}<span class="cp-us__k">{hh[0]}</span></div><nav>{items}</nav></div>'
+        its=[(d.a["href"],NAME[d.a["href"]],inner(d.find(class_="a-lab"))) for d in v.find(class_='a-sfb').find_all('div',recursive=False)]
+        def tile(i,sz): h,n,l=its[i];return f'<a class="cp-dk__t cp-dk__t--{sz}" href="{h}"><i aria-hidden="true">{LOGOS[n]}</i><span class="cp-dk__n"><b>{n}</b><em>{l}</em></span></a>'
+        tiles=tile(0,'s1')+tile(1,'s2')+tile(2,'s3')+DOCK_RV+tile(3,'s3')+tile(4,'s2')+tile(5,'s1')
+        lst=''.join(f'<a href="{h}"><i class="cp-lg" aria-hidden="true">{LOGOS[n]}</i><span><b>{n}</b><em>{l}</em></span>{AR}</a>' for h,n,l in its)
+        stage=f'<div class="cp-dk"><span class="cp-dk__k">{hh[0]}</span><div class="cp-dk__bar">{tiles}</div></div><nav class="cp-dk__list" aria-label="{hh[0]}">{lst}</nav>'
     tl=t.find(class_='a-trustline')
-    return f'''<section class="cp-hero dark"><div aria-hidden="true" class="cp-hero__ph" style="background-image:url({PHOTO})"></div><div class="cp-w">{crumb}<h1 class="cp-sr">{inner(t.find("h1"))}</h1>
+    return f'''<section class="cp-hero cp-hero--dock dark"><div class="cp-w">{crumb}<h1 class="cp-sr">{inner(t.find("h1"))}</h1>
 <div class="cp-hero__g"><p class="cp-h1">{inner(t.find(class_="x-dh1"))}</p>
 <div class="cp-hero__r"><p class="cp-lede">{inner(t.find(class_="pg-lede"))}</p><div class="cp-ctas">{ctas}</div></div></div></div>
-<div class="cp-band{"" if comp else " cp-band--hub"}"><div class="cp-band__in">{stage}</div></div>
+<div class="cp-band cp-band--dock{"" if comp else " cp-band--hub"}"><div class="cp-band__in"><picture aria-hidden="true" class="cp-dk__ph"><source media="(max-width:760px)" srcset="assets/img/cmp-dock-m.jpg"><img alt="" src="assets/img/cmp-dock.jpg"></picture>{stage}</div></div>
 <div class="cp-w cp-hero__f">{f'<p class="cp-trust">{inner(tl)}</p>' if tl else '<span></span>'}{f'<p class="cp-cap">{inner(cap)}</p>' if cap else ''}</div></section>'''
-
-COMP=None
 def answer(w):
     a=w.find(class_='a-ans2');p=a.find('p');txt=inner(p)
     if '<' not in txt:
