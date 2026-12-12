@@ -52,19 +52,50 @@ cmap=('<div class="gx-tabs" role="tablist">'+''.join(f'<button aria-selected="{"
 F=BY['t-ai-sdlc']
 guides=''.join(f'<a href="{t["guide"]}"><b>{t["n"]}</b>{ARROW}</a>' for t in T if t.get('guide') and t['id']!='t-ai-sdlc-platform')
 
+# v413 hero: a globe of term tiles (Partha's Cosmos / Wix Harmony references). Bands of trapezoid tiles on a sphere.
+import math
+PERM=sorted(range(len(T)),key=lambda j:(j*37+11)%len(T))
+def _globe():
+    bands=[(10,18),(30,16),(50,12),(70,6)];out=[];i=0;N=len(T)
+    fills=['i0','w','k','g','i1','w','i2','g','k','i3','w','g','i4','w','k','i5','g','i6','w','i7']
+    for sgn in (1,-1):
+        for lat,n in bands:
+            lo,hi=lat-10,lat+10
+            w=2*math.pi*math.cos(math.radians(lo))/n-.028
+            f=math.cos(math.radians(hi))/math.cos(math.radians(lo))
+            a,b=(1-f)/2*100,(1+f)/2*100
+            clip=f'polygon({a:.2f}% 0,{b:.2f}% 0,100% 100%,0 100%)' if sgn>0 else f'polygon(0 0,100% 0,{b:.2f}% 100%,{a:.2f}% 100%)'
+            for k in range(n):
+                t=T[PERM[(i if sgn>0 else 52+((i-52)//1))%N]];fl=fills[(i*7+k)%len(fills)];lon=360/n*k+(9 if lat in(30,70) else 0)+(180 if sgn<0 else 0)
+                bg=f';--bp:{int(fl[1])*100/7:.2f}%' if fl[0]=='i' else ''
+                out.append(f'<span class="gx-tl gx-tl--{fl[0]}" data-t="{t["id"]}" data-lat="{sgn*lat}" data-lon="{lon:.2f}" style="--ry:{lon:.2f}deg;--rx:{-sgn*lat}deg;--w:{w:.4f};--cl:{clip};--dl:{(i*37)%104*11}ms{bg}"><b><u>{t["n"]}</u></b></span>')
+                i+=1
+    out.append('<span class="gx-tl gx-tl--cap gx-tl--k" data-lat="90" data-lon="0" style="--ry:0deg;--rx:-90deg;--dl:900ms"><b></b></span>')
+    out.append('<span class="gx-tl gx-tl--cap gx-tl--g" data-lat="-90" data-lon="0" style="--ry:0deg;--rx:90deg;--dl:900ms"><b></b></span>')
+    return ''.join(out)
+GLOBE=_globe()
+def _side():
+    pick=['t-ai-sdlc','t-context-engineering','t-approval-gate','t-long-running-agent','t-evidence-pack','t-flaky-test']
+    pick=[p for p in pick if p in BY] or [t['id'] for t in T[:6]]
+    while len(pick)<6: pick.append(T[len(pick)*5]['id'])
+    fl=['i6','k','i2','w','i0','g']
+    o=''
+    for j,pid in enumerate(pick[:6]):
+        t=BY[pid];bg=f' style="--bp:{int(fl[j][1])*100/7:.2f}%"' if fl[j][0]=='i' else ''
+        o+=f'<a class="gx-sd gx-sd--{j+1} gx-tl--{fl[j][0]}" href="#{t["id"]}"{bg}><span>{t["catn"]}</span><b>{t["n"]}</b></a>'
+    return o
+SIDE=_side()
+
 body=f'''
-<section class="gx-wh">
+<section class="gx-gb" id="ggb">
 <div class="ps-w">
-<div class="gx-wh__g"><h1 class="gx-h1">The language of AI software delivery, explained in practice<span class="fs">.</span></h1>
-<div class="gx-wh__r"><p class="gx-lede">What each term means, how it shows up in real engineering work, how Revolte applies it, and what it's often confused with.</p>
-<form class="gx-hq" id="ghf" role="search">{SEARCH}<label class="gx-sr" for="ghq">Search terms</label><input autocomplete="off" id="ghq" placeholder='Search terms, such as "MCP" or "flaky"' type="search"/><button aria-label="Search" type="submit">{ARROW}</button></form></div></div>
-<div class="gx-ig gx-rv">
-<svg aria-hidden="true" class="gx-ig__w" preserveAspectRatio="none" viewBox="0 0 1200 520"><path d="M344 142 C 392 142 386 215 434 215"/><path d="M344 378 C 392 378 386 305 434 305"/><path d="M856 142 C 808 142 814 215 766 215"/><path d="M856 378 C 808 378 814 305 766 305"/></svg>
-<div class="gx-ig__c gx-ig__c--1"><i>01</i><span>What it means</span><p>{F['def']}</p></div>
-<div class="gx-ig__c gx-ig__c--2"><i>02</i><span>{F['rows'][0][0]}</span><p>{F['rows'][0][1]}</p></div>
-<a class="gx-ig__t" href="#{F['id']}"><span class="gx-ig__k">{F['catn']}</span><b>{F['n']}</b><span class="gx-ig__az" aria-hidden="true">{''.join(f'<u>{c}</u>' for c in 'ABCDEFGHIJKLMNOPQRSTUVWXYZ')}</span></a>
-<div class="gx-ig__c gx-ig__c--3"><i>03</i><span>{F['rows'][1][0]}</span><p>{F['rows'][1][1]}</p></div>
-<div class="gx-ig__c gx-ig__c--4"><i>04</i><span>{F['rows'][2][0]}</span><p>{F['rows'][2][1]}</p></div>
+<div class="gx-gb__t"><h1 class="gx-h1">The language of AI software delivery, explained in practice<span class="fs">.</span></h1>
+<p class="gx-lede">What each term means, how it shows up in real engineering work, how Revolte applies it, and what it's often confused with.</p></div>
+<div class="gx-gb__s">
+<div class="gx-gb__sh" aria-hidden="true"></div>
+<div class="gx-gb__p" aria-hidden="true"><div class="gx-gb__g" id="ggl">{GLOBE}</div></div>
+{SIDE}
+<form class="gx-hq gx-gb__q" id="ghf" role="search">{SEARCH}<label class="gx-sr" for="ghq">Search terms</label><input autocomplete="off" id="ghq" placeholder="Search {len(T)} terms" type="search"/><button aria-label="Search" type="submit">{ARROW}</button></form>
 </div>
 <nav aria-label="Guides" class="gx-gl gx-rv"><span class="gx-eb">Read the guide</span><div>{guides}</div></nav>
 </div>
