@@ -41,9 +41,10 @@ def build():
     src=BS(raw,'html.parser');m=src.find('main');S=m.find_all('section',recursive=False);out=[]
     # 1 hero (v2: own homepage, architecture infographic) + 2 customer logos + proof
     # v491 (Partha): logo marquee lives inside the hero, at its foot
-    _h=EN.hero(S[0],txt,inner,ARROW,PH);_l=EN.logos(S[1],txt).replace('<section class="en-logos x-dark dark">','<div class="en-logos en-logos--in">').replace('</section>','</div>')
-    out.append(_h[:_h.rindex('</section>')]+_l+'</section>')
-    out.append(EN.proof(S[1],txt,inner))
+    # v497 (Partha): hero stops after the diagram; logos, metrics and badges share the next section
+    out.append(EN.hero(S[0],txt,inner,ARROW,PH))
+    _l=EN.logos(S[1],txt).replace('<section class="en-logos x-dark dark">','<div class="en-logos en-logos--p">').replace('</section>','</div>')
+    out.append(EN.proof(S[1],txt,inner).replace('<section class="en-proof x-dark dark">','<section class="en-proof en-proof--v2 x-dark dark">'+_l,1))
     # 3 challenge: three problem cards, each with its own infographic
     out.append(EN.challenge(S[2],txt,inner,head))
     # 4 how it works: a two-lane handoff diagram (Your teams lane / Revolte lane) on the Workflow Studio dotted canvas

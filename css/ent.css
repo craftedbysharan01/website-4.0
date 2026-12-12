@@ -554,3 +554,54 @@
 .aent .en-cd .en-pl--l{transform:translate(0,-50%)}
 .aent .en-cd .ig-chip--core{--s:14.67cqw!important}
 .aent .en-cd .en-pl{width:12.5cqw;height:3.7cqw;font-size:max(11px,1.15cqw);padding:0 1.2cqw}
+/* v497 (Partha): dashed routed lines with large radius; hero ends at the diagram; logos + metrics + badges in one open section */
+.aent .en-cd .ig-tr path{stroke-dasharray:4 5;stroke:rgba(255,255,255,.28)}
+.aent .en-hero{padding-bottom:clamp(40px,4vw,64px)}
+.aent .en-proof--v2{padding:0 0 clamp(56px,6vw,88px)!important;border-top:1px solid var(--en-line)}
+.aent .en-logos--p{padding:clamp(36px,3.6vw,52px) 0 clamp(40px,4vw,60px);border-top:0;background:none}
+.aent .en-logos--p .ps-w>.ps-mono{margin-bottom:32px}
+.aent .en-logos--p .en-mq ul{gap:112px;padding-right:112px}
+.aent .en-logos--p .en-mq .bl-c svg,.aent .en-logos--p .en-mq .bl-img{height:34px;max-width:200px}
+.aent .en-logos--p .en-mq .bl-c.k svg{height:46px}
+.aent .en-logos--p .en-mq .bl-c svg[aria-label="DCB Bank"]{height:20px}
+.aent .en-logos--p .en-mq .bl-img.bl-indium{height:25px}
+.aent .en-logos--p .en-mq .bl-img.bl-carbon-one{height:28px}
+.aent .en-logos--p .en-mq .bl-img.bl-hedge-legal{height:36px}
+.aent .en-proof--v2 .en-nums{border:0;border-radius:0;border-top:1px solid var(--en-line);border-bottom:1px solid var(--en-line)}
+.aent .en-proof--v2 .en-num{min-height:0;padding:clamp(28px,3vw,44px) clamp(20px,2.4vw,36px)}
+.aent .en-proof--v2 .en-num:first-child{padding-left:0}
+.aent .en-proof--v2 .en-num>b{font-size:clamp(64px,6.4vw,104px)}
+.aent .en-proof--v2 .en-tiles{margin:0;gap:0;border-bottom:1px solid var(--en-line)}
+.aent .en-proof--v2 .en-tiles li{border:0;border-radius:0;background:none;min-height:0;padding:clamp(22px,2.4vw,32px) clamp(16px,2vw,28px);gap:6px}
+.aent .en-proof--v2 .en-tiles li:first-child{padding-left:0}
+.aent .en-proof--v2 .en-tiles li+li{border-left:1px solid var(--en-line)}
+.aent .en-proof--v2 .en-tiles li>:first-child{height:40px;margin-bottom:14px}
+.aent .en-proof--v2 .en-tiles .bl-seal{width:40px;height:40px}
+.aent .en-proof--v2 .en-tiles li>img.bl-tie{height:40px}
+@media (max-width:900px){
+  .aent .en-proof--v2 .en-num,.aent .en-proof--v2 .en-tiles li{padding-left:0}
+  .aent .en-proof--v2 .en-tiles li+li{border-left:0}
+  .aent .en-proof--v2 .en-tiles li{border-top:1px solid var(--en-line)}
+  .aent .en-proof--v2 .en-tiles li:nth-child(2n){padding-left:16px;border-left:1px solid var(--en-line)}
+  .aent .en-logos--p .en-mq ul{gap:64px;padding-right:64px}
+  .aent .en-logos--p .en-mq .bl-c svg,.aent .en-logos--p .en-mq .bl-img{height:26px}
+}
+.aent .en-cd{aspect-ratio:1200/330;margin-top:clamp(28px,2.6vw,40px)}
+.aent .en-cd .ig-chip--core{--s:13.33cqw!important}
+.aent .en-hero{padding-bottom:24px}
+.aent .en-hero__c .en-h1{font-size:clamp(40px,4.8vw,70px)}
+.aent .en-logos--p{padding-top:22px}
+.aent .en-logos--p .ps-w>.ps-mono{margin-bottom:22px}
+.aent .en-proof--v2 .en-tiles li>:first-child{margin-bottom:14px!important}
+.aent .en-proof--v2 .en-tiles li{justify-content:flex-start}
+@media (max-width:760px){.aent .en-cd .ig-chip--core{--s:120px!important}}
+.aent .en-proof--v2 .en-tiles li>*{margin-top:0!important;margin-bottom:0!important}
+.aent .en-proof--v2 .en-tiles li>:first-child{margin-bottom:18px!important;flex:none}
+.aent .en-proof--v2 .en-tiles li{display:flex!important;flex-direction:column;justify-content:flex-start!important;height:auto!important}
+.aent .en-proof--v2 .en-tiles li>b{margin-top:0!important}
+@media (max-width:900px){.aent .en-proof--v2 .en-tiles li:last-child{grid-column:span 2}}
+.aent .en-proof--v2 .en-tiles li>:first-child{height:44px!important;width:auto}
+.aent .en-proof--v2 .en-tiles .bl-seal,.aent .en-proof--v2 .en-tiles .bl-ph{width:44px!important}
+.aent .en-proof--v2 .en-tiles li>img.bl-tie{height:44px!important}
+.aent .en-proof--v2 .en-tiles .bl-pat{width:36px!important;padding:4px 0}
+.aent .en-proof--v2 .en-tiles li>b{padding-top:0!important}

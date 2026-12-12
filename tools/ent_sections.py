@@ -46,18 +46,19 @@ def hero(h, txt, inner, ARROW, PH):
     _nav = _BS(open('../index.html').read(), 'html.parser').select_one('#nav .logo svg path')
     MARKF = f'<svg aria-hidden="true" viewBox="1.4 2 27.4 17" fill="none">{_nav}</svg>'
     # v496 (Partha): pills sit out at the left and right edges, staggered (not on matching rows)
-    W, H, CY, CS, PW = 1200, 380, 190, 176, 150
+    W, H, CY, CS, PW = 1200, 330, 165, 160, 150
     CX = W // 2
     BL, BR = 440, 760
-    tys = [38, 112, 196, 262, 338]; tox = [0, 46, 14, 70, 22]
-    rys = [24, 88, 150, 222, 288, 352]; rox = [30, 0, 58, 12, 44, 6]
+    tys = [30, 96, 170, 230, 300]; tox = [0, 46, 14, 70, 22]
+    rys = [22, 78, 132, 194, 250, 308]; rox = [30, 0, 58, 12, 44, 6]
     def route(y, ex, left):
         sx = CX - CS // 2 if left else CX + CS // 2
         bx = BL if left else BR; hx = bx + 12 if left else bx - 12
         s = -1 if left else 1
-        if abs(y - CY) < 14: return f'M{sx} {CY}H{bx}Q{bx + s * -0} {CY} {bx} {CY}V{y}H{ex}' if y != CY else f'M{sx} {CY}H{ex}'
-        dy = 12 if y > CY else -12
-        return f'M{sx} {CY}H{hx}Q{bx} {CY} {bx} {CY + dy}V{y - dy}Q{bx} {y} {bx + s * 12} {y}H{ex}'
+        if abs(y - CY) < 8: return f'M{sx} {CY}C{bx} {CY} {bx} {y} {ex} {y}'
+        r = min(48, abs(y - CY) / 2)
+        dy = r if y > CY else -r
+        return f'M{sx} {CY}H{bx + (r if left else -r)}Q{bx} {CY} {bx} {CY + dy}V{y - dy}Q{bx} {y} {bx + s * r} {y}H{ex}'
     lend = [o + PW for o in tox]; rend = [W - o - PW for o in rox]
     paths = [route(y, e, True) for y, e in zip(tys, lend)] + [route(y, e, False) for y, e in zip(rys, rend)]
     tr_ = ''.join(f'<path d="{d}"/>' for d in paths)
@@ -106,13 +107,13 @@ def proof(s, txt, inner):
         a, b = k.rsplit(' ', 1)
         m = re.match(r'([0-9.,]+)(.*)', b)
         bb = f'{m.group(1)}<span class="en-sfx">{m.group(2)}</span>' if m and m.group(2) else b
-        nums += f'<div class="en-num"><span class="ps-mono">{a}</span><b>{bb}</b><p>{inner(d.p)}</p>{vis[i]}</div>'
+        nums += f'<div class="en-num"><span class="ps-mono">{a}</span><b>{bb}</b><p>{inner(d.p)}</p></div>'
     rb = {'TiE50': tie(), '#4': phlogo()}
     pat = '<svg class="bl-pat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>'
     tiles = ''.join(f'<li>{rb.get(txt(x.b), pat)}<b>{txt(x.b)}</b><span>{txt(x).replace(txt(x.b), "", 1).strip()}</span></li>' for x in s.select('.a-recog span'))
     tiles += f'<li>{seal("SOC 2")}<b>SOC 2 Type 2</b><span>Independently audited</span></li><li>{seal("GDPR")}<b>GDPR</b><span>DPA in every Enterprise agreement</span></li>'
     return (f'<section class="en-proof x-dark dark"><div class="ps-w"><div class="en-nums">{nums}</div>'
-            f'<p class="au-note">{txt(s.select_one(".a-fine"))}</p><ul class="en-tiles">{tiles}</ul></div></section>')
+            f'<ul class="en-tiles">{tiles}</ul></div></section>')
 
 
 def logos(s, txt):
