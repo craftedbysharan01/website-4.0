@@ -661,3 +661,8 @@ main.cp .cp-ov.is-mid li .cp-ck{opacity:.9}
 @media (max-width:1000px){main.cp .cp-ovl{grid-template-columns:1fr 1fr}}
 @media (max-width:760px){main.cp .cp-venn{--d:46vw;margin-bottom:28px}main.cp .cp-venn__n{font-size:14px}main.cp .cp-venn__n img,main.cp .cp-venn__n svg{display:none}main.cp .cp-venn__t--rv{font-size:18px}main.cp .cp-ovl{grid-template-columns:1fr}}
 @media (max-width:760px){main.cp .cp-venn__n .cp-lg{display:none}}
+/* v395: no fill until the header sticks */
+main.cp .cp-vt__h{background:#fff;box-shadow:0 0 0 100vmax #fff;transition:top .3s ease,background-color .2s ease,box-shadow .2s ease}
+main.cp .dark .cp-vt__h{background:#0e0e0f;box-shadow:0 0 0 100vmax #0e0e0f}
+main.cp .cp-vt__h.is-stuck{background:#f5f5f6;box-shadow:0 0 0 100vmax #f5f5f6}
+main.cp .dark .cp-vt__h.is-stuck{background:#141416;box-shadow:0 0 0 100vmax #141416}
