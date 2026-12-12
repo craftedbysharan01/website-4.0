@@ -24,7 +24,7 @@ def brand_of(t):
         if re.search(r'\b'+re.escape(k)+r'\b',t): return n
 def add_logos(doc):
     """Partha (Dec 11): every brand slot shows its logo; tables show logos with the names."""
-    sel='.cp-vt__h [role=columnheader]:not(.is-rv), .cp-them__h, .cp-tbl thead th, .cp-pick a > span, .cp-ld__t a, .cp-l4__t a, .cp-us--links nav a b, .cp-card__v b'
+    sel='.cp-vt__h [role=columnheader]:not(.is-rv), .cp-them__h, .cp-tbl thead th, .cp-pick a > span, .cp-pk__n, .cp-ld__t a, .cp-l4__t a, .cp-us--links nav a b, .cp-card__v b'
     for el in doc.select(sel):
         if el.find(class_='cp-lg') or 'x-us' in (el.get('class') or []): continue
         n=brand_of(el.get_text(' ',strip=True))
@@ -164,8 +164,14 @@ def land(d):
         out+=f'<div class="cp-l4__c{" is-rv" if rv else ""}">{chip}<h3>{inner(c.h3)}</h3><p>{inner(c.p)}</p><div class="cp-l4__t">{inner(c.find(class_="a-tools"))}</div></div>'
     return f'<div class="cp-l4 cp-rv">{out}</div>'
 def pick(d):
-    out=''.join(f'<a href="{a["href"]}"><b>{inner(a.b)}</b><span>{inner(a.find("span"))}</span>{AR}</a>' for a in d.find_all('a',recursive=False))
-    return f'<div class="cp-pick cp-rv">{out}</div>'
+    # Partha (Dec 12, v375): same layout as "Under the hood" on Plan and specify: big name with logo left, need right, arrow
+    out=''
+    for a in d.find_all('a',recursive=False):
+        n=inner(a.find('span'));rv=n.strip()=='Revolte'
+        if '(' in n: x=n.index('(');n=n[:x].rstrip()+f'<small>{n[x:]}</small>'
+        nm=f'<i class="cp-lg cp-lg--rv" aria-hidden="true">{MARK}</i>{n}' if rv else n
+        out+=f'<a class="{"is-rv" if rv else ""}" href="{a["href"]}"><b class="cp-pk__n">{nm}</b><span>{inner(a.b)}</span>{AR}</a>'
+    return f'<div class="cp-pk cp-rv">{out}</div>'
 def cards(d):
     out=''
     for a in d.find_all('a',recursive=False):
@@ -204,7 +210,7 @@ def build(key):
                     elif 'a-ovl' in c1: body+=ovl(c,ph)
                     elif 'a-lay' in c1: body+=lay(c)
                     elif 'a-land' in c1: body+=land(c)
-                    elif 'a-pick' in c1: body+=pick(c)
+                    elif 'a-pick' in c1: body+=pick(c);dark=True;k='cp-sec--pick'
                     elif 'a-cards6' in c1: body+=cards(c)
                     else: raise SystemExit(f'{key}: unhandled block {c1}')
                 body+=note(w)
