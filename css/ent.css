@@ -700,3 +700,4 @@
 @media (prefers-reduced-motion:reduce){.aent .en-hx__sv .tw{animation:none}.aent .en-hx__sv .sa{display:none}}
 @media (max-width:1180px){.aent .en-hx__big{height:450px}}
 .aent .en-hx__face header .ae-live{color:rgba(255,255,255,.8)!important}
+.aent .en-cd{margin-top:clamp(40px,3.8vw,56px)}
