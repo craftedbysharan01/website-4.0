@@ -580,3 +580,6 @@
 #p-gloss .gx-gc[data-i="4"]{--gb:#f8f5ee;--g1:#f3e2b8;--g2:#efe8da;--gx1:85%;--gx2:15%}
 #p-gloss .gx-gc[data-i="5"]{--gb:#f8f1f2;--g1:#f7cfd6;--g2:#f2e3e6;--gy1:85%;--gy2:15%}
 #p-gloss .gx-gc[data-i="6"]{--gb:#f2f5f9;--g1:#cfd9ea;--g2:#e5eaf2}
+/* v430 (Partha): guide names bigger, one line, centred in the card; card hugs the name */
+@media (min-width:1101px){#p-gloss .gx-gb--l .gx-gc{width:auto;min-height:0;padding:18px 24px;justify-content:center;align-items:center;text-align:center}}
+#p-gloss .gx-gb--l .gx-gc b{font-size:clamp(16px,1.25vw,19px);font-weight:500;line-height:1.2;letter-spacing:-.015em;white-space:nowrap}
