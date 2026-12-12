@@ -628,3 +628,9 @@
 .aent .en-rvx .rvx-v{margin-bottom:clamp(28px,3vw,44px)}
 .aent .en-cd{margin-top:clamp(24px,2.4vw,36px)}
 .aent .en-hero{padding-top:clamp(104px,8.4vw,124px)}
+/* v505: challenge head split (Partha): title left, lighter lede right */
+.aent .en-chal .ps-cx__head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:clamp(32px,6vw,112px);align-items:end;max-width:none}
+.aent .en-chal .ps-cx__head .ps-eb{grid-column:1}
+.aent .en-chal .ps-cx__head .ps-h2{grid-column:1;margin-bottom:0}
+.aent .en-chal .ps-cx__head .ps-cx__lede{grid-column:2;grid-row:1/span 2;align-self:end;margin:0;font-size:15px;line-height:1.65;color:rgba(255,255,255,.56);max-width:520px;justify-self:end}
+@media (max-width:900px){.aent .en-chal .ps-cx__head{grid-template-columns:1fr}.aent .en-chal .ps-cx__head .ps-cx__lede{grid-column:1;grid-row:auto;justify-self:start;margin-top:20px}}
