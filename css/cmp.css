@@ -789,3 +789,15 @@ main.cp .cp-fit__c:not(.is-rv){background:#f4f4f5}
 main.cp .cp-fit__c:not(.is-rv) .cp-fit__h{background:#e9e9eb}
 main.cp .cp-fit__i--n{background:#8a8a90}
 @media (max-width:760px){main.cp .cp-fit__c.is-rv{order:-1}}
+/* v402: competitor steps use the same card layout as the Revolte workflow, in dull grey */
+main.cp .cp-two{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);align-items:stretch}
+main.cp .cp-flow.is-them{padding:clamp(20px,3vw,44px);border-radius:8px;background:#eeeeef}
+main.cp .cp-flow.is-them .cp-flow__in{height:100%;box-sizing:border-box;padding:clamp(20px,2.4vw,34px);border-radius:8px;background:#e3e3e5;border:1px solid #d6d6d9}
+main.cp .cp-flow.is-them h3{margin:0 0 24px;font:500 15px/1.3 var(--body);letter-spacing:0;text-transform:none;color:#6f6f76}
+main.cp .cp-flow.is-them ol{display:grid;gap:12px;position:relative}
+main.cp .cp-flow.is-them ol::before{content:"";position:absolute;left:33px;top:20px;bottom:20px;border-left:1px dashed #c4c4c8}
+main.cp .cp-flow.is-them li{position:relative;align-items:center;gap:16px;padding:16px 18px 16px 16px;border:1px solid #d3d3d6;border-top:1px solid #d3d3d6;border-radius:8px;background:#ececee;font:400 clamp(14px,1.1vw,15.5px)/1.4 var(--body);color:#7a7a80}
+main.cp .cp-flow.is-them li:first-child{border-top:1px solid #d3d3d6}
+main.cp .cp-flow.is-them i{display:grid;place-items:center;flex:none;width:36px;height:36px;border-radius:6px;background:#e0e0e3;border:1px solid #cfcfd3;font:500 11px/1 var(--mono);color:#8a8a90}
+@media (max-width:1000px){main.cp .cp-two{grid-template-columns:1fr}}
+@media (max-width:760px){main.cp .cp-flow.is-them{padding:12px}main.cp .cp-flow.is-them li{padding:14px 14px 14px 12px;gap:12px}}

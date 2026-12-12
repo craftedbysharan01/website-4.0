@@ -101,7 +101,7 @@ def two(d,ph):
     for c in d.find_all('div',recursive=False):
         rv='rv' in c.get('class',[]);li=c.find_all('li')
         if rv: out+=f'<div class="cp-flow is-rv"><div class="cp-flow__in"><h3>{rvh(inner(c.find(class_="a-th")))}</h3><ol>'+''.join(f'<li><i>{i+1:02d}</i><span>{inner(x)}</span></li>' for i,x in enumerate(li))+'</ol></div></div>'
-        else: out+=f'<div class="cp-flow"><h3>{inner(c.find(class_="a-th"))}</h3><ol>'+''.join(f'<li><i>{i+1:02d}</i><span>{inner(x)}</span></li>' for i,x in enumerate(li))+'</ol></div>'
+        else: out+=f'<div class="cp-flow is-them"><div class="cp-flow__in"><h3>{inner(c.find(class_="a-th"))}</h3><ol>'+''.join(f'<li><i>{i+1:02d}</i><span>{inner(x)}</span></li>' for i,x in enumerate(li))+'</ol></div></div>'
     return f'<div class="cp-two cp-rv">{out}</div>'
 def lab(h): return re.sub(r"<[^>]+>","",h)
 def vt(sc):
