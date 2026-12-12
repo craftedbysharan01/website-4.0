@@ -147,15 +147,22 @@ def build():
     # 10 deployment
     out.append(EN.deployment(S[9],txt,inner,head,use))
     # 11 working with Revolte
-    s=S[10];st=''.join(f'<div><span class="ps-mono">{txt(d.select_one(".a-lab"))}</span><h3>{inner(d.h3)}</h3><p>{inner(d.p)}</p></div>' for d in s.select('.a-tl > div'))
+    s=S[10]
+    # v524 (Partha): phases on the site's timeline layout (Solutions Modernisation .ps-tl: ruler, orange line, staggered rows)
+    TLI=['i-play','i-chart','i-layers','i-trend'];WHO=[('i-usercheck','Your team',0),('i-chart','Delivery Intelligence',1),('i-usercheck','Every team',0),('i-usercheck','Your engineers',0)]
+    ph=s.select('.a-tl > div')
+    ticks=''.join('<i class="b"></i>' if k%4==0 else '<i></i>' for k in range(33))
+    labs=''.join(f'<span style="left:{k*25}%">{txt(d.select_one(".a-lab"))}</span>' for k,d in enumerate(ph))
+    lis=''.join(f'<li class="ps-tl__c" style="--x:{k*16}%"><span aria-hidden="true" class="ps-tl__ic"><svg class="i"><use href="#{TLI[k]}"></use></svg></span><div class="ps-tl__m"><h3>{inner(d.h3)}</h3><p>{inner(d.p)}</p><small aria-hidden="true">{txt(d.select_one(".a-lab"))}</small></div><span class="ps-tl__who{" ps-tl__who--rv" if WHO[k][2] else ""}"><svg class="i"><use href="#{WHO[k][0]}"></use></svg>{WHO[k][1]}</span></li>' for k,d in enumerate(ph))
+    st=f'<div class="ps-tl en-ptl"><div aria-hidden="true" class="ps-tl__ruler"><div class="ps-tl__ticks">{ticks}</div><div class="ps-tl__labs">{labs}</div></div><div aria-hidden="true" class="ps-tl__now"></div><ol class="ps-tl__list">{lis}</ol></div>'
     inc=''.join(f'<div>{CK}<h3>{txt(d.h3)}</h3><p>{inner(d.p)}</p></div>' for d in s.select('.a-inc > div'))
     pb=s.select_one('.a-pricebox');pl=''.join(f'<li>{CK}<span>{inner(li)}</span></li>' for li in pb.select('li'))
     bt=s.select_one('.a-built')
-    out.append(sec(head(s)+f'<div class="au-steps" style="--c:4">{st}</div><div class="ae-wwr"><div class="ae-inc">{inc}</div><div class="ae-price"><span class="ps-mono">{txt(pb.select_one(".a-lab"))}</span><h3>{inner(pb.h3)}</h3><ul>{pl}</ul><a class="ps-btn ps-btn--w" href="#demo">{txt(pb.select_one("a.btn"))} {ARROW}</a></div></div><div class="ae-built"><b>{txt(bt.select_one(".a-k"))}</b><div><h3>{inner(bt.h3)}</h3><p>{txt(bt.p)}</p></div></div>',True,'ae-work'))
+    out.append(sec(head(s)+f'{st}<div class="ae-wwr"><div class="ae-inc">{inc}</div><div class="ae-price"><span class="ps-mono">{txt(pb.select_one(".a-lab"))}</span><h3>{inner(pb.h3)}</h3><ul>{pl}</ul><a class="ps-btn ps-btn--w" href="#demo">{txt(pb.select_one("a.btn"))} {ARROW}</a></div></div><div class="ae-built"><b>{txt(bt.select_one(".a-k"))}</b><div><h3>{inner(bt.h3)}</h3><p>{txt(bt.p)}</p></div></div>',True,'ae-work'))
     # 12 evaluation resources + FAQ
     s=S[11];RH={'Trust Center: policies, sub-processors and the SOC 2 report':'#ent-security','How to evaluate AI SDLC platforms':'glossary-ai-sdlc.html','Governing AI agents in the software lifecycle':'glossary-agent-governance.html'}
     # v488 (Partha): illustrated cards, cover image + a small illustration per resource
-    CV=['assets/blog/cv-governance-and-trust.jpg','assets/blog/cv-evidence-and-quality.jpg','assets/blog/cv-agentic-sdlc.jpg']
+    CV=['assets/img/tx-governance.jpg','assets/img/tx-why-revolte.jpg','assets/img/tx-context-studio.jpg']  # v524: Solutions closing gradients
     IL=[f'<span class="en-rc__seals">{seal("SOC 2 Type 2")}{seal("GDPR")}</span>',
         '<span class="en-rc__doc"><i class="is-h"></i>'+''.join(f'<span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><i style="width:{w}%"></i></span>' for w in (78,62,84,56))+'</span>',
         '<span class="en-rc__flow">'+''.join(f'<span><svg class="i"><use href="#{ic}"></use></svg>{t}</span>' for ic,t in (('i-bot','Agent'),('i-usercheck','Approval'),('i-list','Audit')))+'</span>']
@@ -185,7 +192,7 @@ def build():
     if d and meta.get('description'): d['content']=meta['description']
     for x in doc.find_all('script',type='application/ld+json'): x.decompose()
     ld=src.find('script',type='application/ld+json')
-    html=str(doc).replace('</body>',(str(ld)+'\n' if ld else '')+'<script src="js/ent.js" defer></script>\n'+"<script>(function(){var c=document.querySelectorAll('.au-stat,.au-steps,.au-canvas,.au-pairs,.ae-waves,.ae-di,.ae-nums,.ae-flow,.en-num,.en-cc,.en-gp');if(!('IntersectionObserver'in window)){[].forEach.call(c,function(x){x.classList.add('is-in')});return}[].forEach.call(c,function(x){var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){x.classList.add('is-in');io.disconnect()}},{threshold:.25});io.observe(x)})})();</script>\n</body>")
+    html=str(doc).replace('</body>',(str(ld)+'\n' if ld else '')+'<script src="js/ent.js" defer></script>\n'+"<script>(function(){var c=document.querySelectorAll('.au-stat,.au-steps,.au-canvas,.au-pairs,.ae-waves,.ae-di,.ae-nums,.ae-flow,.en-num,.en-cc,.en-gp,.ps-tl');if(!('IntersectionObserver'in window)){[].forEach.call(c,function(x){x.classList.add('is-in')});return}[].forEach.call(c,function(x){var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){x.classList.add('is-in');io.disconnect()}},{threshold:.25});io.observe(x)})})();</script>\n</body>")
     html=re.sub(r'<p class="au-note">Illustrative[^<]*</p>','',html)  # v507 (Partha): no 'Illustrative example' notes on this page
     html=brandify(html)
     open(ROOT+'/why-revolte.html','w').write(html);print('why-revolte',len(out),'sections')

@@ -212,23 +212,24 @@ def deployment(s, txt, inner, head, use):
         ([CP], [SB, CODE], "Your engineers' machines", '<span class="en-tz__t">$ revolte run</span>'),
         ([], [CP, SB, CODE], 'Your data centre', ''),
     ]
-    # v517 (Partha: reimagine, check references or reuse). References: list of options beside ONE changing architecture
-    # picture (Cartesia, Agentmail, Retool, Better Stack on Mobbin). Our own take: the picture never changes shape. The same
-    # three parts (control plane, sandboxes, your code) slide across one boundary line as the model changes, so the answer
-    # to "what runs where" is visible at a glance. Options list = plain rows, orange square on the active one.
-    parts = [CP, SB, CODE]
-    side = [['L' if x in pl[0] else 'R' for x in parts] for pl in place]
-    rows, names = '', ''
+    # v524 (Partha: at least four visual cards, in the live theme, infographic): one card per model. Top = the site's
+    # gradient photo with a glass diagram of what runs where (Revolte | your side); bottom = label, name, description.
+    BG = ['assets/img/tx-platform.jpg', 'assets/img/tx-integrations.jpg', 'assets/img/tx-workflows.jpg', 'assets/img/tx-governance.jpg']
+    def chip(x):
+        return f'<span class="en-dc__c">{ICON(x[0])}<b>{x[1]}</b></span>'
+    cards = ''
     for i, d in enumerate(s.select('.a-dpgrid > div')):
-        l = txt(d.select_one('.a-lab'))
-        rows += (f'<div class="en-dm__i{" is-on" if i == 0 else ""}"><button type="button" aria-expanded="{"true" if i == 0 else "false"}">'
-                 f'<i></i><b>{inner(d.h3)}</b><span class="ps-mono">{l}</span></button><div class="en-dm__d"><p>{txt(d.p)}</p></div></div>')
-        names += f'<span class="n{i}"><b>{place[i][2]}</b>{("<em>" + place[i][3] + "</em>") if place[i][3] else ""}</span>'
-    chips = ''.join(f'<div class="en-dm__c c{j}">{ICON(x[0])}<span><b>{x[1]}</b><small>{x[2]}</small></span></div>' for j, x in enumerate(parts))
-    stage = (f'<div class="en-dm__st" aria-hidden="true"><div class="en-dm__h is-rv">{ICON("i-mark")}<b>Revolte</b></div>'
-             f'<div class="en-dm__h is-you">{names}</div><i class="en-dm__bd"><i></i></i><p class="en-dm__none">Nothing runs here</p>{chips}</div>')
+        L, R, rn, rx = place[i]
+        left = ''.join(chip(x) for x in L) or '<span class="en-dc__none">Nothing runs here</span>'
+        right = ''.join(chip(x) for x in R)
+        vis = (f'<span class="en-dc__v" style="background-image:url({BG[i]})" aria-hidden="true"><span class="en-dc__g">'
+               f'<span class="en-dc__z is-rv"><em>{ICON("i-mark")}Revolte</em>{left}</span>'
+               f'<span class="en-dc__z"><em>{rn}</em>{right}{("<span class=en-dc__x>" + rx + "</span>") if rx else ""}</span></span></span>')
+        cards += (f'<div class="en-dc">{vis}<div class="en-dc__b"><span class="ps-mono">{txt(d.select_one(".a-lab"))}</span>'
+                  f'<h3>{inner(d.h3)}</h3><p>{txt(d.p)}</p></div></div>')
+    stage = ''
     sm = s.select_one('.a-same')
     return (f'<section class="ps-cx au-sec en-dep" id="deploy"><div class="ps-w">{head(s)}'
-            f'<div class="en-dm" data-m="0" data-side="{",".join("".join(x) for x in side)}"><div class="en-dm__l">{rows}</div>{stage}</div>'
+            f'<div class="en-dcs">{cards}</div>'
             f'<div class="en-gbar en-gbar--b"><span>{ICON("i-shield")}<b>{txt(sm.b)}</b></span><em>{txt(sm.span)}</em></div>'
             f'</div></section>')
