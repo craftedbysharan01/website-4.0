@@ -56,7 +56,7 @@ def hero(h, txt, inner, ARROW, PH):
 </div>
 <div class="en-side en-side--r"><span class="ps-mono">Your systems and cloud</span><ul>{sl}</ul></div>
 </div>
-<p class="au-illu en-illu">{txt(h.select_one('.a-illu'))}</p></div>
+</div>
 <ul class="en-trust">{tr}</ul>
 </section>'''
 
