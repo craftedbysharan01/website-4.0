@@ -128,16 +128,17 @@ def challenge(s, txt, inner, head):
     # v490 (Partha): same component and quality as "How a workflow is built" on Workflows & Agents (.rvx cards, rv-* product UI)
     lis = s.select('.a-plist li')
     I = lambda n: f'<svg class="i"><use href="#{n}"></use></svg>'
-    ok = f'<span class="d">{I("i-check")}</span>'
-    wt = f'<span class="d w">{I("i-clock")}</span>'
-    no = f'<span class="d x">{I("i-x")}</span>'
+    # v498 (Partha): problem cards, no positive cues; one plain status dot instead of icons in rings
+    ok = '<span class="en-dt is-n"></span>'
+    wt = '<span class="en-dt is-w"></span>'
+    no = '<span class="en-dt is-x"></span>'
     st = lambda d, b, em, sm, c='': f'<div class="rv-st"><span class="dd">{d}</span><b>{b}</b><em{c}>{em}</em><small>{sm}</small></div>'.replace('<span class="dd">', '').replace('</span><b>', '<b>', 1) if False else f'<div class="rv-st">{d}<b>{b}</b><em{c}>{em}</em><small>{sm}</small></div>'
     amber = ' style="color:var(--rv-am)"'
     red = ' style="color:var(--rv-rd)"'
     pill = lambda ic, t: f'<div style="display:flex;justify-content:center;padding:8px 0 2px"><span class="rv-pill s-plain" style="gap:6px;padding:4px 10px;border:1px solid var(--rv-hl2);background:#0f0f10"><svg class="i" style="width:12px;height:12px"><use href="#{ic}"></use></svg>{t}</span></div>'
     v = [
         '<div class="rv-card" style="padding:8px">'
-        + st(ok, 'Code written with AI', '12 min', 'Editor assistant')
+        + st(ok, 'Code written with AI', '12 min', 'Editor assistant', ' style="color:var(--rv-mu)"')
         + st(wt, 'Tests', 'Waiting 2 days', 'Same people as before', amber)
         + st(wt, 'Review', 'Waiting 3 days', 'Same people as before', amber)
         + '</div>',
@@ -153,7 +154,7 @@ def challenge(s, txt, inner, head):
         + pill('i-shield', 'Security can’t sign off')
         + '</div>',
     ]
-    cards = ''.join(f'<article class="rvx-c"><div class="rvx-v"><div class="rvc">{v[i]}</div></div><div class="rvx-t"><small>{i + 1:02d}</small><h3>{inner(li.b)}</h3><p>{inner(li.span)}</p></div></article>' for i, li in enumerate(lis))
+    cards = ''.join(f'<article class="rvx-c"><div class="rvx-v"><div class="rvc">{v[i]}</div></div><div class="rvx-t"><h3>{inner(li.b)}</h3><p>{inner(li.span)}</p></div></article>' for i, li in enumerate(lis))
     return (f'<section class="ps-cx au-sec ps-cx--d x-dark dark en-chal"><div class="ps-w">{head(s)}<div class="rvx-grid c3 en-rvx">{cards}</div></div></section>')
 
 

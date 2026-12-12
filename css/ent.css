@@ -605,3 +605,8 @@
 .aent .en-proof--v2 .en-tiles li>img.bl-tie{height:44px!important}
 .aent .en-proof--v2 .en-tiles .bl-pat{width:36px!important;padding:4px 0}
 .aent .en-proof--v2 .en-tiles li>b{padding-top:0!important}
+/* v498: problem cards use a single status dot */
+.aent .en-rvx .rv-st{grid-template-columns:14px 1fr auto}
+.aent .en-rvx .en-dt{grid-row:span 2;align-self:start;margin-top:7px;width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.3)}
+.aent .en-rvx .en-dt.is-w{background:var(--rv-am)}
+.aent .en-rvx .en-dt.is-x{background:var(--rv-rd)}
