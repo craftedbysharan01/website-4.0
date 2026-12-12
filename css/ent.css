@@ -528,3 +528,4 @@
 .aent .en-cd{max-width:1000px}
 .aent .en-cd .en-cd__k:not(.en-cd__k--r){left:16%!important;transform:translate(-50%,-50%)}
 @media (max-width:760px){.aent .en-cd .ig-chip--t{--s:46px!important}.aent .en-cd{gap:8px}}
+.aent .en-hero .en-logos--in{margin-top:clamp(40px,4vw,56px)}

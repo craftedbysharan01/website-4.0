@@ -70,7 +70,6 @@ def hero(h, txt, inner, ARROW, PH):
 <div class="ps-ctas en-ctas"><a class="ps-btn ps-btn--w" href="#">{txt(ct[0])} {ARROW}</a><a class="ps-btn ps-btn--d" href="#ent-security">{txt(ct[1])}</a></div>
 </div>
 <div class="ps-w">{cd}</div>
-<ul class="en-trust">{tr}</ul>
 </section>'''
 
 
