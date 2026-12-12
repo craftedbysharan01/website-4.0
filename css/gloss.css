@@ -715,3 +715,8 @@
 @media (max-width:760px){#p-gloss .gx-cv>.gx-gs{display:none}#p-gloss .gx-cv::before{top:56px;bottom:56px}}
 /* v444 (Partha: white felt empty): light pastel gradient image with grain behind the hero, centre kept light for the text */
 #p-gloss .gx-gb--l{background:#f6f6f5 url(../assets/glossary/hero-tone.jpg) center/cover}
+/* v445 (Partha): full-bleed light blue motion-blur image (leaves seen from a moving train, no landscape) and white guide chips */
+#p-gloss .gx-gb--l{background:#eaf1f8 url(../assets/glossary/hero-motion.jpg) center/cover}
+#p-gloss .gx-gb--l .gx-gc{background:#fff!important;box-shadow:0 1px 2px rgba(20,30,50,.06),inset 0 0 0 1px rgba(20,30,50,.08)}
+#p-gloss .gx-gb--l .gx-gc::before{display:none}
+#p-gloss .gx-gl--m a{background:#fff!important;border-color:transparent!important;box-shadow:0 1px 2px rgba(20,30,50,.06),inset 0 0 0 1px rgba(20,30,50,.08)}
