@@ -92,9 +92,9 @@ def _win(c,t,nm):
     return (f'<div class="gx-wn"><div class="gx-wn__bar"><i></i><i></i><i></i><span>Revolte glossary</span></div><div class="gx-wn__b">'
             f'<span class="gx-wn__k">{c["h"]}</span><h4>{nm}</h4><p class="gx-wn__d">{_first(t)}</p><ul>{rows}</ul>'+(f'<div class="gx-wn__rel"><span>Related</span>{rel}</div>' if rel else '')+'</div></div>')
 def _pane(i,c):
-    acc=''.join(f'<div class="gx-ac{" is-on" if k==0 else ""}"><button type="button" aria-expanded="{"true" if k==0 else "false"}"><b>{nm}</b>{CHV}</button><div class="gx-ac__b"><div><p>{_first(t)}</p><a class="gx-ac__a" href="#{t}">Read definition {ARW}</a></div></div></div>' for k,(t,nm) in enumerate(c['a']))
-    scr=''.join(f'<div class="gx-sc{" is-on" if k==0 else ""}" style="background-image:url({CMIMG[i]})">{_win(c,t,nm)}</div>' for k,(t,nm) in enumerate(c['a']))
-    return f'<div class="gx-pane gx-pane--s{" is-on" if i==0 else ""}" role="tabpanel"{"" if i==0 else " hidden"}><div class="gx-acc">{acc}</div><div class="gx-scv" aria-hidden="true">{scr}</div></div>'
+    # v450 (Partha): Solutions "Under the hood" layout: big thin term name left, first sentence right, arrow, hairlines, on a photo background
+    rows=''.join(f'<a href="#{t}"><b>{nm}</b><span>{_first(t)}</span>{ARW}</a>' for t,nm in c['a'])
+    return f'<div class="gx-pane gx-pane--u{" is-on" if i==0 else ""}" role="tabpanel"{"" if i==0 else " hidden"}><div class="gx-urows">{rows}</div></div>'
 cmap=('<div class="gx-tabs gx-tabs--c" role="tablist">'+''.join(f'<button aria-selected="{"true" if i==0 else "false"}" class="gx-tab{" is-on" if i==0 else ""}" role="tab" type="button"><i>{CMIC[i]}</i><b>{c["h"]}</b><span>{c["p"]}</span></button>' for i,c in enumerate(D['cmap']))+'</div>'
       +''.join(_pane(i,c) for i,c in enumerate(D['cmap'])))
 F=BY['t-ai-sdlc']
@@ -153,7 +153,7 @@ body=f'''
 {BENTO}
 </div>
 </section>
-<section class="gx-sec gx-map dark">
+<section class="gx-sec gx-map gx-map--u dark"><div aria-hidden="true" class="gx-mph"></div>
 <div class="ps-w">
 <div class="gx-head gx-rv"><span class="gx-eb">How the terms fit together</span><h2 class="gx-h2">From category to components.</h2></div>
 <div class="gx-cmx gx-rv" id="gcm">{cmap}</div>
