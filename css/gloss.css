@@ -428,3 +428,23 @@
  #p-gloss .gx-gb--l.is-q .gx-gb__q{width:min(calc(var(--R)*2.7),100%)}
 }
 @media (prefers-reduced-motion:reduce){#p-gloss .gx-gc{opacity:1;scale:1}}
+/* v418 (Partha): search bar, cards and globe centred on the screen height; headline and description sit just above
+   the search bar, on top of the globe (globe is the bottom layer). Phone keeps the stacked flow. */
+@media (min-width:761px){
+ #p-gloss .gx-gb--l{padding:0}
+ #p-gloss .gx-gb--l>.ps-w{position:relative;height:max(100svh,760px)}
+ #p-gloss .gx-gb--l .gx-gb__s{position:absolute;left:var(--gut,0);right:var(--gut,0);top:calc(50% + 30px);margin:0;transform:translateY(-50%);z-index:1}
+ #p-gloss .gx-gb--l .gx-lg{z-index:0}
+ #p-gloss .gx-gb--l .gx-gb__t{position:absolute;left:0;right:0;bottom:calc(50% - 30px + 52px);z-index:5;padding:0 24px}
+ #p-gloss .gx-gb--l .gx-gb__t .gx-h1,#p-gloss .gx-gb--l .gx-gb__t .gx-lede{position:relative}
+ #p-gloss .gx-gb--l .gx-gb__t .gx-lede{margin-top:14px}
+ #p-gloss .gx-gb--l .gx-gl--m{position:absolute;left:0;right:0;bottom:40px;margin:0}
+ #p-gloss .gx-gc[data-i="0"]{top:30%;left:2%}
+ #p-gloss .gx-gc[data-i="1"]{top:50%;left:0}
+ #p-gloss .gx-gc[data-i="2"]{top:70%;left:4%}
+ #p-gloss .gx-gc[data-i="3"]{top:90%;left:1%}
+ #p-gloss .gx-gc[data-i="4"]{top:36%;right:2%}
+ #p-gloss .gx-gc[data-i="5"]{top:58%;right:0}
+ #p-gloss .gx-gc[data-i="6"]{top:80%;right:3%}
+}
+@media (min-width:761px){#p-gloss .gx-gb--l .gx-gl--m{left:24px;right:24px;justify-content:center}}
