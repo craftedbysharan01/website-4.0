@@ -154,7 +154,8 @@ def land(d):
     out=''
     for c in d.find_all('div',recursive=False):
         rv='rv' in c.get('class',[]);st=f' style="background-image:url({PHOTO})"' if rv else ''
-        out+=f'<div class="cp-ld{" is-rv" if rv else ""}"{st}><div class="cp-ch__in"><span class="cp-eb">{inner(c.find(class_="a-who"))}</span><h3>{inner(c.h3)}</h3><p>{inner(c.p)}</p><div class="cp-ld__t">{inner(c.find(class_="a-tools"))}</div></div></div>'
+        eb=f'<span class="cp-eb">{inner(c.find(class_="a-who"))}</span>' if rv else ''  # Partha (Dec 12): no eyebrow on the three category rows
+        out+=f'<div class="cp-ld{" is-rv" if rv else ""}"{st}><div class="cp-ch__in">{eb}<h3>{inner(c.h3)}</h3><p>{inner(c.p)}</p><div class="cp-ld__t">{inner(c.find(class_="a-tools"))}</div></div></div>'
     return f'<div class="cp-land cp-rv">{out}</div>'
 def pick(d):
     out=''.join(f'<a href="{a["href"]}"><b>{inner(a.b)}</b><span>{inner(a.find("span"))}</span>{AR}</a>' for a in d.find_all('a',recursive=False))
