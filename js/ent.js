@@ -26,5 +26,14 @@
     document.querySelectorAll('.aent .en-gp').forEach(function(p){io.observe(p)});
     links[0].classList.add('is-on');
   }
+  /* v517 deployment: pick a model, the three parts slide to the side of the boundary they run on */
+  var dm=document.querySelector('.aent .en-dm');
+  if(dm){
+    var its=[].slice.call(dm.querySelectorAll('.en-dm__i'));
+    its.forEach(function(it,i){it.querySelector('button').addEventListener('click',function(){
+      dm.setAttribute('data-m',i);
+      its.forEach(function(x,j){x.classList.toggle('is-on',j===i);x.querySelector('button').setAttribute('aria-expanded',j===i)});
+    })});
+  }
 })();
 

@@ -149,7 +149,7 @@ def build():
     out.append(f'<section class="ps-under x-dark dark au-sib"><div class="ps-w"><span class="ps-mono ps-eb">{txt(s.select_one(".pg-eb"))}</span><h2 class="ps-h2">{inner(s.h2)}</h2><div class="ps-rows">{rows}</div></div></section>')
     # 14 demo (the form is replaced by the site-wide Book a demo popup)
     s=S[13];ag=''.join(f'<li><span class="ps-mono">{txt(li.span)}</span><p>{txt(li).replace(txt(li.span),"",1).strip()}</p></li>' for li in s.select('.a-agenda li'))
-    out.append(f'''<section class="ps-close x-dark dark ae-demo" id="demo"><div aria-hidden="true" class="x-ph" style="{PH}"></div><div class="ps-w">
+    out.append(f'''<section class="ps-close x-dark dark ae-demo" id="demo"><div class="ps-w">
 <span class="ps-mono">{txt(s.select_one('.pg-eb'))}</span>
 <div class="ps-close__g"><h2>{inner(s.h2)}</h2><div class="ps-ctas"><a class="ps-btn ps-btn--w" href="#">Book a demo {ARROW}</a><a class="ps-btn ps-btn--d" href="#">Start free</a></div></div>
 <p class="ae-demo__l">{inner(s.select_one('.pg-lede'))}</p>
