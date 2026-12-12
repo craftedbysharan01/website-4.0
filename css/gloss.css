@@ -516,3 +516,7 @@
 #p-gloss .gx-gb--l .gx-gc{background-color:#0e0e0f;background-size:cover;background-position:center;background-repeat:no-repeat}
 #p-gloss .gx-gb--l .gx-gc::before{background:linear-gradient(160deg,rgba(14,14,15,0) 20%,rgba(14,14,15,.45))}
 #p-gloss .gx-gb--l .gx-gc span{color:rgba(255,255,255,.75)}
+/* v427 (Partha): guide cards show the name only (no "Guide" label, no arrow) */
+@media (min-width:1101px){#p-gloss .gx-gb--l .gx-gc{justify-content:flex-end;min-height:64px;padding:14px 16px}}
+#p-gloss .gx-gb--l .gx-gc b{font-size:15px;line-height:1.25}
+#p-gloss .gx-gb--l .gx-gl--m .gx-ar{display:none}
