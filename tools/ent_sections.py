@@ -166,7 +166,7 @@ def stories(s, txt, inner, head, use):
         co = txt(d.select_one('.a-co'))
         base, _, rest = co.partition(' · ')
         cs += (f'<article class="en-story"><div class="en-story__v" style="background-image:url({STORY_BG[i % 3]})">{logo(base, "cust")}'
-               + (f'<span class="ps-mono">{rest}</span>' if rest else '') + '</div>'
+               + '</div>'  # v529 (Partha): no "IT Glue" sub-label next to the logo
                f'<div class="en-story__b"><span class="ps-mono">{txt(d.select_one(".a-ind"))}</span><h3>{inner(d.h3)}</h3><p>{txt(d.p)}</p>'
                f'<footer>{use("i-split")}<span>{txt(d.select_one(".a-wf .a-mut"))}</span></footer></div></article>')
     return f'<section class="ps-cx au-sec en-stories-s"><div class="ps-w">{head(s)}<div class="en-stories">{cs}</div></div></section>'
