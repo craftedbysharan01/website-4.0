@@ -49,18 +49,18 @@ def hero(h, txt, inner, ARROW, PH):
     W, H, CY, CS, PW = 1200, 372, 186, 160, 150
     CX = W // 2
     BL, BR = 440, 760
-    tys = [28, 106, 190, 264, 344]; tox = [0, 46, 14, 70, 22]
-    rys = [24, 89, 154, 219, 284, 349]; rox = [30, 0, 58, 12, 44, 6]
-    def route(y, ex, left):
+    tys = [18, 98, 206, 262, 354]; tox = [-76, 150, -24, 214, 58]   # v509 (Partha): deliberately uneven, may leave the page gutter
+    lbx = [424, 384, 452, 444, 404]; rbx = [778, 822, 748, 802, 770, 812]
+    rys = [12, 80, 162, 216, 302, 360]; rox = [124, -84, 196, 18, -52, 150]
+    def route(y, ex, left, bx):
         sx = CX - CS // 2 if left else CX + CS // 2
-        bx = BL if left else BR; hx = bx + 12 if left else bx - 12
         s = -1 if left else 1
         if abs(y - CY) < 8: return f'M{sx} {CY}C{bx} {CY} {bx} {y} {ex} {y}'
         r = min(48, abs(y - CY) / 2)
         dy = r if y > CY else -r
         return f'M{sx} {CY}H{bx + (r if left else -r)}Q{bx} {CY} {bx} {CY + dy}V{y - dy}Q{bx} {y} {bx + s * r} {y}H{ex}'
     lend = [o + PW for o in tox]; rend = [W - o - PW for o in rox]
-    paths = [route(y, e, True) for y, e in zip(tys, lend)] + [route(y, e, False) for y, e in zip(rys, rend)]
+    paths = [route(y, e, True, b) for y, e, b in zip(tys, lend, lbx)] + [route(y, e, False, b) for y, e, b in zip(rys, rend, rbx)]
     tr_ = ''.join(f'<path d="{d}"/>' for d in paths)
     slow = ''.join(f'<path d="{d}" pathLength="100" style="--pd:{(i * 1.37) % 9:.2f}s"/>' for i, d in enumerate(paths))
     pts = ''.join(f'<circle cx="{e + 4}" cy="{y}" r="3"/>' for y, e in zip(tys, lend)) + ''.join(f'<circle cx="{e - 4}" cy="{y}" r="3"/>' for y, e in zip(rys, rend))

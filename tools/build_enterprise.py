@@ -50,14 +50,32 @@ def build():
     # 4 how it works: a two-lane handoff diagram (Your teams lane / Revolte lane) on the Workflow Studio dotted canvas
     s=S[3];ds=s.select('.a-how > div')
     MARKF='<svg aria-hidden="true" viewBox="1.4 2 27.4 17" fill="none">'+str(BS(open('../index.html').read(),'html.parser').select_one('#nav .logo svg path'))+'</svg>'
-    # v506 (Partha): whole section reimagined on a gradient field. Intent flows in from your teams, Revolte runs at the
-    # core, verified results flow out. Chip words all come from the three steps' own copy.
-    IN=[('i-tpl','Workflow',9,24,16,9),('i-usercheck','Approvals',22,48,62,7),('i-list','Backlog',7,72,30,18),('i-inbox','Ticket',27,16,80,17),('i-clock','Schedule',25,86,54,25)]
-    OUT=[('i-pr','Pull requests',79,16,24,76),('i-check','Tests',93,26,74,78),('i-doc','Reports',76,48,14,87),('i-zap','Speed',92,62,50,86),('i-shield','Quality',73,86,82,91),('i-chart','Cost',90,90,34,96)]
-    chip=lambda k,l:''.join(f'<span class="en-hx__c" data-k="{k}" style="--x:{x}%;--y:{y}%;--mx:{mx}%;--my:{my}%;--d:{i*-1.3:.1f}s">{use(ic)}{t}</span>' for i,(ic,t,x,y,mx,my) in enumerate(l))
-    orb=''.join(f'<span style="--a:{i*90}deg"><b>{t}</b></span>' for i,t in enumerate(['Plan','Build','Test','Fix']))
-    stage=('<div class="en-hx" aria-hidden="true"><canvas class="en-hx__cv"></canvas>'+'<span class="en-hx__lab is-l"><em>01</em>'+txt(ds[0].select_one('.a-who2'))+'</span><span class="en-hx__lab is-r"><em>03</em>'+txt(ds[2].select_one('.a-who2'))+'</span>'+chip('in',IN)+chip('out',OUT)
-           +f'<div class="en-hx__core"><i class="en-hx__r en-hx__r1"></i><i class="en-hx__r en-hx__r2"></i><div class="en-hx__orb">{orb}</div><div class="en-hx__m">{MARKF}</div></div></div>')
+    # v509 (Partha): original orbit system, monochrome and restrained. Revolte is the body at the centre; what your teams
+    # define travels the inner orbit, what they govern travels the outer one; plan/build/test/fix circle the core.
+    # No rays, no colour field (he does not want anything that reads as another company's idea).
+    import math,random
+    def orbit(W,H,R,k,vert):
+        cx,cy=W/2,H/2
+        el=lambda r:(r*k,r) if vert else (r,r*k)
+        pt=lambda r,a:(cx+el(r)[0]*math.cos(math.radians(a)),cy+el(r)[1]*math.sin(math.radians(a)))
+        rings=''.join(f'<ellipse cx="{cx}" cy="{cy}" rx="{el(r)[0]:.1f}" ry="{el(r)[1]:.1f}"{' class="d"' if i==0 else ''}></ellipse>' for i,r in enumerate(R))
+        sats=''.join(f'<circle r="2.6"><animateMotion dur="{d}s" repeatCount="indefinite" begin="-{bg}s" path="M{cx-el(r)[0]:.1f} {cy}a{el(r)[0]:.1f} {el(r)[1]:.1f} 0 1 1 {2*el(r)[0]:.1f} 0a{el(r)[0]:.1f} {el(r)[1]:.1f} 0 1 1 {-2*el(r)[0]:.1f} 0"/></circle>' for r,d,bg in zip(R,(18,44,70),(3,11,29)))
+        rnd=random.Random(11 if vert else 5)
+        stars=''.join(f'<circle cx="{rnd.uniform(0,W):.0f}" cy="{rnd.uniform(0,H):.0f}" r="{rnd.choice([.8,1,1.2,1.6]):.1f}" opacity="{rnd.uniform(.2,.75):.2f}"{' class="tw" style="animation-delay:-'+str(rnd.randint(0,6))+'s"' if rnd.random()<.25 else ''}></circle>' for _ in range(46 if vert else 90))
+        return pt,f'<svg class="en-hx__sv {"is-m" if vert else "is-d"}" viewBox="0 0 {W} {H}" preserveAspectRatio="xMidYMid meet"><g class="st">{stars}</g><g class="rg">{rings}</g><g class="sa">{sats}</g></svg>'
+    ptd,svd=orbit(1200,580,(170,360,560),.44,False)
+    ptm,svm=orbit(390,640,(92,186,290),.56,True)
+    ORB=[(0,'Plan',228,9),(0,'Build',318,9),(0,'Test',48,9),(0,'Fix',138,9),
+         (1,'Workflow',212,22),(1,'Approvals',292,16),(1,'Backlog',8,26),(1,'Ticket',84,14),(1,'Schedule',150,18),
+         (2,'Pull requests',196,20),(2,'Tests',246,14),(2,'Reports',304,24),(2,'Speed',342,13),(2,'Quality',38,18),(2,'Cost',112,22)]
+    Rd,Rm=(170,360,560),(92,186,290)
+    pl=''
+    for g,t,ang,sz in ORB:
+        x,y=ptd(Rd[g],ang);mx,my=ptm(Rm[g],ang+(90 if g else 0))
+        pl+=f'<span class="en-hx__p g{g}" style="--x:{x/12:.2f}%;--y:{y/5.8:.2f}%;--mx:{mx/3.9:.2f}%;--my:{my/6.4:.2f}%;--s:{sz}px"><i></i><b>{t}</b></span>'
+    lx,ly=ptd(Rd[1],180);ox,oy=ptd(Rd[2],0)
+    labs=(f'<span class="en-hx__lab is-1"><em>01</em>{inner(ds[0].h3)}</span><span class="en-hx__lab is-3"><em>03</em>{inner(ds[2].h3)}</span>')
+    stage=(f'<div class="en-hx" aria-hidden="true">{svd}{svm}{labs}{pl}<div class="en-hx__core"><div class="en-hx__m">{MARKF}</div></div></div>')
     cols=''
     for i,d in enumerate(ds):
         who=txt(d.select_one('.a-who2'));rv=who=='Revolte'
