@@ -18,12 +18,16 @@ def hero(h, txt, inner, ARROW, PH):
     hd = sf.select('.a-sfh span')
     kv = ''.join(f'<div><dt>{txt(dt)}</dt><dd>{inner(dd)}</dd></div>' for dt, dd in zip(sf.select('dt'), sf.select('dd')))
     acts = ''.join(f'<span class="{"is-p" if i == 0 else ""}">{txt(a)}</span>' for i, a in enumerate(sf.select('.a-acts span')))
-    run = (f'<div class="en-run"><div class="au-win__bar"><span class="au-dots"><i></i><i></i><i></i></span>'
-           f'<span class="au-win__t">{txt(hd[0])}</span><span class="au-win__s">{txt(hd[1])}</span></div>'
-           f'<div class="ae-run"><h3>{inner(sf.h3)}</h3><span class="au-win__s is-hold">{txt(sf.select_one(".a-st"))}</span></div>'
-           f'<dl class="au-kv">{kv}</dl><div aria-hidden="true" class="ae-acts">{acts}</div></div>')
+    # v476 (Partha: simpler, premium): one card, no boxes inside it
+    dts = [txt(x) for x in sf.select('dt')]; dds = [inner(x) for x in sf.select('dd')]
+    rows = ''.join(f'<div><dt>{t}</dt><dd>{v}</dd></div>' for t, v in list(zip(dts, dds))[:3])
+    seg = ''.join(f'<i class="{"is-d" if i < 2 else ("is-a" if i == 2 else "")}"></i>' for i in range(4))
+    run = (f'<div class="en-run"><p class="en-run__k ps-mono">{txt(hd[0])}</p><h3>{inner(sf.h3)}</h3>'
+           f'<div class="en-ph"><span class="en-ph__b">{seg}</span><span class="ps-mono">{txt(hd[1])}</span></div>'
+           f'<dl class="en-kv">{rows}</dl>'
+           f'<footer><span class="en-wait"><i></i>{txt(sf.select_one(".a-st"))}</span><span class="en-ok" aria-hidden="true">{txt(sf.select(".a-acts span")[0])}</span></footer></div>')
     # the five promises in the lede become the layers of the Revolte core
-    layers = [('i-repeat', 'Your delivery standards', 'as AI workflows'), ('i-usercheck', 'Approvals', 'you define'),
+    layers = [('i-repeat', 'Your standards', 'as workflows'), ('i-usercheck', 'Approvals', 'you define'),
               ('i-box', 'Sandboxed', 'execution'), ('i-list', 'Complete', 'audit trail'), ('i-server', 'Your own cloud', 'optional')]
     lay = ''.join(f'<li style="--d:{i}">{ICON(ic)}<span><b>{a}</b> {b}</span></li>' for i, (ic, a, b) in enumerate(layers))
     SV = lambda d: f'<svg aria-hidden="true" class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">{d}</svg>'
@@ -46,9 +50,9 @@ def hero(h, txt, inner, ARROW, PH):
 <svg aria-hidden="true" class="en-wires"></svg>
 <div class="en-side en-side--l"><span class="ps-mono">Every team</span><ul>{tl}</ul></div>
 <div class="en-core" data-w="core">
-<header><span class="en-core__m">{ICON("i-mark")}Revolte</span><em class="ae-live"><i></i>Running</em></header>
-<ol class="en-layers">{lay}</ol>
+<header><span class="au-dots"><i></i><i></i><i></i></span><span class="en-core__m">{ICON("i-mark")}Revolte</span><em class="ae-live"><i></i>Running</em></header>
 {run}
+<ol class="en-layers">{lay}</ol>
 </div>
 <div class="en-side en-side--r"><span class="ps-mono">Your systems and cloud</span><ul>{sl}</ul></div>
 </div>
