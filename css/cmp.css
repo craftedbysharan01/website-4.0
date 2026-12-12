@@ -356,3 +356,13 @@ a.cp-dk__t:hover .cp-dk__n,a.cp-dk__t:focus-visible .cp-dk__n,.cp-dk--vs .cp-dk_
 .cp-dk{padding-top:clamp(104px,9vw,128px);padding-bottom:40px}
 @media (max-width:760px){.cp-dk{padding-top:84px;padding-bottom:26px}}
 .cp-dk__k{color:rgba(18,26,18,.62)}
+/* v361: white frosted dock (premium white, not grey), tighter spacing */
+.cp-dk{padding-top:clamp(72px,6vw,84px);padding-bottom:30px}
+.cp-dk__bar{background:rgba(255,255,255,.2);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.7),inset 0 2px 0 1.5px rgba(255,255,255,.35),0 30px 70px -30px rgba(10,40,70,.45);-webkit-backdrop-filter:blur(24px) saturate(1.4);backdrop-filter:blur(24px) saturate(1.4)}
+.cp-dk__t{background:rgba(255,255,255,.58);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.85),0 10px 24px -12px rgba(10,40,70,.4);color:rgba(22,48,70,.62)}
+a.cp-dk__t:hover,a.cp-dk__t:focus-visible{background:rgba(255,255,255,.82);color:rgba(22,48,70,.9)}
+.cp-dk__g{background:rgba(255,255,255,.42)}
+.cp-dk__rv{background:#fff;color:#0e0e0f;box-shadow:0 0 0 1.5px #fff,0 0 0 9px rgba(255,255,255,.34),0 0 70px 14px rgba(255,255,255,.85),0 0 190px 60px rgba(255,255,255,.5),0 30px 50px -22px rgba(10,40,70,.5)}
+.cp-dk__k{color:rgba(16,44,66,.7)}
+@media (max-width:760px){.cp-dk{padding-top:64px;padding-bottom:22px}.cp-dk__rv{box-shadow:0 0 0 1px #fff,0 0 0 4px rgba(255,255,255,.34),0 0 40px 8px rgba(255,255,255,.85),0 0 90px 28px rgba(255,255,255,.5)}}
+main.cp .cp-hero a.cp-dk__t{color:rgba(22,48,70,.6)}main.cp .cp-hero a.cp-dk__t:hover,main.cp .cp-hero a.cp-dk__t:focus-visible{color:rgba(22,48,70,.92)}
