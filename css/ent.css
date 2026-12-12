@@ -888,3 +888,20 @@
 .aent .en-dc__c{height:28px;padding:0 8px}
 .aent .en-dc__none{flex:1 1 100%;min-height:28px}
 .aent .en-dc__x{flex:0 0 100%;margin-top:2px}
+/* ===== v525 (Partha): Delivery Intelligence = head split + real app screen full width, cropped and faded; centred close on photo ===== */
+.aent .en-dih{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:end;max-width:none}
+.aent .en-dih .ps-h2{margin-bottom:0}
+.aent .en-dih .ps-cx__lede{margin-top:0;max-width:52ch}
+.aent .en-dih .ae-l2{margin-top:14px}
+.aent .en-dis{position:relative;isolation:isolate;margin-top:clamp(40px,5vw,72px);padding:clamp(28px,4.5vw,64px) clamp(16px,4.5vw,64px) 0;border-radius:16px;overflow:hidden;
+  max-height:clamp(320px,40vw,560px);-webkit-mask:linear-gradient(#000 55%,transparent);mask:linear-gradient(#000 55%,transparent)}
+.aent .en-dis>.x-ph{position:absolute;inset:0;z-index:-1;background-size:cover;background-position:center;opacity:1}
+.aent .en-dis .x-shot{max-width:1180px;margin:0 auto;opacity:1!important;transform:none!important}
+.aent .en-dis .x-app{border-radius:12px 12px 0 0;box-shadow:0 30px 80px -30px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.08)}
+@media (max-width:900px){.aent .en-dih{grid-template-columns:1fr;gap:18px}}
+.aent .en-close{position:relative;isolation:isolate}
+.aent .en-close>.x-ph{position:absolute;inset:0;z-index:-1;background-size:cover;background-position:center;display:block!important;opacity:1!important}
+.aent .en-close .ps-close__g{align-items:center;text-align:center;margin:0 auto;gap:32px}
+.aent .en-close .ps-close__g h2{margin:0 auto;max-width:16ch}
+.aent .en-close .ps-ctas{justify-content:center}
+.aent .en-close .ps-close__g{flex-direction:column;justify-content:center}.aent .en-close{padding:clamp(96px,11vw,170px) 0}

@@ -143,7 +143,15 @@ def build():
     w=f'<div class="au-win">{bar(txt(hd[0]),txt(hd[1]))}<table class="ae-di"><thead><tr>'+''.join(f'<th>{x}</th>' for x in ths)+f'</tr></thead><tbody>{rows}</tbody></table><div class="ae-wf"><span>{txt(ft[0])}</span><span>{txt(ft[1]).replace(" →","")}</span></div></div>'
     extra=sp.select('div > p:not(.pg-lede):not(.a-illu)')
     hh=head(sp)[:-6]+(f'<p class="ps-cx__lede ae-l2">{inner(extra[0])}</p>' if extra else '')+'</div>'
-    out.append(sec(f'<div class="au-split">{hh}<div class="au-split__r">{uic(w)}<p class="au-note">{txt(sp.select_one(".a-illu"))}</p></div></div>',True))
+    # v525 (Partha): no right column. Title + eyebrow left, description right, then the real Delivery Intelligence app
+    # screen full width (same screen as the Delivery Intelligence page hero), cropped and faded out.
+    dt=open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','delivery-intelligence.html')).read();i0=dt.index('<div class="x-shot');i1=dt.index('<section',i0)
+    shot=dt[i0:i1];shot=shot[:shot.rindex('</div></div></div>')]  # drop the x-stage/wrap closers
+    shot=shot[:shot.rindex('</div>')] if shot.count('<div')<shot.count('</div>') else shot
+    ex=f'<p class="ps-cx__lede ae-l2">{inner(extra[0])}</p>' if extra else ''
+    hd2=(f'<div class="ps-cx__head en-dih"><div><span class="ps-mono ps-eb">{inner(sp.select_one(".pg-eb"))}</span><h2 class="ps-h2">{inner(sp.find("h2"))}</h2></div>'
+         f'<div><p class="ps-cx__lede">{inner(sp.select_one(".pg-lede"))}</p>{ex}</div></div>')
+    out.append(sec(f'{hd2}<div class="en-dis"><div aria-hidden="true" class="x-ph" style="background-image:url(assets/img/tx-delivery-intelligence.jpg)"></div><div class="en-dis__in">{shot}</div></div>',True,'en-di'))
     # 10 deployment
     out.append(EN.deployment(S[9],txt,inner,head,use))
     # 11 working with Revolte
@@ -174,13 +182,9 @@ def build():
     s=S[12];rows=''.join(f'<a href="{a["href"]}"><b>{(lambda t:t[0].upper()+t[1:])(txt(a.select_one(".a-lab")).replace("For ",""))}</b><span>{inner(a.h3)}</span>{ARROW}</a>' for a in s.select('.a-siblings a'))
     out.append(f'<section class="ps-under x-dark dark au-sib"><div class="ps-w"><span class="ps-mono ps-eb">{txt(s.select_one(".pg-eb"))}</span><h2 class="ps-h2">{inner(s.h2)}</h2><div class="ps-rows">{rows}</div></div></section>')
     # 14 demo (the form is replaced by the site-wide Book a demo popup)
-    s=S[13];ag=''.join(f'<li><span class="ps-mono">{txt(li.span)}</span><p>{txt(li).replace(txt(li.span),"",1).strip()}</p></li>' for li in s.select('.a-agenda li'))
-    out.append(f'''<section class="ps-close x-dark dark ae-demo" id="demo"><div class="ps-w">
-<span class="ps-mono">{txt(s.select_one('.pg-eb'))}</span>
-<div class="ps-close__g"><h2>{inner(s.h2)}</h2><div class="ps-ctas"><a class="ps-btn ps-btn--w" href="#">Book a demo {ARROW}</a><a class="ps-btn ps-btn--d" href="#">Start free</a></div></div>
-<p class="ae-demo__l">{inner(s.select_one('.pg-lede'))}</p>
-<ol class="ae-agenda">{ag}</ol>
-</div></section>''')
+    # v525 (Partha): centred title + Book a demo + Start free on the gradient photo; no eyebrow, lede or agenda
+    s=S[13]
+    out.append(f'<section class="ps-close x-dark dark ae-demo en-close" id="demo"><div aria-hidden="true" class="x-ph" style="background-image:url(assets/img/tx-why-revolte.jpg)"></div><div class="ps-w"><div class="ps-close__g"><h2>{inner(s.h2)}</h2><div class="ps-ctas"><a class="ps-btn ps-btn--w" href="#">Book a demo {ARROW}</a><a class="ps-btn ps-btn--d" href="#">Start free</a></div></div></div></section>')
     doc=BS(SHELL,'html.parser');main=doc.find('main')
     main['id']='p-enterprises';main['class']=['x-nn','pg','ax','ps5','aud','aent']
     sprite=str(main.select_one('svg.rv-sprite') or '')
@@ -192,7 +196,7 @@ def build():
     if d and meta.get('description'): d['content']=meta['description']
     for x in doc.find_all('script',type='application/ld+json'): x.decompose()
     ld=src.find('script',type='application/ld+json')
-    html=str(doc).replace('</body>',(str(ld)+'\n' if ld else '')+'<script src="js/ent.js" defer></script>\n'+"<script>(function(){var c=document.querySelectorAll('.au-stat,.au-steps,.au-canvas,.au-pairs,.ae-waves,.ae-di,.ae-nums,.ae-flow,.en-num,.en-cc,.en-gp,.ps-tl');if(!('IntersectionObserver'in window)){[].forEach.call(c,function(x){x.classList.add('is-in')});return}[].forEach.call(c,function(x){var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){x.classList.add('is-in');io.disconnect()}},{threshold:.25});io.observe(x)})})();</script>\n</body>")
+    html=str(doc).replace('</body>',(str(ld)+'\n' if ld else '')+'<script src="js/rv.js" defer></script>\n<script src="js/ent.js" defer></script>\n'+"<script>(function(){var c=document.querySelectorAll('.au-stat,.au-steps,.au-canvas,.au-pairs,.ae-waves,.ae-di,.ae-nums,.ae-flow,.en-num,.en-cc,.en-gp,.ps-tl');if(!('IntersectionObserver'in window)){[].forEach.call(c,function(x){x.classList.add('is-in')});return}[].forEach.call(c,function(x){var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){x.classList.add('is-in');io.disconnect()}},{threshold:.25});io.observe(x)})})();</script>\n</body>")
     html=re.sub(r'<p class="au-note">Illustrative[^<]*</p>','',html)  # v507 (Partha): no 'Illustrative example' notes on this page
     html=brandify(html)
     open(ROOT+'/why-revolte.html','w').write(html);print('why-revolte',len(out),'sections')
