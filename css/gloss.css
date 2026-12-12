@@ -593,3 +593,5 @@
 #p-gloss .seal .sb{font:600 11.5px var(--body);letter-spacing:-.01em;fill:#fff}
 #p-gloss .seal .ss{font:500 5.4px var(--mono);letter-spacing:.14em;fill:rgba(255,255,255,.55)}
 #p-gloss .seal .sd{fill:#FF5A4E}
+/* v432 (Partha): hero on a soft Carrara marble texture (classical, Greek/Roman feel), neutral grey to stay clear of cream */
+#p-gloss .gx-gb--l{background:#ececec url(../assets/glossary/marble.jpg) center/cover no-repeat}
