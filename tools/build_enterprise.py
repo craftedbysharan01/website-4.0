@@ -1,3 +1,4 @@
+import math
 #!/usr/bin/env python3
 """why-revolte.html (Why Revolte for enterprises) on the Solutions (ps5) template, same family as tools/build_audience.py.
 Copy comes verbatim from src/why-revolte.html; the programme tabs and FAQ text below are copied from the Why Revolte artifact's
@@ -50,22 +51,35 @@ def build():
     # 4 how it works: a two-lane handoff diagram (Your teams lane / Revolte lane) on the Workflow Studio dotted canvas
     s=S[3];ds=s.select('.a-how > div')
     MARKF='<svg aria-hidden="true" viewBox="1.4 2 27.4 17" fill="none">'+str(BS(open('../index.html').read(),'html.parser').select_one('#nav .logo svg path'))+'</svg>'
-    # v518 (Partha asked if the planets are really the answer; they are not: a space picture has to be decoded and shows
-    # no control). Control is now shown literally as ONE RUN, left to right: the two team steps are bright white panels
-    # (they decide, they sign off), Revolte's work is the recessed dashed lane between them, and a gate sits on each
-    # hand-over. Brightness, not size, carries the hierarchy. Same black, dark grey gradient and grain.
+    # v519 (Partha: three boxes is mediocre; he wants something anyone understands and "greater"). The message is not
+    # drawn any more, it is FELT: the section is a live run. It starts by itself, works through plan, build, test, fix,
+    # then STOPS at the gate and waits, with a clock counting, until the visitor presses Approve (or Adjust, or Stop).
+    # Left = your teams (steps 01 and 03), right = Revolte (step 02); the block whose turn it is lights up, and so does
+    # the matching sentence of the headline.
     def li(d): return ''.join(f'<li>{inner(x)}</li>' for x in d.select('li'))
-    def team(i):
+    def blk(i,cls):
         d=ds[i]
-        return (f'<div class="en-hx__t"><header>{use("i-usercheck")}<em>{i+1:02d}</em><span>{txt(d.select_one(".a-who2"))}</span></header>'
+        return (f'<div class="en-hw__b {cls}"><header><em>{i+1:02d}</em><span>{txt(d.select_one(".a-who2"))}</span></header>'
                 f'<h3>{inner(d.h3)}</h3><ol>{li(d)}</ol></div>')
-    d2=ds[1]
-    ph=''.join(f'<span><i></i>{t}</span>' for t in ['Plan','Build','Test','Fix'])
-    lane=(f'<div class="en-hx__r"><header>{MARKF}<em>02</em><span>{txt(d2.select_one(".a-who2"))}</span><i class="ae-live"><i></i>Running</i></header>'
-          f'<h3>{inner(d2.h3)}</h3><div class="en-hx__ph" aria-hidden="true">{ph}<b></b></div><ol>{li(d2)}</ol></div>')
-    gate=f'<div class="en-hx__g" aria-hidden="true"><span>{use("i-usercheck")}</span><b>Gate</b><i></i></div>'
-    stage=f'<div class="en-hx">{team(0)}{gate}{lane}{gate}{team(2)}</div>'
-    hd=(f'<div class="ps-cx__head en-hx__head"><span class="ps-mono ps-eb">{txt(s.select_one(".pg-eb"))}</span><h2 class="ps-h2">{inner(s.h2)}</h2>'
+    C=2*math.pi*140
+    ph=''.join(f'<span class="p{k}">{t}</span>' for k,t in enumerate(['Plan','Build','Test','Fix']))
+    ticks=''.join(f'<line x1="160" y1="12" x2="160" y2="28" transform="rotate({k*90} 160 160)"></line>' for k in range(4))
+    dial=(f'<div class="en-hw__dial"><svg viewBox="0 0 320 320" aria-hidden="true"><circle class="tr" cx="160" cy="160" r="140"></circle>'
+          f'<circle class="arc" cx="160" cy="160" r="140" stroke-dasharray="{C:.1f}" stroke-dashoffset="{C:.1f}" transform="rotate(-90 160 160)"></circle><g class="tk">{ticks}</g></svg>'
+          f'<div class="en-hw__ph" aria-hidden="true">{ph}</div>'
+          f'<div class="en-hw__c" aria-live="polite">'
+          f'<div class="hs0"><button type="button" class="en-hw__go" data-a="start">{use("i-play")}Start run</button></div>'
+          f'<div class="hs1"><span class="ae-live"><i></i>Running</span><b class="en-hw__big">Plan</b></div>'
+          f'<div class="hs2"><span>Waiting for you</span><b class="en-hw__clock">0:00</b></div>'
+          f'<div class="hs3">{use("i-check")}<b>Signed off</b></div></div></div>')
+    acts=(f'<div class="en-hw__acts"><div class="hs2"><button type="button" class="is-p" data-a="approve">{use("i-check")}Approve</button>'
+          f'<button type="button" data-a="adjust">Adjust</button><button type="button" data-a="stop">Stop</button></div>'
+          f'<div class="hs3"><span>{use("i-pr")}Pull request</span><span>{use("i-check")}Tests</span><span>{use("i-doc")}Report</span>'
+          f'<button type="button" class="is-l" data-a="stop">{use("i-refresh")}Run again</button></div></div>')
+    stage=(f'<div class="en-hw" data-s="0"><div class="en-hw__side is-you"><p class="en-hw__who">{use("i-usercheck")}Your teams</p>{blk(0,"b1")}{blk(2,"b3")}</div>'
+           f'<div class="en-hw__mid">{dial}{acts}</div>'
+           f'<div class="en-hw__side is-rv"><p class="en-hw__who">{MARKF}Revolte</p>{blk(1,"b2")}</div></div>')
+    hd=(f'<div class="ps-cx__head en-hx__head"><span class="ps-mono ps-eb">{txt(s.select_one(".pg-eb"))}</span><h2 class="ps-h2">{"".join(f'<span class="h{k}">{x.strip()}{"." if not x.strip().endswith(".") else ""} </span>' for k,x in enumerate(t for t in txt(s.h2).split(". ") if t.strip()))}</h2>'
         f'<p class="ps-cx__lede">{inner(s.select_one(".pg-lede"))}</p></div>')
     nc=s.select_one('.a-notcopilot')
     out.append(sec(hd+stage+f'<p class="ae-line ae-line--d"><b>{txt(nc.b)}</b><span>{txt(nc.span)}</span></p>',True,'en-how'))
