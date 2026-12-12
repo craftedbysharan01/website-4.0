@@ -818,3 +818,39 @@ main.cp .cp-flow.is-them li,main.cp .cp-flow.is-them li:first-child{display:flex
 main.cp .cp-flow.is-them li:last-child{border-bottom:0}
 /* v407: table header logos start where the row icons start */
 main.cp .cp-vt__h>span:not(:first-child),main.cp .cp-vt__h>span.is-rv,main.cp .dark .cp-vt__h>span:not(:first-child),main.cp .dark .cp-vt__h>span.is-rv{padding-left:0!important}
+/* v410: Factory "Common ground" after the Daylight comparison split (mobbin 26fcfa15 / ea723ab5):
+   one joined card, competitor muted panel left, Revolte panel on g1 right, shared points as a strip below. */
+main.cp .cp-sxw{display:flex;flex-direction:column;gap:12px;margin-top:clamp(32px,4vw,56px)}
+main.cp .cp-sx{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.18fr);border:1px solid rgba(20,20,20,.1);border-radius:8px;overflow:hidden;background:#f4f4f5}
+main.cp .cp-sx__p{padding:clamp(28px,3.4vw,52px);display:flex;flex-direction:column}
+main.cp .cp-sx__eb{font:500 11px/1.2 var(--mono,ui-monospace,monospace);letter-spacing:.08em;text-transform:uppercase;color:#8a8a90}
+main.cp .cp-sx__p h3{margin:18px 0 clamp(24px,3vw,40px);font-size:clamp(26px,2.6vw,38px);line-height:1.1;letter-spacing:-.02em;font-weight:500;max-width:15ch}
+main.cp .cp-sx__p ul{list-style:none;margin:auto 0 0;padding:0}
+main.cp .cp-sx__p li{display:flex;gap:12px;align-items:flex-start;padding:16px 0;border-top:1px solid rgba(20,20,20,.1);font-size:16px;line-height:1.45}
+main.cp .cp-sx__p li:first-child{border-top:0;padding-top:0}
+main.cp .cp-sx__p.is-them h3{color:#6f6f76}
+main.cp .cp-sx__p.is-them li{color:#6f6f76}
+main.cp .cp-sx__p.is-rv{background:#2a1c12 url(../assets/dw/g1.jpg) center/cover no-repeat;color:#fff}
+main.cp .cp-sx__p.is-rv h3{color:#fff}
+main.cp .cp-sx__p.is-rv li{border-top-color:rgba(255,255,255,.22);color:#fff;font-weight:500}
+main.cp .cp-sx__pill{align-self:flex-start;padding:6px 10px;border-radius:999px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.28);font:500 11px/1.2 var(--mono,ui-monospace,monospace);letter-spacing:.08em;text-transform:uppercase;color:#fff;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+main.cp .cp-sx__p.is-rv li svg{flex:none;width:18px;height:18px;margin-top:2px;color:#fff}
+main.cp .cp-sb{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.4fr);gap:clamp(20px,3vw,48px);align-items:start;padding:clamp(24px,3vw,40px);border:1px solid rgba(20,20,20,.1);border-radius:8px;background:#fff}
+main.cp .cp-sb h3{margin:12px 0 0;font-size:clamp(19px,1.6vw,22px);line-height:1.2;font-weight:500;color:#141414}
+main.cp .cp-sb ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0}
+main.cp .cp-sb li{display:flex;flex-direction:column;gap:12px;padding:0 20px;border-left:1px solid rgba(20,20,20,.1);font-size:15px;line-height:1.45;color:#45454b}
+main.cp .cp-sb li svg{width:18px;height:18px;color:#141414}
+@media (max-width:960px){
+ main.cp .cp-sb{grid-template-columns:1fr}
+ main.cp .cp-sb ul{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:20px}
+ main.cp .cp-sb li:nth-child(odd){border-left:0;padding-left:0}
+}
+@media (max-width:760px){
+ main.cp .cp-sx{grid-template-columns:1fr}
+ main.cp .cp-sx__p.is-rv{order:-1}
+ main.cp .cp-sx__p h3{max-width:none}
+ main.cp .cp-sb ul{grid-template-columns:1fr}
+ main.cp .cp-sb li{border-left:0;padding:14px 0 0;border-top:1px solid rgba(20,20,20,.1);flex-direction:row}
+ main.cp .cp-sb li:first-child{border-top:0;padding-top:0}
+}
+main.cp .cp-sx__p ul{margin:0}main.cp .cp-sx__p.is-them .cp-sx__eb{padding:7px 0}

@@ -157,12 +157,25 @@ def split(d):
     return f'{hd}<ol class="xw cp-xw cp-xw--{n} is-wait">{cols}</ol>'
 
 def ovl(d,ph):
-    out=''
+    # v410: Daylight "Not all PPAs are built the same" pattern. One joined card:
+    # competitor muted panel left, Revolte on the g1 gradient right; shared points as a strip below.
+    cs={}
     for c in d.find_all('div',recursive=False):
-        k=' is-rv' if 'a-us' in c.get('class',[]) else (' is-mid' if 'a-mid' in c.get('class',[]) else '')
-        st=''
-        out+=f'<div class="cp-ov{k}"{st}><div class="cp-ch__in"><span class="cp-eb">{inner(c.find(class_="a-lab"))}</span><h3>{inner(c.h3)}</h3><ul>{lis(c.ul)}</ul></div></div>'
-    return f'<div class="cp-ovl cp-rv">{out}</div>'
+        cl=c.get('class',[])
+        cs['rv' if 'a-us' in cl else 'mid' if 'a-mid' in cl else 'th']=c
+    def rows(c,ic=''):
+        return ''.join(f'<li>{ic}<span>{inner(li)}</span></li>' for li in c.ul.find_all('li',recursive=False))
+    th,mid,rv=cs['th'],cs['mid'],cs['rv']
+    tlab=inner(th.find(class_='a-lab'))
+    name=tlab.split(' goes')[0]
+    top=(f'<div class="cp-sx">'
+         f'<div class="cp-sx__p is-them"><span class="cp-sx__eb">{tlab}</span><h3>{inner(th.h3)}</h3><ul>{rows(th)}</ul></div>'
+         f'<div class="cp-sx__p is-rv"><span class="cp-sx__pill">{inner(rv.find(class_="a-lab"))}</span><h3>{inner(rv.h3)}</h3><ul>{rows(rv,CK)}</ul></div>'
+         f'</div>')
+    both=(f'<div class="cp-sb"><div class="cp-sb__h"><span class="cp-sx__eb">{inner(mid.find(class_="a-lab"))}</span><h3>{inner(mid.h3)}</h3></div>'
+          f'<ul>{rows(mid,CK)}</ul></div>')
+    return f'<div class="cp-sxw cp-rv">{top}{both}</div>'
+
 def lay(d):
     out='';hd=None
     for r in d.find_all(class_='a-row',recursive=False):
