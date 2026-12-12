@@ -46,11 +46,11 @@ def hero(h, txt, inner, ARROW, PH):
     _nav = _BS(open('../index.html').read(), 'html.parser').select_one('#nav .logo svg path')
     MARKF = f'<svg aria-hidden="true" viewBox="1.4 2 27.4 17" fill="none">{_nav}</svg>'
     # v496 (Partha): pills sit out at the left and right edges, staggered (not on matching rows)
-    W, H, CY, CS, PW = 1200, 440, 220, 160, 150
+    W, H, CY, CS, PW = 1200, 372, 186, 160, 150
     CX = W // 2
     BL, BR = 440, 760
-    tys = [32, 124, 226, 312, 408]; tox = [0, 46, 14, 70, 22]
-    rys = [26, 104, 180, 260, 338, 414]; rox = [30, 0, 58, 12, 44, 6]
+    tys = [28, 106, 190, 264, 344]; tox = [0, 46, 14, 70, 22]
+    rys = [24, 89, 154, 219, 284, 349]; rox = [30, 0, 58, 12, 44, 6]
     def route(y, ex, left):
         sx = CX - CS // 2 if left else CX + CS // 2
         bx = BL if left else BR; hx = bx + 12 if left else bx - 12
