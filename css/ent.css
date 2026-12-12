@@ -610,3 +610,12 @@
 .aent .en-rvx .en-dt{grid-row:span 2;align-self:start;margin-top:7px;width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.3)}
 .aent .en-rvx .en-dt.is-w{background:var(--rv-am)}
 .aent .en-rvx .en-dt.is-x{background:var(--rv-rd)}
+/* v499 (Partha): hero holds only title, description, buttons and diagram, with breathing space; everything else starts below */
+.aent .en-hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:clamp(120px,10vw,152px) 0 clamp(64px,6vw,96px)}
+.aent .en-cd{margin-top:clamp(56px,5.6vw,88px)}
+.aent .en-logos--p{padding:clamp(64px,6vw,96px) 0 clamp(56px,5vw,80px)}
+.aent .en-logos--p .ps-w>.ps-mono{margin-bottom:36px}
+.aent .en-proof--v2{padding-bottom:clamp(88px,9vw,128px)!important}
+.aent .en-proof--v2 .en-tiles{margin-top:0}
+@media (max-width:760px){.aent .en-hero{min-height:0}}
+.aent .en-hero>.ps-w{width:100%;box-sizing:border-box}
