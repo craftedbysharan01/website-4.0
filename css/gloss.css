@@ -778,3 +778,6 @@
 #p-gloss .gx-wn .gx-wn__b p.gx-wn__d{font-size:14px!important;line-height:1.5!important;max-width:60ch}
 @media (max-width:900px){#p-gloss .gx-wn .gx-wn__b p.gx-wn__d{display:none}}
 #p-gloss .gx-wn .gx-wn__b p.gx-wn__d{margin:0 0 20px!important}#p-gloss .gx-wn li p{max-width:none!important}
+/* v447 (Partha): his two backgrounds to compare. A = soft pink/red motion blur (glossary.html), B = blue sky light streaks (glossary-hero-b.html, comparison copy) */
+#p-gloss .gx-gb--l{background:#f4f2f3 url(../assets/glossary/hero-a.jpg) center/cover}
+#p-gloss .gx-gb--l.gx-gb--b{background:#eaf6fb url(../assets/glossary/hero-b.jpg) center top/cover}
