@@ -329,3 +329,15 @@
 .aent .en-core .en-layers li{flex-direction:column;align-items:center;text-align:center;gap:6px;padding:6px 6px;font-size:11px;line-height:1.3}
 .aent .en-core .en-layers li b{display:block}
 @media (max-width:760px){.aent .en-core .en-layers li{flex-direction:row;text-align:left;justify-content:flex-start}.aent .en-core .en-layers li b{display:inline}}
+/* v477 Partha's enterprise thumb rule: no gradients or soft photo washes anywhere on this page.
+   Sections are solid black or solid white; visuals sit straight on them. */
+.aent .en-hero__bg{display:none}
+.aent .en-mq{-webkit-mask-image:none;mask-image:none}
+.aent .x-ph{display:none!important}
+.aent .ps-close::after{display:none}
+.aent .ps-close{background:var(--en-bg)}
+.aent .au-uic,.aent .au-vis,.aent .en-gv{background:none!important}
+.aent .en-story__v{background-image:none!important;background:#0a0a0b}
+.aent .en-story__v::before{display:none}
+.aent .en-ph__b i.is-a{background:rgba(255,255,255,.1);position:relative;overflow:hidden}
+.aent .en-ph__b i.is-a::after{content:"";position:absolute;left:0;top:0;bottom:0;width:45%;background:#16a34a}
