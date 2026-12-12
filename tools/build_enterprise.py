@@ -97,8 +97,8 @@ def build():
             stt=f'<i class="d"></i>{st}'
             if k==first_sched: cls='is-wait';stt=f'<span class="rv-btn pri">Approve</span>'
             rows+=f'<li class="{cls}"><span class="k">{a_}</span><b>{b_}</b><span class="pg"><i style="--v:{v}%"></i></span><span class="st">{stt}</span></li>'
-        scr=(f'<div class="ae-pw"><div class="en-wa__top"><span class="rv-back">{use("i-chev")}</span><div><b>{t}</b><small>Programme · Phased rollout</small></div>'
-             f'<span class="sp"></span><span class="rv-tabs"><i class="on">Phases</i><i>Pull requests</i></span><span class="en-wa__live"><i></i>Running</span></div>'
+        scr=(f'<div class="ae-pw"><div class="en-wa__top"><span class="rv-back">{use("i-chev")}</span><div><b>{t}</b></div>'
+             f'<span class="sp"></span><span class="rv-tabs"><i class="on">Phases</i><i>Pull requests</i></span></div>'
              f'<div class="ae-pw__h"><span>Phase</span><span>Scope</span><span>Progress</span><span>Status</span></div><ol>{rows}</ol>'
              f'<div class="ae-pw__f"><span class="ps-mono">What you get</span><p>{GET}</p></div></div>')
         pan+=(f'<div class="a-tp{" a-on" if i==0 else ""}" role="tabpanel"><div class="ae-camp__l"><h3>{scope}</h3>'
