@@ -539,3 +539,10 @@ main.cp .cp-hero--dock .cp-dk--cards{padding:clamp(48px,5.5vw,80px) clamp(16px,3
 .cp-after:not(.cp-after--hub) .cp-after__in:empty{display:none}
 /* v385: one shade per versus card (Solutions gradients g1 to g6), shown whole */
 main.cp .cp-card .cp-card__v{background-size:cover!important;background-position:50% 50%!important}
+/* v386 (Partha): the window dots become Apple window controls (site rule for product UI cards), placed top-left */
+main.cp .cp-us__h{justify-content:flex-start}
+main.cp .cp-us__h .cp-dots{order:-1;margin-right:6px}
+main.cp .cp-dots i{width:11px;height:11px}
+main.cp .cp-dots i:nth-child(1){background:#ff5f57}
+main.cp .cp-dots i:nth-child(2){background:#febc2e}
+main.cp .cp-dots i:nth-child(3){background:#28c840}
