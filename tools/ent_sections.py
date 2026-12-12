@@ -40,6 +40,28 @@ def hero(h, txt, inner, ARROW, PH):
     sysn = ['GitHub', 'Jira', 'AWS', 'Google Cloud', 'MCP', 'Claude']
     sl = ''.join(f'<li data-w="r{i}">{logo(n)}<span>{n}</span></li>' for i, n in enumerate(sysn))
     tr = ''.join(f'<li>{seal(txt(b)) if txt(b) in ("SOC 2 Type 2", "GDPR") else CK}<span>{txt(b)}</span></li>' for b in h.select('.a-badge'))
+    # v492 (Partha): same diagram as the integration pages' closing section (ig-cd): keycap tiles, routed lines, orbit light; layer chips removed
+    W, CX, CY, CS = 1000, 500, 270, 200
+    tys = [70, 170, 270, 370, 470]; rys = [45, 135, 225, 315, 405, 495]
+    def route(y, left):
+        sx = CX - CS // 2 if left else CX + CS // 2
+        bx = 300 if left else 700; hx = 312 if left else 688; ex = 218 if left else 766
+        s = -1 if left else 1
+        if y == CY: return f'M{sx} {CY}H{ex}'
+        dy = 12 if y > CY else -12
+        return f'M{sx} {CY}H{hx}Q{bx} {CY} {bx} {CY + dy}V{y - dy}Q{bx} {y} {bx + s * 12} {y}H{ex}'
+    paths = [route(y, True) for y in tys] + [route(y, False) for y in rys]
+    tr_ = ''.join(f'<path d="{d}"/>' for d in paths)
+    slow = ''.join(f'<path d="{d}" pathLength="100" style="--pd:{(i * 1.37) % 9:.2f}s"/>' for i, d in enumerate(paths))
+    pts = ''.join(f'<circle cx="{218 + 6}" cy="{y}" r="3.5"/>' for y in tys) + ''.join(f'<circle cx="{766 - 6}" cy="{y}" r="3.5"/>' for y in rys)
+    labs = ''.join(f'<span class="ig-lab ig-lab--l" style="left:{21.8}%;top:{y / 5.4:.2f}%">{ic}{n}</span>' for (n, ic), y in zip(teams, tys))
+    chips = ''.join(f'<span class="ig-chip ig-chip--t" style="left:{80.6}%;top:{y / 5.4:.2f}%;--s:7.2cqw" title="{n}">{logo(n)}</span>' for n, y in zip(sysn, rys))
+    cd = (f'<div class="ig-cd en-cd" role="img" aria-label="Every team\'s work runs through Revolte, connected to your systems and cloud.">'
+          f'<svg viewBox="0 0 {W} 540" aria-hidden="true"><g class="ig-tr">{tr_}</g><g class="ig-slow">{slow}</g>'
+          f'<g class="ig-orb"><rect height="{CS}" pathLength="100" rx="54" width="{CS}" x="{CX - CS // 2}" y="{CY - CS // 2}"/><rect class="g" height="{CS}" pathLength="100" rx="54" width="{CS}" x="{CX - CS // 2}" y="{CY - CS // 2}"/></g>'
+          f'<g class="ig-pt">{pts}</g></svg>'
+          f'<span class="ps-mono en-cd__k" style="left:21.8%;top:3%">Every team</span><span class="ps-mono en-cd__k en-cd__k--r" style="left:80.6%;top:0%">Your systems and cloud</span>'
+          f'{labs}<span class="ig-chip ig-chip--core" style="left:50%;top:{CY / 5.4:.2f}%;--s:20cqw">{ICON("i-mark")}</span>{chips}</div>')
     return f'''<section class="en-hero x-dark dark" id="top">
 <div aria-hidden="true" class="en-hero__bg" style="{PH}"></div>
 <div class="ps-w en-hero__c">
@@ -47,16 +69,7 @@ def hero(h, txt, inner, ARROW, PH):
 <p class="en-lede">Revolte turns your delivery standards into AI workflows every team runs the same way, with approvals you define, sandboxed runs and a full audit trail.</p>
 <div class="ps-ctas en-ctas"><a class="ps-btn ps-btn--w" href="#">{txt(ct[0])} {ARROW}</a><a class="ps-btn ps-btn--d" href="#ent-security">{txt(ct[1])}</a></div>
 </div>
-<div class="ps-w"><div class="en-arch" aria-label="Every team's work runs through Revolte: shared workflows, approvals, sandboxed execution and an audit trail, connected to your systems and cloud.">
-<svg aria-hidden="true" class="en-wires"></svg>
-<div class="en-side en-side--l"><span class="ps-mono">Every team</span><ul>{tl}</ul></div>
-<div class="en-hub">
-<div class="en-mk" data-w="core" aria-label="Revolte"><span class="en-mk__k">{ICON("i-mark")}</span></div>
-<ul class="en-chips2">{lay}</ul>
-</div>
-<div class="en-side en-side--r"><span class="ps-mono">Your systems and cloud</span><ul>{sl}</ul></div>
-</div>
-</div>
+<div class="ps-w">{cd}</div>
 <ul class="en-trust">{tr}</ul>
 </section>'''
 
