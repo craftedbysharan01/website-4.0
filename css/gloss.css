@@ -466,3 +466,12 @@
 #p-gloss .gx-gb--l .gx-gw path{stroke-dasharray:3 4}
 #p-gloss .gx-gb--l.is-qt .gx-gw{opacity:1;transition:opacity .8s ease .15s}
 @media (prefers-reduced-motion:reduce){#p-gloss .gx-gb--l .gx-gb__t>*,#p-gloss .gx-gb--l .gx-gc{opacity:1!important;transform:none!important;scale:1!important}}
+/* v421 (Partha): much more space between text and search (bar lower, text higher); order is search, then text, then guides */
+@media (min-width:761px){
+ #p-gloss .gx-gb--l .gx-gb__s{top:calc(50% + 72px)}
+ #p-gloss .gx-gb--l .gx-gb__t{bottom:calc(50% - 72px + 120px)}
+}
+#p-gloss .gx-gb--l.is-qt .gx-gc{opacity:0;scale:.85}
+#p-gloss .gx-gb--l.is-gd .gx-gc{opacity:1;scale:1}
+#p-gloss .gx-gb--l.is-qt .gx-gw{opacity:0}
+#p-gloss .gx-gb--l.is-gd .gx-gw{opacity:1}

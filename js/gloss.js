@@ -108,9 +108,10 @@ if(gb){(function(){
    setTimeout(tick,wait)})();
  }
  layout();
- if(rm){gb.classList.add('is-in','is-q','is-qt')}
+ if(rm){gb.classList.add('is-in','is-q','is-qt','is-gd')}
  else{hq2.setAttribute('placeholder','');t0=1e12;
   requestAnimationFrame(function(){requestAnimationFrame(function(){gb.classList.add('is-in','is-q')})});
-  setTimeout(function(){gb.classList.add('is-qt');t0=performance.now();kick();type()},1650)}
+  setTimeout(function(){gb.classList.add('is-qt');t0=performance.now();kick();type()},1650);
+  setTimeout(function(){gb.classList.add('is-gd')},2550)}
 })()}
 })();
