@@ -67,7 +67,8 @@ def hero(s,key,comp,ph):
         cards=f'<div class="cp-dk__cards"><div class="cp-them cp-rv"><span class="cp-them__h">{hd[1]}</span><dl>{them}</dl></div><div class="cp-us cp-rv"><div class="cp-us__h">{rvh(hd[2])}<span class="cp-dots" aria-hidden="true"><i></i><i></i><i></i></span></div><dl>{us}</dl></div></div>'
         g='<span class="cp-dk__t cp-dk__g cp-dk__t--{}" aria-hidden="true"></span>'
         tiles=g.format('s1')+f'<span class="cp-dk__t cp-dk__t--s3"><i aria-hidden="true">{LOGOS[comp]}</i><span class="cp-dk__n"><b>{comp}</b></span></span>'+DOCK_RV+g.format('s3')+g.format('s1')
-        stage=f'<div class="cp-dk cp-dk--vs"><div class="cp-dk__bar">{tiles}</div></div>';after=cards
+        # Partha (Dec 12, v384): on versus pages the gradient box holds the them/us UI cards; the dock is for the hub cover only
+        stage=f'<div class="cp-dk cp-dk--vs cp-dk--cards">{cards}</div>';after=''
     else:
         hh=[inner(x) for x in v.find(class_='a-sfh').find_all('span')]
         its=[(d.a["href"],NAME[d.a["href"]],inner(d.find(class_="a-lab"))) for d in v.find(class_='a-sfb').find_all('div',recursive=False)]
