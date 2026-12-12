@@ -736,3 +736,10 @@ main.cp .cp-vn__g--mid li{justify-self:start;text-align:left}
 main.cp .cp-vn__g--mid::before{content:"Both";display:block;margin-bottom:16px;font:400 22px/1 var(--head);color:#fff}
 }
 main.cp .cp-vn__lens{left:37.5%;width:75%;border-radius:50%;-webkit-mask:none;mask:none;clip-path:ellipse(50% 50% at -16.667% 50%)}
+/* v398: overlap back to three cards, on a light section */
+main.cp .cp-sec--ovl .cp-ov:not(.is-rv){background:#fff;border:1px solid var(--hair,#e7e7ea);border-radius:8px;color:#6f6f76}
+main.cp .cp-sec--ovl .cp-ov:not(.is-rv)>.cp-ch__in{padding:clamp(24px,2.6vw,36px)}
+main.cp .cp-sec--ovl .cp-ov:not(.is-rv) h3{color:var(--ink)}
+main.cp .cp-sec--ovl .cp-ov:not(.is-rv) .cp-eb{color:var(--mut2)}
+main.cp .cp-sec--ovl .cp-ov.is-mid li{color:#55555c}
+main.cp .cp-sec--ovl .cp-ovl{align-items:stretch}

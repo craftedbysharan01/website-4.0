@@ -134,16 +134,12 @@ def split(d):
     rows=''.join(f'<li><b>{inner(li.b)}</b><span>{inner(li.span)}</span></li>' for li in d.find(class_='a-plist').find_all('li',recursive=False))
     return f'<div class="cp-split"><div class="cp-rv"><span class="cp-eb">{inner(l.find(class_="pg-eb"))}</span><h2 class="cp-h2">{inner(l.find("h2"))}</h2>'+(f'<p class="cp-sub">{inner(lede)}</p>' if lede else '')+f'</div><ul class="cp-plist cp-rv">{rows}</ul></div>'
 def ovl(d,ph):
-    cols='';nm=''
+    out=''
     for c in d.find_all('div',recursive=False):
-        cl=c.get('class',[]);k='rv' if 'a-us' in cl else ('mid' if 'a-mid' in cl else 'them')
-        lab=c.find(class_="a-lab").get_text(' ',strip=True)
-        if k=='them': nm=re.sub(r'\s+goes further.*$','',lab)
-        items=''.join(f'<li><span>{inner(li.span) if li.span else inner(li)}</span></li>' for li in c.ul.find_all('li',recursive=False))
-        t='' if k=='mid' else (f'<p class="cp-vn__t">{rvh()}</p>' if k=='rv' else f'<p class="cp-vn__t cp-vn__n">{nm}</p>')
-        cols+=f'<div class="cp-vn__g cp-vn__g--{k}">{t}<h3 class="cp-sr">{inner(c.find(class_="a-lab"))}: {inner(c.h3)}</h3><ul>{items}</ul></div>'
-    return f'<div class="cp-vn cp-rv"><i class="cp-vn__c cp-vn__c--them" aria-hidden="true"></i><i class="cp-vn__c cp-vn__c--rv" aria-hidden="true"></i><i class="cp-vn__lens" aria-hidden="true"></i>{cols}</div>'
-
+        k=' is-rv' if 'a-us' in c.get('class',[]) else (' is-mid' if 'a-mid' in c.get('class',[]) else '')
+        st=''
+        out+=f'<div class="cp-ov{k}"{st}><div class="cp-ch__in"><span class="cp-eb">{inner(c.find(class_="a-lab"))}</span><h3>{inner(c.h3)}</h3><ul>{lis(c.ul)}</ul></div></div>'
+    return f'<div class="cp-ovl cp-rv">{out}</div>'
 def lay(d):
     out='';hd=None
     for r in d.find_all(class_='a-row',recursive=False):
@@ -214,7 +210,7 @@ def build(key):
                     if 'a-two' in c1: body+=two(c,ph)
                     elif 'a-scroll' in c1 or 'a-cmx-wrap' in c1: body+=table(c)
                     elif 'a-choose' in c1: body+=choose(c,ph)
-                    elif 'a-ovl' in c1: body+=ovl(c,ph)
+                    elif 'a-ovl' in c1: body+=ovl(c,ph);dark=False;k='cp-sec--ovl'
                     elif 'a-lay' in c1: body+=lay(c)
                     elif 'a-land' in c1: body+=land(c)
                     elif 'a-pick' in c1: body+=pick(c);dark=True;k='cp-sec--pick'
