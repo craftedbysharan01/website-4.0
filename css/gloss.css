@@ -484,3 +484,11 @@
 #p-gloss .gx-gb--l .gx-gc b{font-weight:500;text-shadow:0 1px 12px rgba(0,0,0,.18)}
 #p-gloss .gx-gb--l .gx-gc{transition:opacity .6s ease calc(var(--gi)*.07s),scale .7s cubic-bezier(.2,.8,.2,1.15) calc(var(--gi)*.07s),box-shadow .25s ease}
 #p-gloss .gx-gb--l .gx-gc:hover{box-shadow:0 0 0 2px #141414}
+/* v423 (Partha): the whole hero entrance finishes within 2 seconds. Search 0 to .85s, text from .7s, guides from 1.1s, letters by 1.7s */
+#p-gloss .gx-gb--l .gx-gb__q{transition:opacity .3s ease,transform .45s cubic-bezier(.2,.9,.25,1.15),width .55s cubic-bezier(.7,0,.15,1) .25s}
+#p-gloss .gx-gb--l .gx-gb__q input,#p-gloss .gx-gb--l .gx-gb__q button{transition-duration:.3s!important;transition-delay:0s!important}
+#p-gloss .gx-gb--l .gx-gb__t>*{transition:opacity .45s ease,transform .45s cubic-bezier(.2,.7,.2,1)}
+#p-gloss .gx-gb--l .gx-gb__t>*+*{transition-delay:.08s}
+#p-gloss .gx-gb--l .gx-lg__o,#p-gloss .gx-gb--l .gx-lg__p,#p-gloss .gx-gb--l .gx-lg__m{transition-duration:1.1s}
+#p-gloss .gx-gb--l .gx-gc{transition:opacity .4s ease calc(var(--gi)*.045s),scale .45s cubic-bezier(.2,.8,.2,1.15) calc(var(--gi)*.045s),box-shadow .25s ease}
+#p-gloss .gx-gb--l.is-gd .gx-gw{transition:opacity .4s ease .1s}

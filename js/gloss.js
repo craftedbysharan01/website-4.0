@@ -60,7 +60,7 @@ if(gb){(function(){
   var el=rm?1e9:((now||performance.now())-t0),near=null,nd=1e9,R=110,maxd=Math.sqrt(W*W+H*H)/2;
   var gr=gb.getBoundingClientRect(),holes=[].map.call(gb.querySelectorAll('.gx-gc,.gx-gb__q,.gx-gb__t .gx-h1,.gx-gb__t .gx-lede,.gx-gl--m'),function(e){var b=e.getBoundingClientRect();if(!b.width)return null;return [b.left-gr.left-26,b.top-gr.top-22,b.right-gr.left+26,b.bottom-gr.top+22]}).filter(Boolean);
   for(var i=0;i<cells.length;i++){var c=cells[i],dx=c.x-mx,dy=c.y-my,d2=dx*dx+dy*dy,k=Math.exp(-d2/(2*44*44))*ease;
-   var a=Math.max(0,Math.min(1,(el-c.d*1.6)/700));if(a<=0)continue;
+   var a=Math.max(0,Math.min(1,(el-c.d*.55)/400));if(a<=0)continue;
    var hid=false;for(var h=0;h<holes.length;h++){var o=holes[h];if(c.x>o[0]&&c.x<o[2]&&c.y>o[1]&&c.y<o[3]){hid=true;break}}if(hid)continue;
    if(d2<nd){nd=d2;near=c}
    var d=Math.sqrt(d2)||1,push=k*18,px=c.x+dx/d*push,py=c.y+dy/d*push,sz=10+k*16,al=(.2+k*.45)*a;
@@ -111,7 +111,7 @@ if(gb){(function(){
  if(rm){gb.classList.add('is-in','is-q','is-qt','is-gd')}
  else{hq2.setAttribute('placeholder','');t0=1e12;
   requestAnimationFrame(function(){requestAnimationFrame(function(){gb.classList.add('is-in','is-q')})});
-  setTimeout(function(){gb.classList.add('is-qt');t0=performance.now();kick();type()},1650);
-  setTimeout(function(){gb.classList.add('is-gd')},2550)}
+  setTimeout(function(){gb.classList.add('is-qt');t0=performance.now();kick();type()},700);
+  setTimeout(function(){gb.classList.add('is-gd')},950)}
 })()}
 })();
