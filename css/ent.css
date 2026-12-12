@@ -341,3 +341,8 @@
 .aent .en-story__v::before{display:none}
 .aent .en-ph__b i.is-a{background:rgba(255,255,255,.1);position:relative;overflow:hidden}
 .aent .en-ph__b i.is-a::after{content:"";position:absolute;left:0;top:0;bottom:0;width:45%;background:#16a34a}
+/* v478: headline on two lines */
+.aent .en-h1{max-width:none;font-size:clamp(34px,5.4vw,84px);white-space:nowrap}
+@media (max-width:560px){.aent .en-h1{white-space:normal;font-size:38px}.aent .en-h1 br{display:block}}
+.aent .en-h1{font-size:clamp(28px,7.4vw,84px)}
+@media (max-width:560px){.aent .en-h1{white-space:nowrap;font-size:7.6vw}}
