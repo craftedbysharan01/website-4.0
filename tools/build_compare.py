@@ -134,14 +134,13 @@ def split(d):
     rows=''.join(f'<li><b>{inner(li.b)}</b><span>{inner(li.span)}</span></li>' for li in d.find(class_='a-plist').find_all('li',recursive=False))
     return f'<div class="cp-split"><div class="cp-rv"><span class="cp-eb">{inner(l.find(class_="pg-eb"))}</span><h2 class="cp-h2">{inner(l.find("h2"))}</h2>'+(f'<p class="cp-sub">{inner(lede)}</p>' if lede else '')+f'</div><ul class="cp-plist cp-rv">{rows}</ul></div>'
 def ovl(d,ph):
-    out=''
+    cols=''
     for c in d.find_all('div',recursive=False):
-        k=' is-rv' if 'a-us' in c.get('class',[]) else (' is-mid' if 'a-mid' in c.get('class',[]) else '')
-        st=''
-        out+=f'<div class="cp-ov{k}"{st}><div class="cp-ch__in"><span class="cp-eb">{inner(c.find(class_="a-lab"))}</span><h3>{inner(c.h3)}</h3><ul>{lis(c.ul)}</ul></div></div>'
-    nm=re.sub(r'\s+goes further.*$','',d.find(class_='a-lab').get_text(' ',strip=True)) if d.find(class_='a-lab') else ''
-    venn=f'<div class="cp-venn cp-rv" aria-hidden="true"><i class="cp-venn__c cp-venn__c--them"></i><i class="cp-venn__c cp-venn__c--rv"></i><b class="cp-venn__n cp-venn__t">{nm}</b><span class="cp-venn__t cp-venn__t--mid">Both</span><span class="cp-venn__t cp-venn__t--rv">{rvh()}</span></div>'
-    return f'{venn}<div class="cp-ovl cp-rv">{out}</div>'
+        cl=c.get('class',[]);k='rv' if 'a-us' in cl else ('mid' if 'a-mid' in cl else 'them')
+        chips=''.join(f'<li>{CK if k=="rv" else ""}<span>{inner(li.span) if li.span else inner(li)}</span></li>' for li in c.ul.find_all('li',recursive=False))
+        cols+=f'<div class="cp-vn__g cp-vn__g--{k}"><span class="cp-eb">{inner(c.find(class_="a-lab"))}</span><h3>{inner(c.h3)}</h3><ul>{chips}</ul></div>'
+    return f'<div class="cp-vn cp-rv"><i class="cp-vn__c cp-vn__c--rv" aria-hidden="true"></i><i class="cp-vn__c cp-vn__c--them" aria-hidden="true"></i>{cols}</div>'
+
 def lay(d):
     out='';hd=None
     for r in d.find_all(class_='a-row',recursive=False):
