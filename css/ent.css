@@ -701,3 +701,7 @@
 @media (max-width:1180px){.aent .en-hx__big{height:450px}}
 .aent .en-hx__face header .ae-live{color:rgba(255,255,255,.8)!important}
 .aent .en-cd{margin-top:clamp(40px,3.8vw,56px)}
+/* v515 (Partha): hero right block starts at the top of the heading; less air around logos and metrics */
+@media (min-width:901px){.aent .en-hero__c{grid-template-rows:auto 1fr}.aent .en-hero__c .en-lede{align-self:start;padding-top:.5em}.aent .en-hero__c .en-ctas{align-self:start}}
+.aent .en-logos--p{padding:clamp(40px,4vw,64px) 0 clamp(56px,5.4vw,84px)!important}
+.aent .en-proof--v2{padding-bottom:clamp(64px,6vw,88px)!important}
