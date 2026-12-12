@@ -161,8 +161,8 @@ def build():
     ph=s.select('.a-tl > div')
     ticks=''.join('<i class="b"></i>' if k%4==0 else '<i></i>' for k in range(33))
     labs=''.join(f'<span style="left:{k*25}%">{txt(d.select_one(".a-lab"))}</span>' for k,d in enumerate(ph))
-    lis=''.join(f'<li class="ps-tl__c" style="--x:{k*16}%"><span aria-hidden="true" class="ps-tl__ic"><svg class="i"><use href="#{TLI[k]}"></use></svg></span><div class="ps-tl__m"><h3>{inner(d.h3)}</h3><p>{inner(d.p)}</p><small aria-hidden="true">{txt(d.select_one(".a-lab"))}</small></div><span class="ps-tl__who{" ps-tl__who--rv" if WHO[k][2] else ""}"><svg class="i"><use href="#{WHO[k][0]}"></use></svg>{WHO[k][1]}</span></li>' for k,d in enumerate(ph))
-    st=f'<div class="ps-tl en-ptl"><div aria-hidden="true" class="ps-tl__ruler"><div class="ps-tl__ticks">{ticks}</div><div class="ps-tl__labs">{labs}</div></div><div aria-hidden="true" class="ps-tl__now"></div><ol class="ps-tl__list">{lis}</ol></div>'
+    lis=''.join(f'<li class="ps-tl__c" style="--x:{k*16}%"><span aria-hidden="true" class="ps-tl__ic"><svg class="i"><use href="#{TLI[k]}"></use></svg></span><div class="ps-tl__m"><h3>{inner(d.h3)}</h3><p>{inner(d.p)}</p></div><span class="ps-tl__who{" ps-tl__who--rv" if WHO[k][2] else ""}"><svg class="i"><use href="#{WHO[k][0]}"></use></svg>{WHO[k][1]}</span></li>' for k,d in enumerate(ph))
+    st=f'<div class="ps-tl en-ptl"><div aria-hidden="true" class="ps-tl__ruler"><div class="ps-tl__ticks">{ticks}</div><div class="ps-tl__labs">{labs}</div></div><ol class="ps-tl__list">{lis}</ol></div>'
     inc=''.join(f'<div>{CK}<h3>{txt(d.h3)}</h3><p>{inner(d.p)}</p></div>' for d in s.select('.a-inc > div'))
     pb=s.select_one('.a-pricebox');pl=''.join(f'<li>{CK}<span>{inner(li)}</span></li>' for li in pb.select('li'))
     bt=s.select_one('.a-built')
