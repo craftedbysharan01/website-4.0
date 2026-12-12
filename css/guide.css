@@ -1,0 +1,29 @@
+/* Glossary guide pages: blog article layout (css/blog.css) plus the parts only guides have. Built by tools/build_guides.py. */
+#p-blog.gd .gd-ans{margin:0 0 28px;padding:clamp(24px,2.6vw,36px);border:1px solid var(--hair);border-radius:8px;background:#f5f5f6}
+#p-blog.gd .gd-ans h2{margin:12px 0 14px;font:300 clamp(24px,2.2vw,30px)/1.15 var(--head);letter-spacing:-.025em}
+#p-blog.gd .gd-ans p{margin:0;font:400 19px/1.6 var(--body);color:var(--ink);text-wrap:pretty}
+#p-blog.gd .gd-kt{margin:0 0 64px;padding:0}
+#p-blog.gd .gd-kt b{display:block;margin:0 0 6px;font:500 11px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mut2)}
+#p-blog.gd .gd-kt ul{margin:0;padding:0;list-style:none}
+#p-blog.gd .gd-kt li{position:relative;padding:13px 0 13px 30px;border-bottom:1px solid var(--hair);font:400 17px/1.55 var(--body);color:#2b2b29}
+#p-blog.gd .gd-kt li::before{content:"";position:absolute;left:2px;top:22px;width:14px;height:8px;border-left:1.5px solid #141414;border-bottom:1.5px solid #141414;transform:rotate(-45deg)}
+#p-blog.gd .gd-tw{margin:8px 0 28px;overflow-x:auto;-webkit-overflow-scrolling:touch}
+#p-blog.gd .gd-tb{width:100%;min-width:560px;border-collapse:collapse;font:400 15px/1.5 var(--body)}
+#p-blog.gd .gd-tb thead th{padding:0 16px 12px 0;border-bottom:1px solid var(--ink);text-align:left;vertical-align:bottom;font:500 11px/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--mut2)}
+#p-blog.gd .gd-tb tbody th,#p-blog.gd .gd-tb td{padding:14px 16px 14px 0;border-bottom:1px solid var(--hair);text-align:left;vertical-align:top;color:#3a3a40}
+#p-blog.gd .gd-tb tbody th{font-weight:500;color:var(--ink);width:24%}
+#p-blog.gd .gd-tb .is-rv{color:var(--ink);font-weight:500}
+#p-blog.gd .gd-tb thead th.is-rv{color:var(--ink);box-shadow:inset 0 -2px 0 #FF473A}
+#p-blog.gd .bl-s h3{margin:28px 0 10px;font:400 20px/1.3 var(--body);letter-spacing:-.01em}
+#p-blog.gd .bl-s a{color:var(--ink);text-decoration:underline;text-decoration-color:rgba(20,20,20,.3);text-underline-offset:3px}
+#p-blog.gd .bl-s .gd-src{margin-top:8px;font:400 13px/1.5 var(--mono);color:var(--mut2)}
+#p-blog.gd .bl-s .bl-ul li b,#p-blog.gd .bl-s .bl-ol li b{font-weight:500;color:var(--ink)}
+#p-blog.gd .gd-close__p{margin:16px 0 0;font:400 17px/1.5 var(--body);color:rgba(255,255,255,.75)}
+@media (max-width:760px){
+ #p-blog.gd .gd-ans p{font-size:17px}
+ #p-blog.gd .gd-tb{font-size:14px}
+}
+#p-blog.gd .bl-body{min-width:0}
+#p-blog.gd .gd-close__p{color:rgba(20,20,20,.7)}
+@media (min-width:1101px){#p-blog.gd .bl-exg{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (min-width:761px) and (max-width:1100px){#p-blog.gd .bl-exg{grid-template-columns:repeat(2,minmax(0,1fr))}}
