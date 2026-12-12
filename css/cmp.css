@@ -393,3 +393,14 @@ main.cp .cp-tbl thead th{position:sticky;top:0;z-index:4;background:#fff;transit
 body:has(#nav:not(.away)) main.cp .cp-tbl thead th{top:60px}
 }
 @media (min-width:1130px){main.cp .cp-tbl thead th:not(.x-us){background:#fff!important}main.cp .cp-tbl thead th{box-shadow:inset 0 -1px 0 var(--hair,#e7e7ea)}}
+/* v365: hero fills the screen; text sits centred in the space above the dock; no guide lines on the Revolte tile */
+.cp-hero--dock{min-height:100svh}
+.cp-hero--dock>.cp-w{margin-top:auto;margin-bottom:auto}
+.cp-dk{margin-top:0}
+.cp-dk__rv::before{display:none}
+.cp-after--hub{display:none}
+.cp-after .cp-hero__f{justify-content:flex-end}
+@media (max-width:760px){.cp-after--hub{display:block}.cp-after--hub .cp-hero__f{display:none}}
+main.cp .cp-hero--dock>.cp-w{margin-top:auto;margin-bottom:auto}
+main.cp .cp-hero--dock .cp-dk{margin-top:0;padding-bottom:clamp(40px,6svh,72px)}
+.cp-dk__ph img{object-position:50% 100%}
