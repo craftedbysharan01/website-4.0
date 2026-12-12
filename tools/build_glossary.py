@@ -70,6 +70,15 @@ def _lineglobe():
     o.append(f'<ellipse class="gx-lg__glint gx-lg__glint--2" cx="{c}" cy="{c}" rx="{R}" ry="{R*.16:.1f}" pathLength="100"/>')
     return f'<svg class="gx-lg" viewBox="0 0 420 420" aria-hidden="true">{"".join(o)}</svg>'
 LGLOBE=_lineglobe()
+
+GDS=[t for t in T if t.get('guide') and t['id']!='t-ai-sdlc-platform']
+def _gcards():
+    o=''
+    for j,t in enumerate(GDS):
+        side='l' if j<4 else 'r'
+        o+=f'<a class="gx-gc gx-gc--{side}" data-i="{j}" href="{t["guide"]}" style="--gi:{j}"><span>Guide</span><b>{t["n"]}</b>{ARROW}</a>'
+    return f'<svg class="gx-gw" aria-hidden="true"></svg>{o}'
+GCARDS=_gcards()
 AZP='<div class="gx-azp" id="gazp" aria-hidden="true"></div>'
 
 body=f'''
@@ -80,9 +89,10 @@ body=f'''
 <p class="gx-lede">What each term means, how it shows up in real engineering work, how Revolte applies it, and what it's often confused with.</p></div>
 <div class="gx-gb__s">
 {LGLOBE}
+{GCARDS}
 <form class="gx-hq gx-gb__q" id="ghf" role="search">{SEARCH}<label class="gx-sr" for="ghq">Search terms</label><input autocomplete="off" id="ghq" placeholder="Search {len(T)} terms" type="search"/><button aria-label="Search" type="submit">{ARROW}</button></form>
 </div>
-<nav aria-label="Guides" class="gx-gl gx-rv"><span class="gx-eb">Read the guide</span><div>{guides}</div></nav>
+<nav aria-label="Guides" class="gx-gl gx-gl--m gx-rv"><span class="gx-eb">Read the guide</span><div>{guides}</div></nav>
 </div>
 </section>
 <section class="gx-sec gx-about dark">
