@@ -456,3 +456,22 @@ main.cp .cp-hero--dock .cp-hero__g{padding-bottom:0}
 @media (min-width:761px){main.cp .cp-hero--dock>.cp-w{padding-top:clamp(8px,1.5svh,20px)}}
 /* v373 (Partha): the short-answer statement fills in word by word on scroll, like the Platform statement */
 main.cp .cp-ans p.wf-on,main.cp .cp-ans p.wf-on span{color:#fff}
+/* v374 (Partha): "Four ways" as four cards in a row (Governance roles card style); the Revolte card alone on the warm gradient */
+main.cp .cp-l4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:clamp(32px,4vw,56px)}
+main.cp .cp-l4__c{display:flex;flex-direction:column;border:1px solid #e6e6e6;border-radius:6px;padding:22px 20px 20px;background:#fff;color:var(--mut)}
+main.cp .cp-l4__ic{width:36px;height:36px;border-radius:6px;background:#f2f2f2;display:grid;place-items:center;color:#33322f}
+main.cp .cp-l4__ic svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+main.cp .cp-l4__ic--rv{background:#fff;color:#0e0e0f}
+main.cp .cp-l4__ic--rv svg{fill:currentColor;stroke:none;width:18px;height:18px}
+main.cp .cp-l4__c h3{margin:18px 0 14px;padding-bottom:14px;border-bottom:1px solid #efefef;font:400 19px/1.2 var(--head);letter-spacing:-.02em;color:var(--ink)}
+main.cp .cp-l4__c p{margin:0 0 20px;font:400 14px/1.55 var(--body)}
+main.cp .cp-l4__t{margin-top:auto;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;font:500 13.5px/1.5 var(--body);color:var(--ink)}
+main.cp .cp-l4__t a{text-decoration:none}
+main.cp .cp-l4__t a:hover{text-decoration:underline;text-underline-offset:3px}
+main.cp .cp-l4__c.is-rv{border-color:transparent;background:url(../assets/img/cmp-bar.jpg?v1) 50% 50%/cover no-repeat;color:rgba(40,20,8,.82)}
+main.cp .cp-l4__c.is-rv h3{color:#1a0e06;border-bottom-color:rgba(60,30,10,.18)}
+main.cp .cp-l4__c.is-rv .cp-l4__t{color:#1a0e06}
+@media (max-width:1000px){main.cp .cp-l4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){main.cp .cp-l4{grid-template-columns:1fr}}
+main.cp .cp-l4__t a.cp-bl{display:inline-flex;align-items:center}
+main.cp .cp-l4__c:not(.is-rv) .cp-l4__t{font-size:0;flex-direction:column;align-items:flex-start;gap:8px}main.cp .cp-l4__t a{font-size:13.5px}

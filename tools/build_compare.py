@@ -24,7 +24,7 @@ def brand_of(t):
         if re.search(r'\b'+re.escape(k)+r'\b',t): return n
 def add_logos(doc):
     """Partha (Dec 11): every brand slot shows its logo; tables show logos with the names."""
-    sel='.cp-vt__h [role=columnheader]:not(.is-rv), .cp-them__h, .cp-tbl thead th, .cp-pick a > span, .cp-ld__t a, .cp-us--links nav a b, .cp-card__v b'
+    sel='.cp-vt__h [role=columnheader]:not(.is-rv), .cp-them__h, .cp-tbl thead th, .cp-pick a > span, .cp-ld__t a, .cp-l4__t a, .cp-us--links nav a b, .cp-card__v b'
     for el in doc.select(sel):
         if el.find(class_='cp-lg') or 'x-us' in (el.get('class') or []): continue
         n=brand_of(el.get_text(' ',strip=True))
@@ -154,12 +154,15 @@ def sources(w):
     return f'<div class="cp-src cp-rv"><div><span class="cp-eb">{inner(w.find(class_="pg-eb"))}</span><h2 class="cp-h3">{inner(w.h2)}</h2><p>{inner(m)}</p></div><ul>{s}</ul></div>'
 # hub-only blocks
 def land(d):
-    out=''
+    # Partha (Dec 12, v374): four cards in a row like the Governance roles cards; only the Revolte card sits on the gradient
+    ic=['<path d="M4 6l5 6-5 6"/><path d="M12 18h8"/>','<rect x="4" y="7" width="16" height="12" rx="3"/><path d="M12 3v4"/><circle cx="9" cy="13" r="1"/><circle cx="15" cy="13" r="1"/>','<path d="M12 3 3 8l9 5 9-5-9-5z"/><path d="m3 13 9 5 9-5"/>']
+    out='';k=0
     for c in d.find_all('div',recursive=False):
-        rv='rv' in c.get('class',[]);st=f' style="background-image:url({PHOTO})"' if rv else ''
-        eb=f'<span class="cp-eb">{inner(c.find(class_="a-who"))}</span>' if rv else ''  # Partha (Dec 12): no eyebrow on the three category rows
-        out+=f'<div class="cp-ld{" is-rv" if rv else ""}"{st}><div class="cp-ch__in">{eb}<h3>{inner(c.h3)}</h3><p>{inner(c.p)}</p><div class="cp-ld__t">{inner(c.find(class_="a-tools"))}</div></div></div>'
-    return f'<div class="cp-land cp-rv">{out}</div>'
+        rv='rv' in c.get('class',[])
+        if rv: chip=f'<span class="cp-l4__ic cp-l4__ic--rv">{MARK}</span>'
+        else: chip=f'<span class="cp-l4__ic"><svg aria-hidden="true" viewBox="0 0 24 24">{ic[k%3]}</svg></span>';k+=1
+        out+=f'<div class="cp-l4__c{" is-rv" if rv else ""}">{chip}<h3>{inner(c.h3)}</h3><p>{inner(c.p)}</p><div class="cp-l4__t">{inner(c.find(class_="a-tools"))}</div></div>'
+    return f'<div class="cp-l4 cp-rv">{out}</div>'
 def pick(d):
     out=''.join(f'<a href="{a["href"]}"><b>{inner(a.b)}</b><span>{inner(a.find("span"))}</span>{AR}</a>' for a in d.find_all('a',recursive=False))
     return f'<div class="cp-pick cp-rv">{out}</div>'
