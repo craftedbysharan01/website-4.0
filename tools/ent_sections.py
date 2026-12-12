@@ -68,8 +68,10 @@ def proof(s, txt, inner):
     st = s.select('.a-stats > div')
     vis = [
         # 8x faster releases: one release before, eight with Revolte
-        '<div class="en-viz en-viz--rel" aria-hidden="true"><div><span class="ps-mono">Before</span><i class="en-tl"><u style="--x:92%"></u></i></div>'
-        '<div><span class="ps-mono">With Revolte</span><i class="en-tl">' + ''.join(f'<u style="--x:{8 + k * 12}%;--d:{k}"></u>' for k in range(8)) + '</i></div></div>',
+        '<div class="en-viz en-viz--det en-viz--rel2" aria-hidden="true"><i class="en-line"></i>'
+        + ''.join(f'<b class="en-flag is-early en-dot" style="--x:{3 + k * 11.5}%;--d:{k}"></b>' for k in range(8)) +
+        '<b class="en-flag is-late" style="--x:100%"></b>'
+        '<span class="en-stage" style="--x:0%">With Revolte</span><span class="en-stage en-stage--m" style="--x:50%">8 releases</span><span class="en-stage" style="--x:100%">Before · 1</span></div>',
         # 70% less repetitive effort: ring
         '<div class="en-viz en-viz--det en-viz--split" aria-hidden="true"><i class="en-line"></i><i class="en-seg"></i>'
         '<span class="en-stage" style="--x:0%">Handed to Revolte</span><span class="en-stage en-stage--m" style="--x:70%">70%</span><span class="en-stage" style="--x:100%">Your team</span>'

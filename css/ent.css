@@ -367,3 +367,8 @@
 .aent .en-num.is-in .en-viz--split .en-seg{width:70%}
 .aent .en-viz--split .en-stage--m{color:#16a34a}
 .aent .en-viz--split .en-flag.is-early{transition-delay:1.2s}
+/* v484: 8x chart in the same line language as 3x and 70% */
+.aent .en-viz--rel2 .en-dot{width:9px;height:9px;top:26px;transition-delay:calc(.15s + var(--d)*90ms)}
+.aent .en-viz--rel2 .en-flag.is-late{transform:translateX(-100%) scale(0)}
+.aent .en-num.is-in .en-viz--rel2 .en-flag.is-late{transform:translateX(-100%) scale(1)}
+.aent .en-viz--rel2 .en-stage--m{color:#16a34a}
