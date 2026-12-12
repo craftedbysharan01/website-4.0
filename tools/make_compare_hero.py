@@ -40,9 +40,22 @@ def photo(src,out,w,h,cx=.5,cy=.5,shade=.42,blur=6,grain=7):
     a=a+np.random.default_rng(7).normal(0,grain,(h,w,1))
     Image.fromarray(a.clip(0,255).astype(np.uint8)).save(out,quality=86,optimize=True,progressive=True)
 
+def glow(src,out,w,h,cx=.5,cy=.8,rx=.4,ry=.42,grain=6):
+    """Dec 12 (Partha): dark hero; the whole warm multicolour field is fitted into one soft area behind the dock."""
+    im=ImageEnhance.Color(Image.open(ROOT+'/'+src).convert('RGB')).enhance(1.25)
+    gw,gh=int(w*rx*2.2),int(h*ry*2.2);im=im.resize((gw,gh),Image.LANCZOS).filter(ImageFilter.GaussianBlur(w/220))
+    canvas=Image.new('RGB',(w,h),(14,14,15));canvas.paste(im,(int(w*cx-gw/2),int(h*cy-gh/2)))
+    a=np.asarray(canvas).astype(np.float32);yy,xx=np.mgrid[0:h,0:w].astype(np.float32);xx/=w;yy/=h
+    d=np.sqrt(((xx-cx)/rx)**2+((yy-cy)/ry)**2);m=np.clip(1-d,0,1);m=m*m*(3-2*m)            # smooth falloff
+    base=np.array([14,14,15],np.float32);a=base+(a-base)*m[...,None]
+    a=a+np.random.default_rng(7).normal(0,grain,(h,w,1))
+    Image.fromarray(a.clip(0,255).astype(np.uint8)).save(out,quality=86,optimize=True,progressive=True)
+
 if __name__=='__main__':
     import sys
     name=sys.argv[1] if len(sys.argv)>1 else 'silk'
+    if name in ('glow-silk','glow-paint'):
+        n=name[5:];glow('assets/src/cmp-'+n+'.png',ROOT+'/assets/img/cmp-dock.jpg',2400,1500);glow('assets/src/cmp-'+n+'.png',ROOT+'/assets/img/cmp-dock-m.jpg',900,1700,cy=.82,rx=.62,ry=.3);sys.exit()
     if name in ('silk','paint'):
         photo('assets/src/cmp-'+name+'.png',ROOT+'/assets/img/cmp-dock.jpg',2400,1500);photo('assets/src/cmp-'+name+'.png',ROOT+'/assets/img/cmp-dock-m.jpg',900,1700,cx=.55);sys.exit()
     field(name,2400,1500,ROOT+'/assets/img/cmp-dock.jpg');field(name,900,1700,ROOT+'/assets/img/cmp-dock-m.jpg',True)

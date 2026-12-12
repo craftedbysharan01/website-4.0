@@ -56,7 +56,7 @@ DOCK_RV=f'<span class="cp-dk__t cp-dk__rv"><i aria-hidden="true">{MARK}</i><span
 def hero(s,key,comp,ph):
     t=s.find(class_='pg-hero__t');v=s.find(class_='pg-hero__v')
     ctas=''.join(f'<a class="cp-btn {"cp-btn--w" if i==0 else "cp-btn--od"}" href="{a.get("href","#")}">{a.get_text(" ",strip=True)}{AR if i==0 else ""}</a>' for i,a in enumerate(t.find(class_='pg-ctas').find_all('a')))
-    crumb=f'<nav aria-label="Breadcrumb" class="cp-crumb"><a href="compare.html">Compare</a><span>/</span><span>Revolte vs {comp}</span></nav>' if comp else '<nav aria-label="Breadcrumb" class="cp-crumb"><span>Compare</span></nav>'
+    crumb=f'<nav aria-label="Breadcrumb" class="cp-crumb"><a href="compare.html">Compare</a><span>/</span><span>Revolte vs {comp}</span></nav>' if comp else ''  # Partha (Dec 12): no Compare label on the hub hero
     cap=v.find(class_='a-illu')
     if comp:
         rows=v.find(class_='a-cx').find_all(class_='a-r',recursive=False)
@@ -78,7 +78,7 @@ def hero(s,key,comp,ph):
     tl=t.find(class_='a-trustline')
     tr='<span></span>'  # Partha (Dec 12): no trust line under the Compare hero
     foot='<div class="cp-w cp-hero__f">'+tr+('<p class="cp-cap">'+inner(cap)+'</p>' if cap else '')+'</div>'
-    return f'''<section class="cp-hero cp-hero--dock dark"><picture aria-hidden="true" class="cp-dk__ph"><source media="(max-width:760px)" srcset="assets/img/cmp-dock-m.jpg?v7"><img alt="" src="assets/img/cmp-dock.jpg?v7"></picture><div class="cp-w">{crumb}<h1 class="cp-sr">{inner(t.find("h1"))}</h1>
+    return f'''<section class="cp-hero cp-hero--dock dark"><picture aria-hidden="true" class="cp-dk__ph"><source media="(max-width:760px)" srcset="assets/img/cmp-dock-m.jpg?v8"><img alt="" src="assets/img/cmp-dock.jpg?v8"></picture><div class="cp-w">{crumb}<h1 class="cp-sr">{inner(t.find("h1"))}</h1>
 <div class="cp-hero__g"><p class="cp-h1">{inner(t.find(class_="x-dh1"))}</p>
 <div class="cp-hero__r"><p class="cp-lede">{inner(t.find(class_="pg-lede"))}</p><div class="cp-ctas">{ctas}</div></div></div></div>
 {stage}</section>
