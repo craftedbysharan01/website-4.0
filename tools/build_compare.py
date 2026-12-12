@@ -161,7 +161,7 @@ def land(d):
         rv='rv' in c.get('class',[])
         if rv: chip=f'<span class="cp-l4__ic cp-l4__ic--rv">{MARK}</span>'
         else: chip=f'<span class="cp-l4__ic"><svg aria-hidden="true" viewBox="0 0 24 24">{ic[k%3]}</svg></span>';k+=1
-        out+=f'<div class="cp-l4__c{" is-rv" if rv else ""}">{chip}<h3>{inner(c.h3)}</h3><p>{inner(c.p)}</p><div class="cp-l4__t">{inner(c.find(class_="a-tools"))}</div></div>'
+        out+=f'<div class="cp-l4__c{" is-rv" if rv else ""}">{chip}<h3>{inner(c.h3)}</h3><p>{inner(c.p)}</p><div class="cp-l4__t">{inner(c.find(class_="a-tools")).replace(" · ","")}</div></div>'
     return f'<div class="cp-l4 cp-rv">{out}</div>'
 def pick(d):
     # Partha (Dec 12, v375): same layout as "Under the hood" on Plan and specify: big name with logo left, need right, arrow
