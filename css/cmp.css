@@ -355,3 +355,4 @@ a.cp-dk__t:hover .cp-dk__n,a.cp-dk__t:focus-visible .cp-dk__n,.cp-dk--vs .cp-dk_
 .cp-hero--dock .cp-hero__g{padding-bottom:0}
 .cp-dk{padding-top:clamp(104px,9vw,128px);padding-bottom:40px}
 @media (max-width:760px){.cp-dk{padding-top:84px;padding-bottom:26px}}
+.cp-dk__k{color:rgba(18,26,18,.62)}
