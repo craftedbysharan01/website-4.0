@@ -104,22 +104,36 @@ def logos(s, txt):
 
 
 def challenge(s, txt, inner, head):
+    # v490 (Partha): same component and quality as "How a workflow is built" on Workflows & Agents (.rvx cards, rv-* product UI)
     lis = s.select('.a-plist li')
+    I = lambda n: f'<svg class="i"><use href="#{n}"></use></svg>'
+    ok = f'<span class="d">{I("i-check")}</span>'
+    wt = f'<span class="d w">{I("i-clock")}</span>'
+    no = f'<span class="d x">{I("i-x")}</span>'
+    st = lambda d, b, em, sm, c='': f'<div class="rv-st"><span class="dd">{d}</span><b>{b}</b><em{c}>{em}</em><small>{sm}</small></div>'.replace('<span class="dd">', '').replace('</span><b>', '<b>', 1) if False else f'<div class="rv-st">{d}<b>{b}</b><em{c}>{em}</em><small>{sm}</small></div>'
+    amber = ' style="color:var(--rv-am)"'
+    red = ' style="color:var(--rv-rd)"'
+    pill = lambda ic, t: f'<div style="display:flex;justify-content:center;padding:8px 0 2px"><span class="rv-pill s-plain" style="gap:6px;padding:4px 10px;border:1px solid var(--rv-hl2);background:#0f0f10"><svg class="i" style="width:12px;height:12px"><use href="#{ic}"></use></svg>{t}</span></div>'
     v = [
-        # speed stops at the editor
-        '<div class="en-cv en-cv--pipe" aria-hidden="true"><ol>'
-        '<li class="is-fast"><span>Editor</span><em>AI</em></li><li><span>Testing</span><em>waits</em></li><li><span>Review</span><em>waits</em></li>'
-        '<li><span>Security fixes</span><em>waits</em></li><li><span>Upgrades</span><em>waits</em></li><li><span>Release</span><em>waits</em></li></ol></div>',
-        # every team uses AI differently
-        '<div class="en-cv en-cv--teams" aria-hidden="true">' + ''.join(
-            f'<div><span>{t}</span><i><u style="--v:{v}%"></u></i></div>' for t, v in (('Team A', 82), ('Team B', 41), ('Team C', 63), ('Team D', 28))) +
-        '<p class="ps-mono">No shared standard</p></div>',
-        # risk can't approve what it can't see
-        '<div class="en-cv en-cv--blind" aria-hidden="true"><ul><li>Agent changed 14 files</li><li>Agent opened a pull request</li><li>Agent touched payments config</li></ul>'
-        '<div class="en-cv__eye"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M3 3l18 18M10.6 5.1A9.8 9.8 0 0 1 12 5c5 0 9 4.5 10 7a13 13 0 0 1-2.7 3.9M6.1 6.2C3.9 7.7 2.5 9.8 2 12c1 2.5 5 7 10 7 1.8 0 3.4-.5 4.8-1.3"/></svg><span>No approvals · no audit trail</span></div></div>',
+        '<div class="rv-card" style="padding:8px">'
+        + st(ok, 'Code written with AI', '12 min', 'Editor assistant')
+        + st(wt, 'Tests', 'Waiting 2 days', 'Same people as before', amber)
+        + st(wt, 'Review', 'Waiting 3 days', 'Same people as before', amber)
+        + '</div>',
+        '<div class="rv-card" style="padding:14px">'
+        '<div class="rv-h" style="font-size:14px">Same task, four prompts <span class="rv-pill s-wait">No standard</span></div>'
+        '<div class="rv-stats" style="grid-template-columns:1fr 1fr;margin-top:12px">'
+        + ''.join(f'<div class="rv-stat"><span>{tm}</span><b style="font-size:14px">{r}</b></div>' for tm, r in (('Payments', 'Tests added'), ('Mobile', 'No tests'), ('Platform', 'Partial fix'), ('Data', 'Rewrote module')))
+        + '</div></div>',
+        '<div class="rv-card" style="padding:8px">'
+        + st(no, 'Agent changed 14 files', 'No approver', 'payments-service', red)
+        + st(no, 'Edited payments config', 'Not reviewed', 'config/prod.yaml', red)
+        + st(no, 'Pull request merged', 'No record', 'Who approved it?', red)
+        + pill('i-shield', 'Security can’t sign off')
+        + '</div>',
     ]
-    cards = ''.join(f'<article class="en-cc">{v[i]}<div><i class="ps-mono">{i + 1:02d}</i><h3>{inner(li.b)}</h3><p>{inner(li.span)}</p></div></article>' for i, li in enumerate(lis))
-    return (f'<section class="ps-cx au-sec ps-cx--d x-dark dark en-chal"><div class="ps-w">{head(s)}<div class="en-cards">{cards}</div></div></section>')
+    cards = ''.join(f'<article class="rvx-c"><div class="rvx-v"><div class="rvc">{v[i]}</div></div><div class="rvx-t"><small>{i + 1:02d}</small><h3>{inner(li.b)}</h3><p>{inner(li.span)}</p></div></article>' for i, li in enumerate(lis))
+    return (f'<section class="ps-cx au-sec ps-cx--d x-dark dark en-chal"><div class="ps-w">{head(s)}<div class="rvx-grid c3 en-rvx">{cards}</div></div></section>')
 
 
 STORY_BG = ['assets/platform/landscape.jpg', 'assets/img/tx-delivery-intelligence.jpg', 'assets/img/tx-governance.jpg']

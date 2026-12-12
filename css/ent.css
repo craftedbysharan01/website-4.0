@@ -456,3 +456,7 @@
 .aent .en-viz--seven .en-dot.is-late{background:rgba(255,255,255,.28)}
 /* v489: TiE submark only */
 .aent .en-tiles li>img.bl-tie{height:56px;padding:4px 6px}
+/* v490: challenge cards reuse the Workflows "How a workflow is built" cards */
+.aent .en-rvx{margin-top:clamp(40px,5vw,64px)}
+.aent .en-rvx .rvx-t small{color:#FF473A}
+@media (max-width:900px){.aent .en-rvx{grid-template-columns:1fr}}
