@@ -163,10 +163,12 @@ def build():
     labs=''.join(f'<span style="left:{k*25}%">{txt(d.select_one(".a-lab"))}</span>' for k,d in enumerate(ph))
     lis=''.join(f'<li class="ps-tl__c" style="--x:{k*16}%"><span aria-hidden="true" class="ps-tl__ic"><svg class="i"><use href="#{TLI[k]}"></use></svg></span><div class="ps-tl__m"><h3>{inner(d.h3)}</h3><p>{inner(d.p)}</p></div><span class="ps-tl__who{" ps-tl__who--rv" if WHO[k][2] else ""}"><svg class="i"><use href="#{WHO[k][0]}"></use></svg>{WHO[k][1]}</span></li>' for k,d in enumerate(ph))
     st=f'<div class="ps-tl en-ptl"><div aria-hidden="true" class="ps-tl__ruler"><div class="ps-tl__ticks">{ticks}</div><div class="ps-tl__labs">{labs}</div></div><ol class="ps-tl__list">{lis}</ol></div>'
-    inc=''.join(f'<div>{CK}<h3>{txt(d.h3)}</h3><p>{inner(d.p)}</p></div>' for d in s.select('.a-inc > div'))
+    # v531 (Partha: "what does this even mean"): give the block a plain label and an icon per item so it reads at a glance
+    INI=['i-usercheck','i-rocket','i-doc','i-clock']
+    inc='<span class="ps-mono en-inc__l">Included with Enterprise</span>'+''.join(f'<div><span class="en-inc__i"><svg class="i"><use href="#{INI[k]}"></use></svg></span><h3>{txt(d.h3)}</h3><p>{inner(d.p)}</p></div>' for k,d in enumerate(s.select('.a-inc > div')))
     pb=s.select_one('.a-pricebox');pl=''.join(f'<li>{CK}<span>{inner(li)}</span></li>' for li in pb.select('li'))
     bt=s.select_one('.a-built')
-    out.append(sec(head(s)+f'{st}<div class="ae-wwr"><div class="ae-inc">{inc}</div><div class="ae-price"><span class="ps-mono">{txt(pb.select_one(".a-lab"))}</span><h3>{inner(pb.h3)}</h3><ul>{pl}</ul><a class="ps-btn ps-btn--w" href="#demo">{txt(pb.select_one("a.btn"))} {ARROW}</a></div></div><div class="ae-built"><b>{txt(bt.select_one(".a-k"))}</b><div><h3>{inner(bt.h3)}</h3><p>{txt(bt.p)}</p></div></div>',True,'ae-work'))
+    out.append(sec(head(s)+f'{st}<div class="ae-wwr"><div class="ae-inc">{inc}</div><div class="ae-price"><div aria-hidden="true" class="x-ph" style="background-image:url(assets/img/tx-why-revolte.jpg)"></div><span class="ps-mono">{txt(pb.select_one(".a-lab"))}</span><h3>{inner(pb.h3)}</h3><ul>{pl}</ul><a class="ps-btn ps-btn--w" href="#demo">{txt(pb.select_one("a.btn"))} {ARROW}</a></div></div><div class="ae-built"><b>{txt(bt.select_one(".a-k"))}</b><div><h3>{inner(bt.h3)}</h3><p>{txt(bt.p)}</p></div></div>',True,'ae-work'))
     # 12 evaluation resources + FAQ
     s=S[11];RH={'Trust Center: policies, sub-processors and the SOC 2 report':'#ent-security','How to evaluate AI SDLC platforms':'glossary-ai-sdlc.html','Governing AI agents in the software lifecycle':'glossary-agent-governance.html'}
     # v488 (Partha): illustrated cards, cover image + a small illustration per resource
