@@ -392,3 +392,7 @@
 #p-blog .bl-toc{width:calc(184px + var(--tx,120px))}
 }
 @media (min-width:1101px){#p-blog .bl-toc a{max-width:196px}}
+/* v443 (Partha): the cover flipped on page load because the mirror transform was animated. Mirror is static now; only the hover zoom animates (separate scale property) */
+#p-blog .bl-cv>i{transition:scale .9s cubic-bezier(.2,.7,.2,1)}
+#p-blog a:hover .bl-cv>i{transform:none;scale:1.05}
+#p-blog .bl-cv.is-f>i,#p-blog a:hover .bl-cv.is-f>i{transform:scaleX(-1)}
