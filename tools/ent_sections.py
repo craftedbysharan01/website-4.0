@@ -49,9 +49,9 @@ def hero(h, txt, inner, ARROW, PH):
     W, H, CY, CS, PW = 1200, 372, 186, 160, 150
     CX = W // 2
     BL, BR = 440, 760
-    tys = [18, 98, 206, 262, 354]; tox = [-76, 150, -24, 214, 58]   # v509 (Partha): deliberately uneven, may leave the page gutter
-    lbx = [424, 384, 452, 444, 404]; rbx = [778, 822, 748, 802, 770, 812]
-    rys = [12, 80, 162, 216, 302, 360]; rox = [124, -84, 196, 18, -52, 150]
+    tys = [18, 98, 206, 262, 354]; tox = [0, 150, -64, 214, 58]   # v509 (Partha): deliberately uneven, may leave the page gutter
+    lbx = [BL] * 5; rbx = [BR] * 6   # v511: every line meets one point, then separates; only the pills are uneven
+    rys = [12, 80, 162, 216, 302, 360]; rox = [124, 36, 196, 18, -40, 150]
     def route(y, ex, left, bx):
         sx = CX - CS // 2 if left else CX + CS // 2
         s = -1 if left else 1
