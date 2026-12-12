@@ -595,3 +595,6 @@
 #p-gloss .seal .sd{fill:#FF5A4E}
 /* v432 (Partha): hero on a soft Carrara marble texture (classical, Greek/Roman feel), neutral grey to stay clear of cream */
 #p-gloss .gx-gb--l{background:#ececec url(../assets/glossary/marble.jpg) center/cover no-repeat}
+/* v433 (Partha's reference): warm golden plaster wall, lit from the centre (statue removed). His explicit ask overrides the no-cream rule for this hero */
+#p-gloss .gx-gb--l{background:#c9b48a url(../assets/glossary/plaster.jpg) center/cover no-repeat}
+#p-gloss .gx-gb--l .gx-lede{color:rgba(40,30,15,.72)}
