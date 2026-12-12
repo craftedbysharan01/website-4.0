@@ -26,8 +26,12 @@ def hero(h, txt, inner, ARROW, PH):
     layers = [('i-repeat', 'Your delivery standards', 'as AI workflows'), ('i-usercheck', 'Approvals', 'you define'),
               ('i-box', 'Sandboxed', 'execution'), ('i-list', 'Complete', 'audit trail'), ('i-server', 'Your own cloud', 'optional')]
     lay = ''.join(f'<li style="--d:{i}">{ICON(ic)}<span><b>{a}</b> {b}</span></li>' for i, (ic, a, b) in enumerate(layers))
-    teams = ['Payments', 'Platform', 'Mobile', 'Data', 'Security']
-    tl = ''.join(f'<li data-w="l{i}"><i></i>{t}</li>' for i, t in enumerate(teams))
+    SV = lambda d: f'<svg aria-hidden="true" class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">{d}</svg>'
+    teams = [('Payments', SV('<rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M2.5 10h19M6.5 15h4"/>')),
+             ('Platform', ICON('i-layers')),
+             ('Mobile', SV('<rect x="6.5" y="2.5" width="11" height="19" rx="2.2"/><path d="M11 18.5h2"/>')),
+             ('Data', ICON('i-db')), ('Security', ICON('i-shield'))]
+    tl = ''.join(f'<li data-w="l{i}">{ic}{t}</li>' for i, (t, ic) in enumerate(teams))
     sysn = ['GitHub', 'Jira', 'AWS', 'Google Cloud', 'MCP', 'Claude']
     sl = ''.join(f'<li data-w="r{i}">{logo(n)}<span>{n}</span></li>' for i, n in enumerate(sysn))
     tr = ''.join(f'<li>{seal(txt(b)) if txt(b) in ("SOC 2 Type 2", "GDPR") else CK}<span>{txt(b)}</span></li>' for b in h.select('.a-badge'))
