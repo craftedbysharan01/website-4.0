@@ -26,7 +26,7 @@ def brand_of(t):
         if re.search(r'\b'+re.escape(k)+r'\b',t): return n
 def add_logos(doc):
     """Partha (Dec 11): every brand slot shows its logo; tables show logos with the names."""
-    sel='.cp-vn__n, .cp-venn__n, .cp-vt__h [role=columnheader]:not(.is-rv), .cp-them__h, .cp-tbl thead th, .cp-pick a > span, .cp-pk__n, .cp-ld__t a, .cp-l4__t a, .cp-us--links nav a b, .cp-card__v b'
+    sel='.cp-fit__n, .cp-vn__n, .cp-venn__n, .cp-vt__h [role=columnheader]:not(.is-rv), .cp-them__h, .cp-tbl thead th, .cp-pick a > span, .cp-pk__n, .cp-ld__t a, .cp-l4__t a, .cp-us--links nav a b, .cp-card__v b'
     for el in doc.select(sel):
         if el.find(class_='cp-lg') or 'x-us' in (el.get('class') or []): continue
         n=brand_of(el.get_text(' ',strip=True))
@@ -125,10 +125,15 @@ def choose(d,ph):
     out=''
     for c in d.find_all('div',recursive=False):
         rv='rv' in c.get('class',[]);ct=c.find(class_='a-ctas')
-        btn=''.join(f'<a class="cp-btn {"cp-btn--w" if i==0 else "cp-btn--od"}" href="{a.get("href","#")}">{a.get_text(" ",strip=True)}{AR if i==0 else ""}</a>' for i,a in enumerate(ct.find_all('a'))) if ct else ''
-        st=f' style="background-image:url({PHOTO})"' if rv else ''
-        out+=f'<div class="cp-ch{" is-rv" if rv else ""}"{st}><div class="cp-ch__in"><h3>{inner(c.find(class_="a-lab"))}</h3><ul>{lis(c.find("ul"))}</ul>'+(f'<div class="cp-ctas">{btn}</div>' if btn else '')+'</div></div>'
-    return f'<div class="cp-choose cp-rv">{out}</div>'
+        btn=''.join(f'<a class="cp-btn {"cp-btn--k" if i==0 else "cp-btn--ol"}" href="{a.get("href","#")}">{a.get_text(" ",strip=True)}{AR if i==0 else ""}</a>' for i,a in enumerate(ct.find_all('a'))) if ct else ''
+        lab=c.find(class_='a-lab').get_text(' ',strip=True);w=lab.split(' ')
+        nm=' '.join(w[1:-1]);pre,post=w[0],w[-1]
+        head=f'{pre} {rvh(nm)} {post}' if rv else f'{pre} <b class="cp-fit__n">{nm}</b> {post}'
+        ic='<i class="cp-fit__i cp-fit__i--y">'+CK+'</i>' if rv else '<i class="cp-fit__i cp-fit__i--n">'+XX+'</i>'
+        rows=''.join(f'<li>{ic}<span>{inner(li.span) if li.span else inner(li)}</span></li>' for li in c.find('ul').find_all('li',recursive=False))
+        out+=f'<div class="cp-fit__c{" is-rv" if rv else ""}"><h3 class="cp-fit__h">{head}</h3><ul>{rows}</ul>'+(f'<div class="cp-ctas">{btn}</div>' if btn else '')+'</div>'
+    return f'<div class="cp-fit cp-rv">{out}</div>'
+
 def split(d):
     l=d.find('div',recursive=False);lede=l.find(class_='pg-lede')
     rows=''.join(f'<li><b>{inner(li.b)}</b><span>{inner(li.span)}</span></li>' for li in d.find(class_='a-plist').find_all('li',recursive=False))
