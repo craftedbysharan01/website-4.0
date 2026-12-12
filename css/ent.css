@@ -625,3 +625,4 @@
 /* v501 (Partha): metric suffix heavier and set apart from the number */
 .aent .en-sfx{font-family:var(--body);font-weight:600;margin-left:.14em;letter-spacing:0}
 .aent .en-cd{aspect-ratio:1200/440}
+.aent .en-rvx .rvx-v{margin-bottom:clamp(28px,3vw,44px)}
