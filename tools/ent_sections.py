@@ -166,18 +166,35 @@ def governance(s, txt, inner, head, w1, w2, mx_note, ARROW):
 
 
 def deployment(s, txt, inner, head, use):
-    DI = ['i-server', 'i-layers', 'i-term', 'i-box']
-    viz = [
-        f'<div class="en-dv" aria-hidden="true"><span class="en-dv__m">{ICON("i-mark")}</span><em>Revolte Cloud</em></div>',
-        f'<div class="en-dv" aria-hidden="true"><span class="en-dv__l">{logo("AWS")}{logo("Google Cloud")}</span><em>Your account</em></div>',
-        f'<div class="en-dv" aria-hidden="true"><span class="en-dv__t">$ revolte run</span><em>Engineer\'s machine</em></div>',
-        f'<div class="en-dv" aria-hidden="true"><span class="en-dv__r"><i></i><i></i><i></i></span><em>Your data centre</em></div>',
+    """v487 (Partha: reimagine): site tabs, one per model; each shows where the parts of Revolte run."""
+    CP = ('i-shield', 'Control plane', 'Approvals, policy, audit trail')
+    SB = ('i-box', 'Agent sandboxes', 'Where runs execute')
+    CODE = ('i-gh', 'Your code', 'Repositories and tickets')
+    # (left zone items, right zone items, right zone name, right zone extra)
+    place = [
+        ([CP, SB], [CODE], 'Your organisation', ''),
+        ([CP], [SB, CODE], 'Your AWS or Google Cloud account', logo('AWS') + logo('Google Cloud')),
+        ([CP], [SB, CODE], "Your engineers' machines", '<span class="en-tz__t">$ revolte run</span>'),
+        ([], [CP, SB, CODE], 'Your data centre', ''),
     ]
-    cs = ''
+    def pill(it):
+        return f'<li>{ICON(it[0])}<span><b>{it[1]}</b>{it[2]}</span></li>'
+    def zone(name, items, extra, rv):
+        body = ''.join(pill(x) for x in items) if items else '<li class="is-none"><span>Nothing runs here</span></li>'
+        hd = (f'{ICON("i-mark")}<b>Revolte</b>' if rv else f'<b>{name}</b>') + (f'<em>{extra}</em>' if extra else '')
+        return f'<div class="en-tz{" is-rv" if rv else ""}"><header>{hd}</header><ul>{body}</ul></div>'
+    btn, pan = '', ''
     for i, d in enumerate(s.select('.a-dpgrid > div')):
         l = txt(d.select_one('.a-lab'))
-        cs += f'<div class="en-dp{" is-soon" if l == "Coming soon" else ""}">{viz[i]}<header>{use(DI[i])}<span class="ps-mono">{l}</span></header><h3>{inner(d.h3)}</h3><p>{txt(d.p)}</p></div>'
+        L, R, rn, ex = place[i]
+        diag = (f'<div class="en-topo" aria-hidden="true">{zone("", L, "", True)}<i class="en-topo__w"></i>{zone(rn, R, ex, False)}</div>')
+        btn += f'<button aria-selected="{"true" if i == 0 else "false"}" role="tab">{inner(d.h3)}{"<em class=en-soon>Soon</em>" if l == "Coming soon" else ""}</button>'
+        pan += (f'<div class="a-tp{" a-on" if i == 0 else ""}" role="tabpanel"{"" if i == 0 else " hidden"}><div class="en-dpx">'
+                f'<div class="en-dpx__l"><span class="ps-mono">{l}</span><h3>{inner(d.h3)}</h3><p>{txt(d.p)}</p></div>'
+                f'<div class="en-dpx__r"><div class="au-uic"><div aria-hidden="true" class="x-ph" style="background-image:url(assets/img/tx-why-revolte.jpg)"></div>{diag}</div></div>'
+                f'</div></div>')
     sm = s.select_one('.a-same')
     return (f'<section class="ps-cx au-sec en-dep" id="deploy"><div class="ps-w">{head(s)}'
-            f'<div class="en-gbar"><span>{ICON("i-shield")}<b>{txt(sm.b)}</b></span><em>{txt(sm.span)}</em></div>'
-            f'<div class="en-dps">{cs}</div></div></section>')
+            f'<div class="a-tabset lv-set en-dtabs"><div aria-label="Deployment models" class="a-tabs" role="tablist">{btn}</div>{pan}</div>'
+            f'<div class="en-gbar en-gbar--b"><span>{ICON("i-shield")}<b>{txt(sm.b)}</b></span><em>{txt(sm.span)}</em></div>'
+            f'</div></section>')
