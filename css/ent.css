@@ -448,3 +448,11 @@
 .aent .ae-res .en-rc__b b{margin-top:0;font-weight:300}
 .aent .en-rc__b .ps-mono{margin-bottom:auto}
 .aent .en-rc__b{min-height:150px}
+/* v489: metric suffix sits on the number's baseline (brand rule) */
+.aent .en-sfx{vertical-align:baseline!important}
+/* v489: 70% as ten dots, seven green */
+.aent .en-viz--seven .en-dot{transform:translateX(-50%) scale(0)}
+.aent .en-num.is-in .en-viz--seven .en-dot{transform:translateX(-50%) scale(1)}
+.aent .en-viz--seven .en-dot.is-late{background:rgba(255,255,255,.28)}
+/* v489: TiE submark only */
+.aent .en-tiles li>img.bl-tie{height:56px;padding:4px 6px}

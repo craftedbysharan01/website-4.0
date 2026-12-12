@@ -72,10 +72,10 @@ def proof(s, txt, inner):
         + ''.join(f'<b class="en-flag is-early en-dot" style="--x:{3 + k * 11.5}%;--d:{k}"></b>' for k in range(8)) +
         '<b class="en-flag is-late" style="--x:100%"></b>'
         '<span class="en-stage" style="--x:0%">With Revolte</span><span class="en-stage en-stage--m" style="--x:50%">8 releases</span><span class="en-stage" style="--x:100%">Before · 1</span></div>',
-        # 70% less repetitive effort: ring
-        '<div class="en-viz en-viz--det en-viz--split" aria-hidden="true"><i class="en-line"></i><i class="en-seg"></i>'
-        '<span class="en-stage" style="--x:0%">Handed to Revolte</span><span class="en-stage en-stage--m" style="--x:70%">70%</span><span class="en-stage" style="--x:100%">Your team</span>'
-        '<b class="en-flag is-early" style="--x:70%"></b></div>',
+        # 70% less repetitive effort: ten units of repetitive work, seven handed to Revolte (same dot language as 8x)
+        '<div class="en-viz en-viz--det en-viz--rel2 en-viz--seven" aria-hidden="true"><i class="en-line"></i>'
+        + ''.join(f'<b class="en-flag {"is-early" if k < 7 else "is-late"} en-dot" style="--x:{k * 100 / 9:.2f}%;--d:{k}"></b>' for k in range(10)) +
+        '<span class="en-stage en-stage--m" style="--x:0%">Handed to Revolte · 7 of 10</span><span class="en-stage" style="--x:100%">Your team · 3</span></div>',
         # 3x earlier detection: where the issue is caught along the delivery line
         '<div class="en-viz en-viz--det" aria-hidden="true"><i class="en-line"></i><span class="en-stage" style="--x:0%">Code</span><span class="en-stage" style="--x:50%">Review</span><span class="en-stage" style="--x:100%">Release</span>'
         '<b class="en-flag is-late" style="--x:90%"></b><b class="en-flag is-early" style="--x:30%"></b></div>',

@@ -99,7 +99,7 @@ def ph():
 
 
 def tie():
-    return '<img class="bl-tie" src="assets/logos/tie.svg" alt="TiE" width="177" height="70" loading="lazy">'
+    return '<img class="bl-tie" src="assets/logos/tie-mark.svg" alt="TiE" width="92" height="70" loading="lazy">'
 
 
 # ---------------------------------------------------------------- page pass
