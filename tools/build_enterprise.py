@@ -51,45 +51,30 @@ def build():
     # 4 how it works: a two-lane handoff diagram (Your teams lane / Revolte lane) on the Workflow Studio dotted canvas
     s=S[3];ds=s.select('.a-how > div')
     MARKF='<svg aria-hidden="true" viewBox="1.4 2 27.4 17" fill="none">'+str(BS(open('../index.html').read(),'html.parser').select_one('#nav .logo svg path'))+'</svg>'
-    # v520 (Partha dropped the live run; his own layout sketch, layout only): circles. Left = three circles, the things
-    # YOUR TEAMS put in (step 01). Centre = one ring, Revolte doing the work (step 02), with plan/build/test/fix on its
-    # lower arc. Right = three circles, what YOUR TEAMS get back and govern (step 03). Lines glow where they meet the
-    # centre; every line out of Revolte passes a gate before it reaches the team. Process reads left to right.
-    W,H,CX,CY,R=1200,640,600,330,170
-    YS=[160,330,500];LX,RX,r=264,936,44
-    def cub(p0,p1,p2,p3,t):
-        u=1-t;return tuple(u*u*u*a+3*u*u*t*b_+3*u*t*t*c+t*t*t*d for a,b_,c,d in zip(p0,p1,p2,p3))
-    paths,gates,lights='','',''
-    for i,y in enumerate(YS):
-        ang=math.radians([-30,0,30][i])
-        for side in (0,1):
-            sgn=-1 if side==0 else 1
-            ex,ey=CX+sgn*R*math.cos(ang),CY+R*math.sin(ang)
-            sx=LX+r if side==0 else RX-r
-            mx=(sx+ex)/2
-            P=[(sx,y),(mx,y),(mx,ey),(ex,ey)] if side==0 else [(ex,ey),(mx,ey),(mx,y),(sx,y)]
-            d=f'M{P[0][0]:.1f} {P[0][1]:.1f}C{P[1][0]:.1f} {P[1][1]:.1f} {P[2][0]:.1f} {P[2][1]:.1f} {P[3][0]:.1f} {P[3][1]:.1f}'
-            paths+=f'<path d="{d}"></path><path class="g{side}" d="{d}"></path>'
-            kp=' keyPoints="0;.5;.5;1" keyTimes="0;.3;.6;1" calcMode="linear"' if side else ''
-            lights+=f'<circle r="3.2"><animateMotion dur="{5.4 if side else 3.6}s" begin="-{i*1.3+side*1.9:.1f}s" repeatCount="indefinite" path="{d}"{kp}/></circle>'
-            if side:
-                gx,gy=cub(*P,.5)
-                gates+=f'<span class="en-hc__g" style="--x:{gx/W*100:.2f}%;--y:{gy/H*100:.2f}%">{use("i-usercheck")}</span>'
-    svg=(f'<svg class="en-hc__sv" viewBox="0 0 {W} {H}" aria-hidden="true"><defs>'
-         f'<linearGradient id="enhcl" gradientUnits="userSpaceOnUse" x1="{LX}" x2="{CX-R}"><stop offset=".35" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#ffd9bf"/></linearGradient>'
-         f'<linearGradient id="enhcr" gradientUnits="userSpaceOnUse" x1="{CX+R}" x2="{RX}"><stop offset="0" stop-color="#ffd9bf"/><stop offset=".65" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>'
-         f'<g class="ln">{paths}</g><g class="lt">{lights}</g></svg>')
-    IC=[['i-tpl','i-usercheck','i-inbox'],['i-pr','i-hand','i-gauge']]
-    def col(i,cls,ics):
+    # v521 (Partha: forget everything, start again; top to bottom; break each description into chips, a metric, one
+    # word; reference = sources on top, product tile, output card with labels). Three tiers read downwards. Each tier:
+    # left = the step and who owns it, centre = the picture made of chips / tile / result card, right = the three points
+    # as checks, each led by the same keyword label that appears in the picture, so the eye matches word to sentence.
+    def tier(i,pic,keys):
         d=ds[i]
-        rows=''.join(f'<li style="--y:{YS[k]/H*100:.2f}%"><i class="en-hc__o">{use(ics[k])}</i><span>{inner(x)}</span></li>' for k,x in enumerate(d.select('li')))
-        return (f'<div class="en-hc__col {cls}"><header><span class="ps-mono"><em>{i+1:02d}</em>{txt(d.select_one(".a-who2"))}</span><h3>{inner(d.h3)}</h3></header><ol>{rows}</ol></div>')
-    d2=ds[1]
-    ph=''.join(f'<span style="--x:{(CX+R*math.cos(math.radians(a)))/W*100:.2f}%;--y:{(CY+R*math.sin(math.radians(a)))/H*100:.2f}%"><i></i>{t}</span>' for t,a in zip(['Plan','Build','Test','Fix'],[126,102,78,54]))
-    core=(f'<div class="en-hc__core"><div class="en-hc__ring"></div><div class="en-hc__in"><span class="en-hc__mk">{MARKF}</span>'
-          f'<span class="ps-mono"><em>02</em>{txt(d2.select_one(".a-who2"))}<i class="ae-live"><i></i>Running</i></span><h3>{inner(d2.h3)}</h3>'
-          f'<ol>{"".join(f"<li>{inner(x)}</li>" for x in d2.select("li"))}</ol></div></div><div class="en-hc__ph" aria-hidden="true">{ph}</div>')
-    stage=f'<div class="en-hc">{svg}{col(0,"is-l",IC[0])}{core}{gates}{col(2,"is-r",IC[1])}</div>'
+        who=txt(d.select_one(".a-who2"))
+        pts=''.join(f'<li>{use("i-check")}<span><b class="en-hs__k">{k}</b>{inner(x)}</span></li>' for k,x in zip(keys,d.select('li')))
+        return (f'<div class="en-hs__row r{i+1}"><div class="en-hs__l"><span class="ps-mono"><em>{i+1:02d}</em>{who}</span><h3>{inner(d.h3)}</h3></div>'
+                f'<div class="en-hs__c">{pic}</div><ol class="en-hs__r">{pts}</ol></div>')
+    chip=lambda t,ic='':f'<span class="en-hs__chip">{use(ic) if ic else ""}{t}</span>'
+    p1=(f'<div class="en-hs__in"><div>{chip("Workflow","i-tpl")}</div><div>{chip("Approvals","i-usercheck")}</div>'
+        f'<div class="g">{chip("Backlog")}{chip("Ticket")}{chip("Schedule")}</div></div><i class="en-hs__wire"></i>')
+    p2=(f'<div class="en-hs__tile">{MARKF}<b>Revolte</b><span class="ae-live"><i></i>Running</span></div><i class="en-hs__wire"></i>'
+        f'<div class="en-hs__rail">{"".join(f"<span>{t}</span>" for t in ["Plan","Build","Test","Fix"])}<i></i></div>'
+        f'<div class="en-hs__tags"><span><b>24/7</b></span><span>{use("i-code")}Your codebase</span><span>{use("i-box")}Own sandbox</span></div><i class="en-hs__wire"></i>')
+    res=''.join(f'<li>{use(ic)}<span>{t}</span><em>{use("i-check")}Verified</em></li>' for ic,t in [("i-pr","Pull request"),("i-check","Tests"),("i-doc","Report")])
+    BARS=[[5,8,10,13,16],[11,13,12,15,16],[16,13,11,8,6]]
+    met=''.join('<span><svg viewBox="0 0 23 16" aria-hidden="true">'+''.join(f'<rect x="{j*5}" y="{16-h}" width="3" height="{h}" rx="1"></rect>' for j,h in enumerate(BARS[k]))+f'</svg>{t}</span>' for k,t in enumerate(["Speed","Quality","Cost"]))
+    p3=(f'<div class="en-hs__card"><header><b>Verified results</b><span>{use("i-usercheck")}Gate</span></header><ul>{res}</ul>'
+        f'<div class="en-hs__acts"><span class="is-p">{use("i-check")}Approve</span><span>Adjust</span><span>Stop</span></div>'
+        f'<div class="en-hs__met">{met}</div></div>')
+    stage=(f'<div class="en-hs">{tier(0,p1,["Workflow","Approvals","Backlog · Ticket · Schedule"])}'
+           f'{tier(1,p2,["24/7","Your codebase","Own sandbox"])}{tier(2,p3,["Verified results","Gate","Speed · Quality · Cost"])}</div>')
     hd=(f'<div class="ps-cx__head en-hx__head"><span class="ps-mono ps-eb">{txt(s.select_one(".pg-eb"))}</span><h2 class="ps-h2">{"".join(f'<span class="h{k}">{x.strip()}{"." if not x.strip().endswith(".") else ""} </span>' for k,x in enumerate(t for t in txt(s.h2).split(". ") if t.strip()))}</h2>'
         f'<p class="ps-cx__lede">{inner(s.select_one(".pg-lede"))}</p></div>')
     nc=s.select_one('.a-notcopilot')
