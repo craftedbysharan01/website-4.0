@@ -404,3 +404,15 @@ body:has(#nav:not(.away)) main.cp .cp-tbl thead th{top:60px}
 main.cp .cp-hero--dock>.cp-w{margin-top:auto;margin-bottom:auto}
 main.cp .cp-hero--dock .cp-dk{margin-top:0;padding-bottom:clamp(40px,6svh,72px)}
 .cp-dk__ph img{object-position:50% 100%}
+/* v366: lighter Revolte lane, competitor names not underlined, competitor columns narrower than Revolte's */
+main.cp .cp-tbl :is(th,td).x-us{background:#fafafb!important}
+main.cp .cp-tbl thead a{text-decoration:none}
+main.cp .cp-tbl thead a:hover{text-decoration:none;color:#0e0e0f!important}
+main.cp .cp-tbl table{table-layout:fixed;width:100%}
+main.cp .cp-tbl thead th:first-child{width:10.5%}
+main.cp .cp-tbl thead th.x-us{width:23.5%}
+main.cp .cp-tbl table :is(th,td).x-us{padding-left:24px!important;padding-right:24px!important}
+main.cp .cp-tbl table :is(th,td):not(.x-us):not(:first-child){padding-left:14px!important;padding-right:10px!important}
+main.cp .cp-tbl table :is(th,td).x-us+:is(th,td){padding-left:22px!important}
+main.cp .cp-tbl table tbody td:not(.x-us){font-size:13.5px!important}
+main.cp .cp-tbl table tbody td.x-us{font-size:15px!important}
