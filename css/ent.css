@@ -547,3 +547,4 @@
   .aent .en-cd .en-pl--l{order:1}.aent .en-cd .en-pl--r{order:3}
   .aent .en-cd .ig-chip--core{--s:120px!important;margin:14px calc((100% - 120px)/2)}
 }
+.aent .en-cd .ig-chip--core>svg{width:40%!important;transform:translateX(3%)}
