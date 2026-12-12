@@ -79,7 +79,7 @@ def _gcards():
     for j,t in enumerate(GDS):
         side='l' if j<4 else 'r'
         cv=GCV.get(t['guide'],'platform-and-context')
-        o+=f'<a class="gx-gc gx-gc--{side}" data-i="{j}" href="{t["guide"]}" style="--gi:{j}"><span>Guide</span><b>{t["n"]}</b>{ARROW}</a>'
+        o+=f'<a class="gx-gc gx-gc--{side}" data-i="{j}" href="{t["guide"]}" style="--gi:{j};background-image:url(assets/glossary/gc-{t["guide"][9:-5]}.jpg)"><span>Guide</span><b>{t["n"]}</b>{ARROW}</a>'
     return f'<svg class="gx-gw" aria-hidden="true"></svg>{o}'
 GCARDS=_gcards()
 AZP='<div class="gx-azp" id="gazp" aria-hidden="true"></div>'
