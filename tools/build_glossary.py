@@ -52,49 +52,34 @@ cmap=('<div class="gx-tabs" role="tablist">'+''.join(f'<button aria-selected="{"
 F=BY['t-ai-sdlc']
 guides=''.join(f'<a href="{t["guide"]}"><b>{t["n"]}</b>{ARROW}</a>' for t in T if t.get('guide') and t['id']!='t-ai-sdlc-platform')
 
-# v413 hero: a globe of term tiles (Partha's Cosmos / Wix Harmony references). Bands of trapezoid tiles on a sphere.
+# v414 hero (Partha): a line-drawn globe with gently moving meridians (SVG, no 3D, no interaction), a frosted search bar as
+# the focus, and a background pattern of tiny repeating A to Z letters that grow under the pointer and jump to that letter.
 import math
-PERM=sorted(range(len(T)),key=lambda j:(j*37+11)%len(T))
-def _globe():
-    bands=[(10,18),(30,16),(50,12),(70,6)];out=[];i=0;N=len(T)
-    fills=['i0','w','k','g','i1','w','i2','g','k','i3','w','g','i4','w','k','i5','g','i6','w','i7']
-    for sgn in (1,-1):
-        for lat,n in bands:
-            lo,hi=lat-10,lat+10
-            w=2*math.pi*math.cos(math.radians(lo))/n-.028
-            f=math.cos(math.radians(hi))/math.cos(math.radians(lo))
-            a,b=(1-f)/2*100,(1+f)/2*100
-            clip=f'polygon({a:.2f}% 0,{b:.2f}% 0,100% 100%,0 100%)' if sgn>0 else f'polygon(0 0,100% 0,{b:.2f}% 100%,{a:.2f}% 100%)'
-            for k in range(n):
-                t=T[PERM[(i if sgn>0 else 52+((i-52)//1))%N]];fl=fills[(i*7+k)%len(fills)];lon=360/n*k+(9 if lat in(30,70) else 0)+(180 if sgn<0 else 0)
-                bg=f';--bp:{int(fl[1])*100/7:.2f}%' if fl[0]=='i' else ''
-                out.append(f'<span class="gx-tl gx-tl--{fl[0]}" data-t="{t["id"]}" data-lat="{sgn*lat}" data-lon="{lon:.2f}" style="--ry:{lon:.2f}deg;--rx:{-sgn*lat}deg;--w:{w:.4f};--cl:{clip};--dl:{(i*37)%104*11}ms{bg}"><b><u>{t["n"]}</u></b></span>')
-                i+=1
-    out.append('<span class="gx-tl gx-tl--cap gx-tl--k" data-lat="90" data-lon="0" style="--ry:0deg;--rx:-90deg;--dl:900ms"><b></b></span>')
-    out.append('<span class="gx-tl gx-tl--cap gx-tl--g" data-lat="-90" data-lon="0" style="--ry:0deg;--rx:90deg;--dl:900ms"><b></b></span>')
-    return ''.join(out)
-GLOBE=_globe()
-def _side():
-    pick=['t-ai-sdlc','t-context-engineering','t-approval-gate','t-long-running-agent','t-evidence-pack','t-flaky-test']
-    pick=[p for p in pick if p in BY] or [t['id'] for t in T[:6]]
-    while len(pick)<6: pick.append(T[len(pick)*5]['id'])
-    fl=['i6','k','i2','w','i0','g']
-    o=''
-    for j,pid in enumerate(pick[:6]):
-        t=BY[pid];bg=f' style="--bp:{int(fl[j][1])*100/7:.2f}%"' if fl[j][0]=='i' else ''
-        o+=f'<a class="gx-sd gx-sd--{j+1} gx-tl--{fl[j][0]}" href="#{t["id"]}"{bg}><span>{t["catn"]}</span><b>{t["n"]}</b></a>'
-    return o
-SIDE=_side()
+LET=[g for g in 'ABCDEFGHIJKLMNOPQRSTUVWXYZ' if any(t['n'][:1].upper()==g for t in T)]
+def _lineglobe():
+    R=200;c=210;o=[f'<circle class="gx-lg__o" cx="{c}" cy="{c}" r="{R}"/>']
+    for lat in (-60,-40,-20,0,20,40,60):
+        y=c-R*math.sin(math.radians(lat));rx=R*math.cos(math.radians(lat))
+        o.append(f'<ellipse class="gx-lg__p" cx="{c}" cy="{y:.1f}" rx="{rx:.1f}" ry="{rx*.16:.1f}"/>')
+    n=9;dur=36
+    for k in range(n):
+        ph=180/n*k
+        vals=';'.join(f'{R*abs(math.cos(math.radians(ph+j*15))):.1f}' for j in range(13))
+        o.append(f'<ellipse class="gx-lg__m" cx="{c}" cy="{c}" rx="{R*abs(math.cos(math.radians(ph))):.1f}" ry="{R}"><animate attributeName="rx" dur="{dur}s" repeatCount="indefinite" values="{vals}" calcMode="linear"/></ellipse>')
+    o.append(f'<circle class="gx-lg__glint" cx="{c}" cy="{c}" r="{R}" pathLength="100"/>')
+    o.append(f'<ellipse class="gx-lg__glint gx-lg__glint--2" cx="{c}" cy="{c}" rx="{R}" ry="{R*.16:.1f}" pathLength="100"/>')
+    return f'<svg class="gx-lg" viewBox="0 0 420 420" aria-hidden="true">{"".join(o)}</svg>'
+LGLOBE=_lineglobe()
+AZP='<div class="gx-azp" id="gazp" aria-hidden="true"></div>'
 
 body=f'''
-<section class="gx-gb" id="ggb">
+<section class="gx-gb gx-gb--l" id="ggb" data-let="{''.join(LET)}">
+{AZP}
 <div class="ps-w">
 <div class="gx-gb__t"><h1 class="gx-h1">The language of AI software delivery, explained in practice<span class="fs">.</span></h1>
 <p class="gx-lede">What each term means, how it shows up in real engineering work, how Revolte applies it, and what it's often confused with.</p></div>
 <div class="gx-gb__s">
-<div class="gx-gb__sh" aria-hidden="true"></div>
-<div class="gx-gb__p" aria-hidden="true"><div class="gx-gb__g" id="ggl">{GLOBE}</div></div>
-{SIDE}
+{LGLOBE}
 <form class="gx-hq gx-gb__q" id="ghf" role="search">{SEARCH}<label class="gx-sr" for="ghq">Search terms</label><input autocomplete="off" id="ghq" placeholder="Search {len(T)} terms" type="search"/><button aria-label="Search" type="submit">{ARROW}</button></form>
 </div>
 <nav aria-label="Guides" class="gx-gl gx-rv"><span class="gx-eb">Read the guide</span><div>{guides}</div></nav>
