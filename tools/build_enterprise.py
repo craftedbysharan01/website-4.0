@@ -50,32 +50,30 @@ def build():
     # 4 how it works: a two-lane handoff diagram (Your teams lane / Revolte lane) on the Workflow Studio dotted canvas
     s=S[3];ds=s.select('.a-how > div')
     MARKF='<svg aria-hidden="true" viewBox="1.4 2 27.4 17" fill="none">'+str(BS(open('../index.html').read(),'html.parser').select_one('#nav .logo svg path'))+'</svg>'
-    # v510 (Partha rejected v509 as empty): three planets = three steps. Revolte is the large rim-lit body rising from the
-    # bottom with its step written on its face; your teams' two steps are planets on the orbit above it, with their copy
-    # beside them. One light travels the orbit from step 01 to step 03, so the picture itself reads as the flow.
+    # v516 (Partha): size reads as power, so the picture is flipped. YOUR TEAMS are the large rim-lit planet and both
+    # control steps (define the intent, govern the outcome) are written on it. Revolte is the smaller body in orbit above,
+    # doing the work, with plan/build/test/fix circling it. Two gates sit on the orbit; the light leaves the teams, stops
+    # at a gate, passes through Revolte, stops at the second gate and returns. Everything starts and ends with their people.
     import math,random
-    W,H,CXp,CYp,RP=1200,820,600,1010,520
+    W,H,CXp,CYp,RP,RO=1200,940,600,1210,620,880
     pt=lambda r,a:(CXp+r*math.cos(math.radians(a)),CYp+r*math.sin(math.radians(a)))
-    p1,p3=pt(780,-122),pt(780,-58)
+    g1,g3,rv=pt(RO,-118),pt(RO,-62),pt(RO,-90)
     rnd=random.Random(5)
-    stars=''.join(f'<circle cx="{rnd.uniform(0,W):.0f}" cy="{rnd.uniform(0,520):.0f}" r="{rnd.choice([.8,1,1.2,1.6]):.1f}" opacity="{rnd.uniform(.18,.7):.2f}"'+(f' class="tw" style="animation-delay:-{rnd.randint(0,6)}s"' if rnd.random()<.25 else '')+'></circle>' for _ in range(80))
+    stars=''.join(f'<circle cx="{rnd.uniform(0,W):.0f}" cy="{rnd.uniform(0,600):.0f}" r="{rnd.choice([.8,1,1.2,1.6]):.1f}" opacity="{rnd.uniform(.18,.7):.2f}"'+(f' class="tw" style="animation-delay:-{rnd.randint(0,6)}s"' if rnd.random()<.25 else '')+'></circle>' for _ in range(90))
     arc=lambda r,a0,a1:f'M{pt(r,a0)[0]:.1f} {pt(r,a0)[1]:.1f}A{r} {r} 0 0 1 {pt(r,a1)[0]:.1f} {pt(r,a1)[1]:.1f}'
-    svg=(f'<svg class="en-hx__sv" viewBox="0 0 {W} {H}" aria-hidden="true"><defs><linearGradient id="enhxg" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".15"/><stop offset=".5" stop-color="#fff" stop-opacity=".8"/><stop offset="1" stop-color="#fff" stop-opacity=".15"/></linearGradient></defs>'
-         f'<g class="st">{stars}</g><g class="rg"><path d="{arc(780,-170,-10)}"></path><path class="hi" d="{arc(780,-122,-58)}"></path><path class="d" d="{arc(600,-170,-10)}"></path></g>'
-         f'<g class="sa"><circle r="3.4"><animateMotion dur="7s" repeatCount="indefinite" path="{arc(780,-122,-58)}" keyPoints="0;1;1" keyTimes="0;.8;1" calcMode="linear"/></circle>'
-         +''.join(f'<circle r="2.2"><animateMotion dur="16s" begin="-{i*4}s" repeatCount="indefinite" path="{arc(600,-150,-30)}"/></circle>' for i in range(4))+'</g></svg>')
-    ag=''.join(f'<span class="en-hx__a" style="--x:{pt(600,a)[0]/12:.2f}%;--y:{pt(600,a)[1]/8.2:.2f}%"><i></i><b>{t}</b></span>' for t,a in zip(['Plan','Build','Test','Fix'],[-110,-97,-83,-70]))
-    def step(i,cls):
-        d=ds[i];who=txt(d.select_one('.a-who2'))
-        return (f'<div class="en-hx__s {cls}"><header><i class="en-hx__pl"></i><em>{i+1:02d}</em><span>{who}</span></header><h3>{inner(d.h3)}</h3><ol>'
-                +''.join(f'<li>{inner(li)}</li>' for li in d.select('li'))+'</ol></div>')
+    svg=(f'<svg class="en-hx__sv" viewBox="0 0 {W} {H}" aria-hidden="true"><defs><linearGradient id="enhxg" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".1"/><stop offset=".5" stop-color="#fff" stop-opacity=".75"/><stop offset="1" stop-color="#fff" stop-opacity=".1"/></linearGradient></defs>'
+         f'<g class="st">{stars}</g><g class="rg"><path class="hi" d="{arc(RO,-140,-40)}"></path><circle class="d" cx="{rv[0]:.0f}" cy="{rv[1]:.0f}" r="104"></circle></g>'
+         f'<g class="sa"><circle r="3.6"><animateMotion dur="9s" repeatCount="indefinite" path="{arc(RO,-140,-40)}" calcMode="linear" keyPoints="0;.22;.22;.5;.78;.78;1" keyTimes="0;.16;.3;.5;.7;.84;1"/></circle></g></svg>')
+    gate=lambda p,c:f'<span class="en-hx__gate {c}" style="--x:{p[0]/12:.2f}%;--y:{p[1]/9.4:.2f}%">{use("i-usercheck")}<b>Gate</b></span>'
+    ag=''.join(f'<span class="en-hx__a {c}" style="--x:{(rv[0]+104*math.cos(math.radians(a)))/12:.2f}%;--y:{(rv[1]+104*math.sin(math.radians(a)))/9.4:.2f}%"><i></i><b>{t}</b></span>' for t,a,c in zip(['Plan','Build','Test','Fix'],[205,335,25,155],['l','r','r','l']))
     d2=ds[1]
-    big=(f'<div class="en-hx__big"><div class="en-hx__ag">{ag}</div><div class="en-hx__body"><div class="en-hx__face"><span class="en-hx__mk">{MARKF}</span>'
-         f'<header><em>02</em><span>{txt(d2.select_one(".a-who2"))}</span><i class="ae-live"><i></i>Running</i></header><h3>{inner(d2.h3)}</h3><ol>'
-         +''.join(f'<li>{inner(li)}</li>' for li in d2.select('li'))+'</ol></div></div></div>')
-    stage=(f'<div class="en-hx">{svg}{step(0,"is-1")}'
-           f'<i class="en-hx__pl is-d" style="--x:{p1[0]/12:.2f}%;--y:{p1[1]/8.2:.2f}%;--s:12.5%"></i><i class="en-hx__pl is-d" style="--x:{p3[0]/12:.2f}%;--y:{p3[1]/8.2:.2f}%;--s:12.5%"></i>'
-           f'{big}{step(2,"is-3")}</div>')
+    rvb=(f'<div class="en-hx__rv"><header><em>02</em><span>{txt(d2.select_one(".a-who2"))}</span><i class="ae-live"><i></i>Running</i></header><h3>{inner(d2.h3)}</h3><ol>'
+         +''.join(f'<li>{inner(li)}</li>' for li in d2.select('li'))+f'</ol></div><div class="en-hx__orbz"><span class="en-hx__pl en-hx__rvp" style="--x:{rv[0]/12:.2f}%;--y:{rv[1]/9.4:.2f}%"><span>{MARKF}</span></span>{ag}</div>')
+    def step(i):
+        d=ds[i]
+        return (f'<div class="en-hx__s"><header><em>{i+1:02d}</em></header><h3>{inner(d.h3)}</h3><ol>'+''.join(f'<li>{inner(li)}</li>' for li in d.select('li'))+'</ol></div>')
+    big=(f'<div class="en-hx__big"><div class="en-hx__body"></div><div class="en-hx__face"><header>{use("i-usercheck")}<span>{txt(ds[0].select_one(".a-who2"))}</span></header><div class="en-hx__two">{step(0)}{step(2)}</div></div></div>')
+    stage=f'<div class="en-hx">{svg}{rvb}{gate(g1,"is-1")}{gate(g3,"is-3")}{big}</div>'
     hd=(f'<div class="ps-cx__head en-hx__head"><span class="ps-mono ps-eb">{txt(s.select_one(".pg-eb"))}</span><h2 class="ps-h2">{inner(s.h2)}</h2>'
         f'<p class="ps-cx__lede">{inner(s.select_one(".pg-lede"))}</p></div>')
     nc=s.select_one('.a-notcopilot')
