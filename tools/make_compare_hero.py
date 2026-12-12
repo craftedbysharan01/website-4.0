@@ -29,7 +29,20 @@ def field(name,w,h,out,m=False):
     if m: bl=[(.2,.0,.34,t),(.8,.05,.34,t),(.1,.42,.3,sd),(.9,.42,.3,sd),(.5,.62,.22,l),(.5,.76,.15,gm),(.5,.8,.07,g),(.1,1,.28,sd),(.9,1,.28,sd)]
     else: bl=[(.08,.0,.38,t),(.5,-.05,.34,t),(.92,.02,.38,t),(.0,.55,.3,sd),(1,.55,.3,sd),(.26,.62,.22,l),(.74,.62,.22,l),(.5,.76,.17,gm),(.5,.84,.08,g),(.12,1.05,.3,sd),(.88,1.05,.3,sd),(.5,1.12,.2,l)]
     make(w,h,out,bl,grain=7)
+def photo(src,out,w,h,cx=.5,cy=.5,shade=.42,blur=6,grain=7):
+    """Dec 12 (Partha: warm multicolour, premium, fresh): an image-model colour field (assets/src/*.png, made in Figma
+    with gpt-image), upscaled, softened, darkened at the top for the white headline, with fine grain."""
+    im=Image.open(ROOT+'/'+src).convert('RGB');sw,sh=im.size;sc=max(w/sw,h/sh)
+    im=im.resize((int(sw*sc)+1,int(sh*sc)+1),Image.LANCZOS);x=int((im.size[0]-w)*cx);y=int((im.size[1]-h)*cy);im=im.crop((x,y,x+w,y+h))
+    im=im.filter(ImageFilter.GaussianBlur(blur));a=np.asarray(im).astype(np.float32)
+    yy=np.mgrid[0:h,0:w][0].astype(np.float32)/h
+    top=np.clip(1-yy/.62,0,1)**1.3;a=a*(1-top*shade)[...,None]
+    a=a+np.random.default_rng(7).normal(0,grain,(h,w,1))
+    Image.fromarray(a.clip(0,255).astype(np.uint8)).save(out,quality=86,optimize=True,progressive=True)
+
 if __name__=='__main__':
     import sys
-    name=sys.argv[1] if len(sys.argv)>1 else 'dusk'
+    name=sys.argv[1] if len(sys.argv)>1 else 'silk'
+    if name in ('silk','paint'):
+        photo('assets/src/cmp-'+name+'.png',ROOT+'/assets/img/cmp-dock.jpg',2400,1500);photo('assets/src/cmp-'+name+'.png',ROOT+'/assets/img/cmp-dock-m.jpg',900,1700,cx=.55);sys.exit()
     field(name,2400,1500,ROOT+'/assets/img/cmp-dock.jpg');field(name,900,1700,ROOT+'/assets/img/cmp-dock-m.jpg',True)

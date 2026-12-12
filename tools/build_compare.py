@@ -78,7 +78,7 @@ def hero(s,key,comp,ph):
     tl=t.find(class_='a-trustline')
     tr='<span></span>'  # Partha (Dec 12): no trust line under the Compare hero
     foot='<div class="cp-w cp-hero__f">'+tr+('<p class="cp-cap">'+inner(cap)+'</p>' if cap else '')+'</div>'
-    return f'''<section class="cp-hero cp-hero--dock dark"><picture aria-hidden="true" class="cp-dk__ph"><source media="(max-width:760px)" srcset="assets/img/cmp-dock-m.jpg?v6"><img alt="" src="assets/img/cmp-dock.jpg?v6"></picture><div class="cp-w">{crumb}<h1 class="cp-sr">{inner(t.find("h1"))}</h1>
+    return f'''<section class="cp-hero cp-hero--dock dark"><picture aria-hidden="true" class="cp-dk__ph"><source media="(max-width:760px)" srcset="assets/img/cmp-dock-m.jpg?v7"><img alt="" src="assets/img/cmp-dock.jpg?v7"></picture><div class="cp-w">{crumb}<h1 class="cp-sr">{inner(t.find("h1"))}</h1>
 <div class="cp-hero__g"><p class="cp-h1">{inner(t.find(class_="x-dh1"))}</p>
 <div class="cp-hero__r"><p class="cp-lede">{inner(t.find(class_="pg-lede"))}</p><div class="cp-ctas">{ctas}</div></div></div></div>
 {stage}</section>
