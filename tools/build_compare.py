@@ -166,7 +166,7 @@ def lay(d):
     for r in d.find_all(class_='a-row',recursive=False):
         a,b,c=r.find_all('div',recursive=False)
         def cell(x,rv):
-            w=x.find(class_='a-who');f=w.find('b');foc=f'<em>{inner(f)}</em>' if f else ''
+            w=x.find(class_='a-who');f=w.find('b');foc=''  # Partha (Dec 12, v404): no 'Focus' chips
             if f: f.extract()
             return w.get_text(strip=True),f'<div class="cp-vt__c{" is-rv" if rv else ""}" role="cell">{DK if rv else XX}<p><b class="cp-vt__l">{w.get_text(strip=True)}</b>{foc}{inner(x.p)}</p></div>'
         nb,cb=cell(b,False);nc,cc=cell(c,True)
