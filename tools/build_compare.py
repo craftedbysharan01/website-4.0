@@ -46,6 +46,7 @@ def head(w):
     return f'<div class="cp-head cp-rv">'+(f'<span class="cp-eb">{inner(eb)}</span>' if eb else '')+(f'<h2 class="cp-h2">{inner(h)}</h2>' if h else '')+'</div>'
 def note(w):
     n=w.find('p',class_='a-illu',recursive=False)
+    if n and n.get_text(strip=True).startswith('From each vendor'): return ''  # Partha (Dec 12): no source note under the seven-product table
     return f'<p class="cp-note">{inner(n)}</p>' if n else ''
 def lis(ul): return ''.join(f'<li>{CK}<span>{inner(li)}</span></li>' for li in ul.find_all('li',recursive=False))
 PHOTO='assets/img/tx-platform.jpg'
@@ -114,6 +115,8 @@ def table(sc):
     for c in t.find_all(['th','td']):
         if 'rv' in c.get('class',[]): c['class']=['x-us']
         elif c.get('class') is not None and not c.get('class'): del c['class']
+    h=t.find('thead').find('th',class_='x-us')
+    if h and h.get_text(strip=True)=='Revolte': h.clear();h.append(BS(f'<i class="cp-lg cp-lg--rv" aria-hidden="true">{MARK}</i><span>Revolte</span>','html.parser'))
     return f'<div class="cp-tbl cp-rv">{t}</div>'
 def choose(d,ph):
     out=''

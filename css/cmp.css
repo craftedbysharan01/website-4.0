@@ -376,3 +376,20 @@ main.cp .cp-hero a.cp-dk__t{color:rgba(22,48,70,.6)}main.cp .cp-hero a.cp-dk__t:
 .cp-dk__t{background:rgba(255,255,255,.5)}
 .cp-dk__g{background:rgba(255,255,255,.3)}
 .cp-dk__rv{background:#fff;box-shadow:0 0 0 1.5px #fff,0 0 0 8px rgba(255,255,255,.24),0 0 60px 10px rgba(255,255,255,.6),0 0 160px 50px rgba(190,215,245,.4),0 30px 50px -22px rgba(0,0,0,.6)}
+/* v364 (Partha): seven-product table. Header sticks while the page scrolls, rows breathe, Revolte column is a quiet
+   grey lane with an orange line under its header instead of a black fill. */
+main.cp .cp-tbl :is(th,td).x-us{background:#f5f5f6!important;color:var(--ink,#0e0e0f)!important;border-color:var(--hair,#e7e7ea)!important;border-radius:0!important}
+main.cp .cp-tbl table :is(th,td).x-us,main.cp .cp-tbl table :is(th,td).x-us *,main.cp .cp-tbl.cp-tbl table:not(.rv-tbl) tbody td.x-us:not(:first-child),main.cp .cp-tbl.cp-tbl table:not(.rv-tbl) thead th.x-us{color:#0e0e0f!important}
+main.cp .cp-tbl table tbody td.x-us{font-weight:500}
+main.cp .cp-tbl thead th.x-us{box-shadow:inset 0 -2px 0 #FF473A!important}
+main.cp .cp-tbl thead th .cp-lg--rv{background:#0e0e0f;color:#fff!important;box-shadow:none}
+main.cp .cp-tbl thead th .cp-lg--rv svg,main.cp .cp-tbl thead th .cp-lg--rv svg *{color:#fff!important}
+main.cp .cp-tbl table tbody :is(th,td){padding-top:34px!important;padding-bottom:34px!important;vertical-align:top}
+main.cp .cp-tbl table tbody td{font-size:14px!important;line-height:1.5!important}
+main.cp .cp-tbl table thead th{padding-top:18px!important;padding-bottom:18px!important;vertical-align:bottom}
+@media (min-width:1130px){
+main.cp .cp-tbl{overflow:visible}
+main.cp .cp-tbl thead th{position:sticky;top:0;z-index:4;background:#fff;transition:top .3s ease}
+body:has(#nav:not(.away)) main.cp .cp-tbl thead th{top:60px}
+}
+@media (min-width:1130px){main.cp .cp-tbl thead th:not(.x-us){background:#fff!important}main.cp .cp-tbl thead th{box-shadow:inset 0 -1px 0 var(--hair,#e7e7ea)}}
