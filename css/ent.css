@@ -626,3 +626,5 @@
 .aent .en-sfx{font-family:var(--body);font-weight:600;margin-left:.14em;letter-spacing:0}
 .aent .en-cd{aspect-ratio:1200/440}
 .aent .en-rvx .rvx-v{margin-bottom:clamp(28px,3vw,44px)}
+.aent .en-cd{margin-top:clamp(24px,2.4vw,36px)}
+.aent .en-hero{padding-top:clamp(104px,8.4vw,124px)}
