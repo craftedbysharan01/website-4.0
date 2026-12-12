@@ -807,3 +807,5 @@ main.cp .cp-flow.is-rv li>i,main.cp .cp-flow.is-them li>i{display:block;width:au
 main.cp .cp-flow.is-rv li>i{color:#FF473A}
 main.cp .cp-flow.is-them li>i{color:#9a9aa0}
 main.cp .cp-flow.is-rv ol::before,main.cp .cp-flow.is-them ol::before{display:none}
+/* v405: competitor steps card has no inner card; rows fill the card width */
+main.cp .cp-flow.is-them .cp-flow__in{padding:0;background:none;border:0;border-radius:0}
