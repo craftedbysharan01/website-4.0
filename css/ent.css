@@ -529,3 +529,21 @@
 .aent .en-cd .en-cd__k:not(.en-cd__k--r){left:16%!important;transform:translate(-50%,-50%)}
 @media (max-width:760px){.aent .en-cd .ig-chip--t{--s:46px!important}.aent .en-cd{gap:8px}}
 .aent .en-hero .en-logos--in{margin-top:clamp(40px,4vw,56px)}
+/* v494: compact hero diagram, same pills both sides, full centred mark, logos in first screen */
+.aent .en-hero{padding-top:clamp(104px,8vw,124px)}
+.aent .en-cd{aspect-ratio:1000/360;max-width:1000px;margin:clamp(36px,3.4vw,52px) auto 0}
+.aent .en-cd .en-pl{position:absolute;gap:.8cqw;height:4.4cqw;width:16cqw;padding:0 1.4cqw;justify-content:flex-start;font:400 max(11px,1.3cqw)/1 var(--body);letter-spacing:0;text-transform:none;color:rgba(255,255,255,.86)}
+.aent .en-cd .en-pl b{font-weight:400}
+.aent .en-cd .en-pl--l{transform:translate(-100%,-50%)}
+.aent .en-cd .en-pl--r{transform:translate(0,-50%)}
+.aent .en-cd .en-pl svg,.aent .en-cd .en-pl .bl-t{width:max(13px,1.6cqw)!important;height:max(13px,1.6cqw)!important;flex:none;opacity:1}
+.aent .en-cd .en-pl--l svg{opacity:.75}
+.aent .en-cd .ig-chip--core>svg{width:56%!important;height:auto!important;color:#fff;overflow:hidden;transform:translateX(2%)}
+.aent .en-cd .ig-chip--core>svg path{fill:#fff}
+.aent .en-hero .en-logos--in{margin-top:clamp(28px,3vw,44px);padding:0 0 clamp(36px,4vw,52px)}
+.aent .en-hero .en-logos--in .ps-w>.ps-mono{margin-bottom:22px}
+@media (max-width:760px){
+  .aent .en-cd .en-pl{width:auto;height:auto;padding:9px 13px;font-size:13px;gap:8px}
+  .aent .en-cd .en-pl--l{order:1}.aent .en-cd .en-pl--r{order:3}
+  .aent .en-cd .ig-chip--core{--s:120px!important;margin:14px calc((100% - 120px)/2)}
+}

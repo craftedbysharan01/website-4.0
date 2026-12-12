@@ -40,12 +40,17 @@ def hero(h, txt, inner, ARROW, PH):
     sysn = ['GitHub', 'Jira', 'AWS', 'Google Cloud', 'MCP', 'Claude']
     sl = ''.join(f'<li data-w="r{i}">{logo(n)}<span>{n}</span></li>' for i, n in enumerate(sysn))
     tr = ''.join(f'<li>{seal(txt(b)) if txt(b) in ("SOC 2 Type 2", "GDPR") else CK}<span>{txt(b)}</span></li>' for b in h.select('.a-badge'))
-    # v492 (Partha): same diagram as the integration pages' closing section (ig-cd): keycap tiles, routed lines, orbit light; layer chips removed
-    W, CX, CY, CS = 1000, 500, 270, 200
-    tys = [70, 170, 270, 370, 470]; rys = [45, 135, 225, 315, 405, 495]
+    # v494 (Partha): compact diagram. Revolte mark is the centrepiece; teams (left) and tools (right) are the same small pills,
+    # aligned on one edge, tight spacing, no side captions, so the logo marquee fits in the first screen.
+    from bs4 import BeautifulSoup as _BS
+    _nav = _BS(open('../index.html').read(), 'html.parser').select_one('#nav .logo svg path')
+    MARKF = f'<svg aria-hidden="true" viewBox="1.4 2 27.4 17" fill="none">{_nav}</svg>'
+    H, CY, CS = 360, 180, 176
+    L0, R0, BL, BR = 330, 670, 370, 630   # pill anchor x (left pills end, right pills start), bend x
+    tys = [52, 116, 180, 244, 308]; rys = [30, 90, 150, 210, 270, 330]
     def route(y, left):
-        sx = CX - CS // 2 if left else CX + CS // 2
-        bx = 300 if left else 700; hx = 312 if left else 688; ex = 218 if left else 766
+        sx = 500 - CS // 2 if left else 500 + CS // 2
+        bx = BL if left else BR; hx = bx + 12 if left else bx - 12; ex = L0 if left else R0
         s = -1 if left else 1
         if y == CY: return f'M{sx} {CY}H{ex}'
         dy = 12 if y > CY else -12
@@ -53,15 +58,14 @@ def hero(h, txt, inner, ARROW, PH):
     paths = [route(y, True) for y in tys] + [route(y, False) for y in rys]
     tr_ = ''.join(f'<path d="{d}"/>' for d in paths)
     slow = ''.join(f'<path d="{d}" pathLength="100" style="--pd:{(i * 1.37) % 9:.2f}s"/>' for i, d in enumerate(paths))
-    pts = ''.join(f'<circle cx="{218 + 6}" cy="{y}" r="3.5"/>' for y in tys) + ''.join(f'<circle cx="{766 - 6}" cy="{y}" r="3.5"/>' for y in rys)
-    labs = ''.join(f'<span class="ig-lab ig-lab--l" style="left:{21.8}%;top:{y / 5.4:.2f}%">{ic}{n}</span>' for (n, ic), y in zip(teams, tys))
-    chips = ''.join(f'<span class="ig-chip ig-chip--t" style="left:{80.6}%;top:{y / 5.4:.2f}%;--s:7.2cqw" title="{n}">{logo(n)}</span>' for n, y in zip(sysn, rys))
-    cd = (f'<div class="ig-cd en-cd" role="img" aria-label="Every team\'s work runs through Revolte, connected to your systems and cloud.">'
-          f'<svg viewBox="0 0 {W} 540" aria-hidden="true"><g class="ig-tr">{tr_}</g><g class="ig-slow">{slow}</g>'
-          f'<g class="ig-orb"><rect height="{CS}" pathLength="100" rx="54" width="{CS}" x="{CX - CS // 2}" y="{CY - CS // 2}"/><rect class="g" height="{CS}" pathLength="100" rx="54" width="{CS}" x="{CX - CS // 2}" y="{CY - CS // 2}"/></g>'
+    pts = ''.join(f'<circle cx="{L0 + 4}" cy="{y}" r="3"/>' for y in tys) + ''.join(f'<circle cx="{R0 - 4}" cy="{y}" r="3"/>' for y in rys)
+    labs = ''.join(f'<span class="ig-lab en-pl en-pl--l" style="left:{L0 / 10}%;top:{y / H * 100:.2f}%">{ic}<b>{n}</b></span>' for (n, ic), y in zip(teams, tys))
+    tools_ = ''.join(f'<span class="ig-lab en-pl en-pl--r" style="left:{R0 / 10}%;top:{y / H * 100:.2f}%">{logo(n)}<b>{n}</b></span>' for n, y in zip(sysn, rys))
+    cd = (f'<div class="ig-cd en-cd" role="img" aria-label="Every team\'s work runs through Revolte, connected to GitHub, Jira, AWS, Google Cloud, MCP and Claude.">'
+          f'<svg viewBox="0 0 1000 {H}" aria-hidden="true"><g class="ig-tr">{tr_}</g><g class="ig-slow">{slow}</g>'
+          f'<g class="ig-orb"><rect height="{CS}" pathLength="100" rx="48" width="{CS}" x="{500 - CS // 2}" y="{CY - CS // 2}"/><rect class="g" height="{CS}" pathLength="100" rx="48" width="{CS}" x="{500 - CS // 2}" y="{CY - CS // 2}"/></g>'
           f'<g class="ig-pt">{pts}</g></svg>'
-          f'<span class="ps-mono en-cd__k" style="left:21.8%;top:3%">Every team</span><span class="ps-mono en-cd__k en-cd__k--r" style="left:80.6%;top:0%">Your systems and cloud</span>'
-          f'{labs}<span class="ig-chip ig-chip--core" style="left:50%;top:{CY / 5.4:.2f}%;--s:20cqw">{ICON("i-mark")}</span>{chips}</div>')
+          f'{labs}<span class="ig-chip ig-chip--core" style="left:50%;top:50%;--s:17.6cqw">{MARKF}</span>{tools_}</div>')
     return f'''<section class="en-hero x-dark dark" id="top">
 <div aria-hidden="true" class="en-hero__bg" style="{PH}"></div>
 <div class="ps-w en-hero__c">
