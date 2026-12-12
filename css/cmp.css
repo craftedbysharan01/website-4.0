@@ -809,3 +809,10 @@ main.cp .cp-flow.is-them li>i{color:#9a9aa0}
 main.cp .cp-flow.is-rv ol::before,main.cp .cp-flow.is-them ol::before{display:none}
 /* v405: competitor steps card has no inner card; rows fill the card width */
 main.cp .cp-flow.is-them .cp-flow__in{padding:0;background:none;border:0;border-radius:0}
+/* v406: simpler competitor card: one flat grey card, plain numbered rows split by hairlines, no boxes or strokes; small gap to the Revolte card */
+main.cp .cp-two{gap:12px}
+main.cp .cp-flow.is-them{padding:clamp(28px,3vw,44px);background:#f2f2f3}
+main.cp .cp-flow.is-them h3{margin:0 0 8px;font:500 15px/1.3 var(--body);color:#6f6f76}
+main.cp .cp-flow.is-them ol{display:block}
+main.cp .cp-flow.is-them li,main.cp .cp-flow.is-them li:first-child{display:flex;gap:14px;padding:18px 0;border:0;border-bottom:1px solid #e2e2e5;border-radius:0;background:none;font:400 clamp(14.5px,1.1vw,16px)/1.45 var(--body);color:#7a7a80}
+main.cp .cp-flow.is-them li:last-child{border-bottom:0}
