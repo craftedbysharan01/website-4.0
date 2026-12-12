@@ -68,7 +68,7 @@ def _bento():
     ig=_sp(E['Integrations'])
     o.append(f'<div class="gx-bc gx-bc--int">{_hd("Integrations")}<ul class="gx-chk">'+''.join(f'<li>{CK2}{x}</li>' for x in ig)+'</ul><div class="gx-mdl gx-logos" aria-hidden="true">'+''.join(f'<span>{v}{k}</span>' for k,v in ILOGO.items())+'</div></div>')
     sec=_sp(E['Security'])
-    o.append(f'<div class="gx-bc gx-bc--sec">{_hd("Security")}<div class="gx-seals seals">'+SEALS+'</div><ul class="gx-chk">'+''.join(f'<li>{CK2}{x}</li>' for x in sec[2:])+'</ul></div>')
+    o.append(f'<div class="gx-bc gx-bc--sec">{_hd("Security")}<div class="gx-seals seals">'+SEALS+'</div><ul class="gx-chk">'+''.join(f'<li>{CK2}{("No training on customer code" if x.startswith("Customer code never used") else x)}</li>' for x in sec[2:])+'</ul></div>')
     isn=E['Is not']
     parts=[x.strip() for x in isn.replace(', or ',', ').split(', ')]
     o.append(f'<div class="gx-bc gx-bc--not">{_hd("Is not")}<p class="gx-sr">{isn}</p><ul class="gx-nots" aria-hidden="true">'+''.join(f'<li>{XX2}<s>{x[0].upper()+x[1:]}</s></li>' for x in parts)+'</ul></div>')
