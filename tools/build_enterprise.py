@@ -156,6 +156,7 @@ def build():
     for x in doc.find_all('script',type='application/ld+json'): x.decompose()
     ld=src.find('script',type='application/ld+json')
     html=str(doc).replace('</body>',(str(ld)+'\n' if ld else '')+'<script src="js/ent.js" defer></script>\n'+"<script>(function(){var c=document.querySelectorAll('.au-stat,.au-steps,.au-canvas,.au-pairs,.ae-waves,.ae-di,.ae-nums,.ae-flow,.en-num,.en-cc,.en-gp');if(!('IntersectionObserver'in window)){[].forEach.call(c,function(x){x.classList.add('is-in')});return}[].forEach.call(c,function(x){var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){x.classList.add('is-in');io.disconnect()}},{threshold:.25});io.observe(x)})})();</script>\n</body>")
+    html=re.sub(r'<p class="au-note">Illustrative[^<]*</p>','',html)  # v507 (Partha): no 'Illustrative example' notes on this page
     html=brandify(html)
     open(ROOT+'/why-revolte.html','w').write(html);print('why-revolte',len(out),'sections')
 if __name__=='__main__': build()

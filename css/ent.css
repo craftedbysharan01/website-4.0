@@ -694,3 +694,5 @@
   .aent .en-hx__orb b{translate:-50% calc(-50% - 98px)}
   .aent .en-hx__r1{width:230%;height:230%}.aent .en-hx__r2{width:330%;height:330%}
 }
+/* v507 (Partha): story footer (line + label) pinned to the card bottom */
+.aent .en-story .en-story__b footer{margin-top:auto!important;padding-bottom:0!important}
