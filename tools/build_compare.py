@@ -26,7 +26,7 @@ def brand_of(t):
         if re.search(r'\b'+re.escape(k)+r'\b',t): return n
 def add_logos(doc):
     """Partha (Dec 11): every brand slot shows its logo; tables show logos with the names."""
-    sel='.cp-venn__n, .cp-vt__h [role=columnheader]:not(.is-rv), .cp-them__h, .cp-tbl thead th, .cp-pick a > span, .cp-pk__n, .cp-ld__t a, .cp-l4__t a, .cp-us--links nav a b, .cp-card__v b'
+    sel='.cp-vn__n, .cp-venn__n, .cp-vt__h [role=columnheader]:not(.is-rv), .cp-them__h, .cp-tbl thead th, .cp-pick a > span, .cp-pk__n, .cp-ld__t a, .cp-l4__t a, .cp-us--links nav a b, .cp-card__v b'
     for el in doc.select(sel):
         if el.find(class_='cp-lg') or 'x-us' in (el.get('class') or []): continue
         n=brand_of(el.get_text(' ',strip=True))
@@ -134,12 +134,15 @@ def split(d):
     rows=''.join(f'<li><b>{inner(li.b)}</b><span>{inner(li.span)}</span></li>' for li in d.find(class_='a-plist').find_all('li',recursive=False))
     return f'<div class="cp-split"><div class="cp-rv"><span class="cp-eb">{inner(l.find(class_="pg-eb"))}</span><h2 class="cp-h2">{inner(l.find("h2"))}</h2>'+(f'<p class="cp-sub">{inner(lede)}</p>' if lede else '')+f'</div><ul class="cp-plist cp-rv">{rows}</ul></div>'
 def ovl(d,ph):
-    cols=''
+    cols='';nm=''
     for c in d.find_all('div',recursive=False):
         cl=c.get('class',[]);k='rv' if 'a-us' in cl else ('mid' if 'a-mid' in cl else 'them')
-        chips=''.join(f'<li>{CK if k=="rv" else ""}<span>{inner(li.span) if li.span else inner(li)}</span></li>' for li in c.ul.find_all('li',recursive=False))
-        cols+=f'<div class="cp-vn__g cp-vn__g--{k}"><span class="cp-eb">{inner(c.find(class_="a-lab"))}</span><h3>{inner(c.h3)}</h3><ul>{chips}</ul></div>'
-    return f'<div class="cp-vn cp-rv"><i class="cp-vn__c cp-vn__c--rv" aria-hidden="true"></i><i class="cp-vn__c cp-vn__c--them" aria-hidden="true"></i>{cols}</div>'
+        lab=c.find(class_="a-lab").get_text(' ',strip=True)
+        if k=='them': nm=re.sub(r'\s+goes further.*$','',lab)
+        items=''.join(f'<li><span>{inner(li.span) if li.span else inner(li)}</span></li>' for li in c.ul.find_all('li',recursive=False))
+        t='' if k=='mid' else (f'<p class="cp-vn__t">{rvh()}</p>' if k=='rv' else f'<p class="cp-vn__t cp-vn__n">{nm}</p>')
+        cols+=f'<div class="cp-vn__g cp-vn__g--{k}">{t}<h3 class="cp-sr">{inner(c.find(class_="a-lab"))}: {inner(c.h3)}</h3><ul>{items}</ul></div>'
+    return f'<div class="cp-vn cp-rv"><i class="cp-vn__c cp-vn__c--them" aria-hidden="true"></i><i class="cp-vn__c cp-vn__c--rv" aria-hidden="true"></i><i class="cp-vn__lens" aria-hidden="true"></i>{cols}</div>'
 
 def lay(d):
     out='';hd=None
