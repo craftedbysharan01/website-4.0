@@ -28,8 +28,8 @@ def hero(h, txt, inner, ARROW, PH):
            f'<footer><span class="en-wait"><i></i>{txt(sf.select_one(".a-st"))}</span><span class="en-ok" aria-hidden="true">{txt(sf.select(".a-acts span")[0])}</span></footer></div>')
     # the five promises in the lede become the layers of the Revolte core
     layers = [('i-repeat', 'Your standards', 'as workflows'), ('i-usercheck', 'Approvals', 'you define'),
-              ('i-box', 'Sandboxed', 'execution'), ('i-list', 'Complete', 'audit trail'), ('i-server', 'Your own cloud', 'optional')]
-    lay = ''.join(f'<li style="--d:{i}">{ICON(ic)}<span><b>{a}</b> {b}</span></li>' for i, (ic, a, b) in enumerate(layers))
+              ('i-box', 'Sandboxed', 'execution'), ('i-list', 'Complete', 'audit trail'), ('i-server', 'Run in', 'your own cloud')]
+    lay = ''.join(f'<li style="--d:{i}">{ICON(ic)}<span>{a} {b}</span></li>' for i, (ic, a, b) in enumerate(layers))
     SV = lambda d: f'<svg aria-hidden="true" class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">{d}</svg>'
     teams = [('Payments', SV('<rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M2.5 10h19M6.5 15h4"/>')),
              ('Platform', ICON('i-layers')),
@@ -49,10 +49,9 @@ def hero(h, txt, inner, ARROW, PH):
 <div class="ps-w"><div class="en-arch" aria-label="Every team's work runs through Revolte: shared workflows, approvals, sandboxed execution and an audit trail, connected to your systems and cloud.">
 <svg aria-hidden="true" class="en-wires"></svg>
 <div class="en-side en-side--l"><span class="ps-mono">Every team</span><ul>{tl}</ul></div>
-<div class="en-core" data-w="core">
-<header><span class="au-dots"><i></i><i></i><i></i></span><span class="en-core__m">{ICON("i-mark")}Revolte</span><em class="ae-live"><i></i>Running</em></header>
-{run}
-<ol class="en-layers">{lay}</ol>
+<div class="en-hub">
+<div class="en-mk" data-w="core">{ICON("i-mark")}<span>Revolte</span></div>
+<ul class="en-chips2">{lay}</ul>
 </div>
 <div class="en-side en-side--r"><span class="ps-mono">Your systems and cloud</span><ul>{sl}</ul></div>
 </div>

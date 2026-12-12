@@ -351,3 +351,12 @@
 /* v481: headline back to three lines, a little smaller */
 .aent .en-h1{font-size:clamp(40px,5.6vw,80px);white-space:nowrap}
 @media (max-width:560px){.aent .en-h1{font-size:40px}}
+/* v482 (Partha): centre is the Revolte mark in a black tile, with the five promises as chips under it */
+.aent .en-hub{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:28px}
+.aent .en-mk{width:168px;height:168px;border-radius:28px;background:#141416;border:1px solid rgba(255,255,255,.16);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:#fff}
+.aent .en-mk .i{width:64px;height:52px}
+.aent .en-mk span{font:500 15px var(--body);letter-spacing:-.01em}
+.aent .en-chips2{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:8px;max-width:560px}
+.aent .en-chips2 li{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 14px;border:1px solid var(--en-line);border-radius:999px;background:#141416;font-size:13px;color:#fff;white-space:nowrap}
+.aent .en-chips2 li .i{width:15px;height:15px;opacity:.85}
+@media (max-width:760px){.aent .en-mk{width:128px;height:128px;border-radius:22px}.aent .en-mk .i{width:48px;height:40px}.aent .en-chips2 li{font-size:12px;height:32px;padding:0 12px}}
