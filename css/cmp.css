@@ -512,3 +512,7 @@ main.cp .cp-card__v small{color:rgba(50,24,8,.7)}
 main.cp .cp-card__v .cp-lg{background:rgba(255,255,255,.55);color:#1a0e06;box-shadow:inset 0 0 0 1px rgba(255,255,255,.8)}
 /* v379 (Partha): keep the taller card height from the three-line version; logos stay two per row */
 @media (min-width:1001px){main.cp .cp-l4__c{min-height:346px}}
+/* v380 (Partha): Revolte card on a dark, subtle background (Platform texture under a dark wash), white text */
+main.cp .cp-l4__c.is-rv{background:linear-gradient(rgba(14,14,15,.5),rgba(14,14,15,.5)),url(../assets/img/tx-platform.jpg) 50% 50%/cover no-repeat;color:rgba(255,255,255,.78)}
+main.cp .cp-l4__c.is-rv h3{color:#fff;border-bottom-color:rgba(255,255,255,.16)}
+main.cp .cp-l4__c.is-rv .cp-l4__t{color:#fff}
