@@ -72,7 +72,7 @@ def logo(name, kind='tool'):
         s = TOOL[name]
     s = re.sub(r'fill="#252F3E"', 'fill="currentColor"', s, flags=re.I)  # AWS wordmark text follows the text colour
     if name in MONO:
-        s = re.sub(r'fill="#[0-9a-fA-F]{3,6}"', 'fill="currentColor"', s)
+        s = re.sub(r'fill="(#[0-9a-fA-F]{3,6}|black|#000000)"', 'fill="currentColor"', s)
         if 'fill=' not in s.split('>', 1)[0]:
             s = s.replace('<svg', '<svg fill="currentColor"', 1)
     return _svg(s, name, f'bl-t bl-t--{re.sub("[^a-z0-9]", "", name.lower())}')
@@ -182,7 +182,7 @@ def brandify(html):
     # certification rows (b = "SOC 2 Type 2" / "GDPR"): the seal leads the row
     for li in main.select('li'):
         b = li.find('b', recursive=False)
-        if b is not None and b.get_text(strip=True) in ('SOC 2 Type 2', 'SOC 2', 'GDPR') and id(li) not in done:
+        if b is not None and b.get_text(strip=True) in ('SOC 2 Type 2', 'SOC 2', 'GDPR') and id(li) not in done and not li.select_one('.bl-seal'):
             li.insert(0, BeautifulSoup(seal(b.get_text(strip=True)), 'html.parser'))
             li['class'] = li.get('class', []) + ['bl-cert']
             done.add(id(li)); done.add(id(b))

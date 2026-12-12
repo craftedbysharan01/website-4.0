@@ -7,6 +7,7 @@ import re
 from bs4 import BeautifulSoup as BS
 import sys,os;sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from brands import logo, tie, ph as phlogo, brandify
+import ent_sections as EN
 PAT='<svg class="bl-pat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>'
 def colog(n):
     base,_,rest=n.partition(' · ')
@@ -38,37 +39,12 @@ def build():
     raw=open(ROOT+'/src/why-revolte.html').read().replace('{{AR}}','')
     meta=dict(re.findall(r'^(title|description): (.*)$',raw,re.M))
     src=BS(raw,'html.parser');m=src.find('main');S=m.find_all('section',recursive=False);out=[]
-    # 1 hero
-    h=S[0];ct=h.select('.pg-ctas a');eb=txt(h.select_one('.pg-eb')).split(' · ');sf=h.select_one('.a-sf');hd=sf.select('.a-sfh span')
-    kv=''.join(f'<div><dt>{txt(dt)}</dt><dd>{inner(dd)}</dd></div>' for dt,dd in zip(sf.select('dt'),sf.select('dd')))
-    acts=''.join(f'<span class="{"is-p" if i==0 else ""}">{txt(a)}</span>' for i,a in enumerate(sf.select('.a-acts span')))
-    w=f'<div class="au-win">{bar(txt(hd[0]),txt(hd[1]))}<div class="ae-run"><h3>{inner(sf.h3)}</h3><span class="au-win__s is-hold">{txt(sf.select_one(".a-st"))}</span></div><dl class="au-kv">{kv}</dl><div aria-hidden="true" class="ae-acts">{acts}</div></div>'
-    tr=''.join(f'<li>{CK}{txt(b)}</li>' for b in h.select('.a-badge'))
-    out.append(f'''<section class="ps-hero x-dark dark au-hero">
-<div class="ps-w">
-<div class="ps-hero__top"><nav aria-label="Breadcrumb" class="ps-crumb"><span>{eb[0]}</span><span>/</span><span>{eb[1]}</span></nav><h1 class="ps-sr">Revolte for enterprises</h1></div>
-<div class="ps-hero__g">
-<p class="ps-dh">{inner(h.h1)}</p>
-<div class="ps-hero__r"><p class="ps-lede">{inner(h.select_one('.pg-lede'))}</p><div class="ps-ctas"><a class="ps-btn ps-btn--w" href="#">{txt(ct[0])} {ARROW}</a><a class="ps-btn ps-btn--d" href="{ct[1]['href']}">{txt(ct[1])}</a></div></div>
-</div>
-</div>
-<div class="ps-band ps-band--ui">
-<div aria-hidden="true" class="x-ph" style="{PH}"></div>
-<div class="ps-band__ui">{w}<p class="au-illu">{txt(h.select_one('.a-illu'))}</p></div>
-</div>
-<ul class="au-trust">{tr}</ul>
-</section>''')
-    # 2 outcomes, customers, recognition
-    s=S[1];nums=''
-    for d in s.select('.a-stats > div'):
-        k=txt(d.select_one('.a-k'));a,b=k.rsplit(' ',1)
-        nums+=f'<div><span class="ps-mono">{a}</span><b>{b}</b><p>{inner(d.p)}</p></div>'
-    lb=s.select_one('.a-logobar');names=''.join(f'<li>{logo(txt(x))}</li>' for x in lb.find_all('span')[1:])
-    RB={'TiE50':tie(),'#4':phlogo()};rec=''.join(f'<li>{RB.get(txt(x.b),PAT)}<div><b>{txt(x.b)}</b><span>{txt(x).replace(txt(x.b),"",1).strip()}</span></div></li>' for x in s.select('.a-recog span'))
-    out.append(sec(f'<div class="ae-nums">{nums}</div><p class="au-note">{txt(s.select_one(".a-fine"))}</p><div class="ae-logos"><span class="ps-mono">{txt(lb.select_one(".a-lab"))}</span><ul>{names}</ul></div><ul class="ae-rec">{rec}</ul>',True,'ae-out'))
-    # 3 challenge
-    s=S[2];rows=''.join(f'<div><i>{i+1:02d}</i><h3>{inner(li.b)}</h3><p>{inner(li.span)}</p></div>' for i,li in enumerate(s.select('.a-plist li')))
-    out.append(sec(head(s)+f'<div class="au-rows">{rows}</div>',True,'au-press'))
+    # 1 hero (v2: own homepage, architecture infographic) + 2 customer logos + proof
+    out.append(EN.hero(S[0],txt,inner,ARROW,PH))
+    out.append(EN.logos(S[1],txt))
+    out.append(EN.proof(S[1],txt,inner))
+    # 3 challenge: three problem cards, each with its own infographic
+    out.append(EN.challenge(S[2],txt,inner,head))
     # 4 how it works: a two-lane handoff diagram (Your teams lane / Revolte lane) on the Workflow Studio dotted canvas
     s=S[3];ds=s.select('.a-how > div');nodes=''
     POS=[(2,1),(3,2),(4,1)]
@@ -93,10 +69,7 @@ def build():
     sm=s.select_one('.a-sm');a=sm.a;lt=txt(a).replace(' →','');a.extract()
     out.append(sec(head(s)+f'<div class="a-tabset lv-set au-sol ae-camp"><div aria-label="Programme examples" class="a-tabs" role="tablist">{tabs}</div>{pan}</div><p class="ae-line ae-line--d"><span>{txt(sm)}</span><a href="workflows.html">{lt} {ARROW}</a></p>',True,'au-solx'))
     # 6 customer stories (reserved quote slot left out)
-    s=S[5];cs=''
-    for d in s.select('.a-story'):
-        cs+=f'<div><span class="ps-mono">{txt(d.select_one(".a-ind"))}</span><b class="ae-co">{colog(txt(d.select_one(".a-co")))}</b><h3>{inner(d.h3)}</h3><p>{txt(d.p)}</p><footer><span>{use("i-split")}{txt(d.select_one(".a-wf .a-mut"))}</span></footer></div>'
-    out.append(sec(head(s)+f'<div class="ae-stories">{cs}</div>'))
+    out.append(EN.stories(S[5],txt,inner,head,use))
     # 7 governance and security
     s=S[6];sp=s.select('.a-split > div');mx=sp[0];au=sp[1]
     ths=[txt(x) for x in mx.select('thead th')];tr=''
@@ -115,12 +88,7 @@ def build():
         t,rest=txt(d).split(' · ',1);fl='red' in (d.get('style') or '')
         log+=f'<li class="{"is-fl" if fl else ""}"><time>{t}</time><i></i><span>{rest}</span></li>'
     w2=f'<div class="au-win">{bar(txt(ah[0]),txt(ah[1])," is-ok")}<ol class="au-tl">{log}</ol></div>'
-    groups={}
-    for d in s.select('.a-secgrid > div'): groups.setdefault(txt(d.select_one('.a-cat')),[]).append(d)
-    GI={'Governance':'i-usercheck','Data protection':'i-shield','Access':'i-eye','Execution':'i-box','Compliance':'i-check'}
-    gr=''.join(f'<div><header>{use(GI.get(g,"i-check"))}<span>{g}</span></header><ul>'+''.join(f'<li><b>{txt(d.h3)}</b><span>{inner(d.p)}</span></li>' for d in ds)+'</ul></div>' for g,ds in groups.items())
-    lk=''.join(f'<a href="{a["href"]}"><span>{txt(a).replace(" →","")}</span>{ARROW}</a>' for a in s.select('.wrap > a.a-doc'))
-    out.append(f'<section class="ps-cx au-sec ps-cx--d x-dark dark ae-gov" id="ent-security"><div class="ps-w">{head(s)}<div class="ae-two"><div>{uic(w1)}<p class="au-note">{txt(mx.select_one(".a-illu"))}</p></div><div>{uic(w2)}<p class="au-note">{txt(au.select_one(".a-illu"))}</p></div></div><div class="ae-sg">{gr}</div><div class="ps-rows ae-links">{lk}</div></div></section>')
+    out.append(EN.governance(s,txt,inner,head,uic(w1),uic(w2),txt(mx.select_one('.a-illu')),ARROW))
     # 8 context studio
     s=S[7];sp=s.select_one('.a-split');sf=sp.select_one('.a-sf');hd=sf.select('.a-sfh span');core=sf.select_one('.a-gcore');cl=txt(core.select_one('.a-lab'));core.select_one('.a-lab').extract()
     nodes=''
@@ -139,11 +107,7 @@ def build():
     hh=head(sp)[:-6]+(f'<p class="ps-cx__lede ae-l2">{inner(extra[0])}</p>' if extra else '')+'</div>'
     out.append(sec(f'<div class="au-split">{hh}<div class="au-split__r">{uic(w)}<p class="au-note">{txt(sp.select_one(".a-illu"))}</p></div></div>',True))
     # 10 deployment
-    s=S[9];DI=['i-server','i-layers','i-term','i-box'];cs=''
-    for i,d in enumerate(s.select('.a-dpgrid > div')):
-        l=txt(d.select_one('.a-lab'));cs+=f'<div class="{"is-soon" if l=="Coming soon" else ""}"><header>{use(DI[i])}<span class="ps-mono">{l}</span></header><h3>{inner(d.h3)}</h3><p>{txt(d.p)}</p></div>'
-    sm=s.select_one('.a-same')
-    out.append(f'<section class="ps-cx au-sec ae-dep" id="deploy"><div class="ps-w">{head(s)}<div class="ae-dp">{cs}</div><p class="ae-line"><b>{txt(sm.b)}</b><span>{txt(sm.span)}</span></p></div></section>')
+    out.append(EN.deployment(S[9],txt,inner,head,use))
     # 11 working with Revolte
     s=S[10];st=''.join(f'<div><span class="ps-mono">{txt(d.select_one(".a-lab"))}</span><h3>{inner(d.h3)}</h3><p>{inner(d.p)}</p></div>' for d in s.select('.a-tl > div'))
     inc=''.join(f'<div>{CK}<h3>{txt(d.h3)}</h3><p>{inner(d.p)}</p></div>' for d in s.select('.a-inc > div'))
@@ -172,12 +136,13 @@ def build():
     sprite=str(main.select_one('svg.rv-sprite') or '')
     main.clear();main.append(BS(sprite+'\n'+'\n'.join(out),'html.parser'))
     if not doc.find('link',href='css/aud.css'): doc.find('link',href='css/ps5.css').insert_after(doc.new_tag('link',rel='stylesheet',href='css/aud.css'))
+    if not doc.find('link',href='css/ent.css'): doc.find('link',href='css/aud.css').insert_after(doc.new_tag('link',rel='stylesheet',href='css/ent.css'))
     doc.title.string=meta.get('title','Revolte')
     d=doc.find('meta',attrs={'name':'description'})
     if d and meta.get('description'): d['content']=meta['description']
     for x in doc.find_all('script',type='application/ld+json'): x.decompose()
     ld=src.find('script',type='application/ld+json')
-    html=str(doc).replace('</body>',(str(ld)+'\n' if ld else '')+"<script>(function(){var c=document.querySelectorAll('.au-stat,.au-steps,.au-canvas,.au-pairs,.ae-waves,.ae-di,.ae-nums,.ae-flow');if(!('IntersectionObserver'in window)){[].forEach.call(c,function(x){x.classList.add('is-in')});return}[].forEach.call(c,function(x){var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){x.classList.add('is-in');io.disconnect()}},{threshold:.25});io.observe(x)})})();</script>\n</body>")
+    html=str(doc).replace('</body>',(str(ld)+'\n' if ld else '')+'<script src="js/ent.js" defer></script>\n'+"<script>(function(){var c=document.querySelectorAll('.au-stat,.au-steps,.au-canvas,.au-pairs,.ae-waves,.ae-di,.ae-nums,.ae-flow,.en-num,.en-cc,.en-gp');if(!('IntersectionObserver'in window)){[].forEach.call(c,function(x){x.classList.add('is-in')});return}[].forEach.call(c,function(x){var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){x.classList.add('is-in');io.disconnect()}},{threshold:.25});io.observe(x)})})();</script>\n</body>")
     html=brandify(html)
     open(ROOT+'/why-revolte.html','w').write(html);print('why-revolte',len(out),'sections')
 if __name__=='__main__': build()
