@@ -70,3 +70,5 @@ function step(){i=(i+1)%li.length;li.forEach(function(x,k){x.classList.toggle('i
 inView(st,function(v){if(v){if(!t){step();t=setInterval(step,1900)}}else{clearInterval(t);t=null}},.35);
 })();
 })();
+/* Book a demo popup + contact links, site wide */
+(function(){var s=document.createElement('script');s.src='js/demo.js';s.defer=true;document.head.appendChild(s)})();

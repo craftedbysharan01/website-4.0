@@ -323,3 +323,5 @@ gsap.from('.fbrand,.fc',{y:20,opacity:0,filter:'blur(10px)',duration:.6,stagger:
 $$('.btn-red').forEach(b=>{b.addEventListener('mouseenter',()=>gsap.to(b,{scale:1.03,duration:.25,ease:'power2.out'}));b.addEventListener('mouseleave',()=>gsap.to(b,{scale:1,duration:.3,ease:'power2.out'}))});
 addEventListener('load',()=>ScrollTrigger.refresh());
 })();
+/* Book a demo popup + contact links, site wide */
+(function(){var s=document.createElement('script');s.src='js/demo.js';s.defer=true;document.head.appendChild(s)})();
