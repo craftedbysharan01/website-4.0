@@ -46,6 +46,30 @@ az=''.join(f'<a href="#az-{c}">{c}</a>' if c in have else f'<span>{c}</span>' fo
 groups=''.join(f'<section class="gx-g" id="az-{l}"><b aria-hidden="true">{l}</b><div>{"".join(entry(t) for t in ts)}</div></section>' for l,ts in letters)
 opts=''.join(f'<option value="{v}">{n}</option>' for v,n in D['cats'])
 ent=''.join(f'<div><dt>{k}</dt><dd>{v}</dd></div>' for k,v in D['entity'])
+# v428: About Revolte fact sheet as a bento of product cards (same words, split on the source's own separators)
+E=dict(D['entity'])
+def _sp(v):return [x.strip() for x in v.split(' · ') if x.strip()]
+def _hd(k):return f'<span class="gx-bk">{k}</span>'
+CK2='<svg aria-hidden="true" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>'
+XX2='<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>'
+def _bento():
+    o=[]
+    cat=_sp(E['Category'])
+    o.append(f'<div class="gx-bc gx-bc--hero">{_hd("Tagline")}<p class="gx-bc__tag">{E["Tagline"]}</p><div class="gx-bc__foot">{_hd("Category")}<div class="gx-pills">'+''.join(f'<span>{c}</span>' for c in cat)+'</div></div></div>')
+    comp=_sp(E['Components'])
+    o.append(f'<div class="gx-bc gx-bc--comp">{_hd("Components")}<ol class="gx-stack">'+''.join(f'<li style="--k:{i}"><i>0{i+1}</i><b>{c}</b></li>' for i,c in enumerate(comp))+'</ol></div>')
+    runs=_sp(E['Runs'])
+    o.append(f'<div class="gx-bc gx-bc--runs">{_hd("Runs")}<ul class="gx-runs">'+''.join(f'<li class="{"is-soon" if "coming soon" in r else ""}"><i></i>{r}</li>' for r in runs)+'</ul></div>')
+    o.append(f'<div class="gx-bc gx-bc--models">{_hd("Models")}<p>{E["Models"]}</p><div class="gx-mdl" aria-hidden="true"><span>Anthropic</span><span>OpenAI</span><span>xAI</span></div></div>')
+    ig=_sp(E['Integrations'])
+    o.append(f'<div class="gx-bc gx-bc--int">{_hd("Integrations")}<ul class="gx-chk">'+''.join(f'<li>{CK2}{x}</li>' for x in ig)+'</ul><div class="gx-mdl" aria-hidden="true"><span>GitHub</span><span>Jira</span><span>Figma</span><span>MCP</span></div></div>')
+    sec=_sp(E['Security'])
+    o.append(f'<div class="gx-bc gx-bc--sec">{_hd("Security")}<div class="gx-seals">'+''.join(f'<span class="gx-seal">{x}</span>' for x in sec[:2])+'</div><ul class="gx-chk">'+''.join(f'<li>{CK2}{x}</li>' for x in sec[2:])+'</ul></div>')
+    isn=E['Is not']
+    parts=[x.strip() for x in isn.replace(', or ',', ').split(', ')]
+    o.append(f'<div class="gx-bc gx-bc--not">{_hd("Is not")}<p class="gx-sr">{isn}</p><ul class="gx-nots" aria-hidden="true">'+''.join(f'<li>{XX2}<s>{x[0].upper()+x[1:]}</s></li>' for x in parts)+'</ul></div>')
+    return '<div class="gx-bento gx-rv" style="--d:1">'+''.join(o)+'</div>'
+BENTO=_bento()
 cmap=('<div class="gx-tabs" role="tablist">'+''.join(f'<button aria-selected="{"true" if i==0 else "false"}" class="gx-tab{" is-on" if i==0 else ""}" role="tab" type="button"><i>0{i+1}</i><b>{c["h"]}</b></button>' for i,c in enumerate(D['cmap']))+'</div>'
       +''.join(f'<div class="gx-pane{" is-on" if i==0 else ""}" role="tabpanel"{"" if i==0 else " hidden"}><div><span class="gx-eb">{c["lv"]}</span><h3>{c["h"]}</h3><p>{c["p"]}</p></div><nav>'
              +''.join(f'<a href="#{a}"><i>{j+1:02d}</i><b>{n}</b>{ARROW}</a>' for j,(a,n) in enumerate(c['a']))+'</nav></div>' for i,c in enumerate(D['cmap'])))
@@ -102,7 +126,7 @@ body=f'''
 <div class="ps-w">
 <div class="gx-ab gx-rv"><span class="gx-eb">About Revolte</span><div><h2>Revolte is an AI SDLC platform.</h2>
 <p>Revolte runs engineering work as governed AI workflows. <span>Long-running agents plan, build, test, secure, modernise and operate software, around the clock, in Revolte's cloud, the customer's cloud or locally. People define the intent, approve the outcomes and sign off every run.</span></p></div></div>
-<dl class="gx-ent gx-rv" style="--d:1">{ent}</dl>
+{BENTO}
 </div>
 </section>
 <section class="gx-sec gx-map">
