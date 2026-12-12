@@ -78,7 +78,7 @@ def hero(s,key,comp,ph):
         stage=f'<div class="cp-dk"><div class="cp-dk__bar">{tiles}</div><span class="cp-dk__k">{hh[0]}</span></div>';after=f'<nav class="cp-dk__list" aria-label="{hh[0]}">{lst}</nav>'
     tl=t.find(class_='a-trustline')
     tr='<span></span>'  # Partha (Dec 12): no trust line under the Compare hero
-    foot='<div class="cp-w cp-hero__f">'+tr+('<p class="cp-cap">'+inner(cap)+'</p>' if cap else '')+'</div>'
+    foot='<div class="cp-w cp-hero__f">'+tr+'</div>'  # Partha (Dec 12, v389): no "Summary. Detail and sources below." caption
     return f'''<section class="cp-hero cp-hero--dock dark"><div class="cp-w">{crumb}<h1 class="cp-sr">{inner(t.find("h1"))}</h1>
 <div class="cp-hero__g"><p class="cp-h1">{inner(t.find(class_="x-dh1"))}</p>
 <div class="cp-hero__r"><p class="cp-lede">{inner(t.find(class_="pg-lede"))}</p><div class="cp-ctas">{ctas}</div></div></div></div>
