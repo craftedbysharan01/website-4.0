@@ -668,3 +668,48 @@
 #p-gloss .gx-pane--3 nav.gx-pt a:hover .gx-ar{color:#141414}
 @media (max-width:1100px){#p-gloss .gx-pane.gx-pane--3.is-on{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}}
 @media (max-width:760px){#p-gloss .gx-pane.gx-pane--3.is-on{grid-template-columns:1fr}}
+/* v442 (Partha: v441 looked cheap): dark section. Tabs | the question | Workflow Studio style canvas, topic node wired to its term nodes */
+#p-gloss .gx-map.dark .gx-tabs--v .gx-tab{color:rgba(255,255,255,.45);border-top-color:rgba(255,255,255,.08);grid-template-rows:auto;padding:22px 0 22px 18px}
+#p-gloss .gx-map.dark .gx-tabs--v .gx-tab:last-child{border-bottom-color:rgba(255,255,255,.08)}
+#p-gloss .gx-map.dark .gx-tabs--v .gx-tab i{grid-row:auto;color:rgba(255,255,255,.35)}
+#p-gloss .gx-map.dark .gx-tabs--v .gx-tab:hover{color:rgba(255,255,255,.8)}
+#p-gloss .gx-map.dark .gx-tabs--v .gx-tab.is-on{color:#fff;border-left-color:#FF473A;background:linear-gradient(90deg,rgba(255,255,255,.04),transparent)}
+#p-gloss .gx-map.dark .gx-tabs--v .gx-tab.is-on i{color:#FF473A}
+#p-gloss .gx-map.dark .gx-pane.gx-pane--3.is-on{grid-template-columns:minmax(0,.8fr) minmax(0,1.5fr);gap:0;border-radius:14px;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+#p-gloss .gx-map.dark .gx-pq{background:#141416;min-height:0;padding:36px 32px;justify-content:flex-end;border-right:1px solid rgba(255,255,255,.08)}
+#p-gloss .gx-map.dark .gx-pq::before{display:none}
+#p-gloss .gx-map.dark .gx-pq .gx-eb{color:rgba(255,255,255,.45);margin-bottom:auto}
+#p-gloss .gx-map.dark .gx-pq h3{color:#fff;font-size:clamp(30px,2.8vw,44px)}
+#p-gloss .gx-map.dark .gx-pq p{color:rgba(255,255,255,.62);font-size:16px}
+#p-gloss .gx-cv{position:relative;min-height:calc(var(--n)*92px + 48px);background:#0b0b0c radial-gradient(rgba(255,255,255,.09) 1px,transparent 1.2px) 0 0/14px 14px;margin:0}
+#p-gloss .gx-cv__w{position:absolute;inset:24px 0;width:100%;height:calc(100% - 48px);overflow:visible}
+#p-gloss .gx-cv__w path{fill:none;stroke:rgba(255,255,255,.22);stroke-width:1.25;stroke-dasharray:4 4;animation:gxwf 1.2s linear infinite}
+@keyframes gxwf{to{stroke-dashoffset:-16}}
+#p-gloss .gx-cv>.gx-gs,#p-gloss .gx-cv>.gx-gn{position:absolute;display:flex;flex-direction:column;gap:6px;padding:14px 16px;border-radius:10px;background:#141416;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);transform:translateY(-50%);text-decoration:none;color:#fff}
+#p-gloss .gx-cv>.gx-gs{left:5%;width:33%;top:50%;box-shadow:inset 0 0 0 1px rgba(255,71,58,.55),0 0 0 4px rgba(255,71,58,.08)}
+#p-gloss .gx-cv>.gx-gn{left:56%;width:40%;margin-top:calc(var(--o,0)*1px)}
+#p-gloss .gx-cv>.gx-gs::after,#p-gloss .gx-cv>.gx-gn::before{content:"";position:absolute;top:50%;width:8px;height:8px;margin-top:-4px;border-radius:50%;background:#0b0b0c;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.5)}
+#p-gloss .gx-cv>.gx-gs::after{right:-4px;box-shadow:inset 0 0 0 1.5px #FF473A}
+#p-gloss .gx-cv>.gx-gn::before{left:-4px}
+#p-gloss .gx-gn__k{font:500 10px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.4)}
+#p-gloss .gx-cv>.gx-gs b,#p-gloss .gx-cv>.gx-gn b{font:500 15px/1.25 var(--body);letter-spacing:-.01em;color:#fff}
+#p-gloss .gx-cv>.gx-gs em{font:400 12px/1 var(--mono);font-style:normal;color:#FF473A}
+#p-gloss .gx-cv>.gx-gn em{font:400 13px/1.4 var(--body);font-style:normal;color:rgba(255,255,255,.55);display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+#p-gloss .gx-cv>.gx-gn{transition:box-shadow .2s,background .2s}
+#p-gloss .gx-cv>.gx-gn:hover{background:#1b1b1e;box-shadow:inset 0 0 0 1px rgba(255,255,255,.28)}
+#p-gloss .gx-pane--3.is-on .gx-cv>.gx-gn{animation:gxgn .5s cubic-bezier(.16,1,.3,1) both}
+@keyframes gxgn{from{opacity:0;translate:-8px 0}to{opacity:1;translate:0 0}}
+@media (max-width:1100px){#p-gloss .gx-map.dark .gx-tabs--v .gx-tab{border-left:0;padding:14px 18px 14px 0}#p-gloss .gx-map.dark .gx-tabs--v .gx-tab.is-on{background:none;border-bottom-color:#FF473A!important}}
+@media (max-width:760px){
+#p-gloss .gx-map.dark .gx-pane.gx-pane--3.is-on{grid-template-columns:1fr}
+#p-gloss .gx-map.dark .gx-pq{border-right:0;border-bottom:1px solid rgba(255,255,255,.08);padding:24px}
+#p-gloss .gx-cv{min-height:0;display:flex;flex-direction:column;gap:10px;padding:20px 16px 20px 32px}
+#p-gloss .gx-cv__w{display:none}
+#p-gloss .gx-cv::before{content:"";position:absolute;left:18px;top:40px;bottom:40px;border-left:1.25px dashed rgba(255,255,255,.22)}
+#p-gloss .gx-cv>.gx-gs,#p-gloss .gx-cv>.gx-gn{position:relative;left:auto;top:auto!important;width:auto;transform:none}
+#p-gloss .gx-cv>.gx-gs::after{display:none}
+#p-gloss .gx-cv>.gx-gn::before{left:-18px}
+}
+#p-gloss .gx-cv{min-height:calc(var(--n)*108px + 48px)}
+#p-gloss .gx-cv>.gx-gn em{-webkit-line-clamp:2}
+@media (max-width:760px){#p-gloss .gx-cv>.gx-gs{display:none}#p-gloss .gx-cv::before{top:56px;bottom:56px}}

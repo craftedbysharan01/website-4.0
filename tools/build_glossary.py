@@ -81,10 +81,15 @@ def _first(tid):
     s=_re.sub(r'<[^>]+>','',t['def']).strip()
     m=_re.match(r'(.+?[.!?])(\s|$)',s)
     return m.group(1) if m else s
-# v441: three columns. Left = vertical tabs, centre = the question on a pastel panel, right = the terms with their one-line definitions
-cmap=('<div class="gx-tabs gx-tabs--v" role="tablist">'+''.join(f'<button aria-selected="{"true" if i==0 else "false"}" class="gx-tab{" is-on" if i==0 else ""}" role="tab" type="button"><i>0{i+1}</i><b>{c["h"]}</b><em>{len(c["a"])} terms</em></button>' for i,c in enumerate(D['cmap']))+'</div>'
-      +''.join(f'<div class="gx-pane gx-pane--3{" is-on" if i==0 else ""}" role="tabpanel" style="--pi:{i}"{"" if i==0 else " hidden"}><div class="gx-pq"><span class="gx-eb">{c["lv"]}</span><h3>{c["h"]}</h3><p>{c["p"]}</p><span class="gx-pq__n" aria-hidden="true">0{i+1}</span></div><nav class="gx-pt">'
-             +''.join(f'<a href="#{a}"><span><b>{n}</b><em>{_first(a)}</em></span>{ARROW}</a>' for j,(a,n) in enumerate(c['a']))+'</nav></div>' for i,c in enumerate(D['cmap'])))
+# v442: three columns on a dark section. Tabs | the question | a Workflow Studio style canvas where the topic node wires out to its term nodes
+def _graph(i,c):
+    n=len(c['a'])
+    ws=''.join(f'<path d="M38 50 C 47 50, 47 {(k+.5)/n*100:.2f}, 56 {(k+.5)/n*100:.2f}" vector-effect="non-scaling-stroke"/>' for k in range(n))
+    nodes=''.join(f'<a class="gx-gn" href="#{t}" style="top:{(k+.5)/n*100:.2f}%"><span class="gx-gn__k">Term</span><b>{nm}</b><em>{_first(t)}</em></a>' for k,(t,nm) in enumerate(c['a']))
+    return (f'<div class="gx-cv" style="--n:{n}"><svg class="gx-cv__w" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">{ws}</svg>'
+            f'<div class="gx-gs"><span class="gx-gn__k">{c["lv"]}</span><b>{c["h"]}</b><em>{n} terms</em></div>{nodes}</div>')
+cmap=('<div class="gx-tabs gx-tabs--v" role="tablist">'+''.join(f'<button aria-selected="{"true" if i==0 else "false"}" class="gx-tab{" is-on" if i==0 else ""}" role="tab" type="button"><i>0{i+1}</i><b>{c["h"]}</b></button>' for i,c in enumerate(D['cmap']))+'</div>'
+      +''.join(f'<div class="gx-pane gx-pane--3{" is-on" if i==0 else ""}" role="tabpanel" style="--pi:{i}"{"" if i==0 else " hidden"}><div class="gx-pq"><span class="gx-eb">{c["lv"]}</span><h3>{c["h"]}</h3><p>{c["p"]}</p></div>{_graph(i,c)}</div>' for i,c in enumerate(D['cmap'])))
 F=BY['t-ai-sdlc']
 guides=''.join(f'<a href="{t["guide"]}"><b>{t["n"]}</b>{ARROW}</a>' for t in T if t.get('guide') and t['id']!='t-ai-sdlc-platform')
 
@@ -141,7 +146,7 @@ body=f'''
 {BENTO}
 </div>
 </section>
-<section class="gx-sec gx-map">
+<section class="gx-sec gx-map dark">
 <div class="ps-w">
 <div class="gx-head gx-rv"><span class="gx-eb">How the terms fit together</span><h2 class="gx-h2">From category to components.</h2></div>
 <div class="gx-cmx gx-rv" id="gcm">{cmap}</div>
