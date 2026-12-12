@@ -5,6 +5,12 @@ script (they are not in the src import). Internal flags and the reserved custome
 Components: css/aud.css (au-) plus the ae- block at its end. Don't hand-edit the generated page."""
 import re
 from bs4 import BeautifulSoup as BS
+import sys,os;sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
+from brands import logo, tie, ph as phlogo, brandify
+PAT='<svg class="bl-pat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>'
+def colog(n):
+    base,_,rest=n.partition(' · ')
+    return logo(base,'cust')+(f'<span class="ae-co__p">· {rest}</span>' if rest else '')
 from build_audience import ROOT,SHELL,ARROW,PLUS,CK,use,icon,inner,txt,head,sec,plist
 PH='background-image:url(assets/img/tx-why-revolte.jpg)'
 CAMPS=[
@@ -57,8 +63,8 @@ def build():
     for d in s.select('.a-stats > div'):
         k=txt(d.select_one('.a-k'));a,b=k.rsplit(' ',1)
         nums+=f'<div><span class="ps-mono">{a}</span><b>{b}</b><p>{inner(d.p)}</p></div>'
-    lb=s.select_one('.a-logobar');names=''.join(f'<li>{txt(x)}</li>' for x in lb.find_all('span')[1:])
-    rec=''.join(f'<li><b>{txt(x.b)}</b><span>{txt(x).replace(txt(x.b),"",1).strip()}</span></li>' for x in s.select('.a-recog span'))
+    lb=s.select_one('.a-logobar');names=''.join(f'<li>{logo(txt(x))}</li>' for x in lb.find_all('span')[1:])
+    RB={'TiE50':tie(),'#4':phlogo()};rec=''.join(f'<li>{RB.get(txt(x.b),PAT)}<div><b>{txt(x.b)}</b><span>{txt(x).replace(txt(x.b),"",1).strip()}</span></div></li>' for x in s.select('.a-recog span'))
     out.append(sec(f'<div class="ae-nums">{nums}</div><p class="au-note">{txt(s.select_one(".a-fine"))}</p><div class="ae-logos"><span class="ps-mono">{txt(lb.select_one(".a-lab"))}</span><ul>{names}</ul></div><ul class="ae-rec">{rec}</ul>',True,'ae-out'))
     # 3 challenge
     s=S[2];rows=''.join(f'<div><i>{i+1:02d}</i><h3>{inner(li.b)}</h3><p>{inner(li.span)}</p></div>' for i,li in enumerate(s.select('.a-plist li')))
@@ -89,7 +95,7 @@ def build():
     # 6 customer stories (reserved quote slot left out)
     s=S[5];cs=''
     for d in s.select('.a-story'):
-        cs+=f'<div><span class="ps-mono">{txt(d.select_one(".a-ind"))}</span><b>{txt(d.select_one(".a-co"))}</b><h3>{inner(d.h3)}</h3><p>{txt(d.p)}</p><footer><span>{use("i-split")}{txt(d.select_one(".a-wf .a-mut"))}</span></footer></div>'
+        cs+=f'<div><span class="ps-mono">{txt(d.select_one(".a-ind"))}</span><b class="ae-co">{colog(txt(d.select_one(".a-co")))}</b><h3>{inner(d.h3)}</h3><p>{txt(d.p)}</p><footer><span>{use("i-split")}{txt(d.select_one(".a-wf .a-mut"))}</span></footer></div>'
     out.append(sec(head(s)+f'<div class="ae-stories">{cs}</div>'))
     # 7 governance and security
     s=S[6];sp=s.select('.a-split > div');mx=sp[0];au=sp[1]
@@ -172,5 +178,6 @@ def build():
     for x in doc.find_all('script',type='application/ld+json'): x.decompose()
     ld=src.find('script',type='application/ld+json')
     html=str(doc).replace('</body>',(str(ld)+'\n' if ld else '')+"<script>(function(){var c=document.querySelectorAll('.au-stat,.au-steps,.au-canvas,.au-pairs,.ae-waves,.ae-di,.ae-nums,.ae-flow');if(!('IntersectionObserver'in window)){[].forEach.call(c,function(x){x.classList.add('is-in')});return}[].forEach.call(c,function(x){var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){x.classList.add('is-in');io.disconnect()}},{threshold:.25});io.observe(x)})})();</script>\n</body>")
+    html=brandify(html)
     open(ROOT+'/why-revolte.html','w').write(html);print('why-revolte',len(out),'sections')
 if __name__=='__main__': build()

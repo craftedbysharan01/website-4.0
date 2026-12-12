@@ -477,3 +477,74 @@
 .aud .ae-node.is-rv{margin-left:22px;margin-right:-6px}
 }
 @media(prefers-reduced-motion:reduce){.aud .ae-node{opacity:1;transform:none;transition:none}.aud .ae-wire::before,.aud .ae-wire::after,.aud .ae-live i{animation:none}}
+/* v471 real logos and badges (tools/brands.py). Partha's rule: every named customer, tool or certification shows its real mark. */
+.aud .bl-c{display:inline-flex;align-items:center}
+.aud .bl-c svg,.aud .bl-img{display:block;height:24px;width:auto;max-width:132px;filter:grayscale(1) brightness(0);opacity:.86}
+.aud .dark .bl-c svg,.aud .dark .bl-img,.aud .au-win__bar .bl-c svg{filter:grayscale(1) brightness(0) invert(1);opacity:.92}
+.aud .bl-c.k svg{height:32px}
+.aud .bl-c svg.dcbs,.aud .bl-c svg[aria-label="DCB Bank"]{height:16px}
+.aud .bl-img{height:26px}
+.aud .bl-img.bl-hedge-legal{height:30px}
+.aud .bl-img.bl-swimlab,.aud .bl-img.bl-hr-opal{height:28px}
+.aud .bl-t{width:18px;height:18px;flex:none;display:block}
+.aud .bl-t--pagerduty{width:auto;height:14px}
+.aud .bl-seal{width:30px;height:30px;flex:none}
+/* trust strip */
+.aud .au-trust li.bl-has{gap:10px}
+.aud .au-trust .bl-t{width:16px;height:16px}
+.aud .au-trust .bl-seal{width:26px;height:26px}
+/* customer strip on the enterprise page */
+.aud .ae-logos ul{display:flex;flex-wrap:wrap;align-items:center;gap:28px 44px}
+.aud .ae-logos li{display:flex;align-items:center;list-style:none;padding:0;border:0;background:none}
+/* recognition badges */
+.aud .ae-rec li{display:flex;align-items:center;gap:14px}
+.aud .ae-rec li>div{display:flex;flex-direction:column;gap:2px}
+.aud .bl-tie{height:34px;width:auto;border-radius:3px;background:#fff;padding:3px 5px;flex:none}
+.aud .bl-ph{width:34px;height:34px;flex:none}
+.aud .bl-pat{width:30px;height:30px;flex:none;color:#fff;opacity:.9}
+/* story cards: company wordmark instead of the name */
+.aud .ae-co{display:flex;align-items:center;gap:10px;min-height:34px}
+.aud .ae-co .bl-c svg{height:26px;max-width:150px}
+.aud .ae-co .bl-c.k svg{height:34px}
+.aud .ae-co>span:not(.bl-c){font:500 12px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ps-mu)}
+/* icon lists: brand marks replace the generic icon */
+.aud .au-ic.bl-ic{background:#f2f2f0;gap:4px;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;padding:6px;box-sizing:border-box}
+.aud .dark .au-ic.bl-ic,.aud .au-list--w .au-ic.bl-ic{background:#fff}
+.aud .au-ic.bl-ic .bl-t{width:20px;height:20px}
+.aud .au-ic.bl-ic--n2 .bl-t,.aud .au-ic.bl-ic--n3 .bl-t{width:13px;height:13px}
+.aud .au-ic.bl-ic .bl-t--pagerduty{width:26px;height:auto}
+.aud .au-ic.bl-ic .bl-t--okta,.aud .au-ic.bl-ic .bl-t--github,.aud .au-ic.bl-ic .bl-t--mcp{color:#111}
+/* inline marks */
+.aud .bl-in{display:inline-flex;align-items:center;gap:.35em;white-space:nowrap;vertical-align:-.15em}
+.aud .bl-in .bl-t{width:1.05em;height:1.05em}
+.aud .bl-in .bl-seal{width:1.5em;height:1.5em}
+.aud .bl-in--c .bl-c svg,.aud .bl-in--c .bl-img{height:1.25em;max-width:none}
+/* certification rows */
+.aud li.bl-cert{display:grid;grid-template-columns:auto 1fr;column-gap:14px;align-items:start}
+.aud li.bl-cert>.bl-seal{grid-row:span 2;width:40px;height:40px}
+/* customer logo row (startups) */
+.aud .bl-more{display:flex;flex-direction:column;gap:14px;background:none!important;border:0!important;padding:0!important}
+.aud .bl-row{display:flex;flex-wrap:wrap;align-items:center;gap:16px 32px}
+.aud .bl-row__t{font-size:15px;color:var(--ps-mu)}
+.aud .ps-cx:not(.dark) .bl-seal .s1{fill:none;stroke:rgba(0,0,0,.25)}
+.aud .ps-cx:not(.dark) .bl-seal .s2{stroke:rgba(0,0,0,.18)}
+.aud .ps-cx:not(.dark) .bl-seal .st,.aud .ps-cx:not(.dark) .bl-seal .ss{fill:rgba(0,0,0,.55)}
+.aud .ps-cx:not(.dark) .bl-seal .sb{fill:#111}
+.aud .ae-logos ul{gap:24px 40px}
+.aud .ae-logos .bl-c svg,.aud .ae-logos .bl-img{opacity:.78}
+.aud .ae-logos .bl-c svg{height:22px}
+.aud .ae-logos .bl-c.k svg{height:30px}
+.aud .ae-logos .bl-c svg[aria-label="DCB Bank"]{height:13px}
+.aud .ae-logos .bl-img{height:19px}
+.aud .ae-logos .bl-img.bl-indium{height:17px}
+.aud .ae-logos .bl-img.bl-carbon-one{height:19px}
+.aud .ae-logos .bl-img.bl-hedge-legal{height:24px}
+.aud .ae-co .bl-c svg{width:auto;overflow:visible}
+.aud .ae-co .ae-co__p{margin-left:4px;white-space:nowrap}
+.aud .au-list li:has(.bl-ic--n2),.aud .au-list li:has(.bl-ic--n3){grid-template-columns:auto minmax(0,1fr)}
+.aud .au-list--w li:has(.bl-ic--n2),.aud .au-list--w li:has(.bl-ic--n3){grid-template-columns:auto minmax(0,1fr) 16px}
+.aud .au-ic.bl-ic--n2,.aud .au-ic.bl-ic--n3{width:auto;min-width:40px;flex-wrap:nowrap;gap:8px;padding:0 10px}
+.aud .au-ic.bl-ic--n2 .bl-t,.aud .au-ic.bl-ic--n3 .bl-t{width:18px;height:18px}
+.aud .au-ic.bl-ic .bl-t--pagerduty{width:auto;height:20px}
+.aud .au-ic.bl-ic--n2 .bl-t--pagerduty,.aud .au-ic.bl-ic--n3 .bl-t--pagerduty{height:18px}
+.aud .au-ic.bl-ic{color:#111}
