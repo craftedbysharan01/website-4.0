@@ -619,3 +619,6 @@
 .aent .en-proof--v2 .en-tiles{margin-top:0}
 @media (max-width:760px){.aent .en-hero{min-height:0}}
 .aent .en-hero>.ps-w{width:100%;box-sizing:border-box}
+/* v500 (Partha): no top line on the logo section; lots of space below the logos */
+.aent .en-proof--v2{border-top:0!important}
+.aent .en-logos--p{padding-bottom:clamp(120px,12vw,176px)!important}
