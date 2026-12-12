@@ -151,7 +151,7 @@ def build():
     ex=f'<p class="ps-cx__lede ae-l2">{inner(extra[0])}</p>' if extra else ''
     hd2=(f'<div class="ps-cx__head en-dih"><div><span class="ps-mono ps-eb">{inner(sp.select_one(".pg-eb"))}</span><h2 class="ps-h2">{inner(sp.find("h2"))}</h2></div>'
          f'<div><p class="ps-cx__lede">{inner(sp.select_one(".pg-lede"))}</p>{ex}</div></div>')
-    out.append(sec(f'{hd2}<div class="en-dis"><div aria-hidden="true" class="x-ph" style="background-image:url(assets/img/tx-delivery-intelligence.jpg)"></div><div class="en-dis__in">{shot}</div></div>',True,'en-di'))
+    out.append(sec(f'{hd2}<div class="en-dis"><div aria-hidden="true" class="x-ph" style="background-image:url(assets/ent/bg/di.jpg)"></div><div class="en-dis__in">{shot}</div></div>',True,'en-di'))
     # 10 deployment
     out.append(EN.deployment(S[9],txt,inner,head,use))
     # 11 working with Revolte
@@ -168,11 +168,11 @@ def build():
     inc='<span class="ps-mono en-inc__l">Included with Enterprise</span>'+''.join(f'<div><span class="en-inc__i"><svg class="i"><use href="#{INI[k]}"></use></svg></span><h3>{txt(d.h3)}</h3><p>{inner(d.p)}</p></div>' for k,d in enumerate(s.select('.a-inc > div')))
     pb=s.select_one('.a-pricebox');pl=''.join(f'<li>{CK}<span>{inner(li)}</span></li>' for li in pb.select('li'))
     bt=s.select_one('.a-built')
-    out.append(sec(head(s)+f'{st}<div class="ae-wwr"><div class="ae-inc">{inc}</div><div class="ae-price"><div aria-hidden="true" class="x-ph" style="background-image:url(assets/img/tx-why-revolte.jpg)"></div><span class="ps-mono">{txt(pb.select_one(".a-lab"))}</span><h3>{inner(pb.h3)}</h3><ul>{pl}</ul><a class="ps-btn ps-btn--w" href="#demo">{txt(pb.select_one("a.btn"))} {ARROW}</a></div></div><div class="ae-built"><b>{txt(bt.select_one(".a-k"))}</b><div><h3>{inner(bt.h3)}</h3><p>{txt(bt.p)}</p></div></div>',True,'ae-work'))
+    out.append(sec(head(s)+f'{st}<div class="ae-wwr"><div class="ae-inc">{inc}</div><div class="ae-price"><div aria-hidden="true" class="x-ph" style="background-image:url(assets/ent/bg/price.jpg)"></div><span class="ps-mono">{txt(pb.select_one(".a-lab"))}</span><h3>{inner(pb.h3)}</h3><ul>{pl}</ul><a class="ps-btn ps-btn--w" href="#demo">{txt(pb.select_one("a.btn"))} {ARROW}</a></div></div><div class="ae-built"><b>{txt(bt.select_one(".a-k"))}</b><div><h3>{inner(bt.h3)}</h3><p>{txt(bt.p)}</p></div></div>',True,'ae-work'))
     # 12 evaluation resources + FAQ
     s=S[11];RH={'Trust Center: policies, sub-processors and the SOC 2 report':'#ent-security','How to evaluate AI SDLC platforms':'glossary-ai-sdlc.html','Governing AI agents in the software lifecycle':'glossary-agent-governance.html'}
     # v488 (Partha): illustrated cards, cover image + a small illustration per resource
-    CV=['assets/img/tx-governance.jpg','assets/img/tx-why-revolte.jpg','assets/img/tx-context-studio.jpg']  # v524: Solutions closing gradients
+    CV=['assets/ent/bg/res1.jpg','assets/ent/bg/res2.jpg','assets/ent/bg/res3.jpg']  # v532: Enterprise-only backgrounds
     IL=[f'<span class="en-rc__seals">{seal("SOC 2 Type 2")}{seal("GDPR")}</span>',
         '<span class="en-rc__doc"><i class="is-h"></i>'+''.join(f'<span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><i style="width:{w}%"></i></span>' for w in (78,62,84,56))+'</span>',
         '<span class="en-rc__flow">'+''.join(f'<span><svg class="i"><use href="#{ic}"></use></svg>{t}</span>' for ic,t in (('i-bot','Agent'),('i-usercheck','Approval'),('i-list','Audit')))+'</span>']
@@ -186,7 +186,7 @@ def build():
     # 14 demo (the form is replaced by the site-wide Book a demo popup)
     # v525 (Partha): centred title + Book a demo + Start free on the gradient photo; no eyebrow, lede or agenda
     s=S[13]
-    out.append(f'<section class="ps-close x-dark dark ae-demo en-close" id="demo"><div aria-hidden="true" class="x-ph" style="background-image:url(assets/img/tx-why-revolte.jpg)"></div><div class="ps-w"><div class="ps-close__g"><h2>{inner(s.h2)}</h2><div class="ps-ctas"><a class="ps-btn ps-btn--w" href="#">Book a demo {ARROW}</a><a class="ps-btn ps-btn--d" href="#">Start free</a></div></div></div></section>')
+    out.append(f'<section class="ps-close x-dark dark ae-demo en-close" id="demo"><div aria-hidden="true" class="x-ph" style="background-image:url(assets/ent/bg/close.jpg)"></div><div class="ps-w"><div class="ps-close__g"><h2>{inner(s.h2)}</h2><div class="ps-ctas"><a class="ps-btn ps-btn--w" href="#">Book a demo {ARROW}</a><a class="ps-btn ps-btn--d" href="#">Start free</a></div></div></div></section>')
     doc=BS(SHELL,'html.parser');main=doc.find('main')
     main['id']='p-enterprises';main['class']=['x-nn','pg','ax','ps5','aud','aent']
     sprite=str(main.select_one('svg.rv-sprite') or '')
@@ -198,6 +198,11 @@ def build():
     if d and meta.get('description'): d['content']=meta['description']
     for x in doc.find_all('script',type='application/ld+json'): x.decompose()
     ld=src.find('script',type='application/ld+json')
+    # v532 (Partha: never reuse the site's existing photos on Enterprise): every remaining shared photo gets its own new one
+    _pool=iter(['assets/ent/bg/hero.jpg','assets/ent/bg/win0.jpg','assets/ent/bg/win1.jpg','assets/ent/bg/win2.jpg','assets/ent/bg/win3.jpg','assets/ent/bg/win4.jpg','assets/ent/bg/win5.jpg','assets/ent/bg/win6.jpg'])
+    _h=str(doc);import re as _re
+    _h=_re.sub(r'assets/img/tx-[a-z-]+\.jpg',lambda m:next(_pool),_h)
+    doc=BS(_h,'html.parser')
     html=str(doc).replace('</body>',(str(ld)+'\n' if ld else '')+'<script src="js/rv.js" defer></script>\n<script src="js/ent.js" defer></script>\n'+"<script>(function(){var c=document.querySelectorAll('.au-stat,.au-steps,.au-canvas,.au-pairs,.ae-waves,.ae-di,.ae-nums,.ae-flow,.en-num,.en-cc,.en-gp,.ps-tl');if(!('IntersectionObserver'in window)){[].forEach.call(c,function(x){x.classList.add('is-in')});return}[].forEach.call(c,function(x){var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){x.classList.add('is-in');io.disconnect()}},{threshold:.25});io.observe(x)})})();</script>\n</body>")
     html=re.sub(r'<p class="au-note">Illustrative[^<]*</p>','',html)  # v507 (Partha): no 'Illustrative example' notes on this page
     html=brandify(html)

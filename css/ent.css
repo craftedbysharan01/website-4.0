@@ -717,7 +717,7 @@
    steps annotated around it with leader lines to the part they describe. ===== */
 .aent .en-how{position:relative;overflow:hidden;background:#0a0a0b;padding:clamp(110px,10vw,160px) 0 clamp(80px,7vw,112px)}
 .aent .en-how>.ps-w{position:static}
-.aent .en-how__ph{position:absolute;inset:0;background:url(../assets/img/tx-platform.jpg) center 30%/cover no-repeat}
+.aent .en-how__ph{position:absolute;inset:0;background:url(../assets/ent/bg/how.jpg) center 30%/cover no-repeat}
 .aent .en-how__ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,10,11,.25) 0%,rgba(10,10,11,.35) 30%,rgba(10,10,11,.82) 62%,#0a0a0b 100%)}
 .aent .en-how .ps-cx__head,.aent .en-how .en-wa,.aent .en-how .ae-line{position:relative;z-index:1}
 .aent .en-hx__head{display:flex;flex-direction:column;align-items:center;text-align:center;max-width:none}

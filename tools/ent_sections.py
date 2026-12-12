@@ -157,7 +157,7 @@ def challenge(s, txt, inner, head):
     return (f'<section class="ps-cx au-sec ps-cx--d x-dark dark en-chal"><div class="ps-w">{head(s)}<div class="rvx-grid c3 en-rvx">{cards}</div></div></section>')
 
 
-STORY_BG = ['assets/platform/landscape.jpg', 'assets/img/tx-delivery-intelligence.jpg', 'assets/img/tx-governance.jpg']
+STORY_BG = ['assets/ent/bg/story1.jpg', 'assets/ent/bg/story2.jpg', 'assets/ent/bg/story3.jpg']
 
 
 def stories(s, txt, inner, head, use):
@@ -231,7 +231,7 @@ def deployment(s, txt, inner, head, use):
               ('i-shield', 'Control plane'), ('i-box', 'Agent sandboxes'), ('i-gh', 'Your code')))
           + f'<span class="en-k__foot">{I("i-lock")}Nothing leaves your network</span></span>')
     vis = [v1, v2, v3, v4]
-    BG = ['assets/img/tx-platform.jpg', 'assets/img/tx-integrations.jpg', 'assets/img/tx-workflows.jpg', 'assets/img/tx-governance.jpg']
+    BG = ['assets/ent/bg/dep1.jpg', 'assets/ent/bg/dep2.jpg', 'assets/ent/bg/dep3.jpg', 'assets/ent/bg/dep4.jpg']
     cards = ''
     for i, d in enumerate(s.select('.a-dpgrid > div')):
         cards += (f'<article class="en-dk"><div class="en-dk__v" style="background-image:url({BG[i]})" aria-hidden="true">{vis[i]}</div>'
