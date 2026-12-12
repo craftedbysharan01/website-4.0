@@ -475,3 +475,12 @@
 #p-gloss .gx-gb--l.is-gd .gx-gc{opacity:1;scale:1}
 #p-gloss .gx-gb--l.is-qt .gx-gw{opacity:0}
 #p-gloss .gx-gb--l.is-gd .gx-gw{opacity:1}
+/* v422: hero headline uses the site's display line-height; guide cards wear their guide's cover gradient */
+#p-gloss .gx-gb--l .gx-h1{line-height:1;letter-spacing:-.045em}
+#p-gloss .gx-gb--l .gx-gc{border:0;color:#fff;background:#3a3a3a var(--gcv) center/cover no-repeat;overflow:hidden;isolation:isolate}
+#p-gloss .gx-gb--l .gx-gc::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(160deg,rgba(14,14,15,.05),rgba(14,14,15,.42))}
+#p-gloss .gx-gb--l .gx-gc::after{content:"";position:absolute;inset:0;z-index:-1;background:url(../assets/blog/grain.png);opacity:.25;mix-blend-mode:overlay}
+#p-gloss .gx-gb--l .gx-gc span{color:rgba(255,255,255,.78)}
+#p-gloss .gx-gb--l .gx-gc b{font-weight:500;text-shadow:0 1px 12px rgba(0,0,0,.18)}
+#p-gloss .gx-gb--l .gx-gc{transition:opacity .6s ease calc(var(--gi)*.07s),scale .7s cubic-bezier(.2,.8,.2,1.15) calc(var(--gi)*.07s),box-shadow .25s ease}
+#p-gloss .gx-gb--l .gx-gc:hover{box-shadow:0 0 0 2px #141414}

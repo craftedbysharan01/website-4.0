@@ -72,11 +72,14 @@ def _lineglobe():
 LGLOBE=_lineglobe()
 
 GDS=[t for t in T if t.get('guide') and t['id']!='t-ai-sdlc-platform']
+GCV=dict(zip(['glossary-ai-sdlc.html','glossary-ai-software-factory.html','glossary-agentic-sdlc.html','glossary-ai-engineering-workflows.html','glossary-context-engineering.html','glossary-long-running-agents.html','glossary-agent-governance.html'],
+ ['platform-and-context','governance-and-trust','agentic-sdlc','why-we-build-it-this-way','evidence-and-quality','leadership-and-operating-model','platform-and-context']))
 def _gcards():
     o=''
     for j,t in enumerate(GDS):
         side='l' if j<4 else 'r'
-        o+=f'<a class="gx-gc gx-gc--{side}" data-i="{j}" href="{t["guide"]}" style="--gi:{j}"><span>Guide</span><b>{t["n"]}</b>{ARROW}</a>'
+        cv=GCV.get(t['guide'],'platform-and-context')
+        o+=f'<a class="gx-gc gx-gc--{side}" data-i="{j}" href="{t["guide"]}" style="--gi:{j};--gcv:url(../assets/blog/cv-{cv}.jpg)"><span>Guide</span><b>{t["n"]}</b>{ARROW}</a>'
     return f'<svg class="gx-gw" aria-hidden="true"></svg>{o}'
 GCARDS=_gcards()
 AZP='<div class="gx-azp" id="gazp" aria-hidden="true"></div>'
