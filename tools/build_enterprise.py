@@ -85,11 +85,25 @@ def build():
     out.append(sec('<div aria-hidden="true" class="en-how__ph"></div>'+hd+stage+f'<p class="ae-line ae-line--d"><b>{txt(nc.b)}</b><span>{txt(nc.span)}</span></p>',True,'en-how'))
     # 5 programmes (site tabs)
     s=S[4];tabs='';pan=''
+    # v523 (Partha: cluttered, UI card not a real UI, left too heavy; wants space to breathe). Left = scope + two short
+    # rules. Right = one real product screen (same build as the How Revolte works screen). "What you get" is the same
+    # for every programme, so it moves into the screen's footer instead of repeating on the left.
     for i,(t,scope,ph,done,sign) in enumerate(CAMPS):
         tabs+=f'<button aria-selected="{"true" if i==0 else "false"}" role="tab">{t}</button>'
-        wv=''.join(f'<li class="{"is-now" if st=="In progress" else ("is-done" if st in("Done","Approved") else "")}"><span class="ps-mono">{a}</span><div><b>{b}</b><i><u style="--v:{v}"></u></i></div><em>{st}</em></li>' for a,b,v,st in ph)
-        rules=''.join(f'<div><span class="ps-mono">{a}</span><p>{b}</p></div>' for a,b in (("How you know it's done",done),('Who approves',sign),('What you get',GET)))
-        pan+=f'<div class="a-tp{" a-on" if i==0 else ""}" role="tabpanel"><div class="ae-camp__l"><h3>{scope}</h3><div class="ae-rules">{rules}</div></div><div class="ae-camp__r">'+uic(f'<div class="au-win">{bar("Programme · "+t,"Phased rollout")}<ol class="ae-waves">{wv}</ol></div>')+'<p class="au-note">Illustrative example.</p></div></div>'
+        first_sched=next((k for k,x in enumerate(ph) if x[3]=='Scheduled'),None)
+        rows=''
+        for k,(a_,b_,v,st) in enumerate(ph):
+            cls='is-now' if st=='In progress' else ('is-done' if st in('Done','Approved') else '')
+            stt=f'<i class="d"></i>{st}'
+            if k==first_sched: cls='is-wait';stt=f'<span class="rv-btn pri">Approve</span>'
+            rows+=f'<li class="{cls}"><span class="k">{a_}</span><b>{b_}</b><span class="pg"><i style="--v:{v}%"></i></span><span class="st">{stt}</span></li>'
+        scr=(f'<div class="ae-pw"><div class="en-wa__top"><span class="rv-back">{use("i-chev")}</span><div><b>{t}</b><small>Programme · Phased rollout</small></div>'
+             f'<span class="sp"></span><span class="rv-tabs"><i class="on">Phases</i><i>Pull requests</i></span><span class="en-wa__live"><i></i>Running</span></div>'
+             f'<div class="ae-pw__h"><span>Phase</span><span>Scope</span><span>Progress</span><span>Status</span></div><ol>{rows}</ol>'
+             f'<div class="ae-pw__f"><span class="ps-mono">What you get</span><p>{GET}</p></div></div>')
+        pan+=(f'<div class="a-tp{" a-on" if i==0 else ""}" role="tabpanel"><div class="ae-camp__l"><h3>{scope}</h3>'
+              f'<dl class="ae-rl"><dt class="ps-mono">How you know it\'s done</dt><dd>{done}</dd><dt class="ps-mono">Who approves</dt><dd>{sign}</dd></dl></div>'
+              f'<div class="ae-camp__r">{uic(scr)}</div></div>')
     sm=s.select_one('.a-sm');a=sm.a;lt=txt(a).replace(' →','');a.extract()
     out.append(sec(head(s)+f'<div class="a-tabset lv-set au-sol ae-camp"><div aria-label="Programme examples" class="a-tabs" role="tablist">{tabs}</div>{pan}</div><p class="ae-line ae-line--d"><span>{txt(sm)}</span><a href="workflows.html">{lt} {ARROW}</a></p>',True,'au-solx'))
     # 6 customer stories (reserved quote slot left out)
