@@ -596,8 +596,8 @@
 /* v432 (Partha): hero on a soft Carrara marble texture (classical, Greek/Roman feel), neutral grey to stay clear of cream */
 #p-gloss .gx-gb--l{background:#ececec url(../assets/glossary/marble.jpg) center/cover no-repeat}
 /* v433 (Partha's reference): warm golden plaster wall, lit from the centre (statue removed). His explicit ask overrides the no-cream rule for this hero */
-#p-gloss .gx-gb--l{background:#f4efe5 url(../assets/glossary/plaster.jpg?v2) center/cover no-repeat}
-#p-gloss .gx-gb--l .gx-lede{color:rgba(40,30,15,.72)}
+#p-gloss .gx-gb--l{background:#fdfcfa url(../assets/glossary/plaster.jpg?v3) center/cover no-repeat}
+
 /* v434 (Partha): no cards inside cards. Components = plain numbered rows split by hairlines; "Is not" the same */
 #p-gloss .gx-stack{gap:0;justify-content:space-between}
 #p-gloss .gx-stack li{margin-left:0;padding:16px 0;border-radius:0;background:none;box-shadow:none;border-top:1px solid rgba(255,255,255,.1)}
