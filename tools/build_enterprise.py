@@ -51,34 +51,38 @@ def build():
     # 4 how it works: a two-lane handoff diagram (Your teams lane / Revolte lane) on the Workflow Studio dotted canvas
     s=S[3];ds=s.select('.a-how > div')
     MARKF='<svg aria-hidden="true" viewBox="1.4 2 27.4 17" fill="none">'+str(BS(open('../index.html').read(),'html.parser').select_one('#nav .logo svg path'))+'</svg>'
-    # v521 (Partha: forget everything, start again; top to bottom; break each description into chips, a metric, one
-    # word; reference = sources on top, product tile, output card with labels). Three tiers read downwards. Each tier:
-    # left = the step and who owns it, centre = the picture made of chips / tile / result card, right = the three points
-    # as checks, each led by the same keyword label that appears in the picture, so the eye matches word to sentence.
-    def tier(i,pic,keys):
+    # v522 (Partha: start from scratch, Platform hero background, no card layout, my call on the layout).
+    # One product screen, a single Revolte run from ticket to signed-off pull request, at Workflow Studio quality.
+    # The three steps are annotations around it, joined by a line to the part of the screen they describe:
+    # 01 (left) points at what your team set up, 02 (right) at the agents' work, 03 (left) at the gate and results.
+    def ann(i,side):
         d=ds[i]
-        who=txt(d.select_one(".a-who2"))
-        pts=''.join(f'<li>{use("i-check")}<span><b class="en-hs__k">{k}</b>{inner(x)}</span></li>' for k,x in zip(keys,d.select('li')))
-        return (f'<div class="en-hs__row r{i+1}"><div class="en-hs__l"><span class="ps-mono"><em>{i+1:02d}</em>{who}</span><h3>{inner(d.h3)}</h3></div>'
-                f'<div class="en-hs__c">{pic}</div><ol class="en-hs__r">{pts}</ol></div>')
-    chip=lambda t,ic='':f'<span class="en-hs__chip">{use(ic) if ic else ""}{t}</span>'
-    p1=(f'<div class="en-hs__in"><div>{chip("Workflow","i-tpl")}</div><div>{chip("Approvals","i-usercheck")}</div>'
-        f'<div class="g">{chip("Backlog")}{chip("Ticket")}{chip("Schedule")}</div></div><i class="en-hs__wire"></i>')
-    p2=(f'<div class="en-hs__tile">{MARKF}<b>Revolte</b><span class="ae-live"><i></i>Running</span></div><i class="en-hs__wire"></i>'
-        f'<div class="en-hs__rail">{"".join(f"<span>{t}</span>" for t in ["Plan","Build","Test","Fix"])}<i></i></div>'
-        f'<div class="en-hs__tags"><span><b>24/7</b></span><span>{use("i-code")}Your codebase</span><span>{use("i-box")}Own sandbox</span></div><i class="en-hs__wire"></i>')
-    res=''.join(f'<li>{use(ic)}<span>{t}</span><em>{use("i-check")}Verified</em></li>' for ic,t in [("i-pr","Pull request"),("i-check","Tests"),("i-doc","Report")])
-    BARS=[[5,8,10,13,16],[11,13,12,15,16],[16,13,11,8,6]]
-    met=''.join('<span><svg viewBox="0 0 23 16" aria-hidden="true">'+''.join(f'<rect x="{j*5}" y="{16-h}" width="3" height="{h}" rx="1"></rect>' for j,h in enumerate(BARS[k]))+f'</svg>{t}</span>' for k,t in enumerate(["Speed","Quality","Cost"]))
-    p3=(f'<div class="en-hs__card"><header><b>Verified results</b><span>{use("i-usercheck")}Gate</span></header><ul>{res}</ul>'
-        f'<div class="en-hs__acts"><span class="is-p">{use("i-check")}Approve</span><span>Adjust</span><span>Stop</span></div>'
-        f'<div class="en-hs__met">{met}</div></div>')
-    stage=(f'<div class="en-hs">{tier(0,p1,["Workflow","Approvals","Backlog · Ticket · Schedule"])}'
-           f'{tier(1,p2,["24/7","Your codebase","Own sandbox"])}{tier(2,p3,["Verified results","Gate","Speed · Quality · Cost"])}</div>')
+        return (f'<div class="en-wa__a a{i+1} is-{side}"><span class="en-wa__tag"><em>{i+1:02d}</em>{txt(d.select_one(".a-who2"))}</span>'
+                f'<h3>{inner(d.h3)}</h3><ul>{"".join(f"<li>{inner(x)}</li>" for x in d.select("li"))}</ul></div>')
+    def row(ic,k,t,sub,st,cls=''):
+        return (f'<li class="{cls}"><span class="ic">{use(ic)}</span><span class="k">{k}</span><span class="t"><b>{t}</b><small>{sub}</small></span><span class="st">{st}</span></li>')
+    ok=lambda t='Done':f'<i class="ok">{use("i-check")}{t}</i>'
+    top=(f'<div class="en-wa__top"><span class="rv-back">{use("i-chev")}</span><div><b>Framework upgrade</b><small>Run 482 · payments-service</small></div>'
+         f'<span class="sp"></span><span class="rv-tabs"><i class="on">Run</i><i>Logs</i></span><span class="en-wa__live"><i></i>Running</span></div>')
+    b1=(f'<div class="en-wa__b b1">{top}<p class="en-wa__lab">{use("i-usercheck")}Set by your team</p><ul>'
+        +row('i-tpl','Workflow','Framework upgrade','From the library',ok('Selected'))
+        +row('i-usercheck','Approvals','Tech lead approves the merge','Agents stop before merge',ok('Set'))
+        +row('i-jira','Trigger','Ticket PAY-1042','From the backlog',ok('Started'))+'</ul></div>')
+    b2=(f'<div class="en-wa__b b2"><p class="en-wa__lab">{MARKF}Revolte agents<span class="en-wa__sb">{use("i-box")}Secure sandbox</span></p><ul>'
+        +row('i-search','Plan','Map the upgrade','Grounded in your codebase',ok())
+        +row('i-code','Build','Update 38 files','Your standards applied',ok())
+        +row('i-term','Test','412 tests passed','Existing tests untouched',ok())
+        +row('i-refresh','Fix','2 failures fixed','Re-tested',ok())+'</ul></div>')
+    b3=(f'<div class="en-wa__b b3"><p class="en-wa__lab">{use("i-usercheck")}Back with your team</p>'
+        f'<div class="en-wa__gate"><span class="ic">{use("i-hand")}</span><span class="t"><b>Approval gate</b><small>Waiting for Tech lead</small></span>'
+        f'<span class="en-wa__btns"><span class="rv-btn">Stop</span><span class="rv-btn">Adjust</span><span class="rv-btn pri">Approve</span></span></div>'
+        f'<div class="en-wa__res"><span>{use("i-pr")}Pull request<b>{use("i-check")}</b></span><span>{use("i-check")}Tests<b>{use("i-check")}</b></span><span>{use("i-doc")}Report<b>{use("i-check")}</b></span></div>'
+        f'<div class="en-wa__met"><span><small>Speed</small><b>3h 12m</b></span><span><small>Quality</small><b>412 / 412</b></span><span><small>Cost</small><b>$4.18</b></span></div></div>')
+    stage=(f'<div class="en-wa">{ann(0,"l")}{b1}{b2}{ann(1,"r")}{ann(2,"l")}{b3}</div>')
     hd=(f'<div class="ps-cx__head en-hx__head"><span class="ps-mono ps-eb">{txt(s.select_one(".pg-eb"))}</span><h2 class="ps-h2">{"".join(f'<span class="h{k}">{x.strip()}{"." if not x.strip().endswith(".") else ""} </span>' for k,x in enumerate(t for t in txt(s.h2).split(". ") if t.strip()))}</h2>'
         f'<p class="ps-cx__lede">{inner(s.select_one(".pg-lede"))}</p></div>')
     nc=s.select_one('.a-notcopilot')
-    out.append(sec(hd+stage+f'<p class="ae-line ae-line--d"><b>{txt(nc.b)}</b><span>{txt(nc.span)}</span></p>',True,'en-how'))
+    out.append(sec('<div aria-hidden="true" class="en-how__ph"></div>'+hd+stage+f'<p class="ae-line ae-line--d"><b>{txt(nc.b)}</b><span>{txt(nc.span)}</span></p>',True,'en-how'))
     # 5 programmes (site tabs)
     s=S[4];tabs='';pan=''
     for i,(t,scope,ph,done,sign) in enumerate(CAMPS):
