@@ -102,3 +102,7 @@
 /* v462 (Partha): message box half as tall; "(include your project name...)" starts its own line on desktop */
 #p-gloss.ctc .ct-f textarea{height:60px;min-height:60px}
 @media (max-width:640px){#p-gloss.ctc .ct-ch .ct-br{display:none}}
+/* v463 (Partha picked Graphite): tx-contact.jpg is now the grey field; colour options and the review switcher removed */
+#p-gloss.ctc[data-bg] .ct-ph{background-image:url(../assets/img/tx-contact.jpg)}
+#p-gloss.ctc .ct-hero{padding-bottom:clamp(72px,7vw,104px)}
+@media (max-width:980px){#p-gloss.ctc .ct-hero{display:block;padding-bottom:clamp(56px,7vw,104px)}}
