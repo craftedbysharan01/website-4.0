@@ -201,35 +201,43 @@ def governance(s, txt, inner, head, w1, w2, mx_note, ARROW):
 
 
 def deployment(s, txt, inner, head, use):
-    """v487 (Partha: reimagine): site tabs, one per model; each shows where the parts of Revolte run."""
-    CP = ('i-shield', 'Control plane', 'Approvals, policy, audit trail')
-    SB = ('i-box', 'Agent sandboxes', 'Where runs execute')
-    CODE = ('i-gh', 'Your code', 'Repositories and tickets')
-    # (left zone items, right zone items, right zone name, right zone extra)
-    place = [
-        ([CP, SB], [CODE], 'Your organisation', ''),
-        ([CP], [SB, CODE], 'Your AWS or Google Cloud account', logo('AWS') + logo('Google Cloud')),
-        ([CP], [SB, CODE], "Your engineers' machines", '<span class="en-tz__t">$ revolte run</span>'),
-        ([], [CP, SB, CODE], 'Your data centre', ''),
-    ]
-    # v524 (Partha: at least four visual cards, in the live theme, infographic): one card per model. Top = the site's
-    # gradient photo with a glass diagram of what runs where (Revolte | your side); bottom = label, name, description.
+    """v530 (Partha: full freedom, reimagine). Four large cards in a 2x2 bento. Each card shows the real surface where that
+    model runs, on the site's gradient photos: the Revolte web console, your cloud account with sandboxes inside your VPC,
+    a terminal on an engineer's machine, and a rack in your data centre. Same governance bar underneath."""
+    I = ICON
+    dot = lambda c: f'<i class="en-k__d is-{c}"></i>'
+    bar = lambda t: (f'<span class="en-k__bar"><span class="en-k__tl"><i></i><i></i><i></i></span><span class="en-k__t">{t}</span></span>')
+    rows = (('Vulnerability remediation', 'payments-service', 'Running', 'a'),
+            ('Framework upgrades', 'checkout-web', 'Waiting for approval', 'w'),
+            ('Flaky test triage', 'orders-api', 'Done', 'g'))
+    v1 = (f'<span class="en-k en-k--app">{bar("app.revolte.ai/runs")}<span class="en-k__body">'
+          f'<span class="en-k__h"><b>Runs</b><span class="en-k__seg"><i class="on">Active</i><i>Done</i></span></span>'
+          + ''.join(f'<span class="en-k__r">{dot(c)}<b>{n}</b><small>{r}</small><em class="is-{c}">{st}</em></span>' for n, r, st, c in rows)
+          + '</span></span>')
+    v2 = (f'<span class="en-k en-k--cloud"><span class="en-k__ch"><span class="en-k__prov"><i class="on">{logo("AWS")}</i><i>{logo("Google Cloud")}</i></span>'
+          f'<span class="en-k__chip">Your account</span><span class="en-k__chip">eu-west-1</span></span>'
+          f'<span class="en-k__vpc"><span class="en-k__vl">{I("i-lock")}Your VPC</span>'
+          + ''.join(f'<span class="en-k__sb">{I("i-box")}<b>Agent sandbox</b><small>run {n}</small>{dot("g")}</span>' for n in ('2841', '2842', '2843'))
+          + f'</span><span class="en-k__cp"><span>{I("i-mark")}<b>Revolte control plane</b></span><small>Approvals, policy, audit trail</small></span></span>')
+    v3 = (f'<span class="en-k en-k--term">{bar("~/checkout-service")}<span class="en-k__code">'
+          '<span><u>$</u> revolte run flaky-test-triage --local</span>'
+          '<span class="g">✓ Sandbox ready on this machine</span>'
+          '<span class="g">✓ Context loaded · checkout-service</span>'
+          '<span class="a">● Running · step 3 of 7</span>'
+          '<span class="m">→ Approval requested in Revolte</span>'
+          '<span><u>$</u> <i class="en-k__cur"></i></span></span></span>')
+    v4 = (f'<span class="en-k en-k--rack"><span class="en-k__ch"><span class="en-k__vl">{I("i-server")}Your data centre</span><span class="en-k__chip is-soon">Coming soon</span></span>'
+          + ''.join(f'<span class="en-k__u">{I(ic)}<b>{n}</b><span class="en-k__led"><i></i><i></i><i></i></span></span>' for ic, n in (
+              ('i-shield', 'Control plane'), ('i-box', 'Agent sandboxes'), ('i-gh', 'Your code')))
+          + f'<span class="en-k__foot">{I("i-lock")}Nothing leaves your network</span></span>')
+    vis = [v1, v2, v3, v4]
     BG = ['assets/img/tx-platform.jpg', 'assets/img/tx-integrations.jpg', 'assets/img/tx-workflows.jpg', 'assets/img/tx-governance.jpg']
-    def chip(x):
-        return f'<span class="en-dc__c">{ICON(x[0])}<b>{x[1]}</b></span>'
     cards = ''
     for i, d in enumerate(s.select('.a-dpgrid > div')):
-        L, R, rn, rx = place[i]
-        left = ''.join(chip(x) for x in L) or '<span class="en-dc__none">Nothing runs here</span>'
-        right = ''.join(chip(x) for x in R)
-        vis = (f'<span class="en-dc__v" style="background-image:url({BG[i]})" aria-hidden="true"><span class="en-dc__g">'
-               f'<span class="en-dc__z is-rv"><em>{ICON("i-mark")}Revolte</em>{left}</span>'
-               f'<span class="en-dc__z"><em>{rn}</em>{right}{("<span class=en-dc__x>" + rx + "</span>") if rx else ""}</span></span></span>')
-        cards += (f'<div class="en-dc">{vis}<div class="en-dc__b"><span class="ps-mono">{txt(d.select_one(".a-lab"))}</span>'
-                  f'<h3>{inner(d.h3)}</h3><p>{txt(d.p)}</p></div></div>')
-    stage = ''
+        cards += (f'<article class="en-dk"><div class="en-dk__v" style="background-image:url({BG[i]})" aria-hidden="true">{vis[i]}</div>'
+                  f'<div class="en-dk__b"><span class="ps-mono">{txt(d.select_one(".a-lab"))}</span><h3>{inner(d.h3)}</h3><p>{txt(d.p)}</p></div></article>')
     sm = s.select_one('.a-same')
     return (f'<section class="ps-cx au-sec en-dep" id="deploy"><div class="ps-w">{head(s)}'
-            f'<div class="en-dcs">{cards}</div>'
+            f'<div class="en-dks">{cards}</div>'
             f'<div class="en-gbar en-gbar--b"><span>{ICON("i-shield")}<b>{txt(sm.b)}</b></span><em>{txt(sm.span)}</em></div>'
             f'</div></section>')
