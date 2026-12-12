@@ -448,3 +448,21 @@
  #p-gloss .gx-gc[data-i="6"]{top:80%;right:3%}
 }
 @media (min-width:761px){#p-gloss .gx-gb--l .gx-gl--m{left:24px;right:24px;justify-content:center}}
+/* v420 (Partha): classical inscription letters (Cinzel), bar 10px lower with more room under the description,
+   entrance order: search first, then guides wire in while the headline and description reveal */
+#p-gloss .gx-gb--l{--lf:"Cinzel","Times New Roman",serif}
+@media (min-width:761px){
+ #p-gloss .gx-gb--l .gx-gb__s{top:calc(50% + 40px)}
+ #p-gloss .gx-gb--l .gx-gb__t{bottom:calc(50% - 40px + 64px)}
+}
+#p-gloss .gx-gb--l .gx-gb__t>*{transition-delay:0s}
+#p-gloss .gx-gb--l .gx-gb__t>*+*{transition-delay:.15s}
+#p-gloss .gx-gb--l.is-in .gx-gb__t>*{opacity:0;transform:translateY(18px)}
+#p-gloss .gx-gb--l.is-qt .gx-gb__t>*{opacity:1;transform:none}
+#p-gloss .gx-gb--l .gx-gb__q{transition:opacity .5s ease .1s,transform .7s cubic-bezier(.2,.9,.25,1.15) .1s,width .95s cubic-bezier(.7,0,.15,1) .65s}
+#p-gloss .gx-gb--l .gx-gc{transition:opacity .6s ease calc(var(--gi)*.07s),scale .7s cubic-bezier(.2,.8,.2,1.15) calc(var(--gi)*.07s),border-color .2s}
+#p-gloss .gx-gb--l.is-in .gx-gc{opacity:0;scale:.85}
+#p-gloss .gx-gb--l.is-qt .gx-gc{opacity:1;scale:1}
+#p-gloss .gx-gb--l .gx-gw path{stroke-dasharray:3 4}
+#p-gloss .gx-gb--l.is-qt .gx-gw{opacity:1;transition:opacity .8s ease .15s}
+@media (prefers-reduced-motion:reduce){#p-gloss .gx-gb--l .gx-gb__t>*,#p-gloss .gx-gb--l .gx-gc{opacity:1!important;transform:none!important;scale:1!important}}

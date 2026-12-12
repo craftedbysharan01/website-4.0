@@ -125,4 +125,4 @@ body=f'''
 '''
 doc,main=shell('AI SDLC Glossary: Agentic Software Engineering Terms | Revolte',"Definitions, practical context and Revolte's approach for the key terms in AI software delivery, from AI SDLC and AI software factory to agent governance.")
 main.clear();main.append(BS(body,'html.parser'))
-open(ROOT+'/glossary.html','w').write(str(doc).replace('</body>','<script src="js/gloss.js"></script>\n</body>'));print('glossary.html built')
+open(ROOT+'/glossary.html','w').write(str(doc).replace('family=Geist+Mono:wght@400&amp;display','family=Geist+Mono:wght@400&amp;family=Cinzel:wght@400;500&amp;display').replace('</body>','<script src="js/gloss.js"></script>\n</body>'));print('glossary.html built')
