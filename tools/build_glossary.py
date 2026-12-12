@@ -50,6 +50,7 @@ ent=''.join(f'<div><dt>{k}</dt><dd>{v}</dd></div>' for k,v in D['entity'])
 E=dict(D['entity'])
 def _sp(v):return [x.strip() for x in v.split(' · ') if x.strip()]
 def _hd(k):return f'<span class="gx-bk">{k}</span>'
+SEALS='<svg class="seal" viewBox="0 0 80 80" role="img" aria-label="SOC 2 Type 2"><defs><path id="sr-gx" d="M40,40 m-29,0 a29,29 0 1,1 58,0 a29,29 0 1,1 -58,0"/></defs><circle cx="40" cy="40" r="38" class="s1"/><circle cx="40" cy="40" r="22" class="s2"/><text class="st"><textPath href="#sr-gx" startOffset="0" textLength="178">INDEPENDENTLY AUDITED · SECURITY · </textPath></text><text x="40" y="41" class="sb" text-anchor="middle">SOC 2</text><text x="40" y="51" class="ss" text-anchor="middle">TYPE 2</text><circle cx="40" cy="25.5" r="1.6" class="sd"/></svg><svg class="seal" viewBox="0 0 80 80" role="img" aria-label="GDPR compliant"><circle cx="40" cy="40" r="38" class="s1"/><circle cx="40" cy="40" r="22" class="s2"/><circle cx="69.00" cy="40.00" r="1.5" class="sd"/><circle cx="65.11" cy="54.50" r="1.5" class="sd"/><circle cx="54.50" cy="65.11" r="1.5" class="sd"/><circle cx="40.00" cy="69.00" r="1.5" class="sd"/><circle cx="25.50" cy="65.11" r="1.5" class="sd"/><circle cx="14.89" cy="54.50" r="1.5" class="sd"/><circle cx="11.00" cy="40.00" r="1.5" class="sd"/><circle cx="14.89" cy="25.50" r="1.5" class="sd"/><circle cx="25.50" cy="14.89" r="1.5" class="sd"/><circle cx="40.00" cy="11.00" r="1.5" class="sd"/><circle cx="54.50" cy="14.89" r="1.5" class="sd"/><circle cx="65.11" cy="25.50" r="1.5" class="sd"/><text x="40" y="41" class="sb" text-anchor="middle">GDPR</text><text x="40" y="51" class="ss" text-anchor="middle">COMPLIANT</text></svg>'
 CK2='<svg aria-hidden="true" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>'
 XX2='<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>'
 def _bento():
@@ -64,7 +65,7 @@ def _bento():
     ig=_sp(E['Integrations'])
     o.append(f'<div class="gx-bc gx-bc--int">{_hd("Integrations")}<ul class="gx-chk">'+''.join(f'<li>{CK2}{x}</li>' for x in ig)+'</ul><div class="gx-mdl" aria-hidden="true"><span>GitHub</span><span>Jira</span><span>Figma</span><span>MCP</span></div></div>')
     sec=_sp(E['Security'])
-    o.append(f'<div class="gx-bc gx-bc--sec">{_hd("Security")}<div class="gx-seals">'+''.join(f'<span class="gx-seal">{x}</span>' for x in sec[:2])+'</div><ul class="gx-chk">'+''.join(f'<li>{CK2}{x}</li>' for x in sec[2:])+'</ul></div>')
+    o.append(f'<div class="gx-bc gx-bc--sec">{_hd("Security")}<div class="gx-seals seals">'+SEALS+'</div><ul class="gx-chk">'+''.join(f'<li>{CK2}{x}</li>' for x in sec[2:])+'</ul></div>')
     isn=E['Is not']
     parts=[x.strip() for x in isn.replace(', or ',', ').split(', ')]
     o.append(f'<div class="gx-bc gx-bc--not">{_hd("Is not")}<p class="gx-sr">{isn}</p><ul class="gx-nots" aria-hidden="true">'+''.join(f'<li>{XX2}<s>{x[0].upper()+x[1:]}</s></li>' for x in parts)+'</ul></div>')

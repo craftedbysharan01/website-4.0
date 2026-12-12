@@ -583,3 +583,13 @@
 /* v430 (Partha): guide names bigger, one line, centred in the card; card hugs the name */
 @media (min-width:1101px){#p-gloss .gx-gb--l .gx-gc{width:auto;min-height:0;padding:18px 24px;justify-content:center;align-items:center;text-align:center}}
 #p-gloss .gx-gb--l .gx-gc b{font-size:clamp(16px,1.25vw,19px);font-weight:500;line-height:1.2;letter-spacing:-.015em;white-space:nowrap}
+/* v431 (Partha): Security uses the real SOC 2 / GDPR seals from the homepage */
+#p-gloss .gx-seals.seals{display:flex;gap:14px;align-items:center}
+#p-gloss .seal{width:72px;height:72px;flex:none;overflow:visible;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+#p-gloss .seal:hover{transform:rotate(-8deg) scale(1.04)}
+#p-gloss .seal .s1{fill:rgba(255,255,255,.03);stroke:rgba(255,255,255,.22);stroke-width:1}
+#p-gloss .seal .s2{fill:none;stroke:rgba(255,255,255,.12);stroke-width:1;stroke-dasharray:2 2.4}
+#p-gloss .seal .st{font:500 6.2px var(--mono);letter-spacing:.12em;fill:rgba(255,255,255,.5)}
+#p-gloss .seal .sb{font:600 11.5px var(--body);letter-spacing:-.01em;fill:#fff}
+#p-gloss .seal .ss{font:500 5.4px var(--mono);letter-spacing:.14em;fill:rgba(255,255,255,.55)}
+#p-gloss .seal .sd{fill:#FF5A4E}
