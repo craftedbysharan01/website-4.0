@@ -95,7 +95,7 @@ def _pane(i,c):
     # v450 (Partha): Solutions "Under the hood" layout: big thin term name left, first sentence right, arrow, hairlines, on a photo background
     rows=''.join(f'<a href="#{t}"><b>{nm}</b><span>{_first(t)}</span>{ARW}</a>' for t,nm in c['a'])
     return f'<div class="gx-pane gx-pane--u{" is-on" if i==0 else ""}" role="tabpanel"{"" if i==0 else " hidden"}><div class="gx-urows">{rows}</div></div>'
-cmap=('<div class="gx-tabs gx-tabs--chip" role="tablist">'+''.join(f'<button aria-selected="{"true" if i==0 else "false"}" class="gx-tab{" is-on" if i==0 else ""}" role="tab" type="button">{c["h"]}</button>' for i,c in enumerate(D['cmap']))+'</div>'
+cmap=('<div class="gx-tabs gx-tabs--bar" role="tablist">'+''.join(f'<button aria-selected="{"true" if i==0 else "false"}" class="gx-tab{" is-on" if i==0 else ""}" role="tab" type="button">{CMIC[i]}<span>{c["h"]}</span></button>' for i,c in enumerate(D['cmap']))+'</div>'
       +''.join(_pane(i,c) for i,c in enumerate(D['cmap'])))
 F=BY['t-ai-sdlc']
 guides=''.join(f'<a href="{t["guide"]}"><b>{t["n"]}</b>{ARROW}</a>' for t in T if t.get('guide') and t['id']!='t-ai-sdlc-platform')
