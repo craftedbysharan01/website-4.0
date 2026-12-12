@@ -176,7 +176,7 @@ def cards(d):
     out=''
     for a in d.find_all('a',recursive=False):
         n=NAME[a['href']]
-        out+=f'<a class="cp-card" href="{a["href"]}"><span class="cp-card__v" style="background-image:url({PHOTO})"><small>Revolte vs</small><b>{n}</b></span><span class="cp-card__b"><h3>{inner(a.h3)}</h3><p>{inner(a.p)}</p><span class="cp-card__go">{inner(a.find(class_="a-go")).replace("→","").strip()}{AR}</span></span></a>'
+        out+=f'<a class="cp-card" href="{a["href"]}"><span class="cp-card__v" style="background-image:url(assets/img/cmp-bar.jpg?v1)"><small>Revolte vs</small><b>{n}</b></span><span class="cp-card__b"><h3>{inner(a.h3)}</h3><p>{inner(a.p)}</p><span class="cp-card__go">{inner(a.find(class_="a-go")).replace("→","").strip()}{AR}</span></span></a>'
     return f'<div class="cp-cards cp-rv">{out}</div>'
 
 def build(key):
