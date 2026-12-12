@@ -430,3 +430,50 @@
 @media(max-width:640px){.aud .au-win .ae-mx th:first-child,.aud .au-win .ae-di th:first-child{padding-left:0!important}.aud .au-win .ae-di td:last-child,.aud .au-win .ae-mx td:last-child{padding-right:0!important}}
 .aud .ae-camp{min-width:0;max-width:100%}.aud .ae-camp>.a-tp>*{min-width:0}
 @media(max-width:980px){.aud .ae-camp>.a-tabs{flex-wrap:nowrap;overflow-x:auto;max-width:100%;scrollbar-width:none}.aud .ae-camp>.a-tabs::-webkit-scrollbar{display:none}.aud .ae-camp>.a-tabs button{flex:none;white-space:nowrap}}
+/* v470 (Partha's comment): "How Revolte works" as a two-lane handoff diagram; title left, description right */
+.aud .ae-hsplit{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:24px clamp(32px,5vw,88px);align-items:end}
+.aud .ae-hsplit .ps-h2{max-width:20ch}
+.aud .ae-hsplit .ps-cx__lede{margin:0;max-width:46ch}
+.aud .ae-flow{position:relative;border-radius:8px;padding:clamp(28px,3.4vw,52px) clamp(20px,3vw,48px);background:#0b0b0c radial-gradient(rgba(255,255,255,.1) 1px,transparent 1px) 0 0/14px 14px;color:#fff;overflow:hidden}
+.aud .ae-lanes{position:relative;display:grid;grid-template-columns:118px repeat(3,minmax(0,1fr));grid-template-rows:auto auto;gap:0 0}
+.aud .ae-lanes::before{content:"";position:absolute;left:0;right:0;top:50%;border-top:1px dashed rgba(255,255,255,.18)}
+.aud .ae-lane{grid-column:1;display:flex;align-items:center;gap:10px;align-self:center;font:500 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.55)}
+.aud .ae-lane svg{width:16px;height:16px}
+.aud .ae-lane.is-rv{color:#fff}
+.aud .ae-node{position:relative;z-index:1;margin:clamp(18px,2vw,28px) 0;padding:18px 20px 8px;border-radius:8px;border:1px solid rgba(255,255,255,.14);background:#141416;opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.7,.2,1)}
+.aud .ae-flow.is-in .ae-node{opacity:1;transform:none}
+.aud .ae-flow.is-in .ae-node.is-rv{transition-delay:.45s}.aud .ae-flow.is-in .ae-node:last-of-type{transition-delay:.9s}
+.aud .ae-node header{display:flex;align-items:center;gap:10px;padding-bottom:14px;border-bottom:1px solid rgba(255,255,255,.1);font:500 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.6)}
+.aud .ae-node header svg{width:15px;height:15px}
+.aud .ae-node header em{margin-left:auto;font-style:normal;color:var(--ps-red)}
+.aud .ae-node h3{margin:18px 0 6px;font:300 clamp(24px,2.3vw,32px)/1.08 var(--head);letter-spacing:-.035em;color:#fff}
+.aud .ae-node ol{list-style:none;margin:0;padding:0}
+.aud .ae-node li{display:grid;grid-template-columns:24px minmax(0,1fr);gap:8px;padding:12px 0;border-top:1px solid rgba(255,255,255,.08);font-size:14px;line-height:1.45;color:rgba(255,255,255,.82)}
+.aud .ae-node li:first-child{border-top:0}
+.aud .ae-node li i{font:500 11px/1.8 var(--mono);font-style:normal;color:rgba(255,255,255,.4)}
+.aud .ae-node.is-rv{background:#fff;border-color:#fff;color:#0e0e0f;box-shadow:0 0 0 6px rgba(255,255,255,.06)}
+.aud .ae-node.is-rv header{color:#0e0e0f;border-color:var(--ps-line)}
+.aud .ae-node.is-rv h3{color:#0e0e0f}
+.aud .ae-node.is-rv li{color:#2a2a2d;border-color:var(--ps-line)}.aud .ae-node.is-rv li i{color:var(--ps-mu)}
+.aud .ae-live{display:inline-flex;align-items:center;gap:7px;color:#16a34a!important}
+.aud .ae-live i{width:7px;height:7px;border-radius:50%;background:#16a34a;animation:aeLive 1.6s ease-in-out infinite}
+@keyframes aeLive{50%{opacity:.25}}
+/* elbow wires in the empty cells: card 1 -> down into card 2, card 2 -> up into card 3 */
+.aud .ae-wire{position:relative;display:block;min-height:40px}
+.aud .ae-wire::before,.aud .ae-wire::after{content:"";position:absolute;background-repeat:repeat;opacity:.9}
+.aud .ae-wire--dn::before{left:0;width:50%;top:50%;height:1px;background-image:linear-gradient(90deg,#fff 50%,transparent 0);background-size:8px 1px;animation:aeDashX 1s linear infinite}
+.aud .ae-wire--dn::after{left:50%;top:50%;bottom:-1px;width:1px;background-image:linear-gradient(180deg,#fff 50%,transparent 0);background-size:1px 8px;animation:aeDashY 1s linear infinite}
+.aud .ae-wire--up::before{left:0;width:50%;top:50%;height:1px;background-image:linear-gradient(90deg,#fff 50%,transparent 0);background-size:8px 1px;animation:aeDashX 1s linear infinite}
+.aud .ae-wire--up::after{left:50%;top:-1px;bottom:50%;width:1px;background-image:linear-gradient(0deg,#fff 50%,transparent 0);background-size:1px 8px;animation:aeDashYr 1s linear infinite}
+@keyframes aeDashX{to{background-position:8px 0}}@keyframes aeDashY{to{background-position:0 8px}}@keyframes aeDashYr{to{background-position:0 -8px}}
+.aud .ae-howsec .ae-line{margin-top:clamp(28px,3vw,40px)}
+@media(max-width:980px){
+.aud .ae-hsplit{grid-template-columns:1fr;align-items:start}
+.aud .ae-lanes{grid-template-columns:1fr;grid-template-rows:none}
+.aud .ae-lanes::before,.aud .ae-lane,.aud .ae-wire{display:none}
+.aud .ae-node{grid-column:1!important;grid-row:auto!important;margin:0 0 28px}
+.aud .ae-node:last-of-type{margin-bottom:0}
+.aud .ae-node:not(:last-of-type)::after{content:"";position:absolute;left:28px;bottom:-29px;height:28px;border-left:1px dashed rgba(255,255,255,.4)}
+.aud .ae-node.is-rv{margin-left:22px;margin-right:-6px}
+}
+@media(prefers-reduced-motion:reduce){.aud .ae-node{opacity:1;transform:none;transition:none}.aud .ae-wire::before,.aud .ae-wire::after,.aud .ae-live i{animation:none}}

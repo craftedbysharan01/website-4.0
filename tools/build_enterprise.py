@@ -63,13 +63,20 @@ def build():
     # 3 challenge
     s=S[2];rows=''.join(f'<div><i>{i+1:02d}</i><h3>{inner(li.b)}</h3><p>{inner(li.span)}</p></div>' for i,li in enumerate(s.select('.a-plist li')))
     out.append(sec(head(s)+f'<div class="au-rows">{rows}</div>',True,'au-press'))
-    # 4 how it works: people | Revolte | people
-    s=S[3];cols=''
-    for i,d in enumerate(s.select('.a-how > div')):
-        who=txt(d.select_one('.a-who2'))
-        cols+=f'<div class="{"is-rv" if who=="Revolte" else ""}"><header>{use("i-bot" if who=="Revolte" else "i-usercheck")}<span>{who}</span><em>{i+1:02d}</em></header><h3>{inner(d.h3)}</h3><ul>'+''.join(f'<li>{CK}<span>{inner(li)}</span></li>' for li in d.select('li'))+'</ul></div>'
+    # 4 how it works: a two-lane handoff diagram (Your teams lane / Revolte lane) on the Workflow Studio dotted canvas
+    s=S[3];ds=s.select('.a-how > div');nodes=''
+    POS=[(2,1),(3,2),(4,1)]
+    for i,d in enumerate(ds):
+        who=txt(d.select_one('.a-who2'));rv=who=='Revolte';c,r=POS[i]
+        nodes+=(f'<div class="ae-node{" is-rv" if rv else ""}" style="grid-column:{c};grid-row:{r}"><header>{use("i-bot" if rv else "i-usercheck")}<span>{who}</span>'
+                +('<em class="ae-live"><i></i>Running</em>' if rv else f'<em>{i+1:02d}</em>')+f'</header><h3>{inner(d.h3)}</h3><ol>'
+                +''.join(f'<li><i>{j+1:02d}</i><span>{inner(li)}</span></li>' for j,li in enumerate(d.select('li')))+'</ol></div>')
+    lanes=('<span class="ae-lane" style="grid-row:1">'+use('i-usercheck')+'Your teams</span><span class="ae-lane is-rv" style="grid-row:2">'+use('i-bot')+'Revolte</span>'
+           '<i aria-hidden="true" class="ae-wire ae-wire--dn" style="grid-column:3;grid-row:1"></i><i aria-hidden="true" class="ae-wire ae-wire--up" style="grid-column:4;grid-row:2"></i>')
+    hd=(f'<div class="ps-cx__head ae-hsplit"><div><span class="ps-mono ps-eb">{txt(s.select_one(".pg-eb"))}</span><h2 class="ps-h2">{inner(s.h2)}</h2></div>'
+        f'<p class="ps-cx__lede">{inner(s.select_one(".pg-lede"))}</p></div>')
     nc=s.select_one('.a-notcopilot')
-    out.append(sec(head(s)+f'<div class="ae-how">{cols}</div><p class="ae-line"><b>{txt(nc.b)}</b><span>{txt(nc.span)}</span></p>'))
+    out.append(sec(hd+f'<div class="ae-flow"><div class="ae-lanes">{lanes}{nodes}</div></div><p class="ae-line"><b>{txt(nc.b)}</b><span>{txt(nc.span)}</span></p>',False,'ae-howsec'))
     # 5 programmes (site tabs)
     s=S[4];tabs='';pan=''
     for i,(t,scope,ph,done,sign) in enumerate(CAMPS):
@@ -164,6 +171,6 @@ def build():
     if d and meta.get('description'): d['content']=meta['description']
     for x in doc.find_all('script',type='application/ld+json'): x.decompose()
     ld=src.find('script',type='application/ld+json')
-    html=str(doc).replace('</body>',(str(ld)+'\n' if ld else '')+"<script>(function(){var c=document.querySelectorAll('.au-stat,.au-steps,.au-canvas,.au-pairs,.ae-waves,.ae-di,.ae-nums');if(!('IntersectionObserver'in window)){[].forEach.call(c,function(x){x.classList.add('is-in')});return}[].forEach.call(c,function(x){var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){x.classList.add('is-in');io.disconnect()}},{threshold:.25});io.observe(x)})})();</script>\n</body>")
+    html=str(doc).replace('</body>',(str(ld)+'\n' if ld else '')+"<script>(function(){var c=document.querySelectorAll('.au-stat,.au-steps,.au-canvas,.au-pairs,.ae-waves,.ae-di,.ae-nums,.ae-flow');if(!('IntersectionObserver'in window)){[].forEach.call(c,function(x){x.classList.add('is-in')});return}[].forEach.call(c,function(x){var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){x.classList.add('is-in');io.disconnect()}},{threshold:.25});io.observe(x)})})();</script>\n</body>")
     open(ROOT+'/why-revolte.html','w').write(html);print('why-revolte',len(out),'sections')
 if __name__=='__main__': build()
