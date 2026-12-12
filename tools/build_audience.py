@@ -202,4 +202,5 @@ def build(slug,photo):
     html=str(doc)
     html=html.replace('</body>',(str(ld)+'\n' if ld else '')+"<script>(function(){var c=document.querySelectorAll('.au-stat,.au-steps,.au-canvas,.au-pairs');if(!('IntersectionObserver'in window)){[].forEach.call(c,function(x){x.classList.add('is-in')});return}[].forEach.call(c,function(x){var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){x.classList.add('is-in');io.disconnect()}},{threshold:.25});io.observe(x)})})();</script>\n</body>")
     open(f'{ROOT}/{slug}.html','w').write(html);print(slug,len(out),'sections')
-for p,ph in PAGES.items(): build(p,ph)
+if __name__=='__main__':
+    for p,ph in PAGES.items(): build(p,ph)
