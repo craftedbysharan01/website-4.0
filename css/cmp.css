@@ -607,3 +607,30 @@ main.cp .cp-vt__c{padding:10px 0 0}
 main.cp .cp-vt__c.is-rv{padding:16px;border-radius:8px!important}
 }
 @media (max-width:760px){main.cp .cp-flow.is-rv{padding:12px}main.cp .cp-flow.is-rv li{padding:14px 14px 14px 12px;gap:12px}}
+/* v392 versus tables like Partha's reference: competitor then Revolte, logos in header, red cross / green double tick, hairlines only */
+main.cp .cp-vt__h,main.cp .cp-vt__r{grid-template-columns:minmax(0,.8fr) minmax(0,1.05fr) minmax(0,1.05fr);gap:clamp(20px,3vw,48px)}
+main.cp .cp-vt__h{border-bottom:1px solid #cfcfd3;padding-bottom:22px}
+main.cp .cp-vt__h>span:not(:first-child),main.cp .cp-vt__h>span.is-rv,main.cp .dark .cp-vt__h>span:not(:first-child),main.cp .dark .cp-vt__h>span.is-rv{min-height:0;padding:0 0 0 40px;background:none;border-radius:0;box-shadow:none;font:400 clamp(22px,2vw,28px)/1.1 var(--head);letter-spacing:-.02em;color:var(--ink)}
+main.cp .dark .cp-vt__h>span:not(:first-child),main.cp .dark .cp-vt__h>span.is-rv{color:#fff}
+main.cp .cp-vt__h .cp-rvh{font-size:inherit;color:inherit;gap:6px}
+main.cp .cp-vt__h .cp-rvh i,main.cp .dark .cp-vt__h .cp-rvh i{background:none;color:inherit;width:auto;height:auto}
+main.cp .cp-vt__h .cp-rvh i svg{width:1.15em;height:1.15em}
+main.cp .cp-vt__h .cp-bl img,main.cp .cp-vt__h .cp-bl svg{width:1em;height:1em}
+main.cp .cp-vt__r{border-bottom:1px solid #e3e3e6}
+main.cp .cp-vt__r:last-child{border-bottom:1px solid #e3e3e6}
+main.cp .cp-vt__r>h3{padding:30px 0;font:400 clamp(18px,1.5vw,21px)/1.25 var(--head);letter-spacing:-.01em;color:var(--ink)}
+main.cp .cp-vt__c,main.cp .cp-vt__c.is-rv,main.cp .dark .cp-vt__c,main.cp .dark .cp-vt__c.is-rv{padding:30px 0;gap:16px;background:none!important;border-radius:0!important;color:var(--ink)}
+main.cp .cp-vt__c p,main.cp .cp-vt__c.is-rv p{font:400 clamp(15px,1.15vw,16.5px)/1.4 var(--body);color:inherit}
+main.cp .dark .cp-vt__c,main.cp .dark .cp-vt__c.is-rv,main.cp .dark .cp-vt__r>h3{color:#fff}
+main.cp .dark .cp-vt__h{border-bottom-color:rgba(255,255,255,.3)}
+main.cp .dark .cp-vt__r{border-bottom-color:rgba(255,255,255,.12)}
+main.cp .cp-x{flex:none;width:24px;height:24px;margin-top:-1px;fill:none;stroke:#E5533F;stroke-width:1.8;stroke-linecap:round}
+main.cp .cp-dck{flex:none;width:28px;height:24px;margin-top:-2px;fill:none;stroke:#3fb950;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+@media (max-width:760px){
+main.cp .cp-vt__h{display:none}
+main.cp .cp-vt__r{grid-template-columns:1fr;gap:0;padding:22px 0}
+main.cp .cp-vt__r>h3{padding:0 0 10px}
+main.cp .cp-vt__c,main.cp .cp-vt__c.is-rv,main.cp .dark .cp-vt__c,main.cp .dark .cp-vt__c.is-rv{padding:10px 0}
+main.cp .cp-vt__l{display:block;margin-bottom:4px}
+}
+main.cp .cp-vt__c .a-ck{display:block;margin:0 0 6px;font:500 10.5px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#8a8a90}

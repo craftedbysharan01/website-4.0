@@ -8,6 +8,8 @@ from bs4 import BeautifulSoup as BS
 import re
 ROOT=__file__.rsplit('/tools/',1)[0]
 AR='<svg aria-hidden="true" class="cp-ar" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>'
+XX='<svg aria-hidden="true" class="cp-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>'
+DK='<svg aria-hidden="true" class="cp-dck" viewBox="0 0 28 24"><path d="m2 13 4.5 4.5L15 8"/><path d="m11.5 16 1.5 1.5L21.5 8"/></svg>'
 CK='<svg aria-hidden="true" class="cp-ck" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>'
 def _mark():
     d=BS(open(ROOT+'/src/cmp-base/compare.html').read(),'html.parser');sv=(d.find('header') or d.find('nav')).find('svg')
@@ -104,10 +106,10 @@ def two(d,ph):
 def lab(h): return re.sub(r"<[^>]+>","",h)
 def vt(sc):
     t=sc.find('table');hs=[inner(x) for x in t.find('tr').find_all(['th','td'])]
-    out=f'<div class="cp-vt__h" role="row"><span></span><span class="is-rv" role="columnheader">{rvh(hs[2])}</span><span role="columnheader">{hs[1]}</span></div>'
+    out=f'<div class="cp-vt__h" role="row"><span></span><span role="columnheader">{hs[1]}</span><span class="is-rv" role="columnheader">{rvh(hs[2])}</span></div>'
     for r in t.find('tbody').find_all('tr'):
         c=r.find_all(['th','td'])
-        out+=f'<div class="cp-vt__r" role="row"><h3 role="rowheader">{inner(c[0])}</h3><div class="cp-vt__c is-rv" role="cell">{CK}<p><b class="cp-vt__l">{lab(hs[2])}</b>{inner(c[2])}</p></div><div class="cp-vt__c" role="cell"><p><b class="cp-vt__l">{lab(hs[1])}</b>{inner(c[1])}</p></div></div>'
+        out+=f'<div class="cp-vt__r" role="row"><h3 role="rowheader">{inner(c[0])}</h3><div class="cp-vt__c" role="cell">{XX}<p><b class="cp-vt__l">{lab(hs[1])}</b>{inner(c[1])}</p></div><div class="cp-vt__c is-rv" role="cell">{DK}<p><b class="cp-vt__l">{lab(hs[2])}</b>{inner(c[2])}</p></div></div>'
     return f'<div class="cp-vt cp-rv" role="table">{out}</div>'
 def table(sc):
     t=sc.find('table')
@@ -145,10 +147,10 @@ def lay(d):
         def cell(x,rv):
             w=x.find(class_='a-who');f=w.find('b');foc=f'<em>{inner(f)}</em>' if f else ''
             if f: f.extract()
-            return w.get_text(strip=True),f'<div class="cp-vt__c{" is-rv" if rv else ""}" role="cell">{CK if rv else ""}<p><b class="cp-vt__l">{w.get_text(strip=True)}</b>{foc}{inner(x.p)}</p></div>'
+            return w.get_text(strip=True),f'<div class="cp-vt__c{" is-rv" if rv else ""}" role="cell">{DK if rv else XX}<p><b class="cp-vt__l">{w.get_text(strip=True)}</b>{foc}{inner(x.p)}</p></div>'
         nb,cb=cell(b,False);nc,cc=cell(c,True)
-        if hd is None: hd=f'<div class="cp-vt__h" role="row"><span></span><span class="is-rv" role="columnheader">{rvh(nc)}</span><span role="columnheader">{nb}</span></div>'
-        out+=f'<div class="cp-vt__r" role="row"><h3 role="rowheader">{inner(a.h3)}<small>{inner(a.p)}</small></h3>{cc}{cb}</div>'
+        if hd is None: hd=f'<div class="cp-vt__h" role="row"><span></span><span role="columnheader">{nb}</span><span class="is-rv" role="columnheader">{rvh(nc)}</span></div>'
+        out+=f'<div class="cp-vt__r" role="row"><h3 role="rowheader">{inner(a.h3)}<small>{inner(a.p)}</small></h3>{cb}{cc}</div>'
     return f'<div class="cp-vt cp-vt--lay cp-rv" role="table">{hd}{out}</div>'
 def sources(w):
     m=w.find(class_='a-method');s=''.join(f'<li>{inner(li)}</li>' for li in w.find(class_='a-srcs').find_all('li'))
