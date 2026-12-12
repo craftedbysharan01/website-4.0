@@ -51,34 +51,45 @@ def build():
     # 4 how it works: a two-lane handoff diagram (Your teams lane / Revolte lane) on the Workflow Studio dotted canvas
     s=S[3];ds=s.select('.a-how > div')
     MARKF='<svg aria-hidden="true" viewBox="1.4 2 27.4 17" fill="none">'+str(BS(open('../index.html').read(),'html.parser').select_one('#nav .logo svg path'))+'</svg>'
-    # v519 (Partha: three boxes is mediocre; he wants something anyone understands and "greater"). The message is not
-    # drawn any more, it is FELT: the section is a live run. It starts by itself, works through plan, build, test, fix,
-    # then STOPS at the gate and waits, with a clock counting, until the visitor presses Approve (or Adjust, or Stop).
-    # Left = your teams (steps 01 and 03), right = Revolte (step 02); the block whose turn it is lights up, and so does
-    # the matching sentence of the headline.
-    def li(d): return ''.join(f'<li>{inner(x)}</li>' for x in d.select('li'))
-    def blk(i,cls):
+    # v520 (Partha dropped the live run; his own layout sketch, layout only): circles. Left = three circles, the things
+    # YOUR TEAMS put in (step 01). Centre = one ring, Revolte doing the work (step 02), with plan/build/test/fix on its
+    # lower arc. Right = three circles, what YOUR TEAMS get back and govern (step 03). Lines glow where they meet the
+    # centre; every line out of Revolte passes a gate before it reaches the team. Process reads left to right.
+    W,H,CX,CY,R=1200,640,600,330,170
+    YS=[160,330,500];LX,RX,r=264,936,44
+    def cub(p0,p1,p2,p3,t):
+        u=1-t;return tuple(u*u*u*a+3*u*u*t*b_+3*u*t*t*c+t*t*t*d for a,b_,c,d in zip(p0,p1,p2,p3))
+    paths,gates,lights='','',''
+    for i,y in enumerate(YS):
+        ang=math.radians([-30,0,30][i])
+        for side in (0,1):
+            sgn=-1 if side==0 else 1
+            ex,ey=CX+sgn*R*math.cos(ang),CY+R*math.sin(ang)
+            sx=LX+r if side==0 else RX-r
+            mx=(sx+ex)/2
+            P=[(sx,y),(mx,y),(mx,ey),(ex,ey)] if side==0 else [(ex,ey),(mx,ey),(mx,y),(sx,y)]
+            d=f'M{P[0][0]:.1f} {P[0][1]:.1f}C{P[1][0]:.1f} {P[1][1]:.1f} {P[2][0]:.1f} {P[2][1]:.1f} {P[3][0]:.1f} {P[3][1]:.1f}'
+            paths+=f'<path d="{d}"></path><path class="g{side}" d="{d}"></path>'
+            kp=' keyPoints="0;.5;.5;1" keyTimes="0;.3;.6;1" calcMode="linear"' if side else ''
+            lights+=f'<circle r="3.2"><animateMotion dur="{5.4 if side else 3.6}s" begin="-{i*1.3+side*1.9:.1f}s" repeatCount="indefinite" path="{d}"{kp}/></circle>'
+            if side:
+                gx,gy=cub(*P,.5)
+                gates+=f'<span class="en-hc__g" style="--x:{gx/W*100:.2f}%;--y:{gy/H*100:.2f}%">{use("i-usercheck")}</span>'
+    svg=(f'<svg class="en-hc__sv" viewBox="0 0 {W} {H}" aria-hidden="true"><defs>'
+         f'<linearGradient id="enhcl" gradientUnits="userSpaceOnUse" x1="{LX}" x2="{CX-R}"><stop offset=".35" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#ffd9bf"/></linearGradient>'
+         f'<linearGradient id="enhcr" gradientUnits="userSpaceOnUse" x1="{CX+R}" x2="{RX}"><stop offset="0" stop-color="#ffd9bf"/><stop offset=".65" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>'
+         f'<g class="ln">{paths}</g><g class="lt">{lights}</g></svg>')
+    IC=[['i-tpl','i-usercheck','i-inbox'],['i-pr','i-hand','i-gauge']]
+    def col(i,cls,ics):
         d=ds[i]
-        return (f'<div class="en-hw__b {cls}"><header><em>{i+1:02d}</em><span>{txt(d.select_one(".a-who2"))}</span></header>'
-                f'<h3>{inner(d.h3)}</h3><ol>{li(d)}</ol></div>')
-    C=2*math.pi*140
-    ph=''.join(f'<span class="p{k}">{t}</span>' for k,t in enumerate(['Plan','Build','Test','Fix']))
-    ticks=''.join(f'<line x1="160" y1="12" x2="160" y2="28" transform="rotate({k*90} 160 160)"></line>' for k in range(4))
-    dial=(f'<div class="en-hw__dial"><svg viewBox="0 0 320 320" aria-hidden="true"><circle class="tr" cx="160" cy="160" r="140"></circle>'
-          f'<circle class="arc" cx="160" cy="160" r="140" stroke-dasharray="{C:.1f}" stroke-dashoffset="{C:.1f}" transform="rotate(-90 160 160)"></circle><g class="tk">{ticks}</g></svg>'
-          f'<div class="en-hw__ph" aria-hidden="true">{ph}</div>'
-          f'<div class="en-hw__c" aria-live="polite">'
-          f'<div class="hs0"><button type="button" class="en-hw__go" data-a="start">{use("i-play")}Start run</button></div>'
-          f'<div class="hs1"><span class="ae-live"><i></i>Running</span><b class="en-hw__big">Plan</b></div>'
-          f'<div class="hs2"><span>Waiting for you</span><b class="en-hw__clock">0:00</b></div>'
-          f'<div class="hs3">{use("i-check")}<b>Signed off</b></div></div></div>')
-    acts=(f'<div class="en-hw__acts"><div class="hs2"><button type="button" class="is-p" data-a="approve">{use("i-check")}Approve</button>'
-          f'<button type="button" data-a="adjust">Adjust</button><button type="button" data-a="stop">Stop</button></div>'
-          f'<div class="hs3"><span>{use("i-pr")}Pull request</span><span>{use("i-check")}Tests</span><span>{use("i-doc")}Report</span>'
-          f'<button type="button" class="is-l" data-a="stop">{use("i-refresh")}Run again</button></div></div>')
-    stage=(f'<div class="en-hw" data-s="0"><div class="en-hw__side is-you"><p class="en-hw__who">{use("i-usercheck")}Your teams</p>{blk(0,"b1")}{blk(2,"b3")}</div>'
-           f'<div class="en-hw__mid">{dial}{acts}</div>'
-           f'<div class="en-hw__side is-rv"><p class="en-hw__who">{MARKF}Revolte</p>{blk(1,"b2")}</div></div>')
+        rows=''.join(f'<li style="--y:{YS[k]/H*100:.2f}%"><i class="en-hc__o">{use(ics[k])}</i><span>{inner(x)}</span></li>' for k,x in enumerate(d.select('li')))
+        return (f'<div class="en-hc__col {cls}"><header><span class="ps-mono"><em>{i+1:02d}</em>{txt(d.select_one(".a-who2"))}</span><h3>{inner(d.h3)}</h3></header><ol>{rows}</ol></div>')
+    d2=ds[1]
+    ph=''.join(f'<span style="--x:{(CX+R*math.cos(math.radians(a)))/W*100:.2f}%;--y:{(CY+R*math.sin(math.radians(a)))/H*100:.2f}%"><i></i>{t}</span>' for t,a in zip(['Plan','Build','Test','Fix'],[126,102,78,54]))
+    core=(f'<div class="en-hc__core"><div class="en-hc__ring"></div><div class="en-hc__in"><span class="en-hc__mk">{MARKF}</span>'
+          f'<span class="ps-mono"><em>02</em>{txt(d2.select_one(".a-who2"))}<i class="ae-live"><i></i>Running</i></span><h3>{inner(d2.h3)}</h3>'
+          f'<ol>{"".join(f"<li>{inner(x)}</li>" for x in d2.select("li"))}</ol></div></div><div class="en-hc__ph" aria-hidden="true">{ph}</div>')
+    stage=f'<div class="en-hc">{svg}{col(0,"is-l",IC[0])}{core}{gates}{col(2,"is-r",IC[1])}</div>'
     hd=(f'<div class="ps-cx__head en-hx__head"><span class="ps-mono ps-eb">{txt(s.select_one(".pg-eb"))}</span><h2 class="ps-h2">{"".join(f'<span class="h{k}">{x.strip()}{"." if not x.strip().endswith(".") else ""} </span>' for k,x in enumerate(t for t in txt(s.h2).split(". ") if t.strip()))}</h2>'
         f'<p class="ps-cx__lede">{inner(s.select_one(".pg-lede"))}</p></div>')
     nc=s.select_one('.a-notcopilot')
