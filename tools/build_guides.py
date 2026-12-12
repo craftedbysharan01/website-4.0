@@ -40,7 +40,7 @@ for g in G:
 <div class="ps-w">{cover(P,'bl-cv--hero')}</div>
 </header>
 <div class="ps-w bl-ag">
-<aside class="bl-toc"><span class="bl-eb">On this page</span><nav aria-label="On this page"><i aria-hidden="true" class="bl-toc__r">{"<b></b>"*48}</i><i aria-hidden="true" class="bl-toc__m"></i>{toc}</nav></aside>
+<aside class="bl-toc"><nav aria-label="On this page"><i aria-hidden="true" class="bl-toc__r">{"<b></b>"*48}</i><i aria-hidden="true" class="bl-toc__m"></i>{toc}</nav></aside>
 <div class="bl-body">
 <div class="gd-ans"><span class="bl-eb">{g['ans']['lab']}</span><h2>{g['ans']['h']}</h2><p>{g['ans']['p']}</p></div>
 <div class="gd-kt"><b>Key takeaways</b><ul>{kt}</ul></div>
