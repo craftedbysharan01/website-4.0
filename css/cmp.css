@@ -816,3 +816,5 @@ main.cp .cp-flow.is-them h3{margin:0 0 8px;font:500 15px/1.3 var(--body);color:#
 main.cp .cp-flow.is-them ol{display:block}
 main.cp .cp-flow.is-them li,main.cp .cp-flow.is-them li:first-child{display:flex;gap:14px;padding:18px 0;border:0;border-bottom:1px solid #e2e2e5;border-radius:0;background:none;font:400 clamp(14.5px,1.1vw,16px)/1.45 var(--body);color:#7a7a80}
 main.cp .cp-flow.is-them li:last-child{border-bottom:0}
+/* v407: table header logos start where the row icons start */
+main.cp .cp-vt__h>span:not(:first-child),main.cp .cp-vt__h>span.is-rv,main.cp .dark .cp-vt__h>span:not(:first-child),main.cp .dark .cp-vt__h>span.is-rv{padding-left:0!important}
