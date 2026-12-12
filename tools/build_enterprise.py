@@ -111,16 +111,19 @@ def build():
     # 7 governance and security
     s=S[6];sp=s.select('.a-split > div');mx=sp[0];au=sp[1]
     ths=[txt(x) for x in mx.select('thead th')];tr=''
+    # v533 (Partha): policy screen reworked, no "example" text. One row per action with a single rule pill.
     for r in mx.select('tbody tr'):
-        c=r.find_all('td');cells=''
+        c=r.find_all('td');pill=''
         for j,x in enumerate(c[1:]):
-            who=x.select_one('.a-who');mark=''
-            if x.select_one('.a-dot'): mark=f'<i class="ae-dot{" is-ap" if j==1 else ""}"></i>'+(f'<span>{txt(who)}</span>' if who else '')
-            elif x.select_one('.a-x'): mark='<i class="ae-no">×</i>'
-            cells+=f'<td data-l="{ths[j+1]}">{mark}</td>'
-        tr+=f'<tr><th scope="row">{txt(c[0])}</th>{cells}</tr>'
+            who=x.select_one('.a-who')
+            if x.select_one('.a-dot'):
+                pill=(f'<span class="ae-rule is-ok"><i></i>{ths[1]}</span>' if j==0 else f'<span class="ae-rule is-ap"><i></i>{txt(who) if who else ths[2]}</span>')
+            elif x.select_one('.a-x'): pill=f'<span class="ae-rule is-no"><i></i>{ths[3]}</span>'
+        tr+=f'<li><span>{txt(c[0])}</span>{pill}</li>'
     mh=mx.select('.a-sfh span');ah=au.select('.a-sfh span')
-    w1=f'<div class="au-win">{bar(txt(mh[0]),txt(mh[1]))}<table class="ae-mx"><thead><tr>'+''.join(f'<th>{t}</th>' for t in ths)+f'</tr></thead><tbody>{tr}</tbody></table></div>'
+    t1=txt(mh[0]).replace(' · Example','').replace(' · example','')
+    lg=f'<div class="ae-pol__lg"><span class="ae-rule is-ok"><i></i>{ths[1]}</span><span class="ae-rule is-ap"><i></i>{ths[2]}</span><span class="ae-rule is-no"><i></i>{ths[3]}</span></div>'
+    w1=f'<div class="au-win ae-pol">{bar(t1,txt(mh[1]))}<div class="ae-pol__h"><span>{ths[0]}</span></div><ol>{tr}</ol>{lg}</div>'
     log=''
     for d in au.select('.a-code > div'):
         t,rest=txt(d).split(' · ',1);fl='red' in (d.get('style') or '')
@@ -133,7 +136,12 @@ def build():
     for n in sf.select('.a-ggrid .a-node'):
         l=txt(n.select_one('.a-lab'));n.select_one('.a-lab').extract();nodes+=f'<li><span class="ps-mono">{l}</span><p>{txt(n)}</p></li>'
     w=f'<div class="au-win">{bar(txt(hd[0]),txt(hd[1]))}<div class="ae-graph"><div class="ae-core"><span class="ps-mono">{cl}</span><p>{inner(core)}</p></div><ul>{nodes}</ul><p class="ae-graph__n">{txt(sf.select_one(".a-illu"))}</p></div></div>'
-    out.append(sec(f'<div class="au-split">{head(sp)}<div class="au-split__r">{uic(w)}</div></div><div class="ae-below">{plist(sp.select_one(".a-plist"),False)}</div>'))
+    # v533 (Partha: rework the UI card): the real Context Studio app screen, cropped inside the photo frame
+    ct=open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','context-studio.html')).read();j0=ct.index('<div class="x-shot');j1=ct.index('<section',j0)
+    cshot=ct[j0:j1].rstrip()
+    while len(re.findall(r'<div\b',cshot))<cshot.count('</div>'): cshot=cshot[:cshot.rindex('</div>')].rstrip()
+    w=f'<div class="au-uic en-csf"><div aria-hidden="true" class="x-ph" style="{PH}"></div><div class="en-csf__in">{cshot}</div></div>'
+    out.append(sec(f'<div class="au-split">{head(sp)}<div class="au-split__r">{w}</div></div><div class="ae-below">{plist(sp.select_one(".a-plist"),False)}</div>'))
     # 9 delivery intelligence
     s=S[8];sp=s.select_one('.a-split');sf=sp.select_one('.a-sf');hd=sf.select('.a-sfh span');t=sf.table;ths=[txt(x) for x in t.select('thead th')];rows=''
     for r in t.select('tbody tr'):
@@ -165,7 +173,7 @@ def build():
     st=f'<div class="ps-tl en-ptl"><div aria-hidden="true" class="ps-tl__ruler"><div class="ps-tl__ticks">{ticks}</div><div class="ps-tl__labs">{labs}</div></div><ol class="ps-tl__list">{lis}</ol></div>'
     # v531 (Partha: "what does this even mean"): give the block a plain label and an icon per item so it reads at a glance
     INI=['i-usercheck','i-rocket','i-doc','i-clock']
-    inc='<span class="ps-mono en-inc__l">Included with Enterprise</span>'+''.join(f'<div><span class="en-inc__i"><svg class="i"><use href="#{INI[k]}"></use></svg></span><h3>{txt(d.h3)}</h3><p>{inner(d.p)}</p></div>' for k,d in enumerate(s.select('.a-inc > div')))
+    inc=''.join(f'<div><span class="en-inc__i"><svg class="i"><use href="#{INI[k]}"></use></svg></span><h3>{txt(d.h3)}</h3><p>{inner(d.p)}</p></div>' for k,d in enumerate(s.select('.a-inc > div')))
     pb=s.select_one('.a-pricebox');pl=''.join(f'<li>{CK}<span>{inner(li)}</span></li>' for li in pb.select('li'))
     bt=s.select_one('.a-built')
     out.append(sec(head(s)+f'{st}<div class="ae-wwr"><div class="ae-inc">{inc}</div><div class="ae-price"><div aria-hidden="true" class="x-ph" style="background-image:url(assets/ent/bg/price.jpg)"></div><span class="ps-mono">{txt(pb.select_one(".a-lab"))}</span><h3>{inner(pb.h3)}</h3><ul>{pl}</ul><a class="ps-btn ps-btn--w" href="#demo">{txt(pb.select_one("a.btn"))} {ARROW}</a></div></div><div class="ae-built"><b>{txt(bt.select_one(".a-k"))}</b><div><h3>{inner(bt.h3)}</h3><p>{txt(bt.p)}</p></div></div>',True,'ae-work'))

@@ -178,20 +178,25 @@ def governance(s, txt, inner, head, w1, w2, mx_note, ARROW):
         groups.setdefault(txt(d.select_one('.a-cat')), []).append(d)
     claude = logo('Claude')
     vis = {
-        'Governance': f'<div class="en-gv">{w1}</div><p class="au-note">{mx_note}</p>',
-        'Data protection': '<div class="en-gv en-flow" aria-hidden="true"><div><span class="ps-mono">01</span><b>Your repository</b></div><i></i>'
+        'Governance': f'<div class="en-gv">{w1}</div>',
+        'Data protection': '<div class="au-uic en-gvf"><div aria-hidden="true" class="x-ph" style="background-image:url(assets/ent/bg/gv1.jpg)"></div><div class="en-gvf__in"><div class="en-gv en-flow" aria-hidden="true"><div><span class="ps-mono">01</span><b>Your repository</b></div><i></i>'
                            '<div class="is-rv"><span class="ps-mono">02</span><b>Run sandbox</b><em>Encrypted in transit and at rest</em></div><i></i>'
                            '<div><span class="ps-mono">03</span><b>Removed</b><em>Code not retained</em></div></div>'
-                           '<ul class="en-chips"><li>Never stored</li><li>Never used to train a model</li><li>Encrypted</li></ul>',
-        'Access': '<div class="en-gv en-roles" aria-hidden="true"><div class="en-idp">' + ICON('i-lock') + '<b>SAML SSO</b><span>Your identity provider</span></div><i></i>'
+                           '<ul class="en-chips"><li>Never stored</li><li>Never used to train a model</li><li>Encrypted</li></ul></div></div>',
+        'Access': '<div class="au-uic en-gvf"><div aria-hidden="true" class="x-ph" style="background-image:url(assets/ent/bg/gv2.jpg)"></div><div class="en-gvf__in"><div class="en-gv en-roles" aria-hidden="true"><div class="en-idp">' + ICON('i-lock') + '<b>SAML SSO</b><span>Your identity provider</span></div><i></i>'
                   '<ul><li><b>Admin</b></li><li><b>Team lead</b></li><li><b>Member</b></li></ul><i></i>'
-                  '<div class="en-agent">' + ICON('i-bot') + '<span>Agent permissions never exceed the person who started the run</span></div></div>',
+                  '<div class="en-agent">' + ICON('i-bot') + '<span>Agent permissions never exceed the person who started the run</span></div></div></div></div>',
         'Execution': f'<div class="en-gv">{w2}</div><div class="en-model">{claude}<span>Claude models from Anthropic · choose per step</span></div>',
         'Compliance': f'<div class="en-gv en-seals">{seal("SOC 2")}{seal("GDPR")}</div>',
     }
     nav = ''.join(f'<li><a href="#gv-{i}"><i class="ps-mono">{i + 1:02d}</i>{g}</a></li>' for i, g in enumerate(groups))
     pan = ''
     for i, (g, ds) in enumerate(groups.items()):
+        if g == 'Compliance':
+            # v533 (Partha): one thing only. Big badge, then title, then description. No side badges, no background.
+            cm = ''.join(f'<article>{seal("SOC 2" if "SOC" in txt(d.h3) else "GDPR")}<h3>{txt(d.h3)}</h3><p>{inner(d.p)}</p></article>' for d in ds)
+            pan += f'<div class="en-gp" id="gv-{i}"><span class="ps-mono">{i + 1:02d} · {g}</span><div class="en-cmp">{cm}</div></div>'
+            continue
         items = ''.join(f'<li><b>{txt(d.h3)}</b><span>{inner(d.p)}</span></li>' for d in ds)
         pan += f'<div class="en-gp" id="gv-{i}"><span class="ps-mono">{i + 1:02d} · {g}</span><ul class="en-gl">{items}</ul>{vis.get(g, "")}</div>'
     lk = ''.join(f'<a href="{a["href"]}"><span>{txt(a).replace(" →", "")}</span>{ARROW}</a>' for a in s.select('.wrap > a.a-doc'))

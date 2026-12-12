@@ -986,3 +986,57 @@
 .aent .ae-price li{border-top-color:rgba(255,255,255,.2)}
 .aent .ae-price .ps-btn{margin-top:auto;align-self:flex-start}
 @media (max-width:900px){.aent .ae-wwr{grid-template-columns:1fr}.aent .ae-inc{grid-template-columns:1fr;padding:22px 20px 4px}}
+/* ===== v533 (Partha comment round) ===== */
+/* hero: more room under the navbar, title sits lower; tighter gap to the diagram */
+.aent .en-hero{justify-content:flex-start;padding-top:clamp(150px,13.5vw,210px)!important}
+.aent .en-cd{margin-top:clamp(40px,4.6vw,76px)!important}
+@media (max-width:760px){.aent .en-hero{padding-top:128px!important}.aent .en-cd{margin-top:40px!important}}
+/* governance: photo frame on panels 01 to 04, content centred */
+.aent .en-gvf{position:relative;isolation:isolate;overflow:hidden;border-radius:14px;padding:clamp(28px,4vw,56px) clamp(16px,3.5vw,48px);display:flex;justify-content:center}
+.aent .en-gvf>.x-ph{position:absolute;inset:0;z-index:-1;background-size:cover;background-position:center}
+.aent .en-gvf__in{width:100%;max-width:720px;padding:clamp(22px,3vw,36px);border-radius:12px;background:rgba(14,14,16,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 0 0 1px rgba(255,255,255,.09),0 30px 70px -30px rgba(0,0,0,.7);box-sizing:border-box}
+.aent .en-gvf .en-flow{border:0;background:none;padding:0}
+.aent .en-gvf .en-chips{justify-content:center;margin-bottom:0}
+.aent .en-gvf .en-roles{align-items:center!important;padding:0!important;border:0;background:none}
+.aent .en-gvf .en-roles>i{height:26px;background:rgba(255,255,255,.28)}
+.aent .en-gvf .en-roles ul{justify-content:center}
+.aent .en-gvf .en-agent{justify-content:center;text-align:center}
+.aent .en-gps .en-gv>.au-uic{display:flex;justify-content:center}
+.aent .en-gps .en-gv>.au-uic>.au-win{width:100%;max-width:720px}
+/* policy screen */
+.aent .ae-pol .ae-pol__h{display:flex;justify-content:space-between;padding:12px 20px;border-bottom:1px solid rgba(255,255,255,.08);font:500 10.5px/1 var(--mono,monospace);letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.45)}
+.aent .ae-pol ol{list-style:none;margin:0;padding:0}
+.aent .ae-pol li{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:13px 20px;border-bottom:1px solid rgba(255,255,255,.06);font-size:14.5px;color:#e8e8ea}
+.aent .ae-rule{display:inline-flex;align-items:center;gap:8px;flex:none;padding:5px 11px;border-radius:999px;font-size:12.5px;line-height:1.2;background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);color:#d4d4d8;white-space:nowrap}
+.aent .ae-rule i{width:7px;height:7px;border-radius:50%;background:#3ccf73}
+.aent .ae-rule.is-ap{color:#f5c76a;background:rgba(245,199,106,.08);box-shadow:inset 0 0 0 1px rgba(245,199,106,.25)}
+.aent .ae-rule.is-ap i{background:#f5b83a}
+.aent .ae-rule.is-no{color:#ff8a80;background:rgba(255,71,58,.08);box-shadow:inset 0 0 0 1px rgba(255,71,58,.25)}
+.aent .ae-rule.is-no i{background:#ff473a}
+.aent .ae-pol__lg{display:flex;flex-wrap:wrap;gap:8px;padding:14px 20px}
+.aent .ae-pol__lg .ae-rule{background:none;box-shadow:none;padding:0 10px 0 0;font-size:11.5px;color:rgba(255,255,255,.5)}
+@media (max-width:600px){.aent .ae-pol li{flex-direction:column;align-items:flex-start;gap:8px}}
+/* compliance: two big badges, title, description. No background */
+.aent .en-cmp{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,64px);margin-top:28px}
+.aent .en-cmp .bl-seal{width:132px;height:132px;margin-bottom:22px}
+.aent .en-cmp h3{margin:0 0 8px;font:400 22px/1.2 var(--head);letter-spacing:-.02em;color:#fff}
+.aent .en-cmp p{margin:0;max-width:40ch;font-size:15px;line-height:1.55;color:var(--en-mu)}
+@media (max-width:600px){.aent .en-cmp{grid-template-columns:1fr}.aent .en-cmp .bl-seal{width:104px;height:104px}}
+/* Context Studio: real app screen, cropped */
+.aent .en-csf{position:relative;isolation:isolate;overflow:hidden;border-radius:14px;height:clamp(340px,32vw,470px);padding:0}
+.aent .en-csf>.x-ph{position:absolute;inset:0;z-index:-1;background-size:cover;background-position:center}
+.aent .en-csf__in{position:absolute;left:clamp(20px,3vw,40px);top:clamp(20px,3vw,40px);width:1060px}
+.aent .en-csf .x-shot{opacity:1!important;transform:none!important;max-width:none}
+.aent .en-csf .x-app{border-radius:10px;box-shadow:0 30px 80px -30px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.08)}
+@media (max-width:600px){.aent .en-csf__in{width:760px}}
+/* deployment bar: grey, not black */
+.aent .en-gbar--b{background:#f1f1f3;border-color:#e4e4e7;color:#18181b}
+.aent .en-gbar--b em{color:#52525b}
+/* included: no label, no top line */
+.aent .ae-inc{padding-top:8px}
+.aent .ae-inc>div:nth-child(-n+2){border-top:0}
+/* 100+: title in two lines, description in one */
+.aent .ae-built h3{max-width:none}
+.aent .ae-built p{max-width:none}
+/* pricing box on the sage landscape */
+.aent .ae-price>.x-ph{background-position:center 60%}
