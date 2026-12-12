@@ -801,3 +801,9 @@ main.cp .cp-flow.is-them li:first-child{border-top:1px solid #d3d3d6}
 main.cp .cp-flow.is-them i{display:grid;place-items:center;flex:none;width:36px;height:36px;border-radius:6px;background:#e0e0e3;border:1px solid #cfcfd3;font:500 11px/1 var(--mono);color:#8a8a90}
 @media (max-width:1000px){main.cp .cp-two{grid-template-columns:1fr}}
 @media (max-width:760px){main.cp .cp-flow.is-them{padding:12px}main.cp .cp-flow.is-them li{padding:14px 14px 14px 12px;gap:12px}}
+/* v403: step numbers without a box, orange on Revolte (grey on the competitor card), aligned to the first line */
+main.cp .cp-flow li,main.cp .cp-flow.is-rv li,main.cp .cp-flow.is-them li{align-items:flex-start}
+main.cp .cp-flow.is-rv li>i,main.cp .cp-flow.is-them li>i{display:block;width:auto;height:auto;padding:0;border:0;background:none;border-radius:0;font:500 12px/1 var(--mono);margin-top:.42em;min-width:18px}
+main.cp .cp-flow.is-rv li>i{color:#FF473A}
+main.cp .cp-flow.is-them li>i{color:#9a9aa0}
+main.cp .cp-flow.is-rv ol::before,main.cp .cp-flow.is-them ol::before{display:none}
