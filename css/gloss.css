@@ -713,3 +713,5 @@
 #p-gloss .gx-cv{min-height:calc(var(--n)*108px + 48px)}
 #p-gloss .gx-cv>.gx-gn em{-webkit-line-clamp:2}
 @media (max-width:760px){#p-gloss .gx-cv>.gx-gs{display:none}#p-gloss .gx-cv::before{top:56px;bottom:56px}}
+/* v444 (Partha: white felt empty): light pastel gradient image with grain behind the hero, centre kept light for the text */
+#p-gloss .gx-gb--l{background:#f6f6f5 url(../assets/glossary/hero-tone.jpg) center/cover}
