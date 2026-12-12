@@ -115,3 +115,6 @@ if(gb){(function(){
   setTimeout(function(){gb.classList.add('is-gd')},900)}
 })()}
 })();
+/* v447: concept map accordion switches the term window beside it */
+document.querySelectorAll('#gcm .gx-pane--s').forEach(function(p){var it=p.querySelectorAll('.gx-ac'),sc=p.querySelectorAll('.gx-sc');
+ it.forEach(function(el,k){el.querySelector('button').addEventListener('click',function(){it.forEach(function(x,j){var on=j===k;x.classList.toggle('is-on',on);x.querySelector('button').setAttribute('aria-expanded',on);sc[j].classList.toggle('is-on',on)})})})});

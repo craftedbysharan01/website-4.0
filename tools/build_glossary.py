@@ -81,15 +81,22 @@ def _first(tid):
     s=_re.sub(r'<[^>]+>','',t['def']).strip()
     m=_re.match(r'(.+?[.!?])(\s|$)',s)
     return m.group(1) if m else s
-# v442: three columns on a dark section. Tabs | the question | a Workflow Studio style canvas where the topic node wires out to its term nodes
-def _graph(i,c):
-    n=len(c['a'])
-    ws=''.join(f'<path d="M38 50 C 47 50, 47 {(k+.5)/n*100:.2f}, 56 {(k+.5)/n*100:.2f}" vector-effect="non-scaling-stroke"/>' for k in range(n))
-    nodes=''.join(f'<a class="gx-gn" href="#{t}" style="top:{(k+.5)/n*100:.2f}%"><span class="gx-gn__k">Term</span><b>{nm}</b><em>{_first(t)}</em></a>' for k,(t,nm) in enumerate(c['a']))
-    return (f'<div class="gx-cv" style="--n:{n}"><svg class="gx-cv__w" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">{ws}</svg>'
-            f'<div class="gx-gs"><span class="gx-gn__k">{c["lv"]}</span><b>{c["h"]}</b><em>{n} terms</em></div>{nodes}</div>')
-cmap=('<div class="gx-tabs gx-tabs--v" role="tablist">'+''.join(f'<button aria-selected="{"true" if i==0 else "false"}" class="gx-tab{" is-on" if i==0 else ""}" role="tab" type="button"><i>0{i+1}</i><b>{c["h"]}</b></button>' for i,c in enumerate(D['cmap']))+'</div>'
-      +''.join(f'<div class="gx-pane gx-pane--3{" is-on" if i==0 else ""}" role="tabpanel" style="--pi:{i}"{"" if i==0 else " hidden"}><div class="gx-pq"><span class="gx-eb">{c["lv"]}</span><h3>{c["h"]}</h3><p>{c["p"]}</p></div>{_graph(i,c)}</div>' for i,c in enumerate(D['cmap'])))
+# v447 (Partha, Secoda reference): tab cards on top; panel with the category's terms as an accordion beside a window that shows the open term
+CMIMG=['assets/img/platform.jpg','assets/img/workflows-and-agents.jpg','assets/img/governance.jpg','assets/img/context-studio.jpg']
+CMIC=[CICONS[3],CICONS[0],CICONS[4],CICONS[1]]
+CHV='<svg aria-hidden="true" class="gx-ac__cv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>'
+ARW='<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>'
+def _win(c,t,nm):
+    T=BY[t];rows=''.join(f'<li><span>{k}</span><p>{v}</p></li>' for k,v in T.get('rows',[]))
+    rel=''.join(f'<i>{n}</i>' for _,n in T.get('rel',[])[:3])
+    return (f'<div class="gx-wn"><div class="gx-wn__bar"><i></i><i></i><i></i><span>Revolte glossary</span></div><div class="gx-wn__b">'
+            f'<span class="gx-wn__k">{c["h"]}</span><h4>{nm}</h4><p class="gx-wn__d">{_first(t)}</p><ul>{rows}</ul>'+(f'<div class="gx-wn__rel"><span>Related</span>{rel}</div>' if rel else '')+'</div></div>')
+def _pane(i,c):
+    acc=''.join(f'<div class="gx-ac{" is-on" if k==0 else ""}"><button type="button" aria-expanded="{"true" if k==0 else "false"}"><b>{nm}</b>{CHV}</button><div class="gx-ac__b"><div><p>{_first(t)}</p><a class="gx-ac__a" href="#{t}">Read definition {ARW}</a></div></div></div>' for k,(t,nm) in enumerate(c['a']))
+    scr=''.join(f'<div class="gx-sc{" is-on" if k==0 else ""}" style="background-image:url({CMIMG[i]})">{_win(c,t,nm)}</div>' for k,(t,nm) in enumerate(c['a']))
+    return f'<div class="gx-pane gx-pane--s{" is-on" if i==0 else ""}" role="tabpanel"{"" if i==0 else " hidden"}><div class="gx-acc">{acc}</div><div class="gx-scv" aria-hidden="true">{scr}</div></div>'
+cmap=('<div class="gx-tabs gx-tabs--c" role="tablist">'+''.join(f'<button aria-selected="{"true" if i==0 else "false"}" class="gx-tab{" is-on" if i==0 else ""}" role="tab" type="button"><i>{CMIC[i]}</i><b>{c["h"]}</b><span>{c["p"]}</span></button>' for i,c in enumerate(D['cmap']))+'</div>'
+      +''.join(_pane(i,c) for i,c in enumerate(D['cmap'])))
 F=BY['t-ai-sdlc']
 guides=''.join(f'<a href="{t["guide"]}"><b>{t["n"]}</b>{ARROW}</a>' for t in T if t.get('guide') and t['id']!='t-ai-sdlc-platform')
 
