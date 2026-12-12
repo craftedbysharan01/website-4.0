@@ -200,7 +200,7 @@ def build(key):
             dark='dark' in cl;body=''
             if w.find(class_='a-ans2',recursive=False): body=answer(w);k='cp-sec--ans';dark=True
             elif w.find(class_='a-split',recursive=False): body=split(w.find(class_='a-split'));k='cp-sec--split'
-            elif w.find(class_='a-srcs',recursive=False): body=sources(w);k='cp-sec--src'
+            elif w.find(class_='a-srcs',recursive=False): s.decompose();continue  # Partha (Dec 12, v387): no 'How we built this comparison' section
             else:
                 k='';body=head(w)
                 for c in w.find_all('div',recursive=False):
