@@ -546,3 +546,6 @@ main.cp .cp-dots i{width:11px;height:11px}
 main.cp .cp-dots i:nth-child(1){background:#ff5f57}
 main.cp .cp-dots i:nth-child(2){background:#febc2e}
 main.cp .cp-dots i:nth-child(3){background:#28c840}
+/* v388 (Partha): Revolte card header shows only the logo (no window dots); values smaller */
+main.cp .cp-us__h .cp-dots{display:none}
+main.cp .cp-us dd{font-size:clamp(17px,1.5vw,21px);line-height:1.25;gap:12px;align-items:center}
