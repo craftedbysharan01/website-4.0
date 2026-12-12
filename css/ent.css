@@ -624,3 +624,4 @@
 .aent .en-logos--p{padding-bottom:clamp(120px,12vw,176px)!important}
 /* v501 (Partha): metric suffix heavier and set apart from the number */
 .aent .en-sfx{font-family:var(--body);font-weight:600;margin-left:.14em;letter-spacing:0}
+.aent .en-cd{aspect-ratio:1200/440}
