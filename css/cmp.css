@@ -854,3 +854,7 @@ main.cp .cp-sb li svg{width:18px;height:18px;color:#141414}
  main.cp .cp-sb li:first-child{border-top:0;padding-top:0}
 }
 main.cp .cp-sx__p ul{margin:0}main.cp .cp-sx__p.is-them .cp-sx__eb{padding:7px 0}
+/* v411: Factory panel text full black with ticks (Partha); Revolte still leads via the bright g1 panel */
+main.cp .cp-sx__p.is-them h3,main.cp .cp-sx__p.is-them li{color:#141414}
+main.cp .cp-sx__p.is-them .cp-sx__eb{color:#141414}
+main.cp .cp-sx__p.is-them li svg{flex:none;width:18px;height:18px;margin-top:2px;color:#141414}

@@ -169,7 +169,7 @@ def ovl(d,ph):
     tlab=inner(th.find(class_='a-lab'))
     name=tlab.split(' goes')[0]
     top=(f'<div class="cp-sx">'
-         f'<div class="cp-sx__p is-them"><span class="cp-sx__eb">{tlab}</span><h3>{inner(th.h3)}</h3><ul>{rows(th)}</ul></div>'
+         f'<div class="cp-sx__p is-them"><span class="cp-sx__eb">{tlab}</span><h3>{inner(th.h3)}</h3><ul>{rows(th,CK)}</ul></div>'
          f'<div class="cp-sx__p is-rv"><span class="cp-sx__pill">{inner(rv.find(class_="a-lab"))}</span><h3>{inner(rv.h3)}</h3><ul>{rows(rv,CK)}</ul></div>'
          f'</div>')
     both=(f'<div class="cp-sb"><div class="cp-sb__h"><span class="cp-sx__eb">{inner(mid.find(class_="a-lab"))}</span><h3>{inner(mid.h3)}</h3></div>'
