@@ -548,3 +548,9 @@
   .aent .en-cd .ig-chip--core{--s:120px!important;margin:14px calc((100% - 120px)/2)}
 }
 .aent .en-cd .ig-chip--core>svg{width:40%!important;transform:translateX(3%)}
+/* v496: pills at the outer edges, staggered */
+.aent .en-cd{aspect-ratio:1200/380;max-width:none}
+.aent .en-cd .en-pl{width:14.67cqw}
+.aent .en-cd .en-pl--l{transform:translate(0,-50%)}
+.aent .en-cd .ig-chip--core{--s:14.67cqw!important}
+.aent .en-cd .en-pl{width:12.5cqw;height:3.7cqw;font-size:max(11px,1.15cqw);padding:0 1.2cqw}

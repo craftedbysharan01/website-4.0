@@ -45,25 +45,29 @@ def hero(h, txt, inner, ARROW, PH):
     from bs4 import BeautifulSoup as _BS
     _nav = _BS(open('../index.html').read(), 'html.parser').select_one('#nav .logo svg path')
     MARKF = f'<svg aria-hidden="true" viewBox="1.4 2 27.4 17" fill="none">{_nav}</svg>'
-    H, CY, CS = 360, 180, 176
-    L0, R0, BL, BR = 330, 670, 370, 630   # pill anchor x (left pills end, right pills start), bend x
-    tys = [52, 116, 180, 244, 308]; rys = [30, 90, 150, 210, 270, 330]
-    def route(y, left):
-        sx = 500 - CS // 2 if left else 500 + CS // 2
-        bx = BL if left else BR; hx = bx + 12 if left else bx - 12; ex = L0 if left else R0
+    # v496 (Partha): pills sit out at the left and right edges, staggered (not on matching rows)
+    W, H, CY, CS, PW = 1200, 380, 190, 176, 150
+    CX = W // 2
+    BL, BR = 440, 760
+    tys = [38, 112, 196, 262, 338]; tox = [0, 46, 14, 70, 22]
+    rys = [24, 88, 150, 222, 288, 352]; rox = [30, 0, 58, 12, 44, 6]
+    def route(y, ex, left):
+        sx = CX - CS // 2 if left else CX + CS // 2
+        bx = BL if left else BR; hx = bx + 12 if left else bx - 12
         s = -1 if left else 1
-        if y == CY: return f'M{sx} {CY}H{ex}'
+        if abs(y - CY) < 14: return f'M{sx} {CY}H{bx}Q{bx + s * -0} {CY} {bx} {CY}V{y}H{ex}' if y != CY else f'M{sx} {CY}H{ex}'
         dy = 12 if y > CY else -12
         return f'M{sx} {CY}H{hx}Q{bx} {CY} {bx} {CY + dy}V{y - dy}Q{bx} {y} {bx + s * 12} {y}H{ex}'
-    paths = [route(y, True) for y in tys] + [route(y, False) for y in rys]
+    lend = [o + PW for o in tox]; rend = [W - o - PW for o in rox]
+    paths = [route(y, e, True) for y, e in zip(tys, lend)] + [route(y, e, False) for y, e in zip(rys, rend)]
     tr_ = ''.join(f'<path d="{d}"/>' for d in paths)
     slow = ''.join(f'<path d="{d}" pathLength="100" style="--pd:{(i * 1.37) % 9:.2f}s"/>' for i, d in enumerate(paths))
-    pts = ''.join(f'<circle cx="{L0 + 4}" cy="{y}" r="3"/>' for y in tys) + ''.join(f'<circle cx="{R0 - 4}" cy="{y}" r="3"/>' for y in rys)
-    labs = ''.join(f'<span class="ig-lab en-pl en-pl--l" style="left:{L0 / 10}%;top:{y / H * 100:.2f}%">{ic}<b>{n}</b></span>' for (n, ic), y in zip(teams, tys))
-    tools_ = ''.join(f'<span class="ig-lab en-pl en-pl--r" style="left:{R0 / 10}%;top:{y / H * 100:.2f}%">{logo(n)}<b>{n}</b></span>' for n, y in zip(sysn, rys))
+    pts = ''.join(f'<circle cx="{e + 4}" cy="{y}" r="3"/>' for y, e in zip(tys, lend)) + ''.join(f'<circle cx="{e - 4}" cy="{y}" r="3"/>' for y, e in zip(rys, rend))
+    labs = ''.join(f'<span class="ig-lab en-pl en-pl--l" style="left:{o / W * 100:.2f}%;top:{y / H * 100:.2f}%">{ic}<b>{n}</b></span>' for (n, ic), y, o in zip(teams, tys, tox))
+    tools_ = ''.join(f'<span class="ig-lab en-pl en-pl--r" style="left:{e / W * 100:.2f}%;top:{y / H * 100:.2f}%">{logo(n)}<b>{n}</b></span>' for n, y, e in zip(sysn, rys, rend))
     cd = (f'<div class="ig-cd en-cd" role="img" aria-label="Every team\'s work runs through Revolte, connected to GitHub, Jira, AWS, Google Cloud, MCP and Claude.">'
-          f'<svg viewBox="0 0 1000 {H}" aria-hidden="true"><g class="ig-tr">{tr_}</g><g class="ig-slow">{slow}</g>'
-          f'<g class="ig-orb"><rect height="{CS}" pathLength="100" rx="48" width="{CS}" x="{500 - CS // 2}" y="{CY - CS // 2}"/><rect class="g" height="{CS}" pathLength="100" rx="48" width="{CS}" x="{500 - CS // 2}" y="{CY - CS // 2}"/></g>'
+          f'<svg viewBox="0 0 {W} {H}" aria-hidden="true"><g class="ig-tr">{tr_}</g><g class="ig-slow">{slow}</g>'
+          f'<g class="ig-orb"><rect height="{CS}" pathLength="100" rx="48" width="{CS}" x="{CX - CS // 2}" y="{CY - CS // 2}"/><rect class="g" height="{CS}" pathLength="100" rx="48" width="{CS}" x="{CX - CS // 2}" y="{CY - CS // 2}"/></g>'
           f'<g class="ig-pt">{pts}</g></svg>'
           f'{labs}<span class="ig-chip ig-chip--core" style="left:50%;top:50%;--s:17.6cqw">{MARKF}</span>{tools_}</div>')
     return f'''<section class="en-hero x-dark dark" id="top">
