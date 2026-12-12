@@ -79,3 +79,7 @@
 #p-gloss.ctc .ct-ch .ct-soc a:hover{opacity:1}
 #p-gloss.ctc .ct-ch .ct-soc svg{width:22px;height:22px}
 @media(max-width:640px){#p-gloss.ctc .ct-ch .ct-soc a{width:auto;height:auto;padding:11px;margin:-11px}}
+/* v460 (Partha): its own premium colour field like the Workflows & Agents hero (tools/make_contact_bg.py), not the Platform photo */
+#p-gloss.ctc .ct-ph{background-image:url(../assets/img/tx-contact.jpg)}
+#p-gloss.ctc .ct-ph::after{background:rgba(14,14,15,.22)}
+@media (max-width:760px){#p-gloss.ctc .ct-ph{background-image:url(../assets/img/tx-contact-m.jpg)}#p-gloss.ctc .ct-ph::after{background:rgba(14,14,15,.22)}}
