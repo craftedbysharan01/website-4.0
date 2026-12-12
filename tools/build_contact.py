@@ -43,6 +43,7 @@ faq=''.join(f'<div class="q"><button aria-expanded="false" type="button">{q}{PLU
 body=f'''
 <section class="ct-hero dark">
 <div aria-hidden="true" class="ct-ph"></div>
+<div class="ct-opt" role="group" aria-label="Background colour options (temporary, for review)"><span>Background</span><button type="button" data-bg="blue" aria-pressed="true">1 Blue</button><button type="button" data-bg="purple" aria-pressed="false">2 Purple</button><button type="button" data-bg="teal" aria-pressed="false">3 Teal</button><button type="button" data-bg="green" aria-pressed="false">4 Green</button><button type="button" data-bg="graphite" aria-pressed="false">5 Graphite</button><button type="button" data-bg="wine" aria-pressed="false">6 Wine</button></div>
 <div class="ps-w ct-g">
 <div class="ct-l">
 <span class="gx-eb">Contact</span>
@@ -91,4 +92,4 @@ m=doc.find('meta',attrs={'name':'description'})
 if m: m['content']='Revolte support is available via documentation and email, helping teams find guidance or get help quickly.'
 for s in doc.find_all('script',type='application/ld+json'): s.decompose()
 main.clear();main.append(BS(body,'html.parser'))
-open(ROOT+'/contact.html','w').write(str(doc).replace('</body>','<script src="js/pricing.js"></script>\n</body>'));print('contact.html built')
+open(ROOT+'/contact.html','w').write(str(doc).replace('</body>','<script src="js/pricing.js"></script>\n<script>(function(){var m=document.getElementById(\'p-gloss\'),b=[].slice.call(document.querySelectorAll(\'.ct-opt button\'));function set(n){m.setAttribute(\'data-bg\',n);b.forEach(function(x){x.setAttribute(\'aria-pressed\',x.getAttribute(\'data-bg\')===n)})}var q=/[?&]bg=([a-z]+)/.exec(location.search);if(q)set(q[1]);b.forEach(function(x){x.addEventListener(\'click\',function(){set(x.getAttribute(\'data-bg\'))})})})();</script>\n</body>'));print('contact.html built')

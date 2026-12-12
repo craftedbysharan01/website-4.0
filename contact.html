@@ -31,6 +31,7 @@
 <main class="pg ax ps5 gx prc ctc" id="p-gloss">
 <section class="ct-hero dark">
 <div aria-hidden="true" class="ct-ph"></div>
+<div aria-label="Background colour options (temporary, for review)" class="ct-opt" role="group"><span>Background</span><button aria-pressed="true" data-bg="blue" type="button">1 Blue</button><button aria-pressed="false" data-bg="purple" type="button">2 Purple</button><button aria-pressed="false" data-bg="teal" type="button">3 Teal</button><button aria-pressed="false" data-bg="green" type="button">4 Green</button><button aria-pressed="false" data-bg="graphite" type="button">5 Graphite</button><button aria-pressed="false" data-bg="wine" type="button">6 Wine</button></div>
 <div class="ps-w ct-g">
 <div class="ct-l">
 <span class="gx-eb">Contact</span>
@@ -82,5 +83,6 @@
 <script src="js/inner.js"></script>
 <script src="js/mobile.js"></script>
 <script src="js/pricing.js"></script>
+<script>(function(){var m=document.getElementById('p-gloss'),b=[].slice.call(document.querySelectorAll('.ct-opt button'));function set(n){m.setAttribute('data-bg',n);b.forEach(function(x){x.setAttribute('aria-pressed',x.getAttribute('data-bg')===n)})}var q=/[?&]bg=([a-z]+)/.exec(location.search);if(q)set(q[1]);b.forEach(function(x){x.addEventListener('click',function(){set(x.getAttribute('data-bg'))})})})();</script>
 </body>
 </html>

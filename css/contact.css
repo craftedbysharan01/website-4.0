@@ -83,3 +83,19 @@
 #p-gloss.ctc .ct-ph{background-image:url(../assets/img/tx-contact.jpg)}
 #p-gloss.ctc .ct-ph::after{background:rgba(14,14,15,.22)}
 @media (max-width:760px){#p-gloss.ctc .ct-ph{background-image:url(../assets/img/tx-contact-m.jpg)}#p-gloss.ctc .ct-ph::after{background:rgba(14,14,15,.22)}}
+/* v461 (Partha): six colour options for the hero colour field, with a TEMPORARY review switcher (remove .ct-opt once he picks) */
+#p-gloss.ctc[data-bg="blue"] .ct-ph{background-image:url(../assets/img/tx-contact-blue.jpg)}
+#p-gloss.ctc[data-bg="purple"] .ct-ph{background-image:url(../assets/img/tx-contact-purple.jpg)}
+#p-gloss.ctc[data-bg="teal"] .ct-ph{background-image:url(../assets/img/tx-contact-teal.jpg)}
+#p-gloss.ctc[data-bg="green"] .ct-ph{background-image:url(../assets/img/tx-contact-green.jpg)}
+#p-gloss.ctc[data-bg="graphite"] .ct-ph{background-image:url(../assets/img/tx-contact-graphite.jpg)}
+#p-gloss.ctc[data-bg="wine"] .ct-ph{background-image:url(../assets/img/tx-contact-wine.jpg)}
+@media (max-width:760px){#p-gloss.ctc[data-bg="blue"] .ct-ph{background-image:url(../assets/img/tx-contact-blue-m.jpg)}#p-gloss.ctc[data-bg="purple"] .ct-ph{background-image:url(../assets/img/tx-contact-purple-m.jpg)}#p-gloss.ctc[data-bg="teal"] .ct-ph{background-image:url(../assets/img/tx-contact-teal-m.jpg)}#p-gloss.ctc[data-bg="green"] .ct-ph{background-image:url(../assets/img/tx-contact-green-m.jpg)}#p-gloss.ctc[data-bg="graphite"] .ct-ph{background-image:url(../assets/img/tx-contact-graphite-m.jpg)}#p-gloss.ctc[data-bg="wine"] .ct-ph{background-image:url(../assets/img/tx-contact-wine-m.jpg)}}
+#p-gloss.ctc .ct-opt{position:absolute;left:50%;bottom:20px;transform:translateX(-50%);z-index:3;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px;max-width:calc(100% - 32px);padding:6px;border-radius:12px;background:rgba(20,20,20,.92);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);font:13px/1 system-ui,-apple-system,"Segoe UI",sans-serif}
+#p-gloss.ctc .ct-opt span{padding:0 8px;color:rgba(255,255,255,.45);font-size:11px}
+#p-gloss.ctc .ct-opt button{all:unset;padding:8px 10px;border-radius:8px;color:rgba(255,255,255,.65);cursor:pointer}
+#p-gloss.ctc .ct-opt button:hover{color:#fff}
+#p-gloss.ctc .ct-opt button[aria-pressed="true"]{background:rgba(255,255,255,.14);color:#fff;font-weight:500}
+#p-gloss.ctc .ct-opt button:focus-visible{outline:2px solid rgba(255,255,255,.7);outline-offset:2px}
+#p-gloss.ctc .ct-hero{padding-bottom:clamp(104px,9vw,136px)}
+@media (max-width:980px){#p-gloss.ctc .ct-hero{display:flex;flex-direction:column}#p-gloss.ctc .ct-opt{position:relative;left:auto;bottom:auto;transform:none;order:2;margin:28px 16px 0;max-width:none}#p-gloss.ctc .ct-hero{padding-bottom:40px}}
