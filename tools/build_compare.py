@@ -47,7 +47,7 @@ def head(w):
 def note(w):
     n=w.find('p',class_='a-illu',recursive=False)
     if n and n.get_text(strip=True).startswith('From each vendor'): return ''  # Partha (Dec 12): no source note under the seven-product table
-    return f'<p class="cp-note">{inner(n)}</p>' if n else ''
+    return ''  # Partha (Dec 12, v390): no source notes under sections
 def lis(ul): return ''.join(f'<li>{CK}<span>{inner(li)}</span></li>' for li in ul.find_all('li',recursive=False))
 PHOTO='assets/img/tx-platform.jpg'
 def rvh(t='Revolte'): return f'<span class="cp-rvh"><i aria-hidden="true">{MARK}</i>{t}</span>'
