@@ -6,7 +6,7 @@ Components: css/aud.css (au-) plus the ae- block at its end. Don't hand-edit the
 import re
 from bs4 import BeautifulSoup as BS
 import sys,os;sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
-from brands import logo, tie, ph as phlogo, brandify
+from brands import seal, logo, tie, ph as phlogo, brandify
 import ent_sections as EN
 PAT='<svg class="bl-pat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>'
 def colog(n):
@@ -116,7 +116,12 @@ def build():
     out.append(sec(head(s)+f'<div class="au-steps" style="--c:4">{st}</div><div class="ae-wwr"><div class="ae-inc">{inc}</div><div class="ae-price"><span class="ps-mono">{txt(pb.select_one(".a-lab"))}</span><h3>{inner(pb.h3)}</h3><ul>{pl}</ul><a class="ps-btn ps-btn--w" href="#demo">{txt(pb.select_one("a.btn"))} {ARROW}</a></div></div><div class="ae-built"><b>{txt(bt.select_one(".a-k"))}</b><div><h3>{inner(bt.h3)}</h3><p>{txt(bt.p)}</p></div></div>',True,'ae-work'))
     # 12 evaluation resources + FAQ
     s=S[11];RH={'Trust Center: policies, sub-processors and the SOC 2 report':'#ent-security','How to evaluate AI SDLC platforms':'glossary-ai-sdlc.html','Governing AI agents in the software lifecycle':'glossary-agent-governance.html'}
-    res=''.join(f'<a href="{RH.get(txt(a.b),a["href"])}"><span class="ps-mono">{txt(a.select_one(".a-lab"))}</span><b>{txt(a.b)}</b>{ARROW}</a>' for a in s.select('.a-res a'))
+    # v488 (Partha): illustrated cards, cover image + a small illustration per resource
+    CV=['assets/blog/cv-governance-and-trust.jpg','assets/blog/cv-evidence-and-quality.jpg','assets/blog/cv-agentic-sdlc.jpg']
+    IL=[f'<span class="en-rc__seals">{seal("SOC 2 Type 2")}{seal("GDPR")}</span>',
+        '<span class="en-rc__doc"><i class="is-h"></i>'+''.join(f'<span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><i style="width:{w}%"></i></span>' for w in (78,62,84,56))+'</span>',
+        '<span class="en-rc__flow">'+''.join(f'<span><svg class="i"><use href="#{ic}"></use></svg>{t}</span>' for ic,t in (('i-bot','Agent'),('i-usercheck','Approval'),('i-list','Audit')))+'</span>']
+    res=''.join(f'<a class="en-rc" href="{RH.get(txt(a.b),a["href"])}"><span class="en-rc__v" style="background-image:url({CV[k%3]})" aria-hidden="true">{IL[k%3]}</span><span class="en-rc__b"><span class="ps-mono">{txt(a.select_one(".a-lab"))}</span><b>{txt(a.b)}</b>{ARROW}</span></a>' for k,a in enumerate(s.select('.a-res a')))
     out.append(sec(f'<div class="ps-cx__head"><span class="ps-mono ps-eb">{txt(s.select_one(".pg-eb"))}</span></div><div class="ae-res">{res}</div>',False,'ae-eval'))
     qs=''.join(f'<div class="q"><button aria-expanded="false" type="button">{q}{PLUS}</button><div class="a" role="region"><p>{a}</p></div></div>' for q,a in QS)
     out.append(f'<section class="faq pg-faq" id="faq"><div class="wrap g"><div class="l rv"><span class="mono">FAQ</span><h2>{inner(s.h2)}</h2></div><div class="pg-qs rv">{qs}</div></div></section>')
