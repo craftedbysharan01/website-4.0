@@ -134,10 +134,26 @@ def choose(d,ph):
         out+=f'<div class="cp-fit__c{" is-rv" if rv else ""}"><h3 class="cp-fit__h">{head}</h3><ul>{rows}</ul>'+(f'<div class="cp-ctas">{btn}</div>' if btn else '')+'</div>'
     return f'<div class="cp-fit cp-rv">{out}</div>'
 
+XSVG={
+ 'repeatable':'<path d="M70 26A34 34 0 1 1 40.6 43"/><path d="M33.7 47L40.6 43L40.6 51"/><path d="M65 50L81 60L65 70Z"/>',
+ 'governable':'<path d="M70 16l40 14v28c0 26-18 40-40 46-22-6-40-20-40-46V30z"/><path d="M54 60l12 12 22-24"/>',
+ 'provable':'<rect x="34" y="14" width="72" height="92" rx="6"/><path d="M48 36h44M48 50h44M48 64h24"/><circle cx="92" cy="88" r="12"/><path d="M86 88l4 4 8-8"/>',
+ 'port':'<rect x="20" y="22" width="44" height="34" rx="4"/><rect x="76" y="22" width="44" height="34" rx="4"/><rect x="20" y="66" width="44" height="34" rx="4"/><rect x="76" y="66" width="44" height="34" rx="4"/>',
+ 'revolte':'<rect x="22" y="22" width="96" height="76" rx="6"/><path d="M22 40h96"/><circle cx="32" cy="31" r="2.5"/><circle cx="42" cy="56" r="7"/><circle cx="70" cy="74" r="7"/><circle cx="98" cy="56" r="7"/><path d="M48 60l16 10M76 70l16-10"/>',
+ 'connected through mcp':'<rect x="12" y="42" width="40" height="36" rx="5"/><rect x="88" y="42" width="40" height="36" rx="5"/><path d="M52 60h36"/><circle cx="70" cy="60" r="6"/>',
+ 'copilot':'<path d="M20 100h100"/><rect x="26" y="78" width="16" height="22" rx="2"/><rect x="50" y="56" width="16" height="44" rx="2"/><rect x="74" y="66" width="16" height="34" rx="2"/><rect x="98" y="30" width="16" height="70" rx="2"/>',
+ 'revolte$':'<path d="M20 100h100"/><path d="M24 58h92"/><circle cx="24" cy="58" r="4"/><circle cx="116" cy="58" r="4"/><path d="M24 72h92" stroke-dasharray="2 4"/>',
+}
 def split(d):
     l=d.find('div',recursive=False);lede=l.find(class_='pg-lede')
-    rows=''.join(f'<li><b>{inner(li.b)}</b><span>{inner(li.span)}</span></li>' for li in d.find(class_='a-plist').find_all('li',recursive=False))
-    return f'<div class="cp-split"><div class="cp-rv"><span class="cp-eb">{inner(l.find(class_="pg-eb"))}</span><h2 class="cp-h2">{inner(l.find("h2"))}</h2>'+(f'<p class="cp-sub">{inner(lede)}</p>' if lede else '')+f'</div><ul class="cp-plist cp-rv">{rows}</ul></div>'
+    lis=d.find(class_='a-plist').find_all('li',recursive=False);n=len(lis);cols=''
+    for i,li in enumerate(lis):
+        t=li.b.get_text(' ',strip=True).lower()
+        svg=XSVG.get('revolte$' if (t=='revolte' and n==2) else t,XSVG['revolte'])
+        cols+=f'<li class="xw-c"><span class="xw-n">{i+1:02d}</span><svg aria-hidden="true" class="xw-a" viewBox="0 0 140 120">{svg}</svg><h3>{inner(li.b)}</h3><p>{inner(li.span)}</p></li>'
+    hd=f'<div class="cp-xh cp-rv"><div><span class="cp-eb">{inner(l.find(class_="pg-eb"))}</span><h2 class="cp-h2">{inner(l.find("h2"))}</h2></div>'+(f'<p class="cp-sub">{inner(lede)}</p>' if lede else '')+'</div>'
+    return f'{hd}<ol class="xw cp-xw cp-xw--{n} is-wait">{cols}</ol>'
+
 def ovl(d,ph):
     out=''
     for c in d.find_all('div',recursive=False):
@@ -206,7 +222,7 @@ def build(key):
         else:
             dark='dark' in cl;body=''
             if w.find(class_='a-ans2',recursive=False): body=answer(w);k='cp-sec--ans';dark=True
-            elif w.find(class_='a-split',recursive=False): body=split(w.find(class_='a-split'));k='cp-sec--split'
+            elif w.find(class_='a-split',recursive=False): body=split(w.find(class_='a-split'));k='cp-sec--xw';dark=True
             elif w.find(class_='a-srcs',recursive=False): s.decompose();continue  # Partha (Dec 12, v387): no 'How we built this comparison' section
             else:
                 k='';body=head(w)
@@ -223,7 +239,8 @@ def build(key):
                     else: raise SystemExit(f'{key}: unhandled block {c1}')
                 body+=note(w)
             sid=f' id="{s["id"]}"' if s.get('id') else ''
-            new=f'<section class="cp-sec {k}{" dark" if dark else ""}"{sid}><div class="cp-w">{body}</div></section>'
+            bgx='<div class="cp-xph" aria-hidden="true"></div>' if k=='cp-sec--xw' else ''
+            new=f'<section class="cp-sec {k}{" dark" if dark else ""}"{sid}>{bgx}<div class="cp-w">{body}</div></section>'
         s.replace_with(BS(new,'html.parser'))
     add_logos(doc)
     html=str(doc)
