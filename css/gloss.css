@@ -609,3 +609,4 @@
 /* v437 (Partha): component rows use white product icons (the nav menu icons) instead of numbers */
 #p-gloss .gx-stack i{flex:none;width:20px;height:20px;color:#fff;display:flex}
 #p-gloss .gx-stack i svg{width:20px;height:20px;stroke-width:1.6}
+#p-gloss .gx-stack li:last-child{border-bottom:0}
