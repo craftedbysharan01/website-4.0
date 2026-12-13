@@ -22,7 +22,7 @@ def build():
     src=BS(raw,'html.parser');m=src.find('main');S=m.find_all('section',recursive=False);out=[]
     # 1 hero: title, copy, buttons and the trust line as chips; the "This week" screen on its own texture
     h=S[0];ct=h.select('.pg-ctas a')
-    tl=txt(h.select_one('.a-trustline')).split(' · ')
+    tl=['Free plan','From $20/user/month','SOC 2 Type 2','Code never retained']  # v543 (Partha): shortened from the trust line so all four fit on one line
     TI=[use('i-check'),use('i-check'),None,use('i-lock')]
     trust=''.join(f'<li>{seal(t) if t.startswith("SOC 2") else TI[k]}<span>{t}</span></li>' for k,t in enumerate(tl))
     sf=h.select_one('.a-sf');hd=sf.select('.a-sfh span')
