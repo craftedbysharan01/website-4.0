@@ -45,7 +45,7 @@ def build():
 </section>''')
     # 2 short answer: the site's word-fill statement
     s=S[1]
-    out.append(f'<section class="ps-def x-dark dark st-def"><div class="ps-w"><h2 class="ps-mono">{txt(s.select_one(".a-lab"))} · {inner(s.h2)}</h2><p>{inner(s.p)}</p></div></section>')
+    out.append(f'<section class="ps-def x-dark dark st-def"><div class="ps-w"><h2 class="ps-mono">{inner(s.h2)}</h2><p>{inner(s.p)}</p></div></section>')
     # 3 what Revolte covers: four cards, a texture with the tools that work usually lives in, then the three workflows
     s=S[2];CV=[('qa',['playwright','jest']),('sre',['pagerduty','datadog']),('sec',['snyk','dependabot']),('plat',['nodejs-icon','github-actions'])]
     cards=''
