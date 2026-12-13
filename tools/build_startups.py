@@ -89,13 +89,22 @@ def build():
            f'<div class="st-story__b"><p>{inner(sp.select_one(".pg-lede"))}</p><dl>{kv}</dl></div></article>')
     hh=f'<div class="ps-cx__head"><span class="ps-mono ps-eb">{txt(sp.select_one(".pg-eb"))}</span><h2 class="ps-h2">{inner(sp.h2)}</h2></div>'
     out.append(sec(hh+story+f'<div class="st-also"><span class="ps-mono">{pre}</span><ul>{row}</ul><span class="st-also__m">{post}</span></div>',True,'st-cust'))
-    # 8 pricing: four plans, Starter on its texture
-    s=S[7];pl=''
-    for d in s.select('.a-plans > div'):
-        hl='a-hl' in (d.get('class') or [])
+    # 8 pricing (v549, Partha): simple pricing cards with the numbers from the Pricing page (pricing.html), not the full detail
+    s=S[7]
+    pz=BS(open(ROOT+'/pricing.html').read(),'html.parser');pl=''
+    for k,c in enumerate(pz.select('.pz-cards .pz-card')):
+        nm=txt(c.h3);pr=c.select_one('.pz-price');b_=pr.b;sm=pr.small
+        num=txt(b_).replace('$','');cur='<sup>$</sup>' if b_.sup else ''
+        lim={txt(d.dt):txt(d.dd) for d in c.select('.pz-lim > div')}
+        sh=[txt(x) for x in c.select('.pz-sh li')]
+        hl=(nm=='Starter')
+        rows=''.join(f'<li><span>{t}</span><b>{lim[t]}</b></li>' for t in ('Credits','Projects','Cloud') if t in lim)
         pl+=(f'<div class="st-pl{" is-hl" if hl else ""}">'+(f'<div aria-hidden="true" class="x-ph" style="background-image:url({BG}plan.jpg)"></div>' if hl else '')
-             +f'<h3>{inner(d.h3)}</h3><span class="ps-mono">{txt(d.select_one(".a-who"))}</span><p>{inner(d.find_all("p")[-1])}</p></div>')
-    out.append(sec(head(s)+f'<div class="st-pls">{pl}</div><div class="st-plc"><a class="ps-btn ps-btn--w" href="#">{txt(ct[0])} {ARROW}</a><a class="ps-btn ps-btn--d" href="pricing.html">See pricing</a></div>',True,'st-price'))
+             +f'<h3>{nm}</h3><p class="st-pl__tag">{txt(c.select_one(".pz-tag"))}</p>'
+             +f'<div class="st-pl__p"><b>{cur}{num}</b>{f"<small>{txt(sm)}</small>" if sm else ""}</div>'
+             +(f'<p class="st-pl__n">{sh[1] if nm in ("Starter","Growth") else sh[0]}</p>' if sh else '')
+             +f'<ul>{rows}</ul><a class="ps-btn {"ps-btn--w" if hl else "ps-btn--d"}" href="{"#demo" if nm=="Enterprise" else "#"}">{txt(c.select_one(".pz-btn"))} {ARROW}</a></div>')
+    out.append(sec(head(s)+f'<div class="st-pls">{pl}</div><div class="st-plc"><a class="st-plk" href="pricing.html">Compare every plan {ARROW}</a></div>',True,'st-price'))
     # 9 FAQ
     s=S[8];qs=''
     for q,a in re.findall(r'\{\{Q\|(.*?)\|(.*?)\}\}',str(s)):

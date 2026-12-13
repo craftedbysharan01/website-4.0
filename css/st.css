@@ -185,3 +185,19 @@
 /* v548 (Partha, second "remove the stroke line"): no divider lines between the dark sections either */
 .ast .st-start,.ast .st-cust,.ast .st-time,.ast .st-price,.ast .st-cov,.ast .st-socs,.ast .au-sib{border-top:0!important}
 .ast .st-weekf .au-win{border-color:transparent}
+/* v549 (Partha): pricing cards with the numbers from the Pricing page */
+.ast .st-pl{min-height:0;gap:0;padding:28px 26px 26px}
+.ast .st-pl h3{font-size:26px}
+.ast .st-pl__tag{margin:10px 0 0!important;padding:0!important;border:0!important;font-size:14px!important;line-height:1.45;color:rgba(255,255,255,.62)!important;min-height:62px}
+.ast .st-pl__p{display:flex;align-items:baseline;gap:8px;margin-top:22px}
+.ast .st-pl__p b{font:300 clamp(40px,3.6vw,54px)/1 var(--head);letter-spacing:-.04em;color:#fff}
+.ast .st-pl__p sup{font-size:.45em;vertical-align:.9em;margin-right:2px}
+.ast .st-pl__p small{font-size:13px;color:rgba(255,255,255,.55)}
+.ast .st-pl__n{margin:8px 0 0!important;padding:0!important;border:0!important;font-size:12.5px!important;color:rgba(255,255,255,.5)!important}
+.ast .st-pl ul{list-style:none;margin:22px 0 24px;padding:0}
+.ast .st-pl li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--st-line);font-size:14px;color:rgba(255,255,255,.62)}
+.ast .st-pl li b{font-weight:500;color:#fff}
+.ast .st-pl.is-hl li{border-color:rgba(255,255,255,.22);color:rgba(255,255,255,.8)}
+.ast .st-pl .ps-btn{margin-top:auto;justify-content:center;width:100%}
+.ast .st-plk{display:inline-flex;align-items:center;gap:8px;color:#fff;font-weight:500;font-size:15px}
+.ast .st-plk svg{width:16px;height:16px}
