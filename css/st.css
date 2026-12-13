@@ -173,3 +173,5 @@
 .ast .st-trust li{white-space:nowrap;font-size:13.5px}
 @media(max-width:1360px){.ast .st-trust{flex-wrap:wrap;gap:10px 20px}}
 @media(max-width:1360px){.ast .st-trust{display:grid;grid-template-columns:repeat(2,max-content);gap:10px 28px}}
+/* v545 (Partha): the evidence screen stays in view while the left column scrolls, until the section ends */
+@media(min-width:961px){.ast .st-soc{align-items:start!important}.ast .st-soc>.au-split__r{position:sticky;top:110px;align-self:start}}
