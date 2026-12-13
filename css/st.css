@@ -178,3 +178,7 @@
 /* v546 (Partha): more room between the Lucid description and the three items, items sit at the foot of the card */
 @media(min-width:961px){.ast .st-story__v{min-height:420px}.ast .st-story__b{justify-content:space-between;gap:72px;padding:clamp(36px,3.6vw,56px)}}
 @media(max-width:960px){.ast .st-story__b{gap:44px}}
+/* v547 (Partha): no stroke lines in the hero (trust row, around the logo strip) */
+.ast .st-trust{border-top:0!important;padding-top:0!important;margin-top:40px}
+.ast .st-logos,.ast .st-logos .en-mq{border-top:0!important;border-bottom:0!important}
+.ast .st-def{border-top:0!important}
