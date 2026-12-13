@@ -206,4 +206,4 @@ def build(slug,photo):
     open(f'{ROOT}/{slug}.html','w').write(html);print(slug,len(out),'sections')
 if __name__=='__main__':
     for p,ph in PAGES.items():
-        if p!='why-revolte-startups': build(p,ph)  # startups has its own homepage: tools/build_startups.py
+        if p not in ('why-revolte-startups','why-revolte-developers'): build(p,ph)  # own homepages: tools/build_startups.py, tools/build_developers.py
