@@ -205,4 +205,5 @@ def build(slug,photo):
     html=brandify(html)
     open(f'{ROOT}/{slug}.html','w').write(html);print(slug,len(out),'sections')
 if __name__=='__main__':
-    for p,ph in PAGES.items(): build(p,ph)
+    for p,ph in PAGES.items():
+        if p!='why-revolte-startups': build(p,ph)  # startups has its own homepage: tools/build_startups.py

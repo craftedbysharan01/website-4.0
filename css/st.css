@@ -1,0 +1,134 @@
+/* Why Revolte for startups (tools/build_startups.py). Builds on aud.css + ent.css (main has .aud .aent .ast).
+   Backgrounds: assets/startups/bg only (calm Platform-overview-style fields, no orange or red). */
+.ast{--st-line:rgba(255,255,255,.1);--st-mu:rgba(255,255,255,.62)}
+
+/* ---------- hero: copy left, the "This week" screen right, customer logos at the foot ---------- */
+.ast .st-hero{padding:clamp(150px,13.5vw,210px) 0 0!important;background:#0a0a0b}
+.ast .st-hero__g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.04fr);gap:clamp(40px,5vw,88px);align-items:center}
+.ast .st-hero .en-h1{font-size:clamp(44px,5.3vw,84px);max-width:11ch;margin-top:0}
+.ast .st-hero .en-lede{max-width:560px}
+.ast .st-trust{list-style:none;margin:36px 0 0;padding:22px 0 0;border-top:1px solid var(--st-line);display:flex;flex-wrap:wrap;gap:12px 26px}
+.ast .st-trust li{display:flex;align-items:center;gap:9px;font-size:13.5px;color:var(--st-mu)}
+.ast .st-trust .i{width:16px;height:16px;color:#3ccf73;stroke-width:2}
+.ast .st-trust li:last-child .i{color:rgba(255,255,255,.7)}
+.ast .st-trust .bl-seal,.ast .st-trust img,.ast .st-trust svg:not(.i){height:26px;width:auto}
+.ast .st-weekf{margin:0;padding:clamp(22px,3vw,48px)}
+.ast .st-weekf>.x-ph{position:absolute;inset:0;z-index:0;background-size:cover;background-position:center}
+.ast .st-week ul,.ast .st-ev ul{list-style:none;margin:0;padding:6px 0}
+.ast .st-week li,.ast .st-ev li{display:grid;grid-template-columns:32px 92px minmax(0,1fr) auto;align-items:center;gap:14px;padding:14px 18px;border-top:1px solid rgba(255,255,255,.07)}
+.ast .st-week li:first-child,.ast .st-ev li:first-child{border-top:0}
+.ast .st-week .ic,.ast .st-ev .ic{width:32px;height:32px;border-radius:8px;background:rgba(255,255,255,.06);display:grid;place-items:center}
+.ast .st-week .ic .i,.ast .st-ev .ic .i{width:16px;height:16px;color:#fff}
+.ast .st-week .k,.ast .st-ev .k{font:500 10.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.5)}
+.ast .st-week .t{display:flex;flex-direction:column;gap:3px;min-width:0}
+.ast .st-week .t b{font-weight:500;font-size:14.5px;color:#fff}
+.ast .st-week .t small{font-size:12.5px;color:rgba(255,255,255,.55)}
+.ast .st-week li.is-rev{background:rgba(255,255,255,.035)}
+.ast .st-week .rv-btn,.ast .st-ev .rv-btn{display:inline-flex;align-items:center;height:30px;padding:0 14px;border-radius:7px;font-size:12.5px;white-space:nowrap}
+.ast .st-week .rv-btn.pri{background:#fff;color:#0a0a0b;font-weight:500}
+.ast .st-logos{margin-top:clamp(72px,7vw,112px);border-top:1px solid var(--st-line);padding:clamp(36px,4vw,56px) 0!important;background:transparent}
+
+/* ---------- short answer statement ---------- */
+
+/* ---------- what Revolte covers: four cards ---------- */
+.ast .st-cvs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:clamp(36px,4vw,56px)}
+.ast .st-cv{border:1px solid var(--ps-line);border-radius:10px;overflow:hidden;background:#fff;display:flex;flex-direction:column}
+.ast .st-cv__v{position:relative;height:210px;background-size:cover;background-position:center;padding:20px;display:flex;flex-direction:column;justify-content:space-between}
+.ast .st-cv__lg{display:flex;gap:10px}
+.ast .st-lg{width:46px;height:46px;border-radius:10px;background:rgba(255,255,255,.92);display:grid;place-items:center}
+.ast .st-lg svg{width:26px;height:26px}
+.ast .st-cv__q{align-self:flex-start;font-size:12.5px;color:#fff;padding:6px 11px;border-radius:999px;background:rgba(10,10,11,.38);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)}
+.ast .st-cv__b{padding:22px 22px 24px}
+.ast .st-cv__b h3{font:400 24px/1.15 var(--head);letter-spacing:-.02em;margin:0 0 14px}
+.ast .st-cv__b ul{list-style:none;margin:0;padding:0}
+.ast .st-cv__b li{display:flex;gap:10px;align-items:flex-start;padding:11px 0;border-top:1px solid var(--ps-line);font-size:14.5px;line-height:1.45}
+.ast .st-cv__b .au-ck{width:16px;height:16px;flex:none;margin-top:2px;color:#1f9d55}
+.ast .st-cvs .st-cv{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.7,.2,1)}
+.ast .st-cvs.is-in .st-cv{opacity:1;transform:none}
+.ast .st-cvs.is-in .st-cv:nth-child(2){transition-delay:.08s}.ast .st-cvs.is-in .st-cv:nth-child(3){transition-delay:.16s}.ast .st-cvs.is-in .st-cv:nth-child(4){transition-delay:.24s}
+
+/* ---------- where the time goes: master table with icons ---------- */
+.ast .st-tb{width:100%;margin-top:clamp(28px,3vw,44px)}
+.ast .st-tb th[scope=row]{display:table-cell;white-space:normal}
+.ast .st-tb th[scope=row]{padding-right:24px}
+.ast .st-ti{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:8px;background:rgba(255,255,255,.06);margin-right:14px;vertical-align:middle}
+.ast .st-ti .i{width:15px;height:15px;color:#fff}
+.ast .st-tb td>svg{width:16px;height:16px;flex:none;vertical-align:-3px;margin-right:10px}
+.ast .st-tb .st-x{color:rgba(255,255,255,.35)}
+.ast .st-tb .au-ck{color:#3ccf73}
+.ast .st-tb td.a-y{color:#fff!important}
+
+/* ---------- selling to larger customers: evidence screen ---------- */
+.ast .st-soc .au-uic{margin:0}
+.ast .st-ev__s{display:flex;gap:14px;padding:18px 18px 8px;align-items:center}
+.ast .st-ev__s img,.ast .st-ev__s svg,.ast .st-ev__s .bl-seal{height:54px;width:auto}
+.ast .st-ev li{grid-template-columns:32px minmax(0,1fr) auto}
+.ast .st-ev .k{font:500 14.5px var(--body,inherit);text-transform:none;letter-spacing:0;color:#fff}
+
+/* ---------- customers ---------- */
+.ast .st-story{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);border:1px solid var(--ps-line);border-radius:10px;overflow:hidden;margin-top:clamp(32px,3.5vw,52px)}
+.ast .st-story__v{position:relative;min-height:320px;background-size:cover;background-position:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px}
+.ast .st-story__v::before{content:"";position:absolute;inset:0;background:rgba(10,10,11,.22)}
+.ast .st-story__v>*{position:relative}
+.ast .st-story__v .bl-c svg,.ast .st-story__v .bl-img{filter:grayscale(1) brightness(0) invert(1);height:46px;max-width:200px}
+.ast .st-story__v .ps-mono{font-size:11px;color:#fff;opacity:.85}
+.ast .st-story__b{padding:clamp(28px,3.2vw,48px);display:flex;flex-direction:column;justify-content:space-between;gap:28px}
+.ast .st-story__b>p{margin:0;font:300 clamp(20px,1.7vw,25px)/1.4 var(--head);letter-spacing:-.015em}
+.ast .st-story__b dl{margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.ast .st-story__b dl>div{border-top:1px solid var(--ps-line);padding-top:14px}
+.ast .st-story__b dt{font-size:10.5px;color:var(--ps-fa);margin-bottom:8px}
+.ast .st-story__b dd{margin:0;font-size:15px;line-height:1.45}
+.ast .st-also{display:flex;flex-wrap:wrap;align-items:center;gap:18px 36px;margin-top:clamp(28px,3vw,40px);padding-top:24px;border-top:1px solid var(--ps-line)}
+.ast .st-also>.ps-mono{font-size:11px;color:var(--ps-fa)}
+.ast .st-also ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;align-items:center;gap:18px 40px}
+.ast .st-also li{display:flex;align-items:center}
+.ast .st-also .bl-c svg,.ast .st-also .bl-img{filter:grayscale(1) brightness(0);opacity:.72;height:24px;max-width:140px}
+.ast .st-also .st-tx{font:500 18px var(--head);letter-spacing:-.02em;opacity:.72}
+.ast .st-also__m{font-size:14px;color:var(--ps-mu)}
+
+/* ---------- pricing ---------- */
+.ast .st-pls{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:clamp(32px,3.5vw,52px)}
+.ast .st-pl{position:relative;isolation:isolate;overflow:hidden;background:#141416;border:1px solid var(--st-line);border-radius:10px;padding:28px 26px;min-height:230px;display:flex;flex-direction:column;gap:10px}
+.ast .st-pl>.x-ph{position:absolute;inset:0;z-index:-2;background-size:cover;background-position:center}
+.ast .st-pl.is-hl::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(10,10,11,.15),rgba(10,10,11,.55))}
+.ast .st-pl.is-hl{border-color:rgba(255,255,255,.22)}
+.ast .st-pl h3{font:400 30px/1.05 var(--head);letter-spacing:-.03em;margin:0}
+.ast .st-pl .ps-mono{font-size:10.5px;color:rgba(255,255,255,.55)}
+.ast .st-pl p{margin:auto 0 0;padding-top:18px;border-top:1px solid var(--st-line);font-size:15px;line-height:1.5;color:rgba(255,255,255,.82)}
+.ast .st-pl.is-hl p{border-color:rgba(255,255,255,.25);color:#fff}
+.ast .st-plc{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+
+/* ---------- phones and tablets ---------- */
+@media(max-width:1100px){.ast .st-cvs,.ast .st-pls{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:960px){
+ .ast .st-hero__g{grid-template-columns:minmax(0,1fr)}
+ .ast .st-hero .en-h1{max-width:13ch}
+ .ast .st-story{grid-template-columns:1fr}.ast .st-story__v{min-height:220px}
+}
+@media(max-width:640px){
+ .ast .st-hero{padding-top:128px!important}
+ .ast .st-cvs,.ast .st-pls{grid-template-columns:1fr}
+ .ast .st-weekf{padding:14px}
+ .ast .st-week li{grid-template-columns:28px minmax(0,1fr) auto;gap:10px;padding:12px 12px}
+ .ast .st-week .k{display:none}
+ .ast .st-week .ic{width:28px;height:28px}
+ .ast .st-story__b dl{grid-template-columns:1fr}
+ .ast .st-ti{display:none}
+ .ast .st-trust{gap:10px 18px}
+}
+/* fixes after first check */
+.ast .st-hero .en-h1{white-space:normal!important;width:auto!important;overflow-wrap:break-word}
+.ast .st-hero__t{min-width:0}
+.ast .st-hero .en-ctas{justify-content:flex-start!important}
+.ast .st-c{display:flex;align-items:flex-start;gap:10px}
+.ast .st-c>svg{width:16px;height:16px;flex:none;margin-top:3px}
+@media(max-width:700px){
+ .ast .st-week .au-win__s{display:none}
+ .ast .st-tb thead{display:none}
+ .ast .st-tb,.ast .st-tb tbody,.ast .st-tb tr,.ast .st-tb th,.ast .st-tb td{display:block!important;width:100%!important;text-align:left!important}
+ .ast .st-tb tr{padding:20px 0;border-bottom:1px solid var(--st-line)}
+ .ast .st-tb th[scope=row]{padding:0 0 12px!important;border:0!important;font-size:17px;color:#fff!important}
+ .ast .st-tb td{padding:8px 0!important;border:0!important}
+ .ast .st-tb td::before{content:attr(data-l);display:block;font:500 10px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.42);margin-bottom:6px}
+}
+@media(max-width:700px){.ast .st-ev .au-win__s{display:none}.ast .st-pl{min-height:0}}
