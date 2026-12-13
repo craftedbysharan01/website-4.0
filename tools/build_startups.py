@@ -88,7 +88,7 @@ def build():
     story=(f'<article class="st-story"><div class="st-story__v" style="background-image:url({BG}story.jpg)">{logo("Lucid","cust")}<span class="ps-mono">{txt(sh[1])}</span></div>'
            f'<div class="st-story__b"><p>{inner(sp.select_one(".pg-lede"))}</p><dl>{kv}</dl></div></article>')
     hh=f'<div class="ps-cx__head"><span class="ps-mono ps-eb">{txt(sp.select_one(".pg-eb"))}</span><h2 class="ps-h2">{inner(sp.h2)}</h2></div>'
-    out.append(sec(hh+story+f'<div class="st-also"><span class="ps-mono">{pre}</span><ul>{row}</ul><span class="st-also__m">{post}</span></div>',True,'st-cust'))
+    out.append(sec(hh+story,True,'st-cust'))
     # 8 pricing (v549, Partha): simple pricing cards with the numbers from the Pricing page (pricing.html), not the full detail
     s=S[7]
     pz=BS(open(ROOT+'/pricing.html').read(),'html.parser');pl=''
