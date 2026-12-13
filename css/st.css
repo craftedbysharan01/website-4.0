@@ -132,3 +132,18 @@
  .ast .st-tb td::before{content:attr(data-l);display:block;font:500 10px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.42);margin-bottom:6px}
 }
 @media(max-width:700px){.ast .st-ev .au-win__s{display:none}.ast .st-pl{min-height:0}}
+/* v541 (Partha): the whole Startups page runs on the black dark theme */
+.ast .st-cov,.ast .st-start,.ast .st-cust{background:#0a0a0b;color:#fff}
+.ast .st-start,.ast .st-cust,.ast .st-time,.ast .st-price{border-top:1px solid rgba(255,255,255,.06)}
+.ast .st-cv{background:#141416;border-color:var(--st-line)}
+.ast .st-cv__b li{border-color:var(--st-line);color:rgba(255,255,255,.86)}
+.ast .st-cv__b .au-ck{color:#3ccf73}
+.ast .st-story{border-color:var(--st-line);background:#141416}
+.ast .st-story__b dl>div{border-color:var(--st-line)}
+.ast .st-story__b dt{color:rgba(255,255,255,.45)}
+.ast .st-story__b dd{color:rgba(255,255,255,.86)}
+.ast .st-also{border-color:var(--st-line)}
+.ast .st-also>.ps-mono{color:rgba(255,255,255,.45)}
+.ast .st-also .bl-c svg,.ast .st-also .bl-img{filter:grayscale(1) brightness(0) invert(1);opacity:.75}
+.ast .st-also .st-tx{color:#fff}
+.ast .st-also__m{color:rgba(255,255,255,.55)}

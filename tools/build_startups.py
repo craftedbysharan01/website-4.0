@@ -54,7 +54,7 @@ def build():
         li=''.join(f'<li>{CK}<span>{inner(x)}</span></li>' for x in d.select('li'))
         cards+=(f'<article class="st-cv"><div class="st-cv__v" style="background-image:url({BG}{img}.jpg)"><span class="st-cv__lg">{"".join(lg(n) for n in ls)}</span>'
                 f'<span class="st-cv__q">{txt(d.select_one(".a-q"))}</span></div><div class="st-cv__b"><h3>{inner(d.h3)}</h3><ul>{li}</ul></div></article>')
-    out.append(f'<section class="ps-cx au-sec st-cov" id="st-roles"><div class="ps-w">{head(s)}<div class="st-cvs">{cards}</div><p class="ae-line"><span>{txt(s.select_one(".a-illu"))}</span></p></div></section>')
+    out.append(f'<section class="ps-cx au-sec ps-cx--d x-dark dark st-cov" id="st-roles"><div class="ps-w">{head(s)}<div class="st-cvs">{cards}</div><p class="ae-line ae-line--d"><span>{txt(s.select_one(".a-illu"))}</span></p></div></section>')
     # 4 where the time goes: the site's master table, with an icon per task
     s=S[3];t=s.table;ths=[txt(x) for x in t.select('thead th')];TIC=['i-layers','i-refresh','i-shield','i-alert','i-doc'];tr=''
     XS='<svg aria-hidden="true" class="st-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 7l10 10M17 7 7 17"/></svg>'
@@ -69,7 +69,7 @@ def build():
     ticks=''.join('<i class="b"></i>' if k%4==0 else '<i></i>' for k in range(33))
     labs=''.join(f'<span style="left:{k*25}%">{txt(d.select_one(".a-t"))}</span>' for k,d in enumerate(ph))
     lis=''.join(f'<li class="ps-tl__c" style="--x:{k*16}%"><span aria-hidden="true" class="ps-tl__ic">{use(TLI[k])}</span><div class="ps-tl__m"><h3>{inner(d.h3)}</h3><p>{inner(d.p)}</p></div></li>' for k,d in enumerate(ph))
-    out.append(sec(head(s)+f'<div class="ps-tl en-ptl st-tl"><div aria-hidden="true" class="ps-tl__ruler"><div class="ps-tl__ticks">{ticks}</div><div class="ps-tl__labs">{labs}</div></div><ol class="ps-tl__list">{lis}</ol></div>',False,'st-start'))
+    out.append(sec(head(s)+f'<div class="ps-tl en-ptl st-tl"><div aria-hidden="true" class="ps-tl__ruler"><div class="ps-tl__ticks">{ticks}</div><div class="ps-tl__labs">{labs}</div></div><ol class="ps-tl__list">{lis}</ol></div>',True,'st-start'))
     # 6 selling to larger customers: points left, an evidence pack screen with the two seals right
     s=S[5];sp=s.select_one('.a-split')
     EV=[('i-usercheck','Approvals'),('i-term','Tests'),('i-search','Scans'),('i-branch','Changes')]
@@ -88,7 +88,7 @@ def build():
     story=(f'<article class="st-story"><div class="st-story__v" style="background-image:url({BG}story.jpg)">{logo("Lucid","cust")}<span class="ps-mono">{txt(sh[1])}</span></div>'
            f'<div class="st-story__b"><p>{inner(sp.select_one(".pg-lede"))}</p><dl>{kv}</dl></div></article>')
     hh=f'<div class="ps-cx__head"><span class="ps-mono ps-eb">{txt(sp.select_one(".pg-eb"))}</span><h2 class="ps-h2">{inner(sp.h2)}</h2></div>'
-    out.append(sec(hh+story+f'<div class="st-also"><span class="ps-mono">{pre}</span><ul>{row}</ul><span class="st-also__m">{post}</span></div>',False,'st-cust'))
+    out.append(sec(hh+story+f'<div class="st-also"><span class="ps-mono">{pre}</span><ul>{row}</ul><span class="st-also__m">{post}</span></div>',True,'st-cust'))
     # 8 pricing: four plans, Starter on its texture
     s=S[7];pl=''
     for d in s.select('.a-plans > div'):
