@@ -182,3 +182,6 @@
 .ast .st-trust{border-top:0!important;padding-top:0!important;margin-top:40px}
 .ast .st-logos,.ast .st-logos .en-mq{border-top:0!important;border-bottom:0!important}
 .ast .st-def{border-top:0!important}
+/* v548 (Partha, second "remove the stroke line"): no divider lines between the dark sections either */
+.ast .st-start,.ast .st-cust,.ast .st-time,.ast .st-price,.ast .st-cov,.ast .st-socs,.ast .au-sib{border-top:0!important}
+.ast .st-weekf .au-win{border-color:transparent}
