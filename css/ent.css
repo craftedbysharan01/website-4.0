@@ -1051,3 +1051,8 @@
 /* v536 (Partha): white icons in the deployment surfaces; the Revolte mark is a filled shape, not a stroke */
 .aent .en-k__sb .i,.aent .en-k__u .i{color:#fff}
 .aent .en-k__cp .i{width:16px;height:16px;fill:#fff;stroke:none;overflow:visible}
+/* v537: programme logos above the heading, no container; annotations keep only tag and title */
+.aent .ae-camp__lg{display:flex;align-items:center;gap:16px;margin-bottom:22px}
+.aent .ae-camp__lg span{display:inline-flex}
+.aent .ae-camp__lg svg{width:auto;height:34px;display:block}
+.aent .en-wa__a ul{display:none}

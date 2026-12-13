@@ -1,4 +1,4 @@
-import math
+import json,math
 #!/usr/bin/env python3
 """why-revolte.html (Why Revolte for enterprises) on the Solutions (ps5) template, same family as tools/build_audience.py.
 Copy comes verbatim from src/why-revolte.html; the programme tabs and FAQ text below are copied from the Why Revolte artifact's
@@ -15,6 +15,9 @@ def colog(n):
     return logo(base,'cust')+(f'<span class="ae-co__p">· {rest}</span>' if rest else '')
 from build_audience import ROOT,SHELL,ARROW,PLUS,CK,use,icon,inner,txt,head,sec,plist
 PH='background-image:url(assets/img/tx-why-revolte.jpg)'
+# v537 (Partha): the two technologies each programme is about, as coloured logos above the heading (no container)
+CLG=json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','src','ent-camp-logos.json')))
+CLGP=[('spring-icon','java'),('snyk','dependabot'),('jest','playwright'),('java','kotlin-icon')]
 CAMPS=[
  ('Framework upgrades','Spring Boot 2.7 → 3.3 across 140 services',[('Pilot','5 low-risk services',100,'Done'),('Phase 2','6 payments services',100,'Done'),('Phase 3','42 services',38,'In progress'),('Phase 4','87 services',0,'Scheduled')],
   'Builds and test suites pass, and behaviour is unchanged. Existing tests are never edited to make an upgrade pass.','Service owners approve each change. Your Head of Platform approves each new phase.'),
@@ -58,7 +61,7 @@ def build():
     def ann(i,side):
         d=ds[i]
         return (f'<div class="en-wa__a a{i+1} is-{side}"><span class="en-wa__tag"><em>{i+1:02d}</em>{txt(d.select_one(".a-who2"))}</span>'
-                f'<h3>{inner(d.h3)}</h3><ul>{"".join(f"<li>{inner(x)}</li>" for x in d.select("li"))}</ul></div>')
+                f'<h3>{inner(d.h3)}</h3></div>')  # v537 (Partha): the screen carries the points; no bullet pointers beside it
     def row(ic,k,t,sub,st,cls=''):
         return (f'<li class="{cls}"><span class="ic">{use(ic)}</span><span class="k">{k}</span><span class="t"><b>{t}</b><small>{sub}</small></span><span class="st">{st}</span></li>')
     ok=lambda t='Done':f'<i class="ok">{use("i-check")}{t}</i>'
@@ -101,7 +104,8 @@ def build():
              f'<span class="sp"></span><span class="rv-tabs"><i class="on">Phases</i><i>Pull requests</i></span></div>'
              f'<div class="ae-pw__h"><span>Phase</span><span>Scope</span><span>Progress</span><span>Status</span></div><ol>{rows}</ol>'
              f'<div class="ae-pw__f"><span class="ps-mono">What you get</span><p>{GET}</p></div></div>')
-        pan+=(f'<div class="a-tp{" a-on" if i==0 else ""}" role="tabpanel"><div class="ae-camp__l"><h3>{scope}</h3>'
+        lg=''.join(f'<span title="{n}">{CLG[n]}</span>' for n in CLGP[i])
+        pan+=(f'<div class="a-tp{" a-on" if i==0 else ""}" role="tabpanel"><div class="ae-camp__l"><div class="ae-camp__lg">{lg}</div><h3>{scope}</h3>'
               f'<dl class="ae-rl"><dt class="ps-mono">How you know it\'s done</dt><dd>{done}</dd><dt class="ps-mono">Who approves</dt><dd>{sign}</dd></dl></div>'
               f'<div class="ae-camp__r">{uic(scr)}</div></div>')
     sm=s.select_one('.a-sm');a=sm.a;lt=txt(a).replace(' →','');a.extract()
