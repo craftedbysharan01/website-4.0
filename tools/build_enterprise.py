@@ -141,7 +141,8 @@ def build():
     cshot=ct[j0:j1].rstrip()
     while len(re.findall(r'<div\b',cshot))<cshot.count('</div>'): cshot=cshot[:cshot.rindex('</div>')].rstrip()
     w=f'<div class="au-uic en-csf"><div aria-hidden="true" class="x-ph" style="{PH}"></div><div class="en-csf__in">{cshot}</div></div>'
-    out.append(sec(f'<div class="au-split">{head(sp)}<div class="au-split__r">{w}</div></div><div class="ae-below">{plist(sp.select_one(".a-plist"),False)}</div>'))
+    # v535 (Partha): the two points move under the text on the left, as two rows; the screen on the right grows to match. One screen, no scroll.
+    out.append(sec(f'<div class="au-split en-css"><div class="en-css__l">{head(sp)}<div class="ae-below">{plist(sp.select_one(".a-plist"),False)}</div></div><div class="au-split__r">{w}</div></div>',False,'en-cs'))
     # 9 delivery intelligence
     s=S[8];sp=s.select_one('.a-split');sf=sp.select_one('.a-sf');hd=sf.select('.a-sfh span');t=sf.table;ths=[txt(x) for x in t.select('thead th')];rows=''
     for r in t.select('tbody tr'):

@@ -1040,3 +1040,11 @@
 .aent .ae-built p{max-width:none}
 /* pricing box on the sage landscape */
 .aent .ae-price>.x-ph{background-position:center 35%}
+/* v535 (Partha): Context Studio fits one screen. Points sit under the text as two rows; the app screen matches the left column height */
+.aent .en-cs .en-css{align-items:stretch}
+.aent .en-cs .en-css__l{display:flex;flex-direction:column;justify-content:center}
+.aent .en-cs .en-css__l .ae-below{margin-top:clamp(28px,3vw,40px);padding:0;border:0}
+.aent .en-cs .en-css__l .ae-below>*{grid-template-columns:1fr!important;margin:0}
+.aent .en-cs .au-split__r{display:flex}
+.aent .en-cs .en-csf{height:auto;min-height:clamp(420px,38vw,560px);flex:1}
+@media (max-width:900px){.aent .en-cs .en-csf{min-height:360px}}
