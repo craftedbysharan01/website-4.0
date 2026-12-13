@@ -147,3 +147,24 @@
 .ast .st-also .bl-c svg,.ast .st-also .bl-img{filter:grayscale(1) brightness(0) invert(1);opacity:.75}
 .ast .st-also .st-tx{color:#fff}
 .ast .st-also__m{color:rgba(255,255,255,.55)}
+/* v542 (Partha): Goal / Workflows / Control with lines between them, label and text the same size, small icon before the label */
+.ast .st-story__b dl{gap:0}
+.ast .st-story__b dl>div{border-top:0!important;padding:0 22px;border-left:1px solid var(--st-line)}
+.ast .st-story__b dl>div:first-child{padding-left:0;border-left:0}
+.ast .st-story__b dt{display:flex;align-items:center;gap:8px;font:500 15px/1.45 var(--body,inherit)!important;letter-spacing:0;text-transform:none;color:#fff!important;margin-bottom:6px}
+.ast .st-story__b dt .i{width:14px;height:14px;color:rgba(255,255,255,.6);flex:none}
+.ast .st-story__b dd{font-size:15px;color:rgba(255,255,255,.62)!important}
+/* "Also used by" row aligned on one line: label, equal-height logos, "and more." */
+.ast .st-also{flex-wrap:nowrap;align-items:center;gap:40px}
+.ast .st-also>.ps-mono{flex:none;line-height:1}
+.ast .st-also ul{flex:1;flex-wrap:nowrap;justify-content:space-between;align-items:center;gap:32px}
+.ast .st-also li{height:28px;align-items:center}
+.ast .st-also .bl-c svg,.ast .st-also .bl-img{height:22px!important;width:auto;max-width:130px;object-fit:contain;display:block}
+.ast .st-also .bl-img.bl-swimlab{height:26px!important}
+.ast .st-also .st-tx{font-size:19px;line-height:28px;opacity:.75}
+.ast .st-also__m{flex:none;line-height:1}
+@media(max-width:760px){
+ .ast .st-story__b dl>div{padding:14px 0 0;border-left:0;border-top:1px solid var(--st-line)!important;margin-top:14px}
+ .ast .st-story__b dl>div:first-child{border-top:0!important;margin-top:0;padding-top:0}
+ .ast .st-also{flex-wrap:wrap;gap:18px}.ast .st-also ul{flex-wrap:wrap;justify-content:flex-start;gap:20px 32px;flex-basis:100%}
+}

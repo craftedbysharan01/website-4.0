@@ -81,7 +81,7 @@ def build():
     s=S[6];sp=s.select_one('.a-split');sf=sp.select_one('.a-sf');sh=sf.select('.a-sfh span')
     kv=''
     for d in sf.select('.a-sfb > div'):
-        l=txt(d.select_one('.a-lab'));d.select_one('.a-lab').extract();kv+=f'<div><dt class="ps-mono">{l}</dt><dd>{txt(d)}</dd></div>'
+        l=txt(d.select_one('.a-lab'));d.select_one('.a-lab').extract();kv+=f'<div><dt>{use({"Goal":"i-trend","Workflows":"i-split","Control":"i-usercheck"}.get(l,"i-check"))}{l}</dt><dd>{txt(d)}</dd></div>'
     also=sp.select_one('.a-trustline');names=[x.strip() for x in txt(also.b).split(',')]
     pre=txt(also).split(names[0])[0].strip();post=txt(also).split(names[-1])[-1].strip()
     row=''.join(f'<li>{logo(n,"cust")}</li>' if n!='Fieldpro' else f'<li class="st-tx">{n}</li>' for n in names)
