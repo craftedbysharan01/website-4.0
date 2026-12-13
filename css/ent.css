@@ -1062,3 +1062,8 @@
 /* pricing: calm field, darker toward the text so the copy leads */
 .aent .ae-price::after{background:linear-gradient(180deg,rgba(10,10,11,.45),rgba(10,10,11,.82))}
 .aent .en-cs .ae-below .au-list{border-top:0!important}
+/* v539 (Partha): programme title in at most two lines (smaller, wider), and a thin line between "How you know it's done" and "Who approves" */
+.aent .au-solx .ae-camp__l h3{max-width:none;font-size:clamp(24px,2.1vw,32px);line-height:1.12;text-wrap:balance}
+.aent .ae-rl{gap:0}
+.aent .ae-rl dt{padding-top:20px;border-top:1px solid rgba(255,255,255,.1);margin-bottom:10px}
+.aent .ae-rl dd{margin:0 0 20px}
