@@ -1056,3 +1056,9 @@
 .aent .ae-camp__lg span{display:inline-flex}
 .aent .ae-camp__lg svg{width:auto;height:34px;display:block}
 .aent .en-wa__a ul{display:none}
+/* v538 (Partha): no green outline on the agent rule; no line above the first Context Studio point */
+.aent .en-agent{border-color:var(--en-line)}
+.aent .en-cs .ae-below .au-list>li:first-child,.aent .en-cs .ae-below .au-list>*:first-child{border-top:0!important}
+/* pricing: calm field, darker toward the text so the copy leads */
+.aent .ae-price::after{background:linear-gradient(180deg,rgba(10,10,11,.45),rgba(10,10,11,.82))}
+.aent .en-cs .ae-below .au-list{border-top:0!important}

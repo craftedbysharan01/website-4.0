@@ -236,7 +236,7 @@ def deployment(s, txt, inner, head, use):
               ('i-shield', 'Control plane'), ('i-box', 'Agent sandboxes'), ('i-gh', 'Your code')))
           + f'<span class="en-k__foot">{I("i-lock")}Nothing leaves your network</span></span>')
     vis = [v1, v2, v3, v4]
-    BG = ['assets/ent/bg/dep1.jpg', 'assets/ent/bg/dep2.jpg', 'assets/ent/bg/dep3.jpg', 'assets/ent/bg/dep4.jpg']
+    BG = ['assets/ent/bg/cloud.jpg', 'assets/ent/bg/dep2.jpg', 'assets/ent/bg/dep3.jpg', 'assets/ent/bg/dep4.jpg']
     cards = ''
     for i, d in enumerate(s.select('.a-dpgrid > div')):
         cards += (f'<article class="en-dk"><div class="en-dk__v" style="background-image:url({BG[i]})" aria-hidden="true">{vis[i]}</div>'
