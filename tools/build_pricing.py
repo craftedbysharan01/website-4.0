@@ -154,14 +154,11 @@ body=f'''
 <div class="ps-w pz-hx__g">
 <div class="pz-hx__t"><span class="pz-pill">Outcome-based pricing</span>
 <h1 class="gx-h1">Priced per service. <br/>Unlimited users<span class="fs">.</span></h1>
-<p class="gx-lede">Priced per service, with unlimited users on every plan.</p>
-<div class="pz-bill pz-bill--hx"><p>Prices in USD. Annual billing saves 20%.</p>
+<div class="pz-bill pz-bill--hx">
 <div aria-label="Billing period" class="pz-tg" role="group"><button aria-pressed="false" data-bill="m" type="button">Monthly</button><button aria-pressed="true" data-bill="a" type="button">Annual <em>Save 20%</em></button></div></div>
 </div>
 </div>
-</section>
-<section class="pz-plans" id="plans">
-<div class="ps-w">
+<div class="ps-w pz-plans pz-plans--hx" id="plans">
 <div class="pz-panel"><div class="pz-cards">{"".join(card(p,i) for i,p in enumerate(PLANS))}</div></div>
 </div>
 </section>

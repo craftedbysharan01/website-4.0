@@ -605,3 +605,14 @@ header.nav:not(.away)~main#p-gloss.prc .pz-tbl:not(.pz-tbl--mx) thead th{top:60p
 #p-gloss.prc .pz-est--w .pz-est__f{flex-direction:row;justify-content:space-between;align-items:flex-end;padding-top:18px}
 #p-gloss.prc .pz-est--w .pz-est__pr{align-items:flex-end;text-align:right}}
 #p-gloss.prc .pz-est--w{border-radius:0}
+/* v627 (Partha): hero holds the title, the billing toggle and the four plan cards down to their Get started buttons;
+   a light nature gradient flows top to bottom behind it (seen in the side space); no lede, no USD line; no black ring on Growth */
+#p-gloss.prc .pz-hx{padding:clamp(104px,8.5vw,128px) 0 clamp(56px,5vw,80px)!important;background:#fff url(../assets/img/pz-hero-nature.jpg) center top/cover no-repeat!important}
+#p-gloss.prc .pz-hx__t .gx-h1{font-size:clamp(40px,4.4vw,64px)!important}
+#p-gloss.prc .pz-hx__t .pz-pill{margin-bottom:18px}
+#p-gloss.prc .pz-bill--hx{margin-top:26px!important}
+#p-gloss.prc .pz-plans--hx{background:none!important;padding-top:0!important;padding-bottom:0!important;margin-top:clamp(32px,3.2vw,44px)}
+#p-gloss.prc .pz-card.is-rec{box-shadow:none!important}
+#p-gloss.prc .pz-hx .pz-pill{background:rgba(255,255,255,.55);border-color:rgba(10,10,11,.12)}
+#p-gloss.prc .pz-hx .pz-tg{background:rgba(255,255,255,.7);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+#p-gloss.prc .pz-plans--hx{padding-left:var(--ps-g)!important;padding-right:var(--ps-g)!important}
