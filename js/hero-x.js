@@ -93,7 +93,7 @@
  function node(kind,k,title,sub,rows,cls){var d=el('hk-node '+(cls||''));
   d.innerHTML='<header><span class="kk kk-'+kind+'">'+ic(k)+'</span>'+kind.charAt(0).toUpperCase()+kind.slice(1)+'<i class="st"></i></header><div class="in"><b>'+title+'</b><span>'+sub+'</span>'+(rows?'<dl>'+rows.map(function(r){return '<dt>'+r[0]+'</dt><dd>'+r[1]+'</dd>'}).join('')+'</dl>':'')+'</div>';return d}
  function place(d,x,y){d.style.left=x;d.style.top=y;return d}
- function wires(st,pairs){ // pairs: [elA, sideA, elB|point, sideB]
+ function wires(st,pairs,ortho){ // pairs: [elA, sideA, elB|point, sideB]
   var ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg');svg.setAttribute('class','hk-wire');st.insertBefore(svg,st.children[1]||null);
   function pt(e,s){if(e.x!==undefined)return [e.x*st.clientWidth,e.y*st.clientHeight];var a=st.getBoundingClientRect(),r=e.getBoundingClientRect(),x=r.left-a.left,y=r.top-a.top;
    return s==='r'?[x+r.width,y+r.height/2]:s==='l'?[x,y+r.height/2]:s==='b'?[x+r.width/2,y+r.height]:[x+r.width/2,y]}
@@ -101,6 +101,8 @@
    pairs.forEach(function(p,i){var A=pt(p[0],p[1]),B=pt(p[2],p[3]),dx=Math.max(40,Math.abs(B[0]-A[0])*.5),v=(p[1]==='b'||p[1]==='t');
     var c1=v?[A[0],A[1]+(p[1]==='b'?1:-1)*Math.abs(B[1]-A[1])*.5]:[A[0]+(p[1]==='l'?-dx:dx),A[1]],c2=(p[3]==='t'||p[3]==='b')?[B[0],B[1]+(p[3]==='t'?-1:1)*Math.abs(B[1]-A[1])*.5]:[B[0]+(p[3]==='l'?-dx:dx),B[1]];
     var d='M'+A+' C'+c1+' '+c2+' '+B;
+    if(ortho){var my=Math.round((A[1]+B[1])/2),sx=B[0]>A[0]?1:-1,r=Math.min(10,Math.abs(B[0]-A[0])/2,Math.abs(B[1]-A[1])/4);
+     d=Math.abs(B[0]-A[0])<2?('M'+A+' L'+B):('M'+A+' L'+A[0]+','+(my-r)+' Q'+A[0]+','+my+' '+(A[0]+sx*r)+','+my+' L'+(B[0]-sx*r)+','+my+' Q'+B[0]+','+my+' '+B[0]+','+(my+r)+' L'+B);}
     svg.insertAdjacentHTML('beforeend','<path class="w" d="'+d+'"/><path class="f" pathLength="100" style="animation-delay:'+(-i*1.3)+'s" d="'+d+'"/><circle cx="'+A[0]+'" cy="'+A[1]+'" r="3.2"/><circle cx="'+B[0]+'" cy="'+B[1]+'" r="3.2"/>')})}
   requestAnimationFrame(function(){requestAnimationFrame(draw)});var ro=new ResizeObserver(draw);ro.observe(st);addEventListener('resize',draw);
   return function(){ro.disconnect();removeEventListener('resize',draw)}}
@@ -114,7 +116,7 @@
   var s=el('hx-side');st.appendChild(s);
   // v651: uneven, one-sided chain; left reads, right dissolves into the background (not mirrored)
   var P=[['3.4%','13%',1,.17,''],['-74px','39%',.9,.14,''],['8.6%','62%',.8,.11,''],['1.6%','84%',.7,.08,''],['calc(100% - 176px)','22%',.8,.07,'hk-fo'],['86.5%','57%',.66,.045,'hk-fo']],N=P.map(function(p,i){var n=place(shell(),p[0],p[1]);n.style.setProperty('--s',p[2]);n.style.setProperty('--o',p[3]);if(p[4])n.classList.add(p[4]);n.style.animationDelay=(-i*2.3)+'s';s.appendChild(n);return n});
-  var w=wires(s,[[N[0],'b',N[1],'t'],[N[1],'b',N[2],'t'],[N[2],'b',N[3],'t']]),w2=wires(s,[[N[4],'b',N[5],'t']]);var sv=s.querySelectorAll('svg.hk-wire');sv[0]&&sv[0].classList.add('hk-fo');
+  var w=wires(s,[[N[0],'b',N[1],'t'],[N[1],'b',N[2],'t'],[N[2],'b',N[3],'t']],1),w2=wires(s,[[N[4],'b',N[5],'t']],1);var sv=s.querySelectorAll('svg.hk-wire');sv[0]&&sv[0].classList.add('hk-fo');
   return all(f,w,w2)};
  // 72 Horizon: a planet-scale arc of light below the logos, sparse stars, a slow dawn
  C[72]=function(st){var f=base(st,'hk-hz');dots(st,[['4%','6%','30%','40%'],['68%','10%','28%','36%']]);
