@@ -3240,3 +3240,11 @@ section.pov .thesis .side b{color:#0a0a0b!important}
 section.pov .more{color:#0a0a0b!important}
 /* v669 (Partha): no black vignette, no blur on the Operating model card texture */
 #om.p-field::before{filter:none!important;background:linear-gradient(rgba(10,10,11,.1),rgba(10,10,11,.1)),url(../assets/img/tx-context-studio.jpg) 50% 50%/cover!important}
+/* v674 (Partha): make the prompt the obvious first action: soft light ring + lift, focus glow, keyboard hint, text cursor on the whole box */
+.hero .prompt{cursor:text;box-shadow:0 0 0 1px rgba(255,255,255,.55),0 0 0 8px rgba(255,255,255,.12),0 30px 80px -20px rgba(0,0,0,.45)!important;transition:box-shadow .35s ease,transform .35s ease!important}
+.hero .prompt:focus-within{box-shadow:0 0 0 1px #fff,0 0 0 10px rgba(255,255,255,.22),0 36px 90px -20px rgba(0,0,0,.5)!important}
+.hero .prompt{position:relative}
+.hero .prompt .phint{position:absolute;left:22px;bottom:22px;font-size:13px;color:#8a8a8f;display:inline-flex;align-items:center;gap:6px;pointer-events:none}
+.hero .prompt .phint kbd{font:500 11px/1 var(--mono,ui-monospace,monospace);padding:4px 6px;border-radius:4px;background:#f1f1f2;border:1px solid #e4e4e6;color:#55585e}
+.hero .chips .chip{opacity:.85}
+@media (max-width:700px){.hero .prompt .phint{display:none}}

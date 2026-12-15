@@ -325,3 +325,7 @@ addEventListener('load',()=>ScrollTrigger.refresh());
 })();
 /* Book a demo popup + contact links, site wide */
 (function(){var s=document.createElement('script');s.src='js/demo.js';s.defer=true;document.head.appendChild(s)})();
+/* v674 (Partha: the prompt must pull people in): after the intro, put the caret in the prompt on desktop, and click anywhere on the box to type */
+(function(){var pr=document.getElementById('prompt'),pi=document.getElementById('pin');if(!pr||!pi)return;
+ pr.addEventListener('mousedown',function(e){if(e.target.closest('a,button'))return;if(e.target!==pi){e.preventDefault();pi.focus({preventScroll:true})}});
+ if(matchMedia('(pointer:fine)').matches)setTimeout(function(){if(scrollY<120&&document.activeElement===document.body)pi.focus({preventScroll:true})},2300)})();

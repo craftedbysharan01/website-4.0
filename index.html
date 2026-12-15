@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Stack+Sans+Headline:wght@300;400&family=Geist+Mono:wght@400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/home.css?v=669">
+<link rel="stylesheet" href="css/home.css?v=674">
 <link rel="stylesheet" href="css/mobile.css">
 <link rel="stylesheet" href="css/hero-x.css?v=672">
 </head>
@@ -33,7 +33,7 @@
     <h1 id="h1">Your always-on software factory</h1>
     <div class="prompt hi" id="prompt">
       <label class="pinw"><textarea id="pin" class="pin" rows="1" placeholder="Describe the work…" aria-label="Describe the work for Revolte"></textarea></label>
-      <a class="btn btn-red psend" href="#start" aria-label="Start building"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /></svg></a>
+      <span class="phint" aria-hidden="true"><kbd>Enter</kbd> to start</span><a class="btn btn-red psend" href="#start" aria-label="Start building"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /></svg></a>
     </div>
     <div class="chips">
       <button class="chip hi" data-p="Plan a feature"><svg aria-hidden="true" class="ic" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" viewbox="0 0 24 24"><rect height="4" rx="1" ry="1" width="8" x="8" y="2"></rect> <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path> <path d="M12 11h4"></path> <path d="M12 16h4"></path> <path d="M8 11h.01"></path> <path d="M8 16h.01"></path></svg>Plan a feature</button>
@@ -308,7 +308,7 @@
 <script src="js/hero-field.js" defer></script>
 <script src="js/hero-ascii.js" defer></script>
 <script src="js/hero-x.js?v=673" defer></script>
-<script src="js/home.js"></script>
+<script src="js/home.js?v=674"></script>
 <script>(function(){var e=document.querySelector('.pv');if(!e)return;if(!('IntersectionObserver' in window)){e.classList.add('in');return}new IntersectionObserver(function(x,o){x.forEach(function(y){if(y.isIntersecting){e.classList.add('in');o.disconnect()}})},{threshold:.35}).observe(e)})();</script><script>(function(){var q=document.getElementById('qs');if(!q)return;var w=q.parentNode;function u(){w.classList.toggle('end',q.scrollTop+q.clientHeight>=q.scrollHeight-4);w.classList.toggle('top',q.scrollTop>4)}q.addEventListener('scroll',u,{passive:true});addEventListener('resize',u);q.addEventListener('click',function(){setTimeout(u,450)});u()})();</script>
 <script>
 (function(){var pool=document.getElementById('igpool');var tiles=[].slice.call(document.querySelectorAll('.ig-fig .ig-rot'));if(!pool||!tiles.length||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
