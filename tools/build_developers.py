@@ -125,7 +125,7 @@ def build():
         btn=f'<a class="ps-btn {"ps-btn--w" if k==0 else "ps-btn--d"} dv-qa__b" href="{href}">{h3} {ARROW}</a>'
         st+=(f'<li class="{"is-next" if k==0 else ""}"><span class="dv-qa__n">{k+1}</span><div class="dv-qa__t"><span class="ps-mono">{lab}</span>'
              f'<h3>{inner(d.h3)}</h3><p>{inner(d.p)}</p></div>{btn}</li>')
-    out.append(sec(f'<div class="dv-qs2"><div class="dv-qs2__h">{head(s)}</div><div class="dv-quick"><div aria-hidden="true" class="x-ph" style="background-image:url({BG}quick.jpg)"></div><ol class="dv-qa">{st}</ol></div></div>',True,'dv-qs'))
+    out.append(sec(f'<div class="dv-qs2"><div class="dv-qs2__h">{head(s)}</div><div class="dv-quick"><div aria-hidden="true" class="x-ph" style="background-image:url({BG}getstarted.jpg)"></div><ol class="dv-qa">{st}</ol></div></div>',True,'dv-qs'))
     # 11 FAQ
     s=S[10];qs=''
     for q_,a in re.findall(r'\{\{Q\|(.*?)\|(.*?)\}\}',str(s)):
