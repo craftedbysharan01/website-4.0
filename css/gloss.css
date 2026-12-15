@@ -829,3 +829,6 @@
 #p-gloss .gx-tabs--line .gx-tab.is-on{color:#fff;box-shadow:inset 0 -2px 0 #FF473A}
 #p-gloss .gx-tabs--line .gx-tab:focus-visible{outline:2px solid rgba(255,255,255,.7);outline-offset:4px}
 @media (max-width:900px){#p-gloss .gx-tabs--line{gap:24px}}
+
+/* Dec 15 (Partha): hero background image at 50% opacity (half washed to white) */
+#p-gloss .gx-gb--l{background:linear-gradient(rgba(255,255,255,.5),rgba(255,255,255,.5)),#fff url(../assets/glossary/hero-c.jpg?v2) center/cover}
