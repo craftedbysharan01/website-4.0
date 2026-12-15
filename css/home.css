@@ -3056,3 +3056,5 @@ section.dark,section.x-dark,footer.dark,.ps5 .ps-def,.ps5 .ps-proof,.ps5 .ps-und
 /* v617 (Partha): Resources headings sit closer to their links; Why Revolte trust strip gets more room above and below */
 .nav .mega.m3 .mcol .ph{padding-bottom:0!important;margin-bottom:-12px!important}
 .nav .mega .mtrust{padding-top:44px!important;padding-bottom:30px!important}
+/* v618 (Partha): tx-platform.jpg is BANNED in the Platform menu card; no header line in the card. Background = Harness landscape (night valley, light trails) */
+.nav .mega.m1:not(.m5) .mfeat.mfx,.nav .mega.m1:not(.m5) .mfeat.mfx:hover{background:linear-gradient(180deg,rgba(8,8,9,.12),rgba(8,8,9,.55)),#0b0b0c url(../assets/img/harness.jpg) 50% 55%/cover no-repeat!important}
