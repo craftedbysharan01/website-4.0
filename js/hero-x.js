@@ -3,7 +3,7 @@
    pause when the hero is off screen and draw a single still frame under prefers-reduced-motion.
    Remove this file and css/hero-x.css's unused concepts once one is chosen. */
 (function(){
- var N={0:'Current',2:'Paper',11:'Image'},K=[0,2,11]; /* v610 (Partha): the seven extra backgrounds were rejected; Image is the strongest */ /* v598 (Partha): Drift and concepts 3-10 removed for good; new variations get new ids */
+ var N={0:'Current',2:'Paper',11:'Purple',41:'Teal',42:'Ocean',43:'Slate',44:'Rose',45:'Indigo',46:'Dusk',47:'Mist',48:'Graphite',49:'Forest'},K=[11,41,42,43,44,45,46,47,48,49,0,2]; /* v626 (Partha): ten background options, all from the Platform hero texture family (tx-platform excluded) */ /* v610 (Partha): the seven extra backgrounds were rejected; Image is the strongest */ /* v598 (Partha): Drift and concepts 3-10 removed for good; new variations get new ids */
  var hero=document.querySelector('.hero'),bg=hero&&hero.querySelector('.bg');if(!bg)return;
  var RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
  var stage=null,stop=null,cur=11,vis=true;
@@ -58,6 +58,8 @@
    rows.forEach(function(r,k){r.classList.toggle('is-done',k<i);r.classList.toggle('is-on',k===i)});i++},ms);return function(){clearInterval(t)}}
  // 11 Image: one photo behind the current layout (swap the file to change it)
  C[11]=function(st){st.classList.add('hx-pho');st.append(el('im'),el('sc'));return fitTo(st)};
+ var TX={41:'context-studio',42:'idp',43:'integrations',44:'delivery-intelligence',45:'why-revolte',46:'solutions',47:'workflows',48:'contact',49:'governance'};
+ Object.keys(TX).forEach(function(k){C[k]=function(st){st.classList.add('hx-pho');var im=el('im');im.style.backgroundImage='url(assets/img/tx-'+TX[k]+'.jpg)';st.append(im,el('sc'));return fitTo(st)}});
  // v608 (Partha): BACKGROUND variations only; the layout never changes. Each is a different thing a hero background can be.
  function simple(cls,html,isLight){return function(st){st.classList.add(cls);if(html)st.innerHTML=html;var f=fitTo(st),l=isLight?light(true):null;return function(){f();l&&l()}}}
  C[31]=simple('hx-noir','<i class="g"></i>');                         // material: black, grey light, grain
@@ -74,14 +76,14 @@
 
  /* ---------- review switcher ---------- */
  var q=new URLSearchParams(location.search).get('hero');
- try{var s=localStorage.getItem('rv-hero3');if(s!==null)cur=+s}catch(e){}
+ try{var s=localStorage.getItem('rv-hero4');if(s!==null)cur=+s}catch(e){}
  if(q!==null&&!isNaN(+q))cur=+q;
  var sw=document.createElement('nav');sw.className='hx-sw';sw.setAttribute('aria-label','Hero concepts');
- sw.innerHTML='<span>Hero</span>'+K.map(function(i,j){return '<button type="button" data-i="'+i+'">'+(j?j+' ':'')+N[i]+'</button>'}).join('');
+ sw.innerHTML='<span>Hero</span>'+K.map(function(i,j){return '<button type="button" data-i="'+i+'">'+(j+1)+' '+N[i]+'</button>'}).join('');
  document.body.appendChild(sw);
- function set(i){if(K.indexOf(i)<0)i=11;cur=i;document.documentElement.setAttribute('data-hero',cur);mount(cur);
+ function set(i){if(K.indexOf(i)<0)i=11;cur=i;document.documentElement.setAttribute('data-hero',TX[cur]?11:cur);mount(cur);
   [].forEach.call(sw.querySelectorAll('button'),function(b){var on=+b.dataset.i===cur;b.setAttribute('aria-pressed',on);if(on&&b.scrollIntoView)b.scrollIntoView({block:'nearest',inline:'nearest'})});
-  try{localStorage.setItem('rv-hero3',cur)}catch(e){}
+  try{localStorage.setItem('rv-hero4',cur)}catch(e){}
   var u=new URL(location.href);u.searchParams.set('hero',cur);history.replaceState(null,'',u)}
  sw.addEventListener('click',function(e){var b=e.target.closest('button');if(b)set(+b.dataset.i)});
  document.addEventListener('keydown',function(e){if(e.metaKey||e.ctrlKey||e.altKey||e.defaultPrevented)return;var t=e.target;if(t&&(t.isContentEditable||/INPUT|TEXTAREA|SELECT/.test(t.tagName)))return;

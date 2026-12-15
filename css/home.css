@@ -3149,3 +3149,9 @@ section.dark,section.x-dark,footer.dark,.ps5 .ps-def,.ps5 .ps-proof,.ps5 .ps-und
 .mwc__lt .tr .w2{stroke-width:3.5;opacity:.5}
 .mwc__lt .tr .w3{stroke-width:1.6}
 .mwc__lt .lq{stroke-width:1.6}
+/* v626 (Partha): prompt send button is a square, sits closer to the right edge, no orange: grey while empty, black once typed */
+.hero .prompt,.hero .prompt:focus-within{padding-right:12px!important;padding-bottom:12px!important}
+.hero .prompt .psend,.hero .prompt .psend.btn-red{width:40px!important;height:40px!important;margin:0!important;border-radius:8px!important;background:#ececec!important;color:#8a8a8f!important;border:0!important;box-shadow:none!important;transition:background .2s,color .2s}
+.hero .prompt .psend svg,.hero .prompt .psend .ic{stroke:currentColor!important;color:inherit!important;width:18px;height:18px}
+.hero .prompt:has(.pin.typed) .psend,.hero .prompt:has(.pin:not(:placeholder-shown)) .psend,.hero .prompt .psend:hover{background:#0a0a0b!important;color:#fff!important}
+@media (max-width:700px){.hero .prompt,.hero .prompt:focus-within{padding-right:10px!important;padding-bottom:10px!important}.hero .prompt .psend{width:38px!important;height:38px!important}}
