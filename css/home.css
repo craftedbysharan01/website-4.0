@@ -3289,3 +3289,11 @@ section.pov .more{color:#0a0a0b!important}
 /* v684 (Partha): the card photo showed through the 1px border as a light line beside the dark text overlay; keep the photo inside the border */
 .nav .mega .mwy>a.mwc,.nav .mega .mwy>a.mwc:hover{background-clip:padding-box!important;-webkit-background-clip:padding-box!important;border-color:rgba(255,255,255,.08)!important}
 .nav .mega .mwy>a.mwc .mwc__x::before{border-radius:0 0 7px 7px}
+/* v685 (Partha): a blinking type cursor always sits before the placeholder, inviting the visitor to type */
+.hero .prompt .pinw{position:relative}
+.hero .prompt .pcaret{position:absolute;left:0;top:3px;width:2px;height:22px;border-radius:1px;background:#fff;pointer-events:none;animation:pcBlink 1.06s steps(1,end) infinite}
+.hero .prompt .pin:placeholder-shown{text-indent:9px}
+.hero .prompt .pin:focus{text-indent:0}
+.hero .prompt:focus-within .pcaret,.hero .prompt.has .pcaret,.hero .prompt:has(.pin:not(:placeholder-shown)) .pcaret{display:none}
+@keyframes pcBlink{0%{opacity:1}50%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.hero .prompt .pcaret{animation:none}}
