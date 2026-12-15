@@ -260,3 +260,6 @@
 .adv .dv-stat__v{justify-content:flex-end}
 .adv .dv-dots{grid-template-columns:none;grid-template-rows:repeat(2,auto);grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);max-width:440px;width:100%;gap:6px}
 @media (max-width:1100px){.adv .dv-stat{grid-template-columns:1fr}.adv .dv-stat__v{justify-content:flex-start}.adv .dv-stat__t span{white-space:normal}}
+/* v565 (Partha): no top line on the first row of the "never does" list */
+.adv .dv-nv li:first-child{border-top:0;padding-top:0}
+@media (min-width:961px){.adv .dv-nv li:nth-child(-n+3){border-top:0;padding-top:0}}
