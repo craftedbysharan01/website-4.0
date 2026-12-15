@@ -96,12 +96,13 @@
  function wires(st,pairs,ortho){ // pairs: [elA, sideA, elB|point, sideB]
   var ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg');svg.setAttribute('class','hk-wire');st.insertBefore(svg,st.children[1]||null);
   function pt(e,s){if(e.x!==undefined)return [e.x*st.clientWidth,e.y*st.clientHeight];var a=st.getBoundingClientRect(),r=e.getBoundingClientRect(),x=r.left-a.left,y=r.top-a.top;
-   if(s==='B'||s==='T')return [x+r.width*.72,s==='B'?y+r.height:y];if(s==='l35')return [x-130,y+r.height*.35];return s==='r'?[x+r.width,y+r.height/2]:s==='l'?[x,y+r.height/2]:s==='b'?[x+r.width/2,y+r.height]:[x+r.width/2,y]}
+   if(s==='B'||s==='T')return [x+r.width*.72,s==='B'?y+r.height:y];if(s==='l35')return [x-130,y+r.height*.35];if(s==='b30')return [x+r.width*.3,y+r.height];return s==='r'?[x+r.width,y+r.height/2]:s==='l'?[x,y+r.height/2]:s==='b'?[x+r.width/2,y+r.height]:[x+r.width/2,y]}
   function draw(){svg.innerHTML='';svg.setAttribute('viewBox','0 0 '+st.clientWidth+' '+st.clientHeight);
-   pairs.forEach(function(p,i){var A=pt(p[0],p[1]),B=p[3]==='X'?[st.clientWidth+24,A[1]]:pt(p[2],p[3]),dx=Math.max(40,Math.abs(B[0]-A[0])*.5),v=(p[1]==='b'||p[1]==='t');
+   pairs.forEach(function(p,i){var A=pt(p[0],p[1]),B=(p[3]==='X'||p[3]==='X2')?[st.clientWidth+24,A[1]]:pt(p[2],p[3]),dx=Math.max(40,Math.abs(B[0]-A[0])*.5),v=(p[1]==='b'||p[1]==='t');
     var c1=v?[A[0],A[1]+(p[1]==='b'?1:-1)*Math.abs(B[1]-A[1])*.5]:[A[0]+(p[1]==='l'?-dx:dx),A[1]],c2=(p[3]==='t'||p[3]==='b')?[B[0],B[1]+(p[3]==='t'?-1:1)*Math.abs(B[1]-A[1])*.5]:[B[0]+(p[3]==='l'?-dx:dx),B[1]];
     var d='M'+A+' C'+c1+' '+c2+' '+B;
-    if(ortho){var my=Math.round((A[1]+B[1])/2),sx=B[0]>A[0]?1:-1,r=Math.min(10,Math.abs(B[0]-A[0])/2,Math.abs(B[1]-A[1])/4);
+    if(p[3]==='X2'){var Y=A[1]+64;B=[st.clientWidth+24,Y];d='M'+A+' L'+A[0]+','+(Y-10)+' Q'+A[0]+','+Y+' '+(A[0]+10)+','+Y+' L'+B;}
+    if(ortho&&p[3]!=='X2'){var my=Math.round((A[1]+B[1])/2),sx=B[0]>A[0]?1:-1,r=Math.min(10,Math.abs(B[0]-A[0])/2,Math.abs(B[1]-A[1])/4);
      d=Math.abs(B[0]-A[0])<2?('M'+A+' L'+B):('M'+A+' L'+A[0]+','+(my-r)+' Q'+A[0]+','+my+' '+(A[0]+sx*r)+','+my+' L'+(B[0]-sx*r)+','+my+' Q'+B[0]+','+my+' '+B[0]+','+(my+r)+' L'+B);}
     svg.insertAdjacentHTML('beforeend','<path class="w" d="'+d+'"/><path class="f" pathLength="100" style="animation-delay:'+(-i*1.3)+'s" d="'+d+'"/><circle cx="'+A[0]+'" cy="'+A[1]+'" r="3.2"/><circle cx="'+B[0]+'" cy="'+B[1]+'" r="3.2"/>')})}
   requestAnimationFrame(function(){requestAnimationFrame(draw)});var ro=new ResizeObserver(draw);ro.observe(st);addEventListener('resize',draw);
@@ -116,14 +117,14 @@
   var s=el('hx-side');st.appendChild(s);
   // v651: uneven, one-sided chain; left reads, right dissolves into the background (not mirrored)
   // v679 (Partha): left = two cards only; right card keeps its place and a straight line leaves it at 35% of its height and runs off the screen, with light moving right
-  var P=[['1.6%','30%',.95,.2,'hk-lc'],['8.4%','66%',.9,.17,'hk-lc'],['calc(100% - 140px)','31%',1,.2,'hk-rc']],N=P.map(function(p,i){var n=place(shell(),p[0],p[1]);n.style.setProperty('--s',p[2]);n.style.setProperty('--o',p[3]);if(p[4])n.classList.add(p[4]);n.style.animationDelay=(-i*2.3)+'s';s.appendChild(n);return n});
-  var w=wires(s,[[N[0],'B',N[1],'T'],[N[2],'l35',null,'X']],1);
+  var P=[['1.6%','30%',.95,.2,'hk-lc'],['-64px','66%',.9,.17,'hk-lc'],['calc(100% - 140px)','31%',1,.2,'hk-rc']],N=P.map(function(p,i){var n=place(shell(),p[0],p[1]);n.style.setProperty('--s',p[2]);n.style.setProperty('--o',p[3]);if(p[4])n.classList.add(p[4]);n.style.animationDelay=(-i*2.3)+'s';s.appendChild(n);return n});
+  var w=wires(s,[[N[0],'B',N[1],'T'],[N[2],'b30',null,'X2']],1);
   return all(f,w)};
  // v654 (Partha: 10 colour variations of the Nodes background): same Nodes hero, the texture swaps to another Platform hero texture
  var NB={100:'hero-red',101:'hero-red-dark',91:'workflows-and-agents',92:'idp',93:'integrations',94:'delivery-intelligence',95:'why-revolte',96:'solutions',97:'workflows',98:'contact',99:'governance'};
  Object.keys(NB).forEach(function(k){C[k]=function(st){var r=C[71](st);var im=st.querySelector('.hk-bgim');if(im)im.style.backgroundImage='url(assets/img/tx-'+NB[k]+'.jpg)';return r}});
  // v657 (Partha): one hero that very slowly turns Red -> Sage -> Ocean and repeats (~2 min per full cycle)
- C[110]=function(st){var r=C[71](st);var im=st.querySelector('.hk-bgim');if(im){var L=['delivery-intelligence','context-studio','idp'].map(function(t,k){var l=document.createElement('i');l.className='hk-bgim hk-cyc'+(k===0?' on':'');l.style.backgroundImage='url(assets/img/tx-'+t+'.jpg)';im.parentNode.insertBefore(l,im);return l});im.remove();
+ C[110]=function(st){var r=C[71](st);var im=st.querySelector('.hk-bgim');if(im){var W=document.createElement('i');W.className='hk-cycw';im.parentNode.insertBefore(W,im);var L=['delivery-intelligence','context-studio','idp'].map(function(t,k){var l=document.createElement('i');l.className='hk-bgim hk-cyc'+(k===0?' on':'');l.style.backgroundImage='url(assets/img/tx-'+t+'.jpg)';W.appendChild(l);return l});im.remove();
   // v677: smooth crossfade. The next colour fades in ON TOP of the current one, which stays fully lit underneath, so the hero never dims.
   if(!matchMedia('(prefers-reduced-motion: reduce)').matches){var i=0,z=1;var t=setInterval(function(){var cur=L[i];i=(i+1)%L.length;var nx=L[i];nx.style.transition='none';nx.style.opacity='0';nx.style.zIndex=++z;void nx.offsetWidth;nx.style.transition='';nx.classList.add('on');nx.style.opacity='';setTimeout(function(){cur.style.transition='none';cur.classList.remove('on')},6200)},30000);return all(r,function(){clearInterval(t)})}}return r};
  // 72 Horizon: a planet-scale arc of light below the logos, sparse stars, a slow dawn

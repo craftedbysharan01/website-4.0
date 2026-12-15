@@ -346,3 +346,6 @@ html[data-hero="37"] .hero .chips .chip,html[data-hero="37"] .hero .wrap>.hx-int
 /* v679: the right exit line reads a little clearer than the left chain wire */
 .hk-nodes .hk-wire path.w:nth-of-type(3){stroke:rgba(255,255,255,.75)}
 .hk-nodes .hk-wire path.f:nth-of-type(4){stroke:#fff}
+/* v682: colour layers live in their own stacking box, so the node cards and lines stay visible through every colour change */
+.hk-nodes .hk-cycw{position:absolute;inset:0;z-index:0;isolation:isolate;display:block}
+.hk-nodes .hk-bgsc,.hk-nodes .hx-side,.hk-nodes .hk-wire,.hk-nodes .hk-dp{z-index:1}
