@@ -112,12 +112,12 @@
 
  // 71 Nodes (v648, Partha): only the workflow node OUTLINES, no text, ~10% opacity, wires with slow moving light. Pure background.
  function shell(){return el('hk-node hk-ol','<header><i class="kk"></i><i class="ln" style="width:38%"></i><i class="st"></i></header><div class="in"><i class="ln" style="width:70%"></i><i class="ln s" style="width:48%"></i><i class="sep"></i><i class="ln s" style="width:84%"></i><i class="ln s" style="width:62%"></i></div>')}
- C[71]=function(st){var f=base(st,'hk-nodes');st.insertAdjacentHTML('afterbegin','<i class="hk-bgim"></i><i class="hk-bgsc"></i>');dots(st,[['1.5%','13%','21%','78%'],['83.5%','19%','15%','52%']]);var dq=st.querySelectorAll('.hk-dp');dq.forEach(function(d){d.classList.add('hk-dp--n')});
+ C[71]=function(st){var f=base(st,'hk-nodes');st.insertAdjacentHTML('afterbegin','<i class="hk-bgim"></i><i class="hk-bgsc"></i>');dots(st,[['1.5%','13%','21%','78%'],['82%','20%','17%','40%']]);var dq=st.querySelectorAll('.hk-dp');dq.forEach(function(d){d.classList.add('hk-dp--n')});
   var s=el('hx-side');st.appendChild(s);
   // v651: uneven, one-sided chain; left reads, right dissolves into the background (not mirrored)
-  var P=[['3.4%','13%',1,.17,''],['-74px','39%',.9,.14,''],['8.6%','62%',.8,.11,''],['1.6%','84%',.7,.08,''],['calc(100% - 176px)','22%',.8,.07,'hk-fo'],['86.5%','57%',.66,.045,'hk-fo']],N=P.map(function(p,i){var n=place(shell(),p[0],p[1]);n.style.setProperty('--s',p[2]);n.style.setProperty('--o',p[3]);if(p[4])n.classList.add(p[4]);n.style.animationDelay=(-i*2.3)+'s';s.appendChild(n);return n});
-  var w=wires(s,[[N[0],'b',N[1],'t'],[N[1],'b',N[2],'t'],[N[2],'b',N[3],'t']],1),w2=wires(s,[[N[4],'b',N[5],'t']],1);var sv=s.querySelectorAll('svg.hk-wire');sv[0]&&sv[0].classList.add('hk-fo');
-  return all(f,w,w2)};
+  var P=[['3.4%','13%',1,.17,''],['-74px','39%',.9,.14,''],['8.6%','62%',.8,.11,''],['1.6%','84%',.7,.08,''],['calc(100% - 140px)','31%',1,.2,'hk-rc']],N=P.map(function(p,i){var n=place(shell(),p[0],p[1]);n.style.setProperty('--s',p[2]);n.style.setProperty('--o',p[3]);if(p[4])n.classList.add(p[4]);n.style.animationDelay=(-i*2.3)+'s';s.appendChild(n);return n});
+  var w=wires(s,[[N[0],'b',N[1],'t'],[N[1],'b',N[2],'t'],[N[2],'b',N[3],'t']],1);
+  return all(f,w)};
  // v654 (Partha: 10 colour variations of the Nodes background): same Nodes hero, the texture swaps to another Platform hero texture
  var NB={100:'hero-red',101:'hero-red-dark',91:'workflows-and-agents',92:'idp',93:'integrations',94:'delivery-intelligence',95:'why-revolte',96:'solutions',97:'workflows',98:'contact',99:'governance'};
  Object.keys(NB).forEach(function(k){C[k]=function(st){var r=C[71](st);var im=st.querySelector('.hk-bgim');if(im)im.style.backgroundImage='url(assets/img/tx-'+NB[k]+'.jpg)';return r}});

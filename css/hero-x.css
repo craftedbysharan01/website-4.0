@@ -326,3 +326,5 @@ html[data-hero="37"] .hero .chips .chip,html[data-hero="37"] .hero .wrap>.hx-int
 /* v662 (Partha): dots only around the node clusters, fading to dark on every side */
 .hk-dp.hk-dp--n{-webkit-mask-image:radial-gradient(closest-side,#000 25%,rgba(0,0,0,.5) 60%,transparent 100%)!important;mask-image:radial-gradient(closest-side,#000 25%,rgba(0,0,0,.5) 60%,transparent 100%)!important;background-image:radial-gradient(rgba(255,255,255,.26) 1px,transparent 1.3px)!important}
 @media (max-width:900px){.hk-dp.hk-dp--n{display:none}}
+/* v664 (Partha): right side = ONE clear node card, ~70% on the page, its outer ~30% fading into the background (no blur) */
+.hk-nodes .hx-side .hk-node.hk-rc{-webkit-mask-image:linear-gradient(90deg,#000 42%,transparent 72%);mask-image:linear-gradient(90deg,#000 42%,transparent 72%)}
