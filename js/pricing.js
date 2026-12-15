@@ -37,7 +37,7 @@ var n=document.getElementById('pzn'),pl=document.getElementById('pzp'),t=documen
 function annual(){var b=document.querySelector('.pz-tg button[data-bill="a"]');return !b||b.getAttribute('aria-pressed')==='true'}
 function upd(){var k=+r.value,a=annual(),plan,price;
  if(k<=1){plan='Free';price='$0';}else if(k<=2){plan='Starter';price='$'+(k*(a?20:25));}else if(k<=5){plan='Growth';price='$'+(k*(a?199:249)).toLocaleString('en-US');}else{plan='Enterprise';price='Custom';}
- n.textContent=k;pl.textContent=plan;t.textContent=price;
+ n.textContent=k;if(pl)pl.textContent=plan;t.textContent=price;
  u.textContent=plan==='Free'?'free forever':plan==='Enterprise'?'volume pricing, annual contract':('/ month, '+(a?'billed annually':'billed monthly'));
  r.style.setProperty('--p',((k-1)/9*100)+'%');
  tiles.forEach(function(el,i){el.classList.toggle('on',i<k)});
