@@ -180,7 +180,7 @@ def build():
     JIC=[use('i-box'),logo('Claude'),logo('GitHub'),use('i-x')]
     JT=['Sandbox','Claude models','Pull request','Removed']
     # v576 (Partha): one whole card on the texture, the four steps inside it with title and description; no moving line
-    cols=''.join(f'<li class="{"is-end" if k==len(st)-1 else ""}"><span class="sc-jr__n" aria-hidden="true">{JIC[k]}</span><span class="ps-mono">{k+1:02d}</span><h3>{inner(d.h3)}</h3><p>{inner(d.p)}</p></li>' for k,d in enumerate(st))
+    cols=''.join(f'<li class="{"is-end" if k==len(st)-1 else ""}"><span class="sc-jr__n" aria-hidden="true">{JIC[k]}</span><h3>{inner(d.h3)}</h3><p>{inner(d.p)}</p></li>' for k,d in enumerate(st))
     band=(f'<div class="sc-jr sc-jr--card"><div aria-hidden="true" class="x-ph" style="background-image:url({BG}journey.jpg)"></div><ol class="sc-jr__c">{cols}</ol></div>')
     hd5=(f'<div class="ps-cx__head en-dih"><div><span class="ps-mono ps-eb">{inner(sp.select_one(".pg-eb"))}</span><h2 class="ps-h2">{inner(sp.find("h2"))}</h2></div>'
          f'<div><p class="ps-cx__lede">{inner(sp.select_one(".pg-lede"))}</p></div></div>')
