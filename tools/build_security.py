@@ -120,7 +120,7 @@ def build():
     src=BS(raw,'html.parser');m=src.find('main');S=m.find_all('section',recursive=False);out=[]
     # 1 hero: solid black, title left, copy and buttons right (Enterprise layout), then the shield
     h=S[0];ct=h.select('.pg-ctas a')
-    h1=inner(h.select_one('.x-dh1')).replace('<span class="fs">.</span>','.').replace('AI agents in','AI agents<br/>in',1).replace('engineering. ','engineering.<br/>',1)
+    h1=inner(h.select_one('.x-dh1')).replace('<span class="fs">.</span>','.').replace('AI agents in','AI agents<br/>in',1).replace('engineering. ','engineering.<br/>',1).replace('evidence.','evidence<span class="sc-fs">.</span>',1)
     out.append(f'''<section class="en-hero sc-hero x-dark dark" id="top">
 <div class="ps-w en-hero__c">
 <h1 class="en-h1">{h1}</h1>

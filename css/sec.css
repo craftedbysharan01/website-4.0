@@ -232,3 +232,12 @@
 .asc .sc-wfsec .sc-wf{background:#141416;border-color:rgba(255,255,255,.08);color:#fff}
 .asc .sc-wfsec .sc-wf__b p{color:rgba(255,255,255,.62);opacity:1}
 .asc .sc-jr--card::after{content:"";position:absolute;inset:0;z-index:-1;background:rgba(10,10,11,.28);pointer-events:none}
+/* v577 (Partha): hero a little higher; orange full stop; the card melts into the page so the shield sits on the canvas */
+.asc .sc-hero.en-hero{padding-top:clamp(120px,10.5vw,160px)!important}
+@media (max-width:760px){.asc .sc-hero.en-hero{padding-top:108px!important}}
+.asc .sc-fs{color:var(--red,#FF473A)}
+.asc .sc-card{border:0;background:transparent;overflow:visible;margin-top:clamp(28px,3.2vw,52px)}
+.asc .sc-card::before{-webkit-mask-image:radial-gradient(ellipse 48% 50% at 50% 50%,#000 30%,transparent 100%);mask-image:radial-gradient(ellipse 48% 50% at 50% 50%,#000 30%,transparent 100%);opacity:.7;inset:0 -6% -4%}
+.asc .sc-card .sc-sh::before{content:"";position:absolute;left:50%;top:calc(50% + 9.6cqw);width:30cqw;height:5cqw;transform:translateX(-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.85),rgba(0,0,0,.45) 55%,transparent);filter:blur(6px);pointer-events:none;z-index:0}
+.asc .sc-card .sc-sh::after{content:"";position:absolute;left:50%;top:calc(50% + 12.1cqw);width:60cqw;height:1px;transform:translateX(-50%);background:linear-gradient(90deg,transparent,rgba(255,255,255,.16),transparent);pointer-events:none;z-index:0}
+.asc .sc-card .sc-shd{z-index:1}
