@@ -183,3 +183,4 @@
  .adv .dv-hero{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:96px 0 48px!important;box-sizing:border-box}
  .adv .dv-hero>.ps-w{width:100%}
 }
+.adv .dv-studio+.dv-parts{margin-top:clamp(32px,4vw,48px)}

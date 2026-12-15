@@ -110,13 +110,13 @@ def build():
     for d in s.select('.a-nots > div'):
         nv+=f'<li><span class="dv-nv__i">{XS}</span><h3>{inner(d.h3)}</h3><p>{inner(d.p)}</p></li>'
     out.append(sec(head(s)+f'<ul class="dv-nv">{nv}</ul>',True,'dv-never'))
-    # 9 customise: title left, description and button right, the four parts as a row, then the real Workflow Studio screen
+    # 9 customise: title left, description and button right, the real Workflow Studio screen, then the four parts as a row (v555, Partha)
     s=S[8];sp=s.select_one('.a-split');cta=sp.select_one('.a-ctas a')
     PIC={'Workflow Studio':'i-split','Saved Agents':'i-bot','Context Studio':'i-folder','Model per step':'i-cpu'}
     parts=''.join(f'<li><span class="au-ic">{use(PIC.get(txt(x.b),"i-check"))}</span><b>{inner(x.b)}</b><span>{inner(x.find("span"))}</span></li>' for x in sp.select('.a-plist > li'))
     hd2=(f'<div class="ps-cx__head en-dih"><div><span class="ps-mono ps-eb">{inner(sp.select_one(".pg-eb"))}</span><h2 class="ps-h2">{inner(sp.find("h2"))}</h2></div>'
          f'<div><p class="ps-cx__lede">{inner(sp.select_one(".pg-lede"))}</p>'+(f'<a class="ps-btn ps-btn--d dv-docs" href="{cta.get("href","#")}">{txt(cta)} {ARROW}</a>' if cta else '')+'</div></div>')
-    out.append(sec(f'{hd2}<ul class="dv-parts">{parts}</ul><div class="en-dis dv-studio"><div aria-hidden="true" class="x-ph" style="background-image:url({BG}studio.jpg)"></div><div class="en-dis__in">{shot("workflows-and-agents.html")}</div></div>',True,'dv-cus'))
+    out.append(sec(f'{hd2}<div class="en-dis dv-studio"><div aria-hidden="true" class="x-ph" style="background-image:url({BG}studio.jpg)"></div><div class="en-dis__in">{shot("workflows-and-agents.html")}</div></div><ul class="dv-parts">{parts}</ul>',True,'dv-cus'))
     # 10 quickstart: four steps on one panel
     s=S[9];QI=['i-usercheck','i-gh','i-play','i-doc'];st=''
     for k,d in enumerate(s.select('.a-wk > div, .a-steps > div, .a-q4 > div') or s.select('.wrap > div > div')):
