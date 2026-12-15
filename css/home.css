@@ -3111,7 +3111,7 @@ section.dark,section.x-dark,footer.dark,.ps5 .ps-def,.ps5 .ps-proof,.ps5 .ps-und
 .mwc__fl .m line{stroke-dasharray:var(--a) 700;animation-name:mwc-gl2}
 @keyframes mwc-gl2{from{stroke-dashoffset:120}to{stroke-dashoffset:-400}}
 /* v622 (Partha): Startups = lines flow in from the left and end inside a frosted-glass Revolte mark; Developers on the Delivery Intelligence hero background */
-.nav .mega .mwy>a.mwc .mwc__v--in{position:static!important;display:block!important;flex:1 1 auto;min-height:118px;padding:0!important;border:0!important;background:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.nav .mega .mwy>a.mwc .mwc__v--in,.nav .mega .mwy>a.mwc .mwc__v--lt{position:static!important;display:block!important;flex:1 1 auto;min-height:118px;padding:0!important;border:0!important;background:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 .nav .mega .mwy>a.mwc .mwc__in{position:absolute;left:0;top:12px;width:100%;height:150px}
 .mwc__in path{fill:none;vector-effect:non-scaling-stroke}
 .mwc__in .r path{stroke:rgba(255,255,255,.16);stroke-width:1}
@@ -3128,3 +3128,24 @@ section.dark,section.x-dark,footer.dark,.ps5 .ps-def,.ps5 .ps-proof,.ps5 .ps-und
 @media (min-width:901px){.nav .mega.m3 .mg.mx>.mcols>.mcol a.mr{padding:12px 14px!important;margin:-6px 0 -6px -14px!important;border-radius:6px!important;width:auto!important;justify-self:start;transition:background .15s}
 .nav .mega.m3 .mg.mx>.mcols>.mcol{gap:14px!important}
 .nav .mega.m3 .mg.mx>.mcols>.mcol .ph{margin-bottom:6px!important}}
+/* v625 (Partha: reimagine Startups, free hand): one launch trajectory, tapered comet into the glass mark */
+.nav .mega .mwy>a.mwc .mwc__lt{position:absolute;left:0;top:12px;width:100%;height:150px;overflow:visible}
+.mwc__lt path{fill:none;vector-effect:non-scaling-stroke;stroke-linecap:round}
+.mwc__lt .rl path{stroke:rgba(255,255,255,.07);stroke-width:1}
+.mwc__lt .tk path{stroke:rgba(255,255,255,.18);stroke-width:1}
+.mwc__lt .tr path{stroke:url(#mlt-g)}
+.mwc__lt .tr .w0{stroke-width:14;opacity:.06;filter:blur(3px)}
+.mwc__lt .tr .w1{stroke-width:7;opacity:.12}
+.mwc__lt .tr .w2{stroke-width:3;opacity:.35}
+.mwc__lt .tr .w3{stroke-width:1.3}
+.mwc__lt .lq{stroke:url(#mlt-q);stroke-width:1.3;stroke-dasharray:2 5}
+.mwc__lt .pl{stroke:#fff;stroke-width:2.4;stroke-dasharray:14 200;stroke-dashoffset:14;filter:drop-shadow(0 0 5px rgba(220,255,226,.9));animation:mlt 3.6s cubic-bezier(.55,0,.85,.35) infinite}
+@keyframes mlt{0%{stroke-dashoffset:14;opacity:0}12%{opacity:1}88%{opacity:1}100%{stroke-dashoffset:-96;opacity:0}}
+.nav .mega .mwy>a.mwc--startups .mwc__v--lt .mwc__glass{left:58%;top:74px;animation:mlt-f 6s ease-in-out infinite}
+@keyframes mlt-f{0%,100%{transform:translate(-50%,-50%)}50%{transform:translate(-50%,calc(-50% - 4px))}}
+@media (prefers-reduced-motion:reduce){.mwc__lt .pl{animation:none;opacity:0}.nav .mega .mwy>a.mwc--startups .mwc__v--lt .mwc__glass{animation:none}}
+.mwc__lt .tr .w0{stroke-width:22;opacity:.1}
+.mwc__lt .tr .w1{stroke-width:9;opacity:.2}
+.mwc__lt .tr .w2{stroke-width:3.5;opacity:.5}
+.mwc__lt .tr .w3{stroke-width:1.6}
+.mwc__lt .lq{stroke-width:1.6}
