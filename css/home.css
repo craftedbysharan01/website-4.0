@@ -3248,3 +3248,14 @@ section.pov .more{color:#0a0a0b!important}
 .hero .prompt .phint kbd{font:500 11px/1 var(--mono,ui-monospace,monospace);padding:4px 6px;border-radius:4px;background:#f1f1f2;border:1px solid #e4e4e6;color:#55585e}
 .hero .chips .chip{opacity:.85}
 @media (max-width:700px){.hero .prompt .phint{display:none}}
+/* v675 (Partha: "dark?"): dark prompt box on the hero */
+.hero .prompt,.hero .prompt:focus-within{background:rgba(10,10,11,.86)!important;-webkit-backdrop-filter:blur(14px)!important;backdrop-filter:blur(14px)!important}
+.hero .prompt{box-shadow:0 0 0 1px rgba(255,255,255,.16),0 0 0 8px rgba(255,255,255,.06),0 30px 80px -20px rgba(0,0,0,.55)!important}
+.hero .prompt:focus-within{box-shadow:0 0 0 1px rgba(255,255,255,.34),0 0 0 10px rgba(255,255,255,.1),0 36px 90px -20px rgba(0,0,0,.6)!important}
+.hero .prompt .pin{color:#f2f2f3!important;caret-color:#fff}
+.hero .prompt .pin::placeholder{color:rgba(255,255,255,.5)!important}
+.hero .prompt .pin::selection{background:rgba(255,255,255,.25)}
+.hero .prompt .phint{color:rgba(255,255,255,.45)}
+.hero .prompt .phint kbd{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.14);color:rgba(255,255,255,.7)}
+.hero .prompt .psend,.hero .prompt .psend.btn-red{background:rgba(255,255,255,.1)!important;color:rgba(255,255,255,.55)!important}
+.hero .prompt:has(.pin.typed) .psend,.hero .prompt:has(.pin:not(:placeholder-shown)) .psend,.hero .prompt .psend:hover{background:#fff!important;color:#0a0a0b!important}
