@@ -349,3 +349,5 @@ html[data-hero="37"] .hero .chips .chip,html[data-hero="37"] .hero .wrap>.hx-int
 /* v682: colour layers live in their own stacking box, so the node cards and lines stay visible through every colour change */
 .hk-nodes .hk-cycw{position:absolute;inset:0;z-index:0;isolation:isolate;display:block}
 .hk-nodes .hk-bgsc,.hk-nodes .hx-side,.hk-nodes .hk-wire,.hk-nodes .hk-dp{z-index:1}
+/* v690 (Partha): no grey midpoint. The outgoing colour hue-rotates toward the next (set in js), and the next one fades in mostly in the second half. */
+.hk-nodes .hk-bgim.hk-cyc{transition:opacity 6s cubic-bezier(.65,0,.55,1)}
