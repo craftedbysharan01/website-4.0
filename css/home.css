@@ -3310,9 +3310,6 @@ main .hero>.wrap::after{flex:0 0 0!important;height:0!important;min-height:0!imp
 .hero .chips .chip:hover{background:rgba(255,255,255,.12)!important;color:#fff!important}
 .hero .chips .chip .ic,.hero .chips .chip svg{width:14px;height:14px;opacity:.7}
 /* v688 review: Integrations card background options (homepage only, ?ibg=N; switcher above the card). Remove the unchosen ones after Partha picks. */
-.ibg-sw{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:0 0 14px;font:500 12px/1 system-ui,-apple-system,sans-serif}
-.ibg-sw button{all:unset;cursor:pointer;padding:8px 12px;border-radius:999px;background:#141416;color:rgba(255,255,255,.65);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
-.ibg-sw button[aria-pressed=true]{background:#fff;color:#0a0a0b}
 .integ-b .icard[data-ibg] .ibg{background:none!important}
 .integ-b .icard[data-ibg] .ibg::before{background:var(--ibgi) 50% 50%/cover no-repeat!important;opacity:1!important;filter:none!important}
 .integ-b .icard[data-ibg] .ibg::after{opacity:.12}
@@ -3328,11 +3325,7 @@ main .hero>.wrap::after{flex:0 0 0!important;height:0!important;min-height:0!imp
 .hero .chips .chip .ic,.hero .chips .chip svg{width:13px;height:13px}
 /* v691 (Partha): hero chips have no stroke */
 main .hero .chips .chip,main .hero .chips .chip:hover{border-color:transparent!important;box-shadow:none!important;outline:0!important}
-/* v693 (Partha: darker, around Moss and Mauve): options 2-8 from tools/make_ibg.py */
-.integ-b .icard[data-ibg="2"]{--ibgi:url(../assets/home/ibg-moss.jpg)}
-.integ-b .icard[data-ibg="3"]{--ibgi:url(../assets/home/ibg-mauve.jpg)}
-.integ-b .icard[data-ibg="4"]{--ibgi:url(../assets/home/ibg-moss-d.jpg)}
-.integ-b .icard[data-ibg="5"]{--ibgi:url(../assets/home/ibg-mauve-d.jpg)}
-.integ-b .icard[data-ibg="6"]{--ibgi:url(../assets/home/ibg-olive-ink.jpg)}
+/* v694 (Partha): Integrations card = Slate ink (review switcher removed). "Runs in" label on its own row above the chips. */
 .integ-b .icard[data-ibg="7"]{--ibgi:url(../assets/home/ibg-slate-ink.jpg)}
-.integ-b .icard[data-ibg="8"]{--ibgi:url(../assets/home/ibg-dusk-ink.jpg)}
+.integ-b .iruns{flex-wrap:wrap!important;row-gap:10px}
+.integ-b .iruns small{flex-basis:100%!important;margin:0!important}
