@@ -210,3 +210,13 @@
  .adv .dv-qa li:not(:last-child)::after{left:27px;top:52px}
  .adv .dv-qa__b{grid-column:2;justify-self:start}
 }
+/* v559 (Partha): hero terminal card stretches to the height of the left column on desktop */
+@media (min-width:961px){
+ .adv .dv-hero .st-hero__g{align-items:stretch}
+ .adv .dv-hero .st-hero__v{display:flex;flex-direction:column}
+ .adv .dv-hero .st-hero__v>.dv-termf{flex:1;display:flex;flex-direction:column;justify-content:center}
+ .adv .dv-hero .dv-term{flex:1;display:flex;flex-direction:column}
+ .adv .dv-hero .dv-term ol{flex:1}
+}
+/* v559 (Partha): quickstart checklist card is solid black, no transparency, on the Get Started background */
+.adv .dv-qa{background:#0a0a0b;-webkit-backdrop-filter:none;backdrop-filter:none}
