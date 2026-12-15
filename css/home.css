@@ -3264,3 +3264,6 @@ section.pov .more{color:#0a0a0b!important}
 .hero .hx-intro{margin-bottom:10px!important}
 .hero h1{margin-top:0!important}
 @media (max-width:700px){.hero{padding-top:92px!important}.hero .hx-intro{margin-bottom:8px!important}}
+/* v677 (Partha): no outline stroke or light halo around the hero prompt, only a soft drop shadow */
+.hero .prompt,.hero .prompt:focus-within{border-color:transparent!important;outline:0!important;box-shadow:0 30px 80px -20px rgba(0,0,0,.55)!important}
+.hero .prompt::before,.hero .prompt::after{display:none!important}

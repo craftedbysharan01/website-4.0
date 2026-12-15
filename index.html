@@ -8,9 +8,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Stack+Sans+Headline:wght@300;400&family=Geist+Mono:wght@400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/home.css?v=676">
+<link rel="stylesheet" href="css/home.css?v=677">
 <link rel="stylesheet" href="css/mobile.css">
-<link rel="stylesheet" href="css/hero-x.css?v=672">
+<link rel="stylesheet" href="css/hero-x.css?v=677">
 </head>
 <body>
 
@@ -32,7 +32,7 @@
     <a class="hx-intro" href="platform.html"><b>New</b>Introducing Revolte 2.0<svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a><span class="h-chip"><i aria-hidden="true"></i>The AI SDLC platform</span>
     <h1 id="h1">Your always-on software factory</h1>
     <div class="prompt hi" id="prompt">
-      <label class="pinw"><textarea id="pin" class="pin" rows="1" placeholder="Describe the work…" aria-label="Describe the work for Revolte"></textarea></label>
+      <label class="pinw"><textarea id="pin" class="pin" rows="1" placeholder="Describe what to build…" aria-label="Describe the work for Revolte"></textarea></label>
       <span class="phint" aria-hidden="true"><kbd>Enter</kbd> to start</span><a class="btn btn-red psend" href="#start" aria-label="Start building"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /></svg></a>
     </div>
     <div class="chips">
@@ -307,7 +307,7 @@
 <script src="js/vendor/ScrollTrigger.min.js"></script>
 <script src="js/hero-field.js" defer></script>
 <script src="js/hero-ascii.js" defer></script>
-<script src="js/hero-x.js?v=673" defer></script>
+<script src="js/hero-x.js?v=677" defer></script>
 <script src="js/home.js?v=674"></script>
 <script>(function(){var e=document.querySelector('.pv');if(!e)return;if(!('IntersectionObserver' in window)){e.classList.add('in');return}new IntersectionObserver(function(x,o){x.forEach(function(y){if(y.isIntersecting){e.classList.add('in');o.disconnect()}})},{threshold:.35}).observe(e)})();</script><script>(function(){var q=document.getElementById('qs');if(!q)return;var w=q.parentNode;function u(){w.classList.toggle('end',q.scrollTop+q.clientHeight>=q.scrollHeight-4);w.classList.toggle('top',q.scrollTop>4)}q.addEventListener('scroll',u,{passive:true});addEventListener('resize',u);q.addEventListener('click',function(){setTimeout(u,450)});u()})();</script>
 <script>
@@ -382,7 +382,7 @@ setInterval(step,4500)})();
 </script>
 
 
-<script>/* r190: rotating typed placeholder */(function(){var pin=document.getElementById('pin');if(!pin)return;var base='Describe the work. ',L=['Fix a bug','Build a feature','Review a pull request','Remediate a CVE','Upgrade a dependency','Write the missing tests'];if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;var i=0,n=L[0].length,dir=-1,wait=28;function tick(){var w=L[i];if(wait>0){wait--;}else{n+=dir;if(n<=0){n=0;dir=1;i=(i+1)%L.length;wait=4}else if(n>=w.length){n=w.length;dir=-1;wait=66}}pin.placeholder=base+L[i].slice(0,n);setTimeout(tick,dir>0?55:28)}setTimeout(tick,1800)})();</script>
+<!-- v677: static placeholder (rotating text removed) -->
 <script>/* r191 */(function(){var p=document.getElementById('pin');if(!p)return;p.addEventListener('keydown',function(e){if(e.key.length===1||e.key==='Backspace')p.classList.add('typed')});p.addEventListener('input',function(){p.classList.add('typed')});p.addEventListener('blur',function(){if(!p.value)p.classList.remove('typed')})})();</script>
 <script src="js/mobile.js"></script>
 </body>

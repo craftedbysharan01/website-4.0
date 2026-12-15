@@ -122,7 +122,9 @@
  var NB={100:'hero-red',101:'hero-red-dark',91:'workflows-and-agents',92:'idp',93:'integrations',94:'delivery-intelligence',95:'why-revolte',96:'solutions',97:'workflows',98:'contact',99:'governance'};
  Object.keys(NB).forEach(function(k){C[k]=function(st){var r=C[71](st);var im=st.querySelector('.hk-bgim');if(im)im.style.backgroundImage='url(assets/img/tx-'+NB[k]+'.jpg)';return r}});
  // v657 (Partha): one hero that very slowly turns Red -> Sage -> Ocean and repeats (~2 min per full cycle)
- C[110]=function(st){var r=C[71](st);var im=st.querySelector('.hk-bgim');if(im){['hero-red-soft','delivery-intelligence','context-studio','idp'].forEach(function(t,k){var l=document.createElement('i');l.className='hk-bgim hk-cyc';l.style.backgroundImage='url(assets/img/tx-'+t+'.jpg)';l.style.animationDelay=(k===0?0:-(120-k*30))+'s';im.parentNode.insertBefore(l,im)});im.remove()}return r};
+ C[110]=function(st){var r=C[71](st);var im=st.querySelector('.hk-bgim');if(im){var L=['delivery-intelligence','context-studio','idp'].map(function(t,k){var l=document.createElement('i');l.className='hk-bgim hk-cyc'+(k===0?' on':'');l.style.backgroundImage='url(assets/img/tx-'+t+'.jpg)';im.parentNode.insertBefore(l,im);return l});im.remove();
+  // v677: smooth crossfade. The next colour fades in ON TOP of the current one, which stays fully lit underneath, so the hero never dims.
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches){var i=0,z=1;var t=setInterval(function(){var cur=L[i];i=(i+1)%L.length;var nx=L[i];nx.style.transition='none';nx.style.opacity='0';nx.style.zIndex=++z;void nx.offsetWidth;nx.style.transition='';nx.classList.add('on');nx.style.opacity='';setTimeout(function(){cur.style.transition='none';cur.classList.remove('on')},6200)},30000);return all(r,function(){clearInterval(t)})}}return r};
  // 72 Horizon: a planet-scale arc of light below the logos, sparse stars, a slow dawn
  C[72]=function(st){var f=base(st,'hk-hz');dots(st,[['4%','6%','30%','40%'],['68%','10%','28%','36%']]);
   st.insertAdjacentHTML('beforeend','<i class="hk-hz__glow"></i><i class="hk-hz__arc"></i><i class="hk-hz__rim"></i><i class="hk-hz__sun"></i>');return f};

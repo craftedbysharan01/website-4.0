@@ -340,3 +340,6 @@ html[data-hero="37"] .hero .chips .chip,html[data-hero="37"] .hero .wrap>.hx-int
 /* v672 (Partha): hero cycle = Red (softer) > Rose > Sage > Ocean, 30s each, 2 min loop */
 .hk-nodes .hk-bgim.hk-cyc{animation-name:hkCyc4!important}
 @keyframes hkCyc4{0%{opacity:1}20%{opacity:1}27%{opacity:0}93%{opacity:0}100%{opacity:1}}
+/* v677 (Partha): Rose > Sage > Ocean, smooth crossfade driven by js (no dimming between colours) */
+.hk-nodes .hk-bgim.hk-cyc{animation:none!important;opacity:0;transition:opacity 6s cubic-bezier(.45,0,.55,1)}
+.hk-nodes .hk-bgim.hk-cyc.on{opacity:1}
