@@ -100,7 +100,7 @@ html[data-hero="2"] .hero .chips .chip svg{filter:invert(1)}
 
 /* ===== v608 (Partha): hero BACKGROUND variations, same centred layout. 11 Image, 31 Noir, 32 Grid, 33 Canvas, 34 Horizon, 35 Colour field, 36 Lines, 37 Daylight ===== */
 .hero .bg .hx-st{bottom:auto}
-.hero .bg .hx-pho .im{position:absolute;inset:0;background:url(../assets/img/tx-platform.jpg) 50% 50%/cover;animation:hxSettle 2.4s cubic-bezier(.2,.7,.2,1) both}
+.hero .bg .hx-pho .im{position:absolute;inset:0;background:url(../assets/img/tx-workflows-and-agents.jpg) 50% 50%/cover;animation:hxSettle 2.4s cubic-bezier(.2,.7,.2,1) both}
 .hero .bg .hx-pho .sc{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,10,11,.45) 0%,rgba(10,10,11,.2) 50%,rgba(10,10,11,.35) 100%)}
 @keyframes hxSettle{from{transform:scale(1.05);opacity:0}to{transform:none;opacity:1}}
 html.hx-light .hero .bg.p-sand{background:#fff!important}
