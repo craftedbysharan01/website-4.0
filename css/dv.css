@@ -178,3 +178,8 @@
  .adv .dv-hero .en-h1{max-width:none}
 }
 @media (min-width:961px){.adv .dv-term ol{font-size:12.5px}.adv .dv-termf{padding:clamp(16px,2vw,30px)}}
+/* v554 (Partha): the hero fills the whole first screen, content centred in it */
+@media (min-width:961px){
+ .adv .dv-hero{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:96px 0 48px!important;box-sizing:border-box}
+ .adv .dv-hero>.ps-w{width:100%}
+}
