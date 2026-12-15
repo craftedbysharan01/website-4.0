@@ -122,7 +122,7 @@
  var NB={100:'hero-red',101:'hero-red-dark',91:'workflows-and-agents',92:'idp',93:'integrations',94:'delivery-intelligence',95:'why-revolte',96:'solutions',97:'workflows',98:'contact',99:'governance'};
  Object.keys(NB).forEach(function(k){C[k]=function(st){var r=C[71](st);var im=st.querySelector('.hk-bgim');if(im)im.style.backgroundImage='url(assets/img/tx-'+NB[k]+'.jpg)';return r}});
  // v657 (Partha): one hero that very slowly turns Red -> Sage -> Ocean and repeats (~2 min per full cycle)
- C[110]=function(st){var r=C[71](st);var im=st.querySelector('.hk-bgim');if(im){['hero-red','context-studio','contact'].forEach(function(t,k){var l=document.createElement('i');l.className='hk-bgim hk-cyc';l.style.backgroundImage='url(assets/img/tx-'+t+'.jpg)';l.style.animationDelay=(k===0?0:k===1?-80:-40)+'s';im.parentNode.insertBefore(l,im)});im.remove()}return r};
+ C[110]=function(st){var r=C[71](st);var im=st.querySelector('.hk-bgim');if(im){['hero-red-soft','delivery-intelligence','context-studio','idp'].forEach(function(t,k){var l=document.createElement('i');l.className='hk-bgim hk-cyc';l.style.backgroundImage='url(assets/img/tx-'+t+'.jpg)';l.style.animationDelay=(k===0?0:-(120-k*30))+'s';im.parentNode.insertBefore(l,im)});im.remove()}return r};
  // 72 Horizon: a planet-scale arc of light below the logos, sparse stars, a slow dawn
  C[72]=function(st){var f=base(st,'hk-hz');dots(st,[['4%','6%','30%','40%'],['68%','10%','28%','36%']]);
   st.insertAdjacentHTML('beforeend','<i class="hk-hz__glow"></i><i class="hk-hz__arc"></i><i class="hk-hz__rim"></i><i class="hk-hz__sun"></i>');return f};
