@@ -192,3 +192,11 @@
 .asc .sc-shd__lv{fill:rgba(60,207,115,.03)!important}
 .asc .sc-shd__sg path{stroke-width:2.4!important}
 .asc .sc-shd{filter:none!important}
+/* v574 (Partha): no green strokes. The shield rim pieces are gone; wires and nodes are grey (lighter when a control is on) */
+.asc .sc-shd__sg{display:none}
+.asc .sc-ln path{stroke:rgba(255,255,255,.14)!important}
+.asc .sc-ln path.is-on{stroke:rgba(255,255,255,.34)!important}
+.asc .sc-sh[data-h] .sc-ln path.is-h,.asc .sc-sh[data-h] .sc-ln path.is-h.is-on{stroke:rgba(255,255,255,.75)!important}
+.asc .sc-nd circle,.asc .sc-nd circle.is-on{stroke:rgba(255,255,255,.5)!important}
+.asc .sc-nd circle.t.is-on{fill:rgba(255,255,255,.6)!important}
+.asc .sc-shd__lv{fill:rgba(255,255,255,.025)!important}
