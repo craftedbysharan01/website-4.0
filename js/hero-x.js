@@ -3,7 +3,7 @@
    pause when the hero is off screen and draw a single still frame under prefers-reduced-motion.
    Remove this file and css/hero-x.css's unused concepts once one is chosen. */
 (function(){
- var N={71:'Nodes',72:'Horizon',73:'Live runs',74:'Orbit',75:'Lanes',76:'Floor',77:'Diffs',78:'Image',79:'Blueprint',80:'Agents',0:'Current',2:'Paper',11:'Purple',51:'Dunes',52:'Monolith',53:'Colonnade',54:'Moon sea',55:'Orbit',56:'Gallery',57:'Mist lake',58:'Eclipse',59:'Summits',60:'Ice'},K=[71,72,73,74,75,76,77,78,79,80]; /* v629 (Partha: scrap every earlier idea incl. Paper; ten completely different worlds): ten original 3D scenes rendered in Blender for this hero, assets/hero/*.jpg */ /* v626 (Partha): ten background options, all from the Platform hero texture family (tx-platform excluded) */ /* v610 (Partha): the seven extra backgrounds were rejected; Image is the strongest */ /* v598 (Partha): Drift and concepts 3-10 removed for good; new variations get new ids */
+ var N={71:'Nodes',72:'Horizon',73:'Live runs',74:'Orbit',75:'Lanes',76:'Floor',77:'Diffs',78:'Image',79:'Blueprint',80:'Agents',0:'Current',2:'Paper',11:'Purple',51:'Dunes',52:'Monolith',53:'Colonnade',54:'Moon sea',55:'Orbit',56:'Gallery',57:'Mist lake',58:'Eclipse',59:'Summits',60:'Ice'},K=[71]; /* v629 (Partha: scrap every earlier idea incl. Paper; ten completely different worlds): ten original 3D scenes rendered in Blender for this hero, assets/hero/*.jpg */ /* v626 (Partha): ten background options, all from the Platform hero texture family (tx-platform excluded) */ /* v610 (Partha): the seven extra backgrounds were rejected; Image is the strongest */ /* v598 (Partha): Drift and concepts 3-10 removed for good; new variations get new ids */
  var hero=document.querySelector('.hero'),bg=hero&&hero.querySelector('.bg');if(!bg)return;
  var RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
  var stage=null,stop=null,cur=71,vis=true;
@@ -108,19 +108,13 @@
  function every(ms,fn){if(RM){fn();return function(){}}fn();var t=setInterval(function(){if(vis&&!document.hidden)fn()},ms);return function(){clearInterval(t)}}
  function all(){var a=[].slice.call(arguments);return function(){a.forEach(function(f){f&&f()})}}
 
- // 71 Nodes: black, dot clusters here and there; workflow nodes wired on both sides, the right side busy with runs
- C[71]=function(st){var f=base(st,'hk-nodes');dots(st,[['2%','8%','22%','30%'],['74%','4%','24%','26%'],['8%','70%','20%','26%'],['82%','62%','18%','34%'],['40%','86%','20%','14%']]);
+ // 71 Nodes (v648, Partha): only the workflow node OUTLINES, no text, ~10% opacity, wires with slow moving light. Pure background.
+ function shell(){return el('hk-node hk-ol','<header><i class="kk"></i><i class="ln" style="width:38%"></i><i class="st"></i></header><div class="in"><i class="ln" style="width:70%"></i><i class="ln s" style="width:48%"></i><i class="sep"></i><i class="ln s" style="width:84%"></i><i class="ln s" style="width:62%"></i></div>')}
+ C[71]=function(st){var f=base(st,'hk-nodes');dots(st,[['2%','8%','22%','30%'],['74%','4%','24%','26%'],['8%','70%','20%','26%'],['82%','62%','18%','34%']]);
   var s=el('hx-side');st.appendChild(s);
-  var a=place(node('trigger','play','Jira ticket','Moved to Ready for dev',[['Project','Payments']]),'2.2%','26%'),
-      b=place(node('agent','agent','Plan the change','Reads the repo and spec',[['Model','Auto'],['Repos','3']],'is-run'),'4.6%','56%'),
-      c=place(node('tests','test','Run the suite','412 of 412 passed',null,'is-ok'),'80.4%','17%'),
-      d=place(node('review','shield','Security review','No new findings',null,'is-run'),'78.2%','42%'),
-      e=place(node('deploy','rocket','Preview deploy','pr-482.preview.dev',null),'81%','68%');
-  [a,b,c,d,e].forEach(function(n){s.appendChild(n)});
-  var w=wires(s,[[a,'b',b,'t'],[b,'r',{x:.215,y:.47},'l'],[{x:.785,y:.47},'r',c,'l'],[c,'b',d,'t'],[d,'b',e,'t']]);
-  var R=[c,d,e],i=0,cy=every(1600,function(){R.forEach(function(n,k){n.classList.toggle('is-run',k===i%3);n.classList.toggle('is-ok',k<i%3)});i++});
-  return all(f,w,cy)};
-
+  var P=[['2.4%','18%'],['5.2%','46%'],['1.8%','70%'],['80.6%','12%'],['77.8%','38%'],['81.6%','62%']],N=P.map(function(p,i){var n=place(shell(),p[0],p[1]);n.style.animationDelay=(-i*2.1)+'s';s.appendChild(n);return n});
+  var w=wires(s,[[N[0],'b',N[1],'t'],[N[1],'b',N[2],'t'],[N[3],'b',N[4],'t'],[N[4],'b',N[5],'t']]);
+  return all(f,w)};
  // 72 Horizon: a planet-scale arc of light below the logos, sparse stars, a slow dawn
  C[72]=function(st){var f=base(st,'hk-hz');dots(st,[['4%','6%','30%','40%'],['68%','10%','28%','36%']]);
   st.insertAdjacentHTML('beforeend','<i class="hk-hz__glow"></i><i class="hk-hz__arc"></i><i class="hk-hz__rim"></i><i class="hk-hz__sun"></i>');return f};
@@ -190,7 +184,7 @@
  if(q!==null&&!isNaN(+q))cur=+q;
  var sw=document.createElement('nav');sw.className='hx-sw';sw.setAttribute('aria-label','Hero concepts');
  sw.innerHTML='<span>Hero</span>'+K.map(function(i,j){return '<button type="button" data-i="'+i+'">'+(j+1)+' '+N[i]+'</button>'}).join('');
- document.body.appendChild(sw);
+ sw.hidden=K.length<2;document.body.appendChild(sw);
  function set(i){if(K.indexOf(i)<0)i=71;cur=i;document.documentElement.setAttribute('data-hero',(TX[cur]||R3[cur]||cur>=71)?11:cur);mount(cur);
   [].forEach.call(sw.querySelectorAll('button'),function(b){var on=+b.dataset.i===cur;b.setAttribute('aria-pressed',on);if(on&&b.scrollIntoView)b.scrollIntoView({block:'nearest',inline:'nearest'})});
   try{localStorage.setItem('rv-hero6',cur)}catch(e){}

@@ -290,3 +290,16 @@ html[data-hero="37"] .hero .chips .chip,html[data-hero="37"] .hero .wrap>.hx-int
 .hk-log{top:16%;height:64%}
 .hk-chip{padding:9px 16px 9px 9px;font-size:13px}.hk-chip span{width:28px;height:28px}.hk-chip svg{width:15px;height:15px}
 @media (max-width:900px){.hk-sat{display:none}}
+/* v648 (Partha): Nodes only, as faint outlines in the background */
+.hk-nodes .hx-side .hk-node{opacity:.1;animation:hkFloat 14s ease-in-out infinite;background:transparent;box-shadow:none;border-color:rgba(255,255,255,.9)}
+.hk-ol header{padding:4px 4px 9px}
+.hk-ol .kk{width:12px;height:12px;border:1px solid #fff;border-radius:3px}
+.hk-ol .st{border:1px solid #fff;background:transparent!important;animation:none!important}
+.hk-ol .in{background:transparent;border-color:rgba(255,255,255,.9);display:flex;flex-direction:column;gap:7px;padding:11px 10px}
+.hk-ol .ln{display:block;height:5px;border-radius:3px;border:1px solid #fff}.hk-ol header .ln{height:4px}
+.hk-ol .ln.s{height:4px}.hk-ol .sep{height:0;border-top:1px solid #fff;margin:2px 0}
+@keyframes hkFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.hk-nodes .hk-wire{opacity:.35}
+.hk-nodes .hk-wire .w{stroke:rgba(255,255,255,.35)}
+.hk-nodes .hk-wire .f{animation-duration:6s}
+.hk-nodes .hk-dp{opacity:.5}
