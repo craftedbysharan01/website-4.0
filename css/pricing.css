@@ -697,3 +697,4 @@ header.nav:not(.away)~main#p-gloss.prc .pz-tbl:not(.pz-tbl--mx) thead th{top:60p
 #p-gloss.prc .pz-card.is-hl::before{background:#0a0a0b!important}
 #p-gloss.prc .pz-hx .pz-pill{box-shadow:none!important}
 #p-gloss.prc .pz-hx .pz-pill{background:transparent!important;-webkit-backdrop-filter:none;backdrop-filter:none}
+#p-gloss.prc .pz-card.is-hl::before{background:#6f9686!important}
