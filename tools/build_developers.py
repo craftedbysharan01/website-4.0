@@ -90,8 +90,8 @@ def build():
     sv=txt(sl.find('span'));src_=''
     mm=re.search(r'\.?\s*(Stack Overflow Developer Survey.*?)\.?$',sv)
     if mm: src_=mm.group(1);sv=sv[:mm.start()].strip()+'.'
-    dots=''.join(f'<i{" class=on" if k<24 else ""}></i>' for k in range(50))
-    stat=(f'<div class="dv-stat"><div class="dv-stat__l"><p class="dv-stat__t"><b>{txt(sl.b)}</b> <span>{sv}</span></p>'+(f'<span class="dv-stat__s">{lg("stackoverflow-icon","dv-tlg")}{src_}</span>' if src_ else '')+f'</div><div class="dv-stat__v" aria-hidden="true"><div class="dv-dots">{dots}</div></div></div>')
+    dots=''.join(f'<i{" class=on" if k<48 else ""}></i>' for k in range(100))
+    stat=(f'<div class="dv-stat dv-stat2"><div class="dv-stat__top"><p class="dv-stat__t"><b>{txt(sl.b)}</b> <span>{sv}</span></p>'+(f'<span class="dv-stat__s">{lg("stackoverflow-icon","dv-tlg")}{src_}</span>' if src_ else '')+f'</div><div class="dv-dots dv-dots2" aria-hidden="true">{dots}</div></div>')
     out.append(sec(head(s)+f'<div class="dv-vs3">{tiles}</div>{stat}',True,'dv-ver'))
     # 6 how a run works: the site's timeline, six steps
     s=S[5];sp=s.select_one('.a-split');ph=sp.select('.a-journey > div');TLI=['i-play','i-folder','i-box','i-check','i-pr','i-refresh']
