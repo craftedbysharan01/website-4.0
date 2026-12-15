@@ -3286,3 +3286,6 @@ section.pov .more{color:#0a0a0b!important}
 @media (max-width:700px){.hero .prompt{min-height:112px!important}.hero .hx-intro{margin-bottom:14px!important}.hero .chips .chip{font-size:13px!important;padding:8px 13px 8px 11px!important}}
 /* v683 (Partha): chips keep their background and stroke, drop shadow removed */
 .hero .chips .chip{box-shadow:inset 0 0 0 1px rgba(255,255,255,.2)!important}
+/* v684 (Partha): the card photo showed through the 1px border as a light line beside the dark text overlay; keep the photo inside the border */
+.nav .mega .mwy>a.mwc,.nav .mega .mwy>a.mwc:hover{background-clip:padding-box!important;-webkit-background-clip:padding-box!important;border-color:rgba(255,255,255,.08)!important}
+.nav .mega .mwy>a.mwc .mwc__x::before{border-radius:0 0 7px 7px}
