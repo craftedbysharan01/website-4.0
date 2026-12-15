@@ -110,9 +110,9 @@
 
  // 71 Nodes (v648, Partha): only the workflow node OUTLINES, no text, ~10% opacity, wires with slow moving light. Pure background.
  function shell(){return el('hk-node hk-ol','<header><i class="kk"></i><i class="ln" style="width:38%"></i><i class="st"></i></header><div class="in"><i class="ln" style="width:70%"></i><i class="ln s" style="width:48%"></i><i class="sep"></i><i class="ln s" style="width:84%"></i><i class="ln s" style="width:62%"></i></div>')}
- C[71]=function(st){var f=base(st,'hk-nodes');dots(st,[['2%','8%','22%','30%'],['74%','4%','24%','26%'],['8%','70%','20%','26%'],['82%','62%','18%','34%']]);
+ C[71]=function(st){var f=base(st,'hk-nodes');st.insertAdjacentHTML('afterbegin','<i class="hk-bgim"></i><i class="hk-bgsc"></i>');dots(st,[['2%','8%','22%','30%'],['74%','4%','24%','26%'],['8%','70%','20%','26%'],['82%','62%','18%','34%']]);
   var s=el('hx-side');st.appendChild(s);
-  var P=[['2.4%','18%'],['5.2%','46%'],['1.8%','70%'],['80.6%','12%'],['77.8%','38%'],['81.6%','62%']],N=P.map(function(p,i){var n=place(shell(),p[0],p[1]);n.style.animationDelay=(-i*2.1)+'s';s.appendChild(n);return n});
+  var P=[['2.4%','18%'],['-90px','44%'],['1.8%','70%'],['80.6%','12%'],['calc(100% - 110px)','38%'],['81.6%','64%']],N=P.map(function(p,i){var n=place(shell(),p[0],p[1]);n.style.animationDelay=(-i*2.1)+'s';s.appendChild(n);return n});
   var w=wires(s,[[N[0],'b',N[1],'t'],[N[1],'b',N[2],'t'],[N[3],'b',N[4],'t'],[N[4],'b',N[5],'t']]);
   return all(f,w)};
  // 72 Horizon: a planet-scale arc of light below the logos, sparse stars, a slow dawn

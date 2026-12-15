@@ -303,3 +303,13 @@ html[data-hero="37"] .hero .chips .chip,html[data-hero="37"] .hero .wrap>.hx-int
 .hk-nodes .hk-wire .w{stroke:rgba(255,255,255,.35)}
 .hk-nodes .hk-wire .f{animation-duration:6s}
 .hk-nodes .hk-dp{opacity:.5}
+/* v650 (Partha): Nodes on the sage Platform background (Context Studio texture); node inner lines FILLED, only the outer node edge stroked; middle node on each side runs out of the page */
+.hero .bg .hx-k.hk-nodes{background:#0a0a0b}
+.hk-nodes .hk-bgim{position:absolute;inset:0;background:url(../assets/img/tx-context-studio.jpg) 50% 50%/cover;animation:hxSettle 2.4s cubic-bezier(.2,.7,.2,1) both}
+.hk-nodes .hk-bgsc{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,10,11,.42) 0%,rgba(10,10,11,.18) 50%,rgba(10,10,11,.34) 100%)}
+.hk-nodes .hx-side .hk-node{opacity:.14}
+.hk-ol .kk,.hk-ol .st{border:0!important;background:#fff!important}
+.hk-ol .in{border:0!important;background:rgba(255,255,255,.08)!important}
+.hk-ol .ln{border:0!important;background:#fff}
+.hk-ol .sep{border-top:0!important;height:1px!important;background:rgba(255,255,255,.6)}
+.hk-nodes .hk-dp{opacity:.6}
