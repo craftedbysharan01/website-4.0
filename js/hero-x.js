@@ -3,7 +3,7 @@
    pause when the hero is off screen and draw a single still frame under prefers-reduced-motion.
    Remove this file and css/hero-x.css's unused concepts once one is chosen. */
 (function(){
- var N={0:'Current',2:'Paper'},K=[0,2]; /* v598 (Partha): Drift and concepts 3-10 removed for good; new variations get new ids */
+ var N={0:'Current',2:'Paper',11:'Threshold',12:'Summit',13:'Horizon',14:'Light'},K=[0,2,11,12,13,14]; /* v598 (Partha): Drift and concepts 3-10 removed for good; new variations get new ids */
  var hero=document.querySelector('.hero'),bg=hero&&hero.querySelector('.bg');if(!bg)return;
  var RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
  var stage=null,stop=null,cur=2,vis=true;
@@ -46,6 +46,11 @@
   var svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="1.4 2 27.4 17"><path fill="#000" d="'+d+'"/></svg>';
   document.documentElement.style.setProperty('--hx-mark','url("data:image/svg+xml,'+encodeURIComponent(svg)+'")')})();
 
+ // v599 (Partha: one message, Revolte 2.0; cinematic photography from 50+ Pinterest references). Photos only, a slow settle-in, no effects.
+ [[11,'threshold'],[12,'summit'],[13,'horizon'],[14,'light']].forEach(function(c){C[c[0]]=function(st){st.classList.add('hx-pho','hx-pho--'+c[1]);st.append(el('im'),el('sc'));var H=document.documentElement;
+   function fit(){st.style.height=hero.offsetHeight+'px';if(c[1]==='horizon'){var b=hero.getBoundingClientRect();H.classList.toggle('hx-navlight',b.top<=30&&b.bottom>30)}}
+   fit();addEventListener('resize',fit);addEventListener('scroll',fit,{passive:true});
+   return function(){removeEventListener('resize',fit);removeEventListener('scroll',fit);H.classList.remove('hx-navlight')}}});
  function mount(i){if(stop){stop();stop=null}if(stage){stage.remove();stage=null}
   if(!i||!C[i])return;stage=el('hx-st');stage.setAttribute('aria-hidden','true');var f=bg.querySelector('.fade');bg.insertBefore(stage,f||null);
   stop=C[i](stage)||null}

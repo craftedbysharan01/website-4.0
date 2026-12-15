@@ -97,3 +97,29 @@ html.hx-navlight .nav.ondark:not(:has(.mi:hover)) .btn-ink{background:var(--ink)
 .hx-sw button:focus-visible{outline:2px solid rgba(255,255,255,.7);outline-offset:1px}
 html[data-hero="2"] .hero .chips .chip svg{filter:invert(1)}
 .hx-mono .dim{position:absolute;inset:0;background:radial-gradient(46% 40% at 50% 40%,rgba(10,10,11,.72),rgba(10,10,11,.35) 70%,rgba(10,10,11,.15))}
+
+/* v599: cinematic photo heroes (Threshold, Summit, Horizon, Light) */
+.hero .bg .hx-pho .im{position:absolute;inset:-2%;background-size:cover;background-position:50% 100%;animation:hxSettle 2.4s cubic-bezier(.2,.7,.2,1) both}
+.hero .bg .hx-pho--threshold .im{background-image:url(../assets/hero/threshold.jpg)}
+.hero .bg .hx-pho--summit .im{background-image:url(../assets/hero/summit.jpg)}
+.hero .bg .hx-pho--horizon .im{background-image:url(../assets/hero/horizon.jpg)}
+.hero .bg .hx-pho--light .im{background-image:url(../assets/hero/light.jpg);background-position:50% 70%}
+.hero .bg .hx-pho .sc{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,10,11,.38) 0%,rgba(10,10,11,.12) 45%,rgba(10,10,11,0) 70%)}
+.hero .bg .hx-pho--horizon .sc{background:linear-gradient(180deg,rgba(255,255,255,.35),rgba(255,255,255,0) 55%)}
+@keyframes hxSettle{from{transform:scale(1.06);opacity:0}to{transform:none;opacity:1}}
+@media (max-width:700px){.hero .bg .hx-pho .im{background-position:50% 100%}}
+html[data-hero="11"] .hero .bg .fade,html[data-hero="12"] .hero .bg .fade,html[data-hero="13"] .hero .bg .fade,html[data-hero="14"] .hero .bg .fade{display:none}
+html[data-hero="13"] .hero h1,html[data-hero="13"] .hero h1 *{color:#0a0a0b!important}
+html[data-hero="13"] .hero .h-tl{color:rgba(10,10,11,.5)!important}
+html[data-hero="13"] .hero .trust .cl{filter:invert(1)!important;opacity:.7}
+html[data-hero="13"] .hero .trust .cl svg *{fill:currentColor}
+html[data-hero="13"] .hero .prompt{box-shadow:0 0 0 1px rgba(10,10,11,.12),0 30px 60px -30px rgba(10,10,11,.25)!important}
+html[data-hero="13"] .hero .chips .chip{background:#f3f3f2!important;box-shadow:none!important;color:#0a0a0b!important}
+html[data-hero="13"] .hero .wrap>.hx-intro{background:#f3f3f2;box-shadow:inset 0 0 0 1px rgba(10,10,11,.08);color:#0a0a0b}
+html[data-hero="13"] .hero .hx-intro b{background:#0a0a0b;color:#fff}
+html[data-hero="13"] .hero .chips .chip svg{filter:invert(1)}
+.hero .bg .hx-st.hx-pho{bottom:auto}
+.hero .bg .hx-pho .im{inset:0}
+.hero .bg .hx-pho .im,.hero .bg .hx-pho--light .im{background-position:15% 50%}
+@media (max-width:700px){.hero .bg .hx-pho .im,.hero .bg .hx-pho--light .im{background-position:76% 50%}}
+html[data-hero="12"] .hero .chips .chip,html[data-hero="11"] .hero .chips .chip,html[data-hero="14"] .hero .chips .chip{background:rgba(10,10,11,.32)!important;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
