@@ -200,3 +200,15 @@
 .asc .sc-nd circle,.asc .sc-nd circle.is-on{stroke:rgba(255,255,255,.5)!important}
 .asc .sc-nd circle.t.is-on{fill:rgba(255,255,255,.6)!important}
 .asc .sc-shd__lv{fill:rgba(255,255,255,.025)!important}
+/* v575 (Partha): the hero shield sits in a filled card with the homepage Enterprise card light behind it; no wires, pulses
+   or fill animation; every chip stands on its own around the shield. */
+.asc .sc-card{position:relative;isolation:isolate;overflow:hidden;border-radius:8px;background:#0a0a0b;border:1px solid rgba(255,255,255,.08);margin-top:clamp(36px,4.2vw,68px);padding:clamp(28px,3.4vw,56px) clamp(20px,2.6vw,44px) clamp(18px,2vw,28px)}
+.asc .sc-card::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:url(../assets/security/bg/hero-card.jpg) center/cover;opacity:.55;-webkit-mask-image:linear-gradient(120deg,transparent 30%,#000 100%);mask-image:linear-gradient(120deg,transparent 30%,#000 100%)}
+.asc .sc-card .sc-sh{margin:0 auto}
+.asc .sc-pl{cursor:default;background:rgba(14,14,16,.72)!important;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.asc .sc-shd__m .sc-mk1 path,.asc .sc-shd__m{opacity:1!important}
+.asc .sc-sh[data-h] .sc-pl:not(.is-h){opacity:.5}
+.asc .sc-card .sc-sh__st{margin-top:clamp(14px,1.6vw,22px)}
+@media (max-width:900px){.asc .sc-card{padding:28px 16px 18px}}
+@media (max-width:900px){.asc .sc-card .sc-sh__st{display:none}}
+@media (min-width:901px){.asc .sc-card .sc-sh__st{min-height:22px}}

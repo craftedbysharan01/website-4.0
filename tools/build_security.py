@@ -67,8 +67,12 @@ def shield(h):
     pts=_poly(HALF)
     def tgt(i,n,sx):
         x,y=_at(pts,(i+.5)/n);return (CX+sx*x*K,CY+(y-OY)*K)
-    lys=[30,None,None,410];lex=[336,262,356,300]     # left pills: right-edge x (uneven on purpose, like Enterprise)
-    rys=[46,None,None,330,396];rex=[852,930,872,944,846]
+    # v575 (Partha): no wires; every chip stands on its own on an orbit around the shield
+    import math
+    def orb(y,sx,rx=340,ry=200):
+        dy=y-CY;return CX+sx*rx*math.sqrt(max(0,1-(dy/ry)**2))
+    lys=[62,168,272,378];lex=[orb(y,-1) for y in lys]
+    rys=[44,132,220,308,396];rex=[orb(y,1) for y in rys]
     def route(px,py,tx,ty,sx,vert):
         # from the pill (px,py) to the rim (tx,ty). vert: arrive from above or below; else arrive from the side.
         if vert:
@@ -77,21 +81,14 @@ def shield(h):
         if abs(py-ty)<6: return f'M{px:.1f} {ty:.1f}H{tx:.1f}'
         bx=(px+tx)/2+sx*30;r=min(36,abs(ty-py)/2);dy=r if ty>py else -r
         return f'M{px:.1f} {py:.1f}H{bx-sx*r:.1f}Q{bx:.1f} {py:.1f} {bx:.1f} {py+dy:.1f}V{ty-dy:.1f}Q{bx:.1f} {ty:.1f} {bx+sx*r:.1f} {ty:.1f}H{tx:.1f}'
-    lines=pulses=nodes=pills=segs=''
+    pills=''
     for side,items,ys,ex,sx in (('l',left,lys,lex,-1),('r',right,rys,rex,1)):
-        n=len(items)
         for i,(k,ic,lab,det) in enumerate(items):
-            tx,ty=tgt(i,n,sx);vert=i in (0,n-1);py=ys[i] if ys[i] is not None else ty;px=ex[i]
-            # sx is the side of the shield; lines travel from the pill towards the centre
-            d=route(px-sx*10,py,tx,ty,-sx,vert)
-            lines+=f'<path class="is-on" data-s="{k}" d="{d}"/>'
-            pulses+=f'<path class="is-on" data-s="{k}" d="{d}" pathLength="100" style="--pd:{(i*1.3+(0 if sx<0 else .7))%6:.2f}s"/>'
-            nodes+=f'<circle class="is-on" data-s="{k}" cx="{px-sx*10:.1f}" cy="{py:.1f}" r="3"/><circle class="is-on t" data-s="{k}" cx="{tx:.1f}" cy="{ty:.1f}" r="2.4"/>'
+            py=ys[i];px=ex[i]
             icon=use(ic) if side=='l' else ic
             pos=(f'right:{(1-px/W)*100:.2f}%' if sx<0 else f'left:{px/W*100:.2f}%')+f';top:{py/H*100:.2f}%'
-            pills+=(f'<button type="button" class="sc-pl sc-pl--{side} is-on" aria-pressed="true" data-k="{k}" data-d="{det}" style="{pos}">'
-                    f'<span class="sc-pl__i">{icon}</span><b>{lab}</b><i class="sc-pl__s" aria-hidden="true">{CK}</i></button>')
-            segs+=f'<path class="is-on" data-s="{k}" d="{d_half(sx)}" pathLength="{n}" stroke-dasharray=".8 {n}" stroke-dashoffset="{-(i+.1):.2f}"/>'
+            pills+=(f'<span class="sc-pl sc-pl--{side} is-on" data-k="{k}" data-d="{det}" style="{pos}">'
+                    f'<span class="sc-pl__i">{icon}</span><b>{lab}</b><i class="sc-pl__s" aria-hidden="true">{CK}</i></span>')
     total=len(left)+len(right)
     sw=260*K/W*100
     # v572 (Partha's reference): a raised shield in the Revolte tile material. Bevelled rim lit from the top, a recessed
@@ -109,15 +106,13 @@ def shield(h):
         f'<path class="sc-shd__b" d="{FULL}" fill="url(#sc-rim)"/>'
         f'<path class="sc-shd__g" d="{FULL}" transform="scale(.89)" fill="url(#sc-grv)"/>'
         f'<path class="sc-shd__p" d="{FULL}" transform="scale(.8)" fill="url(#sc-pl)"/>'
-        f'<g clip-path="url(#sc-clip)"><rect x="-130" y="-150" width="260" height="305" fill="url(#sc-hex)"/><rect class="sc-shd__lv" x="-130" y="-150" width="260" height="305"/></g>'
+        f'<g clip-path="url(#sc-clip)"><rect x="-130" y="-150" width="260" height="305" fill="url(#sc-hex)"/></g>'
         f'<path class="sc-shd__hi" d="{FULL}" stroke="url(#sc-hi)"/>'
-        f'<g class="sc-shd__sg">{segs}</g>'
         f'<svg class="sc-shd__m" x="-40" y="-31" width="80" height="49.6" viewBox="1.4 2 27.4 17" fill="none"><g class="sc-mk0">{M}</g><g class="sc-mk1">{M}</g></svg>'
         f'</svg>')
-    return (f'<div class="sc-sh" style="--n:{total};--t:{total}" role="group" aria-label="Controls on every Revolte run. Switch one off or on to see the shield change.">'
-            f'<svg class="sc-sh__w" viewBox="0 0 {W} {H}" aria-hidden="true"><g class="sc-ln">{lines}</g><g class="sc-pu">{pulses}</g><g class="sc-nd">{nodes}</g></svg>'
+    return (f'<div class="sc-card"><div class="sc-sh is-all" role="group" aria-label="Controls on every Revolte run">'
             f'{sh}{pills}</div>'
-            f'<p class="sc-sh__st" aria-live="polite"><span data-base=""></span></p>')
+            f'<p class="sc-sh__st" aria-live="polite"><span data-base=""></span></p></div>')
 
 def build():
     raw=open(ROOT+'/src/why-revolte-security.html').read().replace('{{AR}}','')
