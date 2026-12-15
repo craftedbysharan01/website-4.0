@@ -3,7 +3,7 @@
    pause when the hero is off screen and draw a single still frame under prefers-reduced-motion.
    Remove this file and css/hero-x.css's unused concepts once one is chosen. */
 (function(){
- var N={100:'Red',101:'Red dark',71:'Sage',91:'Purple',92:'Ocean',93:'Slate',94:'Rose',95:'Indigo',96:'Dusk',97:'Mist',98:'Graphite',99:'Forest',72:'Horizon',73:'Live runs',74:'Orbit',75:'Lanes',76:'Floor',77:'Diffs',78:'Image',79:'Blueprint',80:'Agents',0:'Current',2:'Paper',11:'Purple',51:'Dunes',52:'Monolith',53:'Colonnade',54:'Moon sea',55:'Orbit',56:'Gallery',57:'Mist lake',58:'Eclipse',59:'Summits',60:'Ice'},K=[92,71,94,100,101]; /* v629 (Partha: scrap every earlier idea incl. Paper; ten completely different worlds): ten original 3D scenes rendered in Blender for this hero, assets/hero/*.jpg */ /* v626 (Partha): ten background options, all from the Platform hero texture family (tx-platform excluded) */ /* v610 (Partha): the seven extra backgrounds were rejected; Image is the strongest */ /* v598 (Partha): Drift and concepts 3-10 removed for good; new variations get new ids */
+ var N={110:'Cycle',100:'Red',101:'Red dark',71:'Sage',91:'Purple',92:'Ocean',93:'Slate',94:'Rose',95:'Indigo',96:'Dusk',97:'Mist',98:'Graphite',99:'Forest',72:'Horizon',73:'Live runs',74:'Orbit',75:'Lanes',76:'Floor',77:'Diffs',78:'Image',79:'Blueprint',80:'Agents',0:'Current',2:'Paper',11:'Purple',51:'Dunes',52:'Monolith',53:'Colonnade',54:'Moon sea',55:'Orbit',56:'Gallery',57:'Mist lake',58:'Eclipse',59:'Summits',60:'Ice'},K=[110]; /* v629 (Partha: scrap every earlier idea incl. Paper; ten completely different worlds): ten original 3D scenes rendered in Blender for this hero, assets/hero/*.jpg */ /* v626 (Partha): ten background options, all from the Platform hero texture family (tx-platform excluded) */ /* v610 (Partha): the seven extra backgrounds were rejected; Image is the strongest */ /* v598 (Partha): Drift and concepts 3-10 removed for good; new variations get new ids */
  var hero=document.querySelector('.hero'),bg=hero&&hero.querySelector('.bg');if(!bg)return;
  var RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
  var stage=null,stop=null,cur=71,vis=true;
@@ -121,6 +121,8 @@
  // v654 (Partha: 10 colour variations of the Nodes background): same Nodes hero, the texture swaps to another Platform hero texture
  var NB={100:'hero-red',101:'hero-red-dark',91:'workflows-and-agents',92:'idp',93:'integrations',94:'delivery-intelligence',95:'why-revolte',96:'solutions',97:'workflows',98:'contact',99:'governance'};
  Object.keys(NB).forEach(function(k){C[k]=function(st){var r=C[71](st);var im=st.querySelector('.hk-bgim');if(im)im.style.backgroundImage='url(assets/img/tx-'+NB[k]+'.jpg)';return r}});
+ // v657 (Partha): one hero that very slowly turns Red -> Sage -> Ocean and repeats (~2 min per full cycle)
+ C[110]=function(st){var r=C[71](st);var im=st.querySelector('.hk-bgim');if(im){['hero-red','context-studio','idp'].forEach(function(t,k){var l=document.createElement('i');l.className='hk-bgim hk-cyc';l.style.backgroundImage='url(assets/img/tx-'+t+'.jpg)';l.style.animationDelay=(k===0?0:k===1?-80:-40)+'s';im.parentNode.insertBefore(l,im)});im.remove()}return r};
  // 72 Horizon: a planet-scale arc of light below the logos, sparse stars, a slow dawn
  C[72]=function(st){var f=base(st,'hk-hz');dots(st,[['4%','6%','30%','40%'],['68%','10%','28%','36%']]);
   st.insertAdjacentHTML('beforeend','<i class="hk-hz__glow"></i><i class="hk-hz__arc"></i><i class="hk-hz__rim"></i><i class="hk-hz__sun"></i>');return f};
@@ -191,7 +193,7 @@
  var sw=document.createElement('nav');sw.className='hx-sw';sw.setAttribute('aria-label','Hero concepts');
  sw.innerHTML='<span>Hero</span>'+K.map(function(i,j){return '<button type="button" data-i="'+i+'">'+(j+1)+' '+N[i]+'</button>'}).join('');
  sw.hidden=K.length<2;document.body.appendChild(sw);
- function set(i){if(K.indexOf(i)<0)i=71;cur=i;document.documentElement.setAttribute('data-hero',(TX[cur]||R3[cur]||cur>=71)?11:cur);mount(cur);
+ function set(i){if(K.indexOf(i)<0)i=K[0];cur=i;document.documentElement.setAttribute('data-hero',(TX[cur]||R3[cur]||cur>=71)?11:cur);mount(cur);
   [].forEach.call(sw.querySelectorAll('button'),function(b){var on=+b.dataset.i===cur;b.setAttribute('aria-pressed',on);if(on&&b.scrollIntoView)b.scrollIntoView({block:'nearest',inline:'nearest'})});
   try{localStorage.setItem('rv-hero6',cur)}catch(e){}
   var u=new URL(location.href);u.searchParams.set('hero',cur);history.replaceState(null,'',u)}

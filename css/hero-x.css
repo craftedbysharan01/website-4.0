@@ -318,3 +318,8 @@ html[data-hero="37"] .hero .chips .chip,html[data-hero="37"] .hero .wrap>.hx-int
 .hk-nodes .hx-side .hk-node.hk-fo{filter:blur(.6px);-webkit-mask-image:linear-gradient(90deg,#000 10%,transparent 92%);mask-image:linear-gradient(90deg,#000 10%,transparent 92%)}
 @keyframes hkFloatS{0%,100%{transform:translateY(0) scale(var(--s,1))}50%{transform:translateY(-8px) scale(var(--s,1))}}
 .hk-nodes svg.hk-wire.hk-fo{opacity:.14;-webkit-mask-image:linear-gradient(90deg,transparent 80%,#000 88%,transparent 99%);mask-image:linear-gradient(90deg,transparent 80%,#000 88%,transparent 99%)}
+/* v657: slow colour cycle (Red, Sage, Ocean), 120s loop with long crossfades; lighter scrim at the top so the navbar has no dark band */
+.hk-nodes .hk-bgim.hk-cyc{animation:hkCyc 120s linear infinite;opacity:0}
+@keyframes hkCyc{0%{opacity:1}23%{opacity:1}33.4%{opacity:0}90%{opacity:0}100%{opacity:1}}
+@media (prefers-reduced-motion:reduce){.hk-nodes .hk-bgim.hk-cyc{animation:none}.hk-nodes .hk-bgim.hk-cyc:first-child{opacity:1}}
+.hk-nodes .hk-bgsc{background:linear-gradient(180deg,rgba(10,10,11,.16) 0%,rgba(10,10,11,.18) 50%,rgba(10,10,11,.34) 100%)!important}
