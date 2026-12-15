@@ -39,6 +39,7 @@ function upd(){var k=+r.value,a=annual(),plan,price;
  if(k<=1){plan='Free';price='$0';}else if(k<=2){plan='Starter';price='$'+(k*(a?20:25));}else if(k<=5){plan='Growth';price='$'+(k*(a?199:249)).toLocaleString('en-US');}else{plan='Enterprise';price='Custom';}
  n.textContent=k;if(pl)pl.textContent=plan;t.textContent=price;
  u.textContent=plan==='Free'?'free forever':plan==='Enterprise'?'volume pricing, annual contract':('/ month, '+(a?'billed annually':'billed monthly'));
+ var us=document.getElementById('pzus'),ud=document.getElementById('pzud');if(us){us.textContent=plan==='Free'?'Up to 3 users':plan==='Starter'?'Up to 10 users':'Unlimited users';ud.textContent=plan==='Free'?'On the Free plan':plan==='Starter'?'On the Starter plan':'Everyone on your team, at no extra cost'}
  r.style.setProperty('--p',((k-1)/9*100)+'%');
  tiles.forEach(function(el,i){el.classList.toggle('on',i<k)});
  document.querySelectorAll('.pz-cards .pz-card').forEach(function(c){var h=c.querySelector('h3,h2,.pz-cn');c.classList.toggle('is-rec',!!h&&h.textContent.trim().indexOf(plan)===0)});}

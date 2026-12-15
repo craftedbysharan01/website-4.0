@@ -14,39 +14,45 @@ PLUS='<svg aria-hidden="true" class="ic" fill="none" stroke="currentColor" strok
 def sw(a,m): return f'<span data-a="{a}" data-m="{m}">{a}</span>'
 
 PLANS=[
- dict(n='Free',tag='For hobbyists &amp; solo builders exploring AI-native DevOps',price='<sup>$</sup>0',per='Free forever',sh='No credit card · Hard-capped',
-      cta='Start Building',lim=[('Credits','20'),('Cloud','Free hosting'),('Projects','1'),('Apps','2'),('Preview','1')],inc_h='Product includes',
-      inc=['Core agents &amp; basic PR review','CI/CD, IaC &amp; observability basics','DORA &amp; Flow dashboards, read-only'],
-      note='No overages. Usage pauses at your cap. Never billed without a card on file.',pz='$0 · Free forever'),
- dict(n='Starter',tag='For indie devs &amp; small teams shipping their first services to production.',price='<sup>$</sup>'+sw('20','25'),per='/ month / repo',
-      sh=sw('Base Free + · Billed annually','Base Free + · Cloud pay-as-you-go'),
-      cta='Get Started',lim=[('Credits','50'),('Cloud','Pay-as-you-go'),('Projects','2'),('Apps','2'),('Preview','1')],inc_h='Product includes',
-      inc=['Full agents &amp; automation workflows','Full CI/CD, IaC &amp; observability','DORA, Flow &amp; Insights'],
-      note='PAYG: cloud · credits $0.04 · CI $0.01/min · logs $0.50/GB. Free hosting · hard spend cap included.',pz=sw('$20 / month / repo · billed annually','$25 / month / repo')),
- dict(n='Growth',hl=1,tag='For scaling teams running many services across multiple environments.',price='<sup>$</sup>'+sw('199','249'),per='/ month / repo',
-      sh=sw('Base Starter + · Billed annually','Base Starter + · Volume rates'),
-      cta='Get Started',lim=[('Credits','500'),('Cloud','Pay-as-you-go'),('Projects','5'),('Apps','5'),('Preview','3')],inc_h='Product includes',
-      inc=['Custom agents &amp; advanced workflows','Advanced pipelines &amp; full IaC','AI security &amp; efficiency guardrails'],
-      note='Extra credits $0.03 · cloud pay-as-you-go. 25% below Starter\'s rate. Hard spend cap included.',pz=sw('$199 / month / repo · billed annually','$249 / month / repo')),
- dict(n='Enterprise',tag='For larger orgs with custom infrastructure, compliance &amp; scale requirements.',price='Custom',per='',sh='Volume pricing · Annual contract',
-      cta='Talk to Sales',lim=[('Credits','Committed'),('Cloud','Cloud / BYOC'),('Projects','Unlimited'),('Apps','Unlimited*'),('Preview','Custom')],inc_h='Capabilities',
-      inc=['Volume Cloud, BYOC or on-prem','Custom MSA &amp; data residency','SOC 2, GDPR &amp; custom compliance'],
-      note='Custom caps &amp; committed-use discounts. <b>Talk to sales for a quote.</b>',pz='Custom'),
+ dict(n='Free',tag='For hobbyists and solo builders exploring AI-native DevOps',price='<sup>$</sup>0',per='Free forever',sh='No credit card',
+      cta='Start Building',lim=[('Users','Up to 3'),('Monthly credits','35 / repo'),('Projects','1'),('Sandbox hours / month','50')],pz='$0 · Free forever'),
+ dict(n='Starter',tag='For indie developers and small teams shipping their first services to production',price='<sup>$</sup>'+sw('20','25'),per='/ month / repo',
+      sh=sw('Base Free + · Billed annually','Base Free + · Billed monthly'),
+      cta='Get Started',lim=[('Users','Up to 10'),('Monthly credits','100 / repo'),('Projects','2'),('Sandbox hours / month','240')],pz=sw('$20 / month / repo · billed annually','$25 / month / repo · billed monthly')),
+ dict(n='Growth',hl=1,tag='For scaling teams running many services across multiple environments',price='<sup>$</sup>'+sw('199','249'),per='/ month / repo',
+      sh=sw('Base Starter + · Billed annually','Base Starter + · Billed monthly'),
+      cta='Get Started',lim=[('Users','Unlimited'),('Monthly credits','500 / repo'),('Projects','Unlimited'),('Sandbox hours / month','580')],pz=sw('$199 / month / repo · billed annually','$249 / month / repo · billed monthly')),
+ dict(n='Enterprise',tag='For larger organisations with custom infrastructure, compliance, and scale requirements',price='Custom',per='',sh='Volume pricing · Annual contract',
+      cta='Talk to Sales',lim=[('Users','Unlimited'),('Monthly credits','Committed'),('Projects','Unlimited'),('Sandbox hours / month','Custom')],pz='Custom'),
 ]
-ENT='<ul>'+''.join(f'<li>{x}</li>' for x in PLANS[3]['inc'])+'</ul>'
-ROWS=[('g','Usage'),
- ('Base','No credit card','Base Free +','Base Starter +','Volume pricing · Annual contract'),
- ('Credits','<b>20</b> · hard-capped','<b>50</b>','<b>500</b>','<b>Committed</b>'),
- ('Extra credits','No overages. Usage pauses at your cap','$0.04 each, pay-as-you-go','$0.03 each, 25% below Starter\'s rate','Committed-use discounts'),
- ('Spend cap','Hard-capped','Hard spend cap included','Hard spend cap included','Custom caps'),
- ('Cloud','Free hosting','Pay-as-you-go','Pay-as-you-go','Cloud / BYOC'),
- ('Projects','1','2','5','Unlimited'),('Apps','2','2','5','Unlimited*'),('Preview','1','1','3','Custom'),
- ('g','Product'),
- ('Agents','Core agents - scaffold, build &amp; basic PR review','Full agents &amp; automation workflows','Custom agent config &amp; advanced workflows',('span',ENT)),
- ('Platform','CI/CD, IaC basics, basic observability','Full CI/CD, IaC &amp; observability','Advanced pipelines, full IaC &amp; observability'),
- ('Insights and guardrails','DORA &amp; Flow dashboards (read-only)','Delivery Intelligence - DORA, Flow &amp; Insights','AI Security &amp; Efficiency guardrails'),
+# v632 (Partha's updated revolte.ai pricing page, index-v6.html): "On every plan, including Free" row under the cards
+EVERY=[('All AI models','Every model we support, on every plan. None are locked to a higher plan.'),
+ ('System and custom workflows','Run ready-made workflows or build your own. Advanced enterprise connectors from Starter.'),
+ ('Buy credits anytime','Need more than your monthly credits? Top up on any plan, pay as you go.'),
+ ('Enterprise-grade security','SOC 2 Type 2, GDPR, and zero-day data retention.')]
+SEC='<div class="pz-sec"><span><svg aria-label="SOC 2 Type 2" class="seal pz-seal" role="img" viewbox="0 0 80 80"><defs><path d="M40,40 m-29,0 a29,29 0 1,1 58,0 a29,29 0 1,1 -58,0" id="pzseal-p"></path></defs><circle class="s1" cx="40" cy="40" r="38"></circle><circle class="s2" cx="40" cy="40" r="22"></circle><text class="st"><textpath href="#pzseal-p" startoffset="0" textlength="178">INDEPENDENTLY AUDITED · SECURITY · </textpath></text><text class="sb" text-anchor="middle" x="40" y="41">SOC 2</text><text class="ss" text-anchor="middle" x="40" y="51">TYPE 2</text><circle class="sd" cx="40" cy="25.5" r="1.6"></circle></svg><b>SOC 2 Type 2</b></span><span><svg aria-label="GDPR compliant" class="seal pz-seal" role="img" viewbox="0 0 80 80"><circle class="s1" cx="40" cy="40" r="38"></circle><circle class="s2" cx="40" cy="40" r="22"></circle><circle class="sd" cx="69.00" cy="40.00" r="1.5"></circle><circle class="sd" cx="65.11" cy="54.50" r="1.5"></circle><circle class="sd" cx="54.50" cy="65.11" r="1.5"></circle><circle class="sd" cx="40.00" cy="69.00" r="1.5"></circle><circle class="sd" cx="25.50" cy="65.11" r="1.5"></circle><circle class="sd" cx="14.89" cy="54.50" r="1.5"></circle><circle class="sd" cx="11.00" cy="40.00" r="1.5"></circle><circle class="sd" cx="14.89" cy="25.50" r="1.5"></circle><circle class="sd" cx="25.50" cy="14.89" r="1.5"></circle><circle class="sd" cx="40.00" cy="11.00" r="1.5"></circle><circle class="sd" cx="54.50" cy="14.89" r="1.5"></circle><circle class="sd" cx="65.11" cy="25.50" r="1.5"></circle><text class="sb" text-anchor="middle" x="40" y="41">GDPR</text><text class="ss" text-anchor="middle" x="40" y="51">COMPLIANT</text></svg><b>GDPR</b></span><span><svg aria-hidden="true" class="pz-zr" viewBox="0 0 24 24"><path d="M12 3.5 5 6.5v5c0 4.3 2.9 7.6 7 9 4.1-1.4 7-4.7 7-9v-5z"/><path d="M9 12.2l2.2 2.2L15.5 10"/></svg><b>Zero-day data retention</b></span><em>Same on all four plans</em></div>'
+EVI=['<path d="M12 3.5l2.2 5.3 5.3 2.2-5.3 2.2L12 18.5l-2.2-5.3L4.5 11l5.3-2.2z"/>', '<rect x="3.5" y="4" width="7" height="6" rx="1.2"/><rect x="13.5" y="14" width="7" height="6" rx="1.2"/><path d="M7 10v4a3 3 0 0 0 3 3h3.5M17 14v-4a3 3 0 0 0-3-3h-3.5"/>', '<ellipse cx="12" cy="7.5" rx="7" ry="3"/><path d="M5 7.5v4.5c0 1.7 3.1 3 7 3s7-1.3 7-3V7.5"/><path d="M12 15v6M9 18h6"/>', '<path d="M12 3.5 5 6.5v5c0 4.3 2.9 7.6 7 9 4.1-1.4 7-4.7 7-9v-5z"/><rect x="9" y="11" width="6" height="4.5" rx="1"/><path d="M10.2 11V9.6a1.8 1.8 0 0 1 3.6 0V11"/>']
+TWO=lambda a,b:f'<span class="pz-2l">{a}<br/>{b}</span>'
+ROWS=[('g','Plan limits'),
+ ('Base plan','No credit card','Base Free +','Base Starter +','Volume pricing · Annual contract'),
+ ('Users','Up to 3','Up to 10','Unlimited users','Unlimited users'),
+ ('Projects','1','2','Unlimited','Unlimited'),('Apps per project','2','3','Unlimited','Unlimited'),('Previews','1','5','10','Custom'),
+ ('g','Agents, workflows and support'),
+ ('AI models','<b>All models</b>','<b>All models</b>','<b>All models</b>','<b>All models</b>'),
+ ('Agents','Core &amp; system agents: scaffold, build, research &amp; more','Full agents &amp; automation workflows','Full agents &amp; automation workflows','Custom agents with governance, in your own cloud'),
+ ('Workflows','System &amp; custom workflows, basic','Everything in Free + advanced connectors','Everything in Starter + unlimited custom workflows','Everything in Growth, tailored to your team'),
+ ('Support','Basic email &amp; community','Standard email &amp; community','Priority email &amp; chat','Dedicated account manager &amp; SLA'),
+ ('g','Credits and cloud'),
+ ('Monthly credits','<b>35</b> credits / repo','<b>100</b> credits / repo','<b>500</b> credits / repo','<b>Committed</b>'),
+ ('Extra credits','Buy anytime, pay as you go','Buy anytime, pay as you go','Buy anytime, pay as you go','Buy anytime, with committed-use discounts'),
+ ('Cloud','Free hosting','Pay as you go','Pay as you go','Cloud, BYOC, or on-prem'),
+ ('g','Sandbox'),
+ ('Sandbox hours per month','50','240','580','Custom'),
+ ('Sandbox sizes','2 core · 2 GB',TWO('2 core · 2 GB','2 core · 4 GB'),TWO('2 core · 2 GB','2 core · 4 GB'),'Custom'),
+ ('g','Security'),
+ ('On every plan',('sec',)),
 ]
-STEPS=[('01','Credits included','Each plan includes a monthly credit bucket that refreshes every cycle.',[('Free','20'),('Starter','50'),('Growth','500'),('Enterprise','Committed')],''),
+STEPS=[('01','Credits included','Each plan includes a monthly credit bucket that refreshes every cycle.',[('Free','35'),('Starter','100'),('Growth','500'),('Enterprise','Committed')],''),
  ('02','Extra credits','Beyond the bucket, credits are pay-as-you-go. Free pauses at its cap instead.',[('Free','None'),('Starter','$0.04'),('Growth','$0.03'),('Enterprise','Committed')],''),
  ('03','Cloud is separate','Cloud always bills separately on consumption, never bundled in, so the meters stay clean and predictable.',[],f'<a class="pz-lk" href="#cloud">See Revolte Cloud rates {ARROW}</a>')]
 COSTS=[(50,'Sign up a new service'),(8,'Agent-reviewed pull request'),(150,'A day of active agent-assisted dev'),(15,'Generated test suite for a module')]
@@ -81,13 +87,16 @@ PICON=[LI('<path d="M4 7h7M4 12h5M4 17h7"/><circle cx="16" cy="11" r="4"/><path 
  LI('<path d="M12 3.5c3 2 4.5 5.200 4.5 8.500L14.500 15h-5L7.500 12c0-3.300 1.500-6.500 4.500-8.500z"/><circle cx="12" cy="9.500" r="1.500"/><path d="M9.500 15 8 19.500l2.500-1.500M14.500 15l1.500 4.500-2.500-1.500"/>'),
  LI('<path d="M4 16a8 8 0 1 1 16 0"/><path d="m12 16 4-5"/><path d="M6.300 10.300 7.500 11.300M12 8v1.500M17.700 10.300 16.500 11.300"/>'),
  LI('<path d="M5 20.500V5.500l7-2v17M12 9h7v11.500M3.500 20.500h17"/><path d="M8 8.500h1M8 12h1M8 15.500h1M15 12.500h1M15 16h1"/>')]
-LIMI={'Credits':LI('<ellipse cx="12" cy="8" rx="7" ry="3"/><path d="M5 8v4c0 1.700 3.100 3 7 3s7-1.300 7-3V8M5 12v4c0 1.700 3.100 3 7 3s7-1.300 7-3v-4"/>'),
+LIMI={'Users':LI('<circle cx="9" cy="8.500" r="3.200"/><path d="M3 19.500a6 6 0 0 1 12 0"/><circle cx="17" cy="9.500" r="2.400"/><path d="M16.500 14.200a4.800 4.800 0 0 1 5 5.300"/>'),
+ 'Sandbox hours / month':LI('<circle cx="12" cy="12" r="8.500"/><path d="M12 7.500V12l3 2"/>'),
+ 'Credits':LI('<ellipse cx="12" cy="8" rx="7" ry="3"/><path d="M5 8v4c0 1.700 3.100 3 7 3s7-1.300 7-3V8M5 12v4c0 1.700 3.100 3 7 3s7-1.300 7-3v-4"/>'),
  'Cloud':LI('<path d="M7 18.500h10a4 4 0 0 0 .500-8A6 6 0 0 0 6 11a3.800 3.800 0 0 0 1 7.500z"/>'),
  'Projects':LI('<path d="M3.500 7.500a2 2 0 0 1 2-2h4l2 2h7a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/>'),
  'Apps':LI('<rect x="4" y="4" width="6.500" height="6.500" rx="1"/><rect x="13.500" y="4" width="6.500" height="6.500" rx="1"/><rect x="4" y="13.500" width="6.500" height="6.500" rx="1"/><rect x="13.500" y="13.500" width="6.500" height="6.500" rx="1"/>'),
  'Preview':LI('<path d="M2.500 12S6 5.500 12 5.500 21.500 12 21.500 12 18 18.500 12 18.500 2.500 12 2.500 12z"/><circle cx="12" cy="12" r="2.800"/>')}
 SHI=[LI('<rect x="3.500" y="6" width="17" height="12" rx="2"/><path d="M3.500 10h17M7 14.500h3"/>'),LI('<path d="M12 3.500 5 6.500v5c0 4.300 2.900 7.600 7 9 4.100-1.400 7-4.700 7-9v-5z"/>')]
 NTI=LI('<rect x="3.500" y="6" width="17" height="12" rx="2"/><path d="M3.500 10h17"/><circle cx="16.500" cy="14.500" r="2"/>')
+LIMI['Monthly credits']=LIMI['Credits']
 def shl(p):
     # the designer's "a · b" line, shown as two icon rows (as on revolte.ai/pricing)
     sh=p['sh']
@@ -105,12 +114,10 @@ def card(p,i):
             w={'20':'14','50':'28','500':'72'}.get(b,'100'); return f'<i class="pz-cbar"><u style="width:{w}%"></u></i>'
         return ''
     lim=''.join(f'<div><dt>{LIMI[a]}{a}</dt><dd>{b}</dd></div>' for a,b in p['lim'])
-    inc=''.join(f'<li>{CHECK}<span>{x}</span></li>' for x in p['inc'])
     per=f'<small>{p["per"]}</small>' if p['per'] else ''
     return (f'<article class="pz-card{hl} gx-rv" style="--d:{i}"><div class="pz-ch"><span class="pz-pi">{PICON[i]}</span><h3>{p["n"]}</h3></div><p class="pz-tag">{p["tag"]}</p>'
             f'<div class="pz-price"><b>{p["price"]}</b>{per}</div>'
-            f'<a class="pz-btn" href="#">{p["cta"]} {ARROW}</a>{shl(p)}<dl class="pz-lim">{lim}</dl>'
-            f'<div class="pz-inc"><h4>{p["inc_h"]}</h4><ul>{inc}</ul></div><div class="pz-nt"><span class="pz-nti">{NTI}</span><p>{p["note"]}</p></div></article>')
+            f'<a class="pz-btn" href="#">{p["cta"]} {ARROW}</a>{shl(p)}<dl class="pz-lim">{lim}</dl></article>')
 def table():
     th=''.join(f'<th class="{"x-us" if p.get("hl") else ""}" data-c="{i}" scope="col"><span class="nm">{p["n"]}</span><span class="pz">{p["pz"]}</span><a class="pz-btn" href="#">{p["cta"]}</a></th>' for i,p in enumerate(PLANS))
     out=''
@@ -118,6 +125,7 @@ def table():
         if r[0]=='g': out+=f'<tr class="pz-gp"><th colspan="5" scope="colgroup">{r[1]}</th></tr>';continue
         tds=''
         for i,v in enumerate(r[1:]):
+            if isinstance(v,tuple) and v[0]=='sec': tds+=f'<td class="pz-secc" colspan="4">{SEC}</td>';break
             if isinstance(v,tuple): tds+=f'<td data-c="{i}" rowspan="3">{v[1]}</td>'
             else: tds+=f'<td class="{"x-us" if i==2 else ""}" data-c="{i}">{v}</td>'
         out+=f'<tr><th scope="row">{r[0]}</th>{tds}</tr>'
@@ -146,7 +154,7 @@ REFRESH='<svg aria-hidden="true" viewBox="0 0 24 24" class="pz-rf"><path d="M3 1
 JST=[('Unit','A credit is your AI usage, normalized',"One credit is Revolte's single unit of AI consumption, metered on the actual model usage an agent spends as it works. You never do token math. Billing works in three parts:",f'<p class="pz-tk">{CHECK}Credits never expire and roll over with your plan.</p>')]+[(['Included','Extra','Cloud'][i],h,pp,lk) for i,(n,h,pp,bk,lk) in enumerate(STEPS)]
 jsteps=''.join(f'<li class="x-step{" is-on" if i==0 else ""}"><span class="mono"><i>0{i+1}</i>{t}</span><h3>{h}</h3><p>{pp}</p>{x}</li>' for i,(t,h,pp,x) in enumerate(JST))
 sg=''.join(f'<li><b>0{i+1}</b>{t}</li>' for i,(t,_,_,_) in enumerate(JST))
-BKW={'20':4,'50':10,'500':100,'Committed':100}
+BKW={'35':7,'100':20,'500':100,'Committed':100}
 bkt=''.join(f'<li class="{"is-g" if a=="Growth" else ""}"><span>{a}</span><div class="pz-bb"><i style="--w:{BKW[v]}%"></i></div><b>{v}</b></li>' for a,v in STEPS[0][3])
 xr=''.join(f'<li class="{"is-g" if a=="Growth" else ""}"><span>{a}</span><b>{v}</b></li>' for a,v in STEPS[1][3])
 body=f'''
@@ -160,13 +168,14 @@ body=f'''
 </div>
 <div class="ps-w pz-plans pz-plans--hx" id="plans">
 <div class="pz-panel"><div class="pz-cards">{"".join(card(p,i) for i,p in enumerate(PLANS))}</div></div>
+<div class="pz-every gx-rv"><h3>On every plan, including Free</h3><ul>{"".join(f'<li><span class="pz-pi">{LI(EVI[k])}</span><b>{a}</b><p>{b}</p></li>' for k,(a,b) in enumerate(EVERY))}</ul></div>
 </div>
 </section>
 <section class="pz-esx"><div class="ps-w"><div class="pz-est pz-est--w" id="pzest" data-n="3">
 <div class="pz-est__h"><span>Your services</span><b><output id="pzn">3</output> <em>repos</em></b></div>
 <input aria-label="Number of services" class="pz-est__r" id="pzr" max="10" min="1" step="1" type="range" value="3"/>
 <div class="pz-est__s" aria-hidden="true"><i><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3v12M18 9a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM6 21a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM18 9a9 9 0 0 1-9 9"/></svg></i><i><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3v12M18 9a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM6 21a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM18 9a9 9 0 0 1-9 9"/></svg></i><i><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3v12M18 9a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM6 21a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM18 9a9 9 0 0 1-9 9"/></svg></i><i><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3v12M18 9a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM6 21a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM18 9a9 9 0 0 1-9 9"/></svg></i><i><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3v12M18 9a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM6 21a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM18 9a9 9 0 0 1-9 9"/></svg></i><i><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3v12M18 9a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM6 21a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM18 9a9 9 0 0 1-9 9"/></svg></i><i><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3v12M18 9a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM6 21a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM18 9a9 9 0 0 1-9 9"/></svg></i><i><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3v12M18 9a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM6 21a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM18 9a9 9 0 0 1-9 9"/></svg></i><i><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3v12M18 9a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM6 21a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM18 9a9 9 0 0 1-9 9"/></svg></i><i><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3v12M18 9a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM6 21a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM18 9a9 9 0 0 1-9 9"/></svg></i></div>
-<div class="pz-est__u"><span class="pz-est__av"><img alt="" src="assets/av/maya.jpg"/><img alt="" src="assets/av/priya.jpg"/><img alt="" src="assets/av/tl.jpg"/><i>+</i></span><p><b>Unlimited users</b><span>Everyone on your team, at no extra cost</span></p></div>
+<div class="pz-est__u"><span class="pz-est__av"><img alt="" src="assets/av/maya.jpg"/><img alt="" src="assets/av/priya.jpg"/><img alt="" src="assets/av/tl.jpg"/><i>+</i></span><p><b id="pzus">Unlimited users</b><span id="pzud">Everyone on your team, at no extra cost</span></p></div>
 <div class="pz-est__f"><div class="pz-est__pr"><b id="pzt">$597</b><span id="pzu">/ month, billed annually</span></div></div>
 </div></div></section><section class="gx-sec pz-cmp">
 <div class="ps-w">

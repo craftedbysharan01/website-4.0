@@ -626,3 +626,27 @@ header.nav:not(.away)~main#p-gloss.prc .pz-tbl:not(.pz-tbl--mx) thead th{top:60p
 #p-gloss.prc .pz-hx .pz-tg button[aria-pressed=true]{background:#fff!important;color:#0a0a0b!important;box-shadow:0 1px 2px rgba(10,10,11,.08),0 2px 8px rgba(10,10,11,.06)}
 #p-gloss.prc .pz-hx .pz-tg em{margin-left:2px;padding:3px 6px;border-radius:4px;background:rgba(29,122,58,.1);color:#1d7a3a!important;font:500 10.5px/1 var(--mono);letter-spacing:.04em;opacity:1}
 #p-gloss.prc .pz-hx .pz-tg button[aria-pressed=true] em{background:rgba(29,122,58,.12);color:#1d7a3a!important}
+/* v632 (Partha's updated live pricing content): "On every plan" row, two-line cells and the security row in the compare table */
+#p-gloss.prc .pz-every{margin-top:clamp(28px,3vw,40px);padding:clamp(24px,2.6vw,32px) clamp(24px,2.6vw,32px);border:1px solid #e6e8eb;background:#fff}
+#p-gloss.prc .pz-every h3{margin:0 0 22px;font:400 20px/1.2 var(--head);letter-spacing:-.01em;color:#0a0a0b}
+#p-gloss.prc .pz-every ul{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;margin:0;padding:0;list-style:none}
+#p-gloss.prc .pz-every li{display:flex;flex-direction:column;gap:8px}
+#p-gloss.prc .pz-every .pz-pi{margin-bottom:6px}
+#p-gloss.prc .pz-every b{font:500 15px/1.3 var(--body);color:#0a0a0b}
+#p-gloss.prc .pz-every p{margin:0;font:400 14px/1.5 var(--body);color:var(--mut,#5c6068)}
+@media (max-width:900px){#p-gloss.prc .pz-every ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){#p-gloss.prc .pz-every ul{grid-template-columns:1fr;gap:22px}}
+#p-gloss.prc .pz-2l{display:inline-block;line-height:1.6}
+#p-gloss.prc .pz-tbl td.pz-secc{text-align:left}
+#p-gloss.prc .pz-sec{display:flex;flex-wrap:wrap;align-items:center;gap:14px 32px}
+#p-gloss.prc .pz-sec>span{display:inline-flex;align-items:center;gap:10px}
+#p-gloss.prc .pz-sec b{font:500 14px/1.2 var(--body);color:#0a0a0b}
+#p-gloss.prc .pz-sec em{margin-left:auto;font:500 11px/1 var(--mono);font-style:normal;letter-spacing:.06em;text-transform:uppercase;color:#8a8e95}
+#p-gloss.prc .pz-sec .seal{width:40px;height:40px}
+#p-gloss.prc .pz-sec .seal .s1{fill:#fff;stroke:rgba(10,10,11,.25)}
+#p-gloss.prc .pz-sec .seal .s2{stroke:rgba(10,10,11,.15)}
+#p-gloss.prc .pz-sec .seal .st{fill:rgba(10,10,11,.5)}
+#p-gloss.prc .pz-sec .seal .sb{fill:#0a0a0b}
+#p-gloss.prc .pz-sec .seal .ss{fill:rgba(10,10,11,.55)}
+#p-gloss.prc .pz-sec .pz-zr{width:30px;height:30px;margin:0 5px;fill:none;stroke:#0a0a0b;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+@media (max-width:760px){#p-gloss.prc .pz-sec em{margin-left:0;flex-basis:100%}}
