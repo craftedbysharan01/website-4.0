@@ -176,3 +176,9 @@ html[data-hero="37"] .hero .chips .chip,html[data-hero="37"] .hero .wrap>.hx-int
 .hero .bg .hx-cv .s.sl svg{right:auto;left:10px}
 .hero .bg .hx-cv .s.sr svg{left:auto;right:10px}
 @media (min-width:1181px){.hero .bg .hx-cv::before{content:"";position:absolute;z-index:1;left:calc(50% - 442px);right:calc(50% - 442px);top:min(476px,53%);height:1px;background:linear-gradient(90deg,rgba(255,255,255,.35) 0,rgba(255,255,255,.35) 28px,transparent 28px,transparent calc(100% - 28px),rgba(255,255,255,.35) calc(100% - 28px))}}
+/* v629: ten rendered 3D worlds (assets/hero/*.jpg). Dark scenes keep the photo scrim; light scenes get a pale scrim and dark text (hx-light). */
+.hero .bg .hx-3d .im{background-position:50% 50%;background-size:cover}
+.hero .bg .hx-3d .sc{background:linear-gradient(180deg,rgba(10,10,11,.38) 0%,rgba(10,10,11,.12) 45%,rgba(10,10,11,.3) 100%)}
+.hero .bg .hx-3d--gallery .sc,.hero .bg .hx-3d--summits .sc{background:linear-gradient(180deg,rgba(255,255,255,.28) 0%,rgba(255,255,255,.1) 50%,rgba(255,255,255,.2) 100%)}
+.hero .bg .hx-3d--planet .im{background-size:auto 112%;background-position:50% 0}
+.hero .bg .hx-3d--summits .sc{background:linear-gradient(180deg,rgba(255,255,255,.3) 0%,rgba(255,255,255,.18) 50%,rgba(255,255,255,.55) 100%)}
