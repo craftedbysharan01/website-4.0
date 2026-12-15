@@ -95,12 +95,16 @@ def shield(h):
     total=len(left)+len(right)
     sw=260*K/W*100
     sh=(f'<svg class="sc-shd" viewBox="-130 -150 260 305" aria-hidden="true" style="width:{sw:.2f}cqw">'
-        f'<defs><clipPath id="sc-clip"><path d="{FULL}"/></clipPath></defs>'
-        f'<path class="sc-shd__b" d="{FULL}"/><g clip-path="url(#sc-clip)"><rect class="sc-shd__lv" x="-130" y="-150" width="260" height="305"/></g>'
-        f'<path class="sc-shd__in" d="{FULL}" transform="translate(0 .6) scale(.82)"/>'
+        f'<defs><linearGradient id="sc-bev" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a3a3c"/><stop offset=".55" stop-color="#222224"/><stop offset="1" stop-color="#161618"/></linearGradient>'
+        f'<linearGradient id="sc-hi" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset=".35" stop-color="#fff" stop-opacity="0"/></linearGradient>'
+        f'<clipPath id="sc-clip"><path d="{FULL}" transform="scale(.8)"/></clipPath></defs>'
+        f'<path class="sc-shd__b" d="{FULL}"/>'
+        f'<path class="sc-shd__p" d="{FULL}" transform="scale(.8)" fill="url(#sc-bev)"/>'
+        f'<g clip-path="url(#sc-clip)"><rect class="sc-shd__lv" x="-130" y="-150" width="260" height="305"/></g>'
+        f'<path class="sc-shd__hi" d="{FULL}" transform="scale(.8)" stroke="url(#sc-hi)"/>'
         f'<g class="sc-shd__sg">{segs}</g>'
-        f'<svg class="sc-shd__m" x="-39" y="-38" width="78" height="48.4" viewBox="1.4 2 27.4 17" fill="none">{mark()}</svg>'
-        f'<text class="sc-shd__n" x="0" y="62" text-anchor="middle"><tspan class="sc-cnt">{total}</tspan>/{total}</text></svg>')
+        f'<svg class="sc-shd__m" x="-34" y="-34" width="68" height="42.2" viewBox="1.4 2 27.4 17" fill="none">{mark()}</svg>'
+        f'<text class="sc-shd__n" x="0" y="56" text-anchor="middle"><tspan class="sc-cnt">{total}</tspan>/{total}</text></svg>')
     return (f'<div class="sc-sh" style="--n:{total};--t:{total}" role="group" aria-label="Controls on every Revolte run. Switch one off or on to see the shield change.">'
             f'<svg class="sc-sh__w" viewBox="0 0 {W} {H}" aria-hidden="true"><g class="sc-ln">{lines}</g><g class="sc-pu">{pulses}</g><g class="sc-nd">{nodes}</g></svg>'
             f'{sh}{pills}</div>'

@@ -164,3 +164,14 @@
 }
 
 @media (max-width:760px){.asc .en-close .ps-ctas{flex-wrap:wrap;justify-content:center}}
+
+/* v570 (Partha): the shield takes the Revolte tile material: near-black body, bevelled grey plate inside, light top edge */
+.asc .sc-shd{filter:drop-shadow(0 24px 48px rgba(0,0,0,.55))}
+.asc .sc-shd__b{fill:#060607;stroke:rgba(255,255,255,.14);stroke-width:1}
+.asc .sc-shd__p{stroke:rgba(255,255,255,.08);stroke-width:1.2}
+.asc .sc-shd__hi{fill:none;stroke-width:1.4}
+.asc .sc-shd__in{display:none}
+.asc .sc-shd__lv{fill:rgba(60,207,115,.1)}
+.asc .sc-shd__m{opacity:.55}
+.asc .sc-shd__n{fill:rgba(255,255,255,.45)}
+.asc .sc-shd__lv{fill:rgba(60,207,115,.045)}
