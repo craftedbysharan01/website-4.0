@@ -3224,12 +3224,7 @@ section.dark,section.x-dark,footer.dark,.ps5 .ps-def,.ps5 .ps-proof,.ps5 .ps-und
 #om.p-field::before{background:linear-gradient(180deg,#0a0a0b 0,rgba(10,10,11,0) 42%,rgba(10,10,11,0) 60%,#0a0a0b 100%),linear-gradient(180deg,rgba(10,10,11,.25),rgba(10,10,11,.25)),url(../assets/img/tx-idp.jpg) 50% 60%/cover!important;opacity:1!important}
 #om.p-field::before{inset:0!important;transform:none!important}
 #om.p-field::after{display:none!important}
-/* v659 (Partha: "make it dark theme"): the remaining light homepage sections (Where to start, 8x proof, FAQ) go dark, so the whole homepage is one dark theme */
-.doors-s,.proof{background:#0a0a0b!important;color:#f2f2f3!important;--ink:#f2f2f3;--muted:rgba(255,255,255,.55);--hair:rgba(255,255,255,.1)}
-.doors-s h2,.doors-s h3,.proof h2,.proof h3{color:#f2f2f3!important}
-.doors-s p,.proof p{color:rgba(255,255,255,.6)}
-.doors-s .mono,.proof .mono{color:rgba(255,255,255,.5)!important}
-.trust-s{background:#0a0a0b!important}
+/* v659 dark block removed in v667 (Partha: revert to white theme) */
 /* v660 (Partha: no blue on the homepage): Operating-model stage = dark red hero texture, 8x proof card = sage texture */
 #om.p-field::before{background:linear-gradient(180deg,#0a0a0b 0,rgba(10,10,11,0) 42%,rgba(10,10,11,0) 60%,#0a0a0b 100%),linear-gradient(180deg,rgba(10,10,11,.2),rgba(10,10,11,.2)),url(../assets/img/tx-hero-red-dark.jpg) 50% 60%/cover!important}
 .proof .oxt-stat{background-image:url(../assets/img/tx-context-studio.jpg)!important;background-size:cover!important;background-position:50% 50%!important}
