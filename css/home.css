@@ -3328,11 +3328,11 @@ main .hero>.wrap::after{flex:0 0 0!important;height:0!important;min-height:0!imp
 .hero .chips .chip .ic,.hero .chips .chip svg{width:13px;height:13px}
 /* v691 (Partha): hero chips have no stroke */
 main .hero .chips .chip,main .hero .chips .chip:hover{border-color:transparent!important;box-shadow:none!important;outline:0!important}
-/* v692 (Partha: a different set of colours): options 2-8 = new grain fields from tools/make_ibg.py */
-.integ-b .icard[data-ibg="2"]{--ibgi:url(../assets/home/ibg-clay.jpg)}
-.integ-b .icard[data-ibg="3"]{--ibgi:url(../assets/home/ibg-plum.jpg)}
-.integ-b .icard[data-ibg="4"]{--ibgi:url(../assets/home/ibg-teal.jpg)}
-.integ-b .icard[data-ibg="5"]{--ibgi:url(../assets/home/ibg-gold.jpg)}
-.integ-b .icard[data-ibg="6"]{--ibgi:url(../assets/home/ibg-moss.jpg)}
-.integ-b .icard[data-ibg="7"]{--ibgi:url(../assets/home/ibg-mauve.jpg)}
-.integ-b .icard[data-ibg="8"]{--ibgi:url(../assets/home/ibg-emerald.jpg)}
+/* v693 (Partha: darker, around Moss and Mauve): options 2-8 from tools/make_ibg.py */
+.integ-b .icard[data-ibg="2"]{--ibgi:url(../assets/home/ibg-moss.jpg)}
+.integ-b .icard[data-ibg="3"]{--ibgi:url(../assets/home/ibg-mauve.jpg)}
+.integ-b .icard[data-ibg="4"]{--ibgi:url(../assets/home/ibg-moss-d.jpg)}
+.integ-b .icard[data-ibg="5"]{--ibgi:url(../assets/home/ibg-mauve-d.jpg)}
+.integ-b .icard[data-ibg="6"]{--ibgi:url(../assets/home/ibg-olive-ink.jpg)}
+.integ-b .icard[data-ibg="7"]{--ibgi:url(../assets/home/ibg-slate-ink.jpg)}
+.integ-b .icard[data-ibg="8"]{--ibgi:url(../assets/home/ibg-dusk-ink.jpg)}

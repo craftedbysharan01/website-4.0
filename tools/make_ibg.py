@@ -3,14 +3,14 @@ import numpy as np
 from PIL import Image, ImageFilter
 from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
-PAL = {
- 'clay':    ['#120a08', '#8a4a32', '#f2c3a4'],
- 'plum':    ['#100a10', '#5e3358', '#e6bfd8'],
- 'teal':    ['#061010', '#1f5a5c', '#bfe3de'],
- 'gold':    ['#0d0c07', '#6b5a24', '#f0d896'],
- 'moss':    ['#080d09', '#3d5f3f', '#cfe0b8'],
- 'mauve':   ['#0d0b0f', '#5a4d5f', '#d8c8d6'],
- 'emerald': ['#04100b', '#1d6a4c', '#b8ecd0'],
+PAL = {  # v693 (Partha): darker, around Moss and Mauve
+ 'moss':      ['#080d09', '#3d5f3f', '#cfe0b8'],
+ 'mauve':     ['#0d0b0f', '#5a4d5f', '#d8c8d6'],
+ 'moss-d':    ['#050806', '#26392a', '#8fa585'],
+ 'mauve-d':   ['#08070a', '#372e3b', '#9c8d9e'],
+ 'olive-ink': ['#070806', '#2f3427', '#8e957c'],
+ 'slate-ink': ['#07080a', '#2c3036', '#8f949c'],
+ 'dusk-ink':  ['#09080b', '#3a3342', '#a6a0ad'],
 }
 def hx(c): return np.array([int(c[i:i+2],16) for i in (1,3,5)],float)
 def make(name, seed, W=2000, H=900):
