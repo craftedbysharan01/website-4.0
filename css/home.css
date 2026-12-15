@@ -3234,3 +3234,6 @@ section.dark,section.x-dark,footer.dark,.ps5 .ps-def,.ps5 .ps-proof,.ps5 .ps-und
 /* v660 (Partha: no blue on the homepage): Operating-model stage = dark red hero texture, 8x proof card = sage texture */
 #om.p-field::before{background:linear-gradient(180deg,#0a0a0b 0,rgba(10,10,11,0) 42%,rgba(10,10,11,0) 60%,#0a0a0b 100%),linear-gradient(180deg,rgba(10,10,11,.2),rgba(10,10,11,.2)),url(../assets/img/tx-hero-red-dark.jpg) 50% 60%/cover!important}
 .proof .oxt-stat{background-image:url(../assets/img/tx-context-studio.jpg)!important;background-size:cover!important;background-position:50% 50%!important}
+/* v661 (Partha): Operating model = one filled gradient card on the dark section, not a full-bleed faded background */
+#om.p-field{margin-left:0!important;margin-right:0!important;width:auto!important;border-radius:6px!important;overflow:hidden!important;background:#0a0a0b!important}
+#om.p-field::before{background:linear-gradient(180deg,rgba(10,10,11,.22),rgba(10,10,11,.3)),url(../assets/img/tx-context-studio.jpg) 50% 50%/cover!important;inset:0!important;transform:none!important;opacity:1!important}
