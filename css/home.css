@@ -3210,3 +3210,6 @@ section.dark,section.x-dark,footer.dark,.ps5 .ps-def,.ps5 .ps-proof,.ps5 .ps-und
 .film{background:#0a0a0b;padding:24px 0 120px!important}
 @media (max-width:760px){.film{padding:16px 0 64px!important}.hero::after{height:140px}}
 .hero{overflow:hidden}
+/* v656 (Partha: "create the fade effect here as well"): hero also fades into #0a0a0b at the top, matching the bottom fade (both drawn by ::after, which paints above the bg) */
+.hero::after{top:0!important;height:auto!important;background:linear-gradient(180deg,#0a0a0b 0,rgba(10,10,11,0) 200px),linear-gradient(0deg,#0a0a0b 0,rgba(10,10,11,0) 260px)!important}
+@media (max-width:760px){.hero::after{background:linear-gradient(180deg,#0a0a0b 0,rgba(10,10,11,0) 130px),linear-gradient(0deg,#0a0a0b 0,rgba(10,10,11,0) 140px)!important}}
