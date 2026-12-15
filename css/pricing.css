@@ -698,3 +698,6 @@ header.nav:not(.away)~main#p-gloss.prc .pz-tbl:not(.pz-tbl--mx) thead th{top:60p
 #p-gloss.prc .pz-hx .pz-pill{box-shadow:none!important}
 #p-gloss.prc .pz-hx .pz-pill{background:transparent!important;-webkit-backdrop-filter:none;backdrop-filter:none}
 #p-gloss.prc .pz-card.is-hl::before{background:#6f9686!important}
+/* v641 (Partha): chip = plain label, no container; small square marker in the Growth sage before it */
+#p-gloss.prc .pz-hx .pz-pill{border:0!important;padding:0!important;border-radius:0!important;display:inline-flex;align-items:center;gap:10px}
+#p-gloss.prc .pz-hx .pz-pill::before{content:"";width:8px;height:8px;background:#6f9686;flex:none}
