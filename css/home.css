@@ -3203,3 +3203,10 @@ section.dark,section.x-dark,footer.dark,.ps5 .ps-def,.ps5 .ps-proof,.ps5 .ps-und
 .nav .mega .mwy>a.mwc--startups .mwc__v--lt .mwc__glass,.nav .mega .mwy>a.mwc--startups .mwc__v--lt .mwc__glass svg{opacity:1!important}
 .nav .mega .mwy>a.mwc--startups .mwc__v--lt .mwc__glass svg path{fill:#fff!important;opacity:1!important}
 .nav .mega .mwy>a.mwc .mwc__sp{width:calc(62% - 24px)}
+/* v653 (Partha): hero runs into a dark film band, so the video no longer sits half on the hero and half on white */
+.hero{background:#0a0a0b}
+.hero .bg{inset:0!important}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:260px;background:linear-gradient(180deg,rgba(10,10,11,0),#0a0a0b);z-index:-1;pointer-events:none}
+.film{background:#0a0a0b;padding:24px 0 120px!important}
+@media (max-width:760px){.film{padding:16px 0 64px!important}.hero::after{height:140px}}
+.hero{overflow:hidden}
