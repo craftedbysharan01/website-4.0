@@ -2550,3 +2550,65 @@ main .hero .bg.p-sand{bottom:-360px!important;-webkit-mask-image:linear-gradient
 /* Dec 15 (Partha): ONE dark colour for every dark section and the footer, site-wide = the Developers hero #0a0a0b.
    Cards stay #141416. Only the flat background colour changes; photo layers and gradients on top are untouched. */
 section.dark,section.x-dark,footer.dark,.ps5 .ps-def,.ps5 .ps-proof,.ps5 .ps-under,.ps5 .ps-close,section.pg-close.close,section.cp-hero--dock,section.pg-hero.x-hero-app,section.pg-hero.x-dg,section.pg-sec.rvx,section.pg-sec.dark,section.plx-sec,section.x-def-dk,section.pg-sec.tl-sec{background-color:#0a0a0b!important}
+
+/* ===== v584 navbar (Dec 15, Partha): full-width bar, edge to edge; each menu opens as a full-width panel joined to the
+   bar (one block, like ChatGPT/OpenAI); panel takes the bar's theme. Integrations now lives inside the Platform panel.
+   Built by tools/build_nav.py. Desktop only; phones keep the sheet from js/mobile.js. */
+@media (min-width:901px){
+.nav .wrap{max-width:none!important;padding:0 clamp(20px,2.6vw,40px)!important;position:static!important}
+.nav ul,.nav ul>li.mi{position:static!important}
+.nav .mega{left:0!important;right:0!important;top:100%!important;width:auto!important;margin:0!important;padding:0!important;
+  transform:translateY(-6px)!important;filter:none!important;z-index:60}
+.nav .mi:hover .mega,.nav .mi:focus-within .mega{transform:none!important}
+.nav .mega .mg.mx{width:auto!important;max-width:none!important;margin:0!important;border-radius:0!important;
+  display:grid!important;grid-template-columns:minmax(0,1fr) clamp(280px,27vw,400px)!important;gap:clamp(28px,3.4vw,64px)!important;align-items:start!important;
+  padding:26px clamp(20px,2.6vw,40px) 34px!important;background:#fff!important;color:var(--ink)!important;
+  box-shadow:0 1px 0 rgba(17,17,16,.08),0 30px 50px -30px rgba(0,0,0,.35)!important;border-top:1px solid rgba(17,17,16,.07)}
+.nav .mega .mcols{order:1;display:grid!important;grid-auto-flow:column;grid-auto-columns:minmax(0,340px);gap:clamp(16px,2.4vw,44px)!important;min-width:0}
+.nav .mega .mfeat{order:2;height:316px!important;min-height:0!important;align-self:start}
+.nav .mega .mcol{min-width:0;display:flex;flex-direction:column;gap:2px}
+.nav .mega.m2 .mcols{display:block!important}.nav .mega.m2 .mcol{width:100%}
+.nav .mega .mjobs{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:4px 16px}
+.nav .mega .mjobs a{white-space:nowrap!important}
+.nav .mega .ph{padding:6px 12px 10px!important;margin:0!important}
+.nav .mega .mcol a{white-space:normal!important}
+/* integrations column: compact, logo + name, two per row */
+.nav .mega .mcol--int{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 8px;align-content:start}
+.nav .mega .mcol--int .ph,.nav .mega .mcol--int .mall{grid-column:1/-1}
+.nav .mega .mcol--int a.mlg span:not(.mic){display:none!important}
+.nav .mega .mcol--int a.mlg{padding-right:12px!important}
+.nav .mega .mcol--int a.mlg::after{display:none}
+.nav .mega .mcol--int a.mlg{display:grid!important;grid-template-columns:38px 1fr;column-gap:12px;align-items:center;white-space:nowrap!important}
+.nav .mega .mcol--int a.mlg .mic{width:38px;height:38px;border-radius:6px;background:var(--paper);display:grid;place-items:center}
+.nav .mega .mcol--int a.mlg .mic svg,.nav .mega .mcol--int a.mlg .mic img{width:18px!important;height:18px!important}
+
+.nav .mega .mcol a.mall{display:inline-flex!important;align-items:center;gap:6px;margin-top:6px;padding:10px 12px!important;font-size:13px;font-weight:500}
+.nav .mega .mcol a.mall::after{display:none}
+.nav .mega .mcol a.mall .ic{width:14px;height:14px;transition:transform .25s}
+.nav .mega .mcol a.mall:hover .ic{transform:translateX(3px)}
+@media (max-width:1320px){.nav .mega .mcol a span:not(.mic){display:none!important}.nav .mega .mcol a{padding-top:9px!important;padding-bottom:9px!important}}
+/* the bar joins the panel while a menu is open */
+.nav:has(.mi:hover),.nav:has(.mi:focus-within){background:#fff!important;color:var(--ink);box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.nav:has(.mi:hover) .logo svg,.nav:has(.mi:focus-within) .logo svg{color:var(--ink)}
+.nav:has(.mi:hover) .btn-ghost,.nav:has(.mi:focus-within) .btn-ghost{background:rgba(17,17,16,.06);color:var(--ink)}
+.nav:has(.mi:hover) .btn-ink,.nav:has(.mi:focus-within) .btn-ink{background:var(--ink);color:#fff}
+/* dark pages: bar and panel are the site dark */
+.nav.ondark:has(.mi:hover),.nav.ondark:has(.mi:focus-within){background:#0a0a0b!important;color:#fff}
+.nav.ondark:has(.mi:hover) .logo svg,.nav.ondark:has(.mi:focus-within) .logo svg{color:#fff}
+.nav.ondark:has(.mi:hover) .btn-ghost,.nav.ondark:has(.mi:focus-within) .btn-ghost{background:rgba(255,255,255,.1);color:#fff}
+.nav.ondark:has(.mi:hover) .btn-ink,.nav.ondark:has(.mi:focus-within) .btn-ink{background:#fff;color:var(--ink)}
+.nav.ondark .mega .mg.mx{background:#0a0a0b!important;color:#fff!important;border-top-color:rgba(255,255,255,.08);box-shadow:0 1px 0 rgba(255,255,255,.08),0 30px 50px -30px rgba(0,0,0,.6)!important}
+.nav.ondark .mega .mcol a{color:#fff}
+.nav.ondark .mega .mcol a:hover{background:rgba(255,255,255,.05)!important}
+.nav.ondark .mega .mcol a span:not(.mic){color:rgba(255,255,255,.55)!important}
+.nav.ondark .mega .ph{color:rgba(255,255,255,.45)!important}
+.nav.ondark .mega .mic{background:rgba(255,255,255,.07)!important;color:#fff!important}
+.nav.ondark .mega .mcol a:hover .mic{background:#fff!important;color:var(--ink)!important}
+.nav.ondark .mega .mr svg{color:rgba(255,255,255,.7)}
+.nav.ondark .mega .mfeat{box-shadow:0 0 0 1px rgba(255,255,255,.08)}
+}
+/* Platform overview card: the workflow cards are filled dark, not glass */
+.mfeat.mfx .mfv rect[fill="#141416"],.mfeat.mfx .mfv rect[fill="#19191B"]{fill-opacity:1!important}
+.mfeat.mfx .mfv path[fill="#202023"]{fill-opacity:1!important}
+.mfeat.mfx .mfv rect[stroke="white"]{stroke-opacity:.14!important}
+@media (min-width:901px){.nav .mega .mcol--int a.mlg b{align-self:center!important;margin:0!important}}
