@@ -172,3 +172,9 @@
 .adv .dv-term ol{min-height:0;padding:16px 20px 20px;line-height:1.7}
 .adv .dv-termf{padding:clamp(18px,2.4vw,36px)}
 .adv .st-def .ps-w::before{display:none}
+/* v553 (Partha): wider title column so the hero title sits on three lines */
+@media (min-width:961px){
+ .adv .dv-hero .st-hero__g{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(32px,4vw,64px)}
+ .adv .dv-hero .en-h1{max-width:none}
+}
+@media (min-width:961px){.adv .dv-term ol{font-size:12.5px}.adv .dv-termf{padding:clamp(16px,2vw,30px)}}
