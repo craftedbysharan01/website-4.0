@@ -179,13 +179,12 @@ def build():
     s=S[4];sp=s.select_one('.a-split');st=sp.select('.a-journey > div')
     JIC=[use('i-box'),logo('Claude'),logo('GitHub'),use('i-x')]
     JT=['Sandbox','Claude models','Pull request','Removed']
-    stops=''.join(f'<li class="{"is-end" if k==len(st)-1 else ""}"><span class="sc-jr__n">{JIC[k]}</span><span class="ps-mono">{k+1:02d}</span></li>' for k in range(len(st)))
-    cols=''.join(f'<li><h3>{inner(d.h3)}</h3><p>{inner(d.p)}</p></li>' for d in st)
-    band=(f'<div class="sc-jr"><div class="sc-jr__v"><div aria-hidden="true" class="x-ph" style="background-image:url({BG}journey.jpg)"></div>'
-          f'<ol class="sc-jr__s" aria-hidden="true">{stops}</ol></div><ol class="sc-jr__c">{cols}</ol></div>')
+    # v576 (Partha): one whole card on the texture, the four steps inside it with title and description; no moving line
+    cols=''.join(f'<li class="{"is-end" if k==len(st)-1 else ""}"><span class="sc-jr__n" aria-hidden="true">{JIC[k]}</span><span class="ps-mono">{k+1:02d}</span><h3>{inner(d.h3)}</h3><p>{inner(d.p)}</p></li>' for k,d in enumerate(st))
+    band=(f'<div class="sc-jr sc-jr--card"><div aria-hidden="true" class="x-ph" style="background-image:url({BG}journey.jpg)"></div><ol class="sc-jr__c">{cols}</ol></div>')
     hd5=(f'<div class="ps-cx__head en-dih"><div><span class="ps-mono ps-eb">{inner(sp.select_one(".pg-eb"))}</span><h2 class="ps-h2">{inner(sp.find("h2"))}</h2></div>'
          f'<div><p class="ps-cx__lede">{inner(sp.select_one(".pg-lede"))}</p></div></div>')
-    out.append(sec(hd5+band,False,'sc-jrs'))
+    out.append(sec(hd5+band,True,'sc-jrs'))
     # 6 controls and evidence: master table, three columns
     s=S[5];t=s.table;ths=[txt(x) for x in t.select('thead th')];tr=''
     CIC=['i-lock','i-pr','i-usercheck','i-list','i-shield','i-link']
@@ -202,7 +201,7 @@ def build():
         c=r.find_all(['th','td'])
         cards+=(f'<article class="sc-wf"><div class="sc-wf__v" style="background-image:url({BG}wf{k+1}.jpg)"><div class="sc-wf__g"><span class="ps-mono">{ths[2]}</span>'
                 f'<p>{CK}<span>{inner(c[2])}</span></p></div></div><div class="sc-wf__b"><span class="au-ic">{use(WIC[k%len(WIC)])}</span><h3>{inner(c[0])}</h3><p>{inner(c[1])}</p></div></article>')
-    out.append(sec(head(s)+f'<div class="sc-wfs">{cards}</div>',False,'sc-wfsec'))
+    out.append(sec(head(s)+f'<div class="sc-wfs">{cards}</div>',True,'sc-wfsec'))
     # 8 adopt at your pace: the site's timeline, four steps
     s=S[7];sp=s.select_one('.a-split');ph=sp.select('.a-journey > div');TLI=['i-eye','i-pr','i-server','i-layers']
     ticks=''.join('<i class="b"></i>' if k%5==0 else '<i></i>' for k in range(21))
