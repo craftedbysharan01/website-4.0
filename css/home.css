@@ -3178,3 +3178,28 @@ section.dark,section.x-dark,footer.dark,.ps5 .ps-def,.ps5 .ps-proof,.ps5 .ps-und
 .mwc__echo i:nth-child(1){opacity:.6;filter:blur(1px)}
 .mwc__echo i:nth-child(2){opacity:.42;filter:blur(3px)}
 .mwc__echo i:nth-child(3){opacity:.26;filter:blur(6px)}
+/* v630 (Partha): Startups card = logo only (no glass tile) + speed streaks flowing in from the left */
+.nav .mega .mwy>a.mwc--startups .mwc__v--lt .mwc__glass{left:62%;top:80px;width:auto;height:auto;border:0!important;border-radius:0;background:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:none!important;animation:mwc-sp-g 3.2s ease-in-out infinite}
+.nav .mega .mwy>a.mwc--startups .mwc__v--lt .mwc__glass svg{width:62px;height:40px;transform:none;filter:drop-shadow(0 0 18px rgba(220,255,228,.35))}
+.nav .mega .mwy>a.mwc .mwc__sp{position:absolute;left:0;top:80px;width:calc(62% - 34px);height:40px;transform:translateY(-50%);pointer-events:none;-webkit-mask:linear-gradient(90deg,transparent,#000 35%);mask:linear-gradient(90deg,transparent,#000 35%)}
+.mwc__sp i{position:absolute;left:0;right:0;height:1px;border-radius:1px;background:linear-gradient(90deg,transparent 0,rgba(255,255,255,.10) 40%,rgba(255,255,255,.38) 100%);overflow:hidden}
+.mwc__sp i::after{content:"";position:absolute;top:0;bottom:0;left:-30%;width:30%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.85));animation:mwc-sp 1.9s cubic-bezier(.55,0,.75,.4) infinite;animation-delay:inherit}
+.mwc__sp i:nth-child(1){top:4%;right:6%;opacity:.45;animation-delay:.2s}
+.mwc__sp i:nth-child(2){top:16%;right:2%;opacity:.7;animation-delay:.9s}
+.mwc__sp i:nth-child(3){top:28%;right:0;opacity:.55;animation-delay:.45s}
+.mwc__sp i:nth-child(4){top:40%;right:0;opacity:.9;height:1.5px;animation-delay:1.3s}
+.mwc__sp i:nth-child(5){top:52%;right:0;opacity:.75;animation-delay:.05s}
+.mwc__sp i:nth-child(6){top:64%;right:0;opacity:.6;animation-delay:1.05s}
+.mwc__sp i:nth-child(7){top:76%;right:3%;opacity:.5;animation-delay:.6s}
+.mwc__sp i:nth-child(8){top:88%;right:8%;opacity:.35;animation-delay:1.5s}
+.mwc__sp i:nth-child(9){top:98%;right:14%;opacity:.22;animation-delay:.35s}
+.mwc__sp i:nth-child(n){animation-delay:inherit}
+.mwc__sp i:nth-child(1)::after{animation-delay:.2s}.mwc__sp i:nth-child(2)::after{animation-delay:.9s}.mwc__sp i:nth-child(3)::after{animation-delay:.45s}
+.mwc__sp i:nth-child(4)::after{animation-delay:1.3s}.mwc__sp i:nth-child(5)::after{animation-delay:.05s}.mwc__sp i:nth-child(6)::after{animation-delay:1.05s}
+.mwc__sp i:nth-child(7)::after{animation-delay:.6s}.mwc__sp i:nth-child(8)::after{animation-delay:1.5s}.mwc__sp i:nth-child(9)::after{animation-delay:.35s}
+@keyframes mwc-sp{0%{transform:translateX(0);opacity:0}15%{opacity:1}100%{transform:translateX(440%);opacity:1}}
+@keyframes mwc-sp-g{0%,100%{transform:translate(-50%,-50%)}50%{transform:translate(calc(-50% + 2px),-50%)}}
+@media (prefers-reduced-motion:reduce){.mwc__sp i::after{animation:none;opacity:0}.nav .mega .mwy>a.mwc--startups .mwc__v--lt .mwc__glass{animation:none}}
+.nav .mega .mwy>a.mwc--startups .mwc__v--lt .mwc__glass,.nav .mega .mwy>a.mwc--startups .mwc__v--lt .mwc__glass svg{opacity:1!important}
+.nav .mega .mwy>a.mwc--startups .mwc__v--lt .mwc__glass svg path{fill:#fff!important;opacity:1!important}
+.nav .mega .mwy>a.mwc .mwc__sp{width:calc(62% - 24px)}
