@@ -96,9 +96,9 @@
  function wires(st,pairs,ortho){ // pairs: [elA, sideA, elB|point, sideB]
   var ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg');svg.setAttribute('class','hk-wire');st.insertBefore(svg,st.children[1]||null);
   function pt(e,s){if(e.x!==undefined)return [e.x*st.clientWidth,e.y*st.clientHeight];var a=st.getBoundingClientRect(),r=e.getBoundingClientRect(),x=r.left-a.left,y=r.top-a.top;
-   if(s==='B'||s==='T')return [x+r.width*.72,s==='B'?y+r.height:y];return s==='r'?[x+r.width,y+r.height/2]:s==='l'?[x,y+r.height/2]:s==='b'?[x+r.width/2,y+r.height]:[x+r.width/2,y]}
+   if(s==='B'||s==='T')return [x+r.width*.72,s==='B'?y+r.height:y];if(s==='l35')return [x-130,y+r.height*.35];return s==='r'?[x+r.width,y+r.height/2]:s==='l'?[x,y+r.height/2]:s==='b'?[x+r.width/2,y+r.height]:[x+r.width/2,y]}
   function draw(){svg.innerHTML='';svg.setAttribute('viewBox','0 0 '+st.clientWidth+' '+st.clientHeight);
-   pairs.forEach(function(p,i){var A=pt(p[0],p[1]),B=pt(p[2],p[3]),dx=Math.max(40,Math.abs(B[0]-A[0])*.5),v=(p[1]==='b'||p[1]==='t');
+   pairs.forEach(function(p,i){var A=pt(p[0],p[1]),B=p[3]==='X'?[st.clientWidth+24,A[1]]:pt(p[2],p[3]),dx=Math.max(40,Math.abs(B[0]-A[0])*.5),v=(p[1]==='b'||p[1]==='t');
     var c1=v?[A[0],A[1]+(p[1]==='b'?1:-1)*Math.abs(B[1]-A[1])*.5]:[A[0]+(p[1]==='l'?-dx:dx),A[1]],c2=(p[3]==='t'||p[3]==='b')?[B[0],B[1]+(p[3]==='t'?-1:1)*Math.abs(B[1]-A[1])*.5]:[B[0]+(p[3]==='l'?-dx:dx),B[1]];
     var d='M'+A+' C'+c1+' '+c2+' '+B;
     if(ortho){var my=Math.round((A[1]+B[1])/2),sx=B[0]>A[0]?1:-1,r=Math.min(10,Math.abs(B[0]-A[0])/2,Math.abs(B[1]-A[1])/4);
@@ -115,8 +115,9 @@
  C[71]=function(st){var f=base(st,'hk-nodes');st.insertAdjacentHTML('afterbegin','<i class="hk-bgim"></i><i class="hk-bgsc"></i>');dots(st,[['1%','12%','19%','74%'],['82%','20%','17%','40%']]);var dq=st.querySelectorAll('.hk-dp');dq.forEach(function(d){d.classList.add('hk-dp--n')});
   var s=el('hx-side');st.appendChild(s);
   // v651: uneven, one-sided chain; left reads, right dissolves into the background (not mirrored)
-  var P=[['-112px','13%',1,.2,'hk-lc'],['1.6%','40%',.95,.2,'hk-lc'],['8.4%','74%',.9,.17,'hk-lc'],['calc(100% - 140px)','31%',1,.2,'hk-rc']],N=P.map(function(p,i){var n=place(shell(),p[0],p[1]);n.style.setProperty('--s',p[2]);n.style.setProperty('--o',p[3]);if(p[4])n.classList.add(p[4]);n.style.animationDelay=(-i*2.3)+'s';s.appendChild(n);return n});
-  var w=wires(s,[[N[0],'B',N[1],'T'],[N[1],'B',N[2],'T']],1);
+  // v679 (Partha): left = two cards only; right card keeps its place and a straight line leaves it at 35% of its height and runs off the screen, with light moving right
+  var P=[['1.6%','30%',.95,.2,'hk-lc'],['8.4%','66%',.9,.17,'hk-lc'],['calc(100% - 140px)','31%',1,.2,'hk-rc']],N=P.map(function(p,i){var n=place(shell(),p[0],p[1]);n.style.setProperty('--s',p[2]);n.style.setProperty('--o',p[3]);if(p[4])n.classList.add(p[4]);n.style.animationDelay=(-i*2.3)+'s';s.appendChild(n);return n});
+  var w=wires(s,[[N[0],'B',N[1],'T'],[N[2],'l35',null,'X']],1);
   return all(f,w)};
  // v654 (Partha: 10 colour variations of the Nodes background): same Nodes hero, the texture swaps to another Platform hero texture
  var NB={100:'hero-red',101:'hero-red-dark',91:'workflows-and-agents',92:'idp',93:'integrations',94:'delivery-intelligence',95:'why-revolte',96:'solutions',97:'workflows',98:'contact',99:'governance'};
