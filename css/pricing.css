@@ -701,3 +701,7 @@ header.nav:not(.away)~main#p-gloss.prc .pz-tbl:not(.pz-tbl--mx) thead th{top:60p
 /* v641 (Partha): chip = plain label, no container; small square marker in the Growth sage before it */
 #p-gloss.prc .pz-hx .pz-pill{border:0!important;padding:0!important;border-radius:0!important;display:inline-flex;align-items:center;gap:10px}
 #p-gloss.prc .pz-hx .pz-pill::before{content:"";width:8px;height:8px;background:#6f9686;flex:none}
+/* v642 (Partha: green reads as a green brand): Growth line and hero label square in light grey; label text neutral */
+#p-gloss.prc .pz-card.is-hl::before{background:#b4b8be!important}
+#p-gloss.prc .pz-hx .pz-pill::before{background:#b4b8be}
+#p-gloss.prc .pz-hx .pz-pill{color:#4a4e55!important}
