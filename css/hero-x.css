@@ -1,0 +1,77 @@
+/* Dec 15 (Partha): homepage hero, 10 new background options + an "Introducing" chip. Review switcher in js/hero-x.js
+   sets html[data-hero]. Layout, prompt, chips, headline and logos are unchanged. Once he picks one, the others go. */
+:root{--hx-grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* Introducing chip */
+.hero .wrap>.hx-intro{display:inline-flex;align-items:center;gap:10px;align-self:center;margin:0 auto 22px;padding:5px 14px 5px 5px;border-radius:999px;
+ background:rgba(255,255,255,.1);box-shadow:inset 0 0 0 1px rgba(255,255,255,.2);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+ color:rgba(255,255,255,.92);font-size:13.5px;line-height:1;text-decoration:none;transition:background .2s}
+.hero .wrap>.hx-intro:hover{background:rgba(255,255,255,.16)}
+.hero .hx-intro b{padding:6px 10px;border-radius:999px;background:#fff;color:#0a0a0b;font-weight:500;font-size:12px;letter-spacing:.01em}
+.hero .hx-intro svg{width:14px;height:14px;transition:transform .2s}
+.hero .hx-intro:hover svg{transform:translateX(2px)}
+.hero .wrap>.h-chip{display:none!important}
+@media(max-width:560px){.hero .wrap>.hx-intro{font-size:12.5px;gap:8px;margin-bottom:16px}.hero .hx-intro b{font-size:11px;padding:5px 8px}}
+
+/* shared: options hide the current canvases and use their own layers */
+html[data-hero]:not([data-hero="0"]) .hero .bg .hascii,html[data-hero]:not([data-hero="0"]) .hero .bg .hfield{display:none!important}
+.hero .bg .hx-l,.hero .bg .hx-g{position:absolute;inset:0;pointer-events:none;display:none}
+html[data-hero]:not([data-hero="0"]) .hero .bg .hx-g{display:block;background-image:var(--hx-grain);background-size:220px;opacity:.09;mix-blend-mode:overlay}
+html[data-hero]:not([data-hero="0"]) .hero h1,html[data-hero]:not([data-hero="0"]) .hero h1 *{text-shadow:none}
+
+/* 1 Noir: the site black with one soft light from above */
+html[data-hero="1"] .hero .bg.p-sand{background:radial-gradient(70% 55% at 50% -8%,rgba(255,255,255,.16),rgba(255,255,255,.04) 45%,transparent 70%),#0a0a0b!important}
+
+/* 2 Horizon: black, a cool dawn line rising from below */
+html[data-hero="2"] .hero .bg.p-sand{background:radial-gradient(85% 42% at 50% 104%,#e6efff 0,#7d9ad6 14%,#2b3f73 32%,rgba(14,20,40,.6) 52%,transparent 72%),#0a0a0b!important}
+
+/* 3 Sage field */
+html[data-hero="3"] .hero .bg.p-sand{background:linear-gradient(180deg,rgba(0,0,0,.28),rgba(0,0,0,.05) 60%),url(../assets/hero/sage.jpg) center/cover,#1b2620!important}
+/* 4 Lagoon */
+html[data-hero="4"] .hero .bg.p-sand{background:linear-gradient(180deg,rgba(0,0,0,.15),rgba(0,0,0,0) 60%),url(../assets/hero/lagoon.jpg) center/cover,#05141c!important}
+/* 5 Graphite */
+html[data-hero="5"] .hero .bg.p-sand{background:url(../assets/hero/graphite.jpg) center/cover,#0a0a0b!important}
+
+/* 6 Architectural grid: black with a perspective floor grid fading into the dark */
+html[data-hero="6"] .hero .bg.p-sand{background:radial-gradient(60% 50% at 50% 0,rgba(255,255,255,.08),transparent 70%),#0a0a0b!important;perspective:600px}
+html[data-hero="6"] .hero .bg .hx-l{display:block;inset:auto -40% 0 -40%;height:70%;transform-origin:50% 100%;transform:rotateX(62deg);
+ background-image:linear-gradient(rgba(255,255,255,.14) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.14) 1px,transparent 1px);background-size:72px 72px;
+ -webkit-mask-image:linear-gradient(0deg,transparent 0,#000 30%,#000 55%,transparent 100%);mask-image:linear-gradient(0deg,transparent 0,#000 30%,#000 55%,transparent 100%);animation:hxGrid 14s linear infinite}
+@keyframes hxGrid{to{background-position:0 72px,0 0}}
+
+/* 7 Iris */
+html[data-hero="7"] .hero .bg.p-sand{background:linear-gradient(180deg,rgba(0,0,0,.22),rgba(0,0,0,.04) 60%),url(../assets/hero/iris.jpg) center/cover,#12142e!important}
+
+/* 8 Aurora: dark, slow drifting ribbons of cool light */
+html[data-hero="8"] .hero .bg.p-sand{background:#07090d!important}
+html[data-hero="8"] .hero .bg .hx-l{display:block;inset:-20% -10%;filter:blur(60px);opacity:.85;
+ background:radial-gradient(40% 18% at 30% 30%,rgba(76,190,170,.55),transparent 70%),radial-gradient(45% 16% at 70% 24%,rgba(92,120,230,.55),transparent 70%),radial-gradient(35% 14% at 52% 42%,rgba(170,200,255,.35),transparent 70%);
+ animation:hxAur 26s ease-in-out infinite alternate}
+@keyframes hxAur{0%{transform:translate3d(-4%,0,0) skewY(-4deg)}100%{transform:translate3d(4%,4%,0) skewY(4deg)}}
+
+/* 9 Harbor */
+html[data-hero="9"] .hero .bg.p-sand{background:linear-gradient(180deg,rgba(0,0,0,.18),rgba(0,0,0,0) 60%),url(../assets/hero/harbor.jpg) center/cover,#0c1a28!important}
+
+/* 10 Eclipse: black with one thin ring of light rising behind the headline */
+html[data-hero="10"] .hero .bg.p-sand{background:#0a0a0b!important}
+html[data-hero="10"] .hero .bg .hx-l{display:block;inset:auto;left:50%;top:38%;width:min(1500px,170vw);aspect-ratio:1;transform:translateX(-50%);border-radius:50%;
+ background:radial-gradient(closest-side,#0a0a0b 97.6%,rgba(220,230,255,.9) 98.6%,rgba(140,170,255,.35) 99.3%,transparent 100%);
+ box-shadow:0 -30px 120px -20px rgba(150,180,255,.35)}
+
+@media (prefers-reduced-motion:reduce){.hero .bg .hx-l{animation:none!important}}
+
+/* review switcher (temporary) */
+.hx-sw{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:9999;display:flex;align-items:center;gap:4px;max-width:calc(100vw - 24px);overflow-x:auto;scrollbar-width:none;
+ padding:6px;border-radius:999px;background:rgba(20,20,20,.92);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12),0 10px 30px rgba(0,0,0,.35);font:500 12.5px/1 system-ui,-apple-system,sans-serif}
+.hx-sw span{padding:0 8px 0 10px;color:rgba(255,255,255,.5);white-space:nowrap}
+.hx-sw button{all:unset;cursor:pointer;padding:8px 11px;border-radius:999px;color:rgba(255,255,255,.7);white-space:nowrap}
+.hx-sw button:hover{color:#fff}
+.hx-sw button[aria-pressed="true"]{background:rgba(255,255,255,.16);color:#fff}
+.hx-sw button:focus-visible{outline:2px solid rgba(255,255,255,.7);outline-offset:1px}
+/* tuning after first look: the hero bg is masked toward the bottom, so lights sit higher */
+html[data-hero="1"] .hero .bg.p-sand{background:radial-gradient(60% 50% at 50% -6%,rgba(255,255,255,.22),rgba(255,255,255,.06) 45%,transparent 72%),#0a0a0b!important}
+html[data-hero="2"] .hero .bg.p-sand{background:radial-gradient(90% 34% at 50% 66%,#e6efff 0,#8aa4dc 10%,#2d4176 26%,rgba(14,20,40,.6) 44%,transparent 64%),#0a0a0b!important}
+html[data-hero="6"] .hero .bg .hx-l{inset:auto -40% 30% -40%;height:58%;background-image:linear-gradient(rgba(255,255,255,.2) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.2) 1px,transparent 1px)}
+html[data-hero="10"] .hero .bg .hx-l{top:9%;width:min(2000px,220vw);box-shadow:0 -40px 140px -30px rgba(150,180,255,.45)}
+@media(max-width:760px){html[data-hero="10"] .hero .bg .hx-l{top:6%;width:260vw}}
+@media(max-width:760px){html[data-hero="10"] .hero .bg .hx-l{top:4%;width:200vw}}

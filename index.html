@@ -10,6 +10,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Stack+Sans+Headline:wght@300;400&family=Geist+Mono:wght@400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/home.css">
 <link rel="stylesheet" href="css/mobile.css">
+<link rel="stylesheet" href="css/hero-x.css">
 </head>
 <body>
 
@@ -28,7 +29,7 @@
 <section class="hero">
   <div class="bg plate p-sand"><div class="fade"></div></div>
   <div class="wrap">
-    <span class="h-chip"><i aria-hidden="true"></i>The AI SDLC platform</span>
+    <a class="hx-intro" href="platform.html"><b>Introducing</b>Revolte, the AI SDLC platform<svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a><span class="h-chip"><i aria-hidden="true"></i>The AI SDLC platform</span>
     <h1 id="h1">Your always-on software factory</h1>
     <div class="prompt hi" id="prompt">
       <label class="pinw"><textarea id="pin" class="pin" rows="1" placeholder="Describe the work…" aria-label="Describe the work for Revolte"></textarea></label>
@@ -306,6 +307,7 @@
 <script src="js/vendor/ScrollTrigger.min.js"></script>
 <script src="js/hero-field.js" defer></script>
 <script src="js/hero-ascii.js" defer></script>
+<script src="js/hero-x.js" defer></script>
 <script src="js/home.js"></script>
 <script>(function(){var e=document.querySelector('.pv');if(!e)return;if(!('IntersectionObserver' in window)){e.classList.add('in');return}new IntersectionObserver(function(x,o){x.forEach(function(y){if(y.isIntersecting){e.classList.add('in');o.disconnect()}})},{threshold:.35}).observe(e)})();</script><script>(function(){var q=document.getElementById('qs');if(!q)return;var w=q.parentNode;function u(){w.classList.toggle('end',q.scrollTop+q.clientHeight>=q.scrollHeight-4);w.classList.toggle('top',q.scrollTop>4)}q.addEventListener('scroll',u,{passive:true});addEventListener('resize',u);q.addEventListener('click',function(){setTimeout(u,450)});u()})();</script>
 <script>
