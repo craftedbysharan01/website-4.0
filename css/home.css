@@ -2979,3 +2979,12 @@ section.dark,section.x-dark,footer.dark,.ps5 .ps-def,.ps5 .ps-proof,.ps5 .ps-und
 .nav .mega .mwy>a.mwc--developers,.nav .mega .mwy>a.mwc--developers:hover{background:#0a0a0b url(../assets/developers/bg/quick.jpg) center/cover no-repeat!important}
 .nav .mega .mwy>a.mwc--security,.nav .mega .mwy>a.mwc--security:hover{background:#0a0a0b url(../assets/security/bg/hero-card.jpg) center/cover no-repeat!important}
 .nav .mega .mwy>a.mwc--enterprise,.nav .mega .mwy>a.mwc--enterprise:hover{background:#0a0a0b url(../assets/ent/bg/close.jpg) center/cover no-repeat!important}
+/* v606 (Partha): Solutions card on the blue Solutions-page background (g3); Resources featured post card ends with the posts column, title + Read article centred together */
+.nav .mega.m2 .mfeat.mfx{background:linear-gradient(rgba(255,255,255,.09),rgba(255,255,255,.09)) 0 38px/100% 1px no-repeat,linear-gradient(180deg,rgba(8,8,9,.18),rgba(8,8,9,.5)),#0b0b0c url(../assets/dw/g3.jpg) 50% 50%/cover no-repeat!important}
+@media (min-width:901px){
+.nav .mega.m3 .mg.mx>.mrblog{align-items:stretch!important}
+.nav .mega.m3 .mrblog>.mfeat.mfblog{display:flex!important;flex-direction:column;align-self:stretch!important;min-height:0}
+.nav .mega.m3 .mrblog>.mfeat.mfblog .mfp.mbl{flex:1 1 auto!important;height:auto!important;min-height:200px!important}
+.nav .mega.m3 .mrblog>.mfeat.mfblog .mbl__t{transform:translateY(-28px)}
+.nav .mega.m3 .mrblog>.mfeat.mfblog .mft{left:50%!important;bottom:auto!important;top:calc(50% + 22px);transform:translateX(-50%);width:max-content}
+}
