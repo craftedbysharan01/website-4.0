@@ -3018,3 +3018,21 @@ section.dark,section.x-dark,footer.dark,.ps5 .ps-def,.ps5 .ps-proof,.ps5 .ps-und
 @media (min-width:901px){
 .nav .mega.m3 .mg.mx>.mcols{grid-template-columns:minmax(0,255fr) minmax(0,207fr) minmax(0,136fr)!important;width:clamp(560px,44.45vw,640px);column-gap:0!important}
 }
+/* v614 (Partha): Enterprises card = Enterprise hero lines + Revolte centrepiece, no chips */
+.nav .mega .mwy>a.mwc .mwc__v--eln{position:relative;display:block!important;flex:1 1 auto;min-height:118px;padding:0!important;border:0!important;background:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;margin:0 -18px}
+.nav .mega .mwy>a.mwc .mwc__ln{position:absolute;left:0;top:50%;width:100%;height:auto;transform:translateY(-50%);overflow:visible}
+.mwc__ln .ig-tr path{fill:none;stroke:rgba(255,255,255,.2);stroke-width:1.6}
+.mwc__ln .ig-slow path{fill:none;stroke:rgba(255,255,255,.8);stroke-width:2.2;stroke-linecap:round;stroke-dasharray:9 191;animation:mwc-ln 9s linear infinite backwards;animation-delay:var(--pd,0s)}
+.mwc__ln .ig-pt circle{fill:#141416;stroke:rgba(255,255,255,.7);stroke-width:1.6;r:4.5}
+@keyframes mwc-ln{from{stroke-dashoffset:9}to{stroke-dashoffset:-191}}
+@media (prefers-reduced-motion:reduce){.mwc__ln .ig-slow{display:none}}
+.nav .mega .mwy>a.mwc .mwc__core{position:absolute;left:50%;top:50%;display:grid;place-items:center;width:62px;height:62px;transform:translate(-50%,-50%);border-radius:16px;background:#060607;border:1px solid rgba(255,255,255,.16);box-shadow:0 0 0 5px rgba(255,255,255,.03),0 18px 36px rgba(0,0,0,.55)}
+.nav .mega .mwy>a.mwc .mwc__core svg{width:34px;height:22px;color:#fff;transform:translateX(3%)}
+.nav .mega .mwy>a.mwc .mwc__core svg path{fill:#fff}
+.mwc__ln path,.mwc__ln circle{vector-effect:non-scaling-stroke}
+.mwc__ln .ig-tr path{stroke:rgba(255,255,255,.28);stroke-width:1}
+.mwc__ln .ig-slow path{stroke-width:1.4}
+.mwc__ln .ig-pt circle{r:9;stroke-width:1;fill:#0e0e12}
+/* v614 (Partha): the shield sits IN the Security card light: lower part melts into the beam, soft teal halo behind */
+.nav .mega .mwy>a.mwc .mwc__v--shd::before{content:"";position:absolute;left:50%;top:46%;width:190px;height:170px;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(120,190,215,.28),rgba(120,190,215,.08) 55%,transparent);pointer-events:none}
+.nav .mega .mwy>a.mwc .mwc__sh{position:relative;-webkit-mask-image:linear-gradient(180deg,#000 52%,rgba(0,0,0,.35) 80%,transparent 100%);mask-image:linear-gradient(180deg,#000 52%,rgba(0,0,0,.35) 80%,transparent 100%);filter:none!important;height:132px!important;margin-bottom:-14px}
