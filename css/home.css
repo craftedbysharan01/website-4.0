@@ -3124,3 +3124,7 @@ section.dark,section.x-dark,footer.dark,.ps5 .ps-def,.ps5 .ps-proof,.ps5 .ps-und
 .nav .mega .mwy>a.mwc--developers,.nav .mega .mwy>a.mwc--developers:hover{background:#0a0a0b url(../assets/img/tx-delivery-intelligence.jpg) center/cover no-repeat!important}
 .mwc__gr rect.on{fill:rgba(255,235,240,.92);stroke:#fff}
 .nav .mega .mwy>a.mwc--developers .mwc__core{box-shadow:0 0 0 6px rgba(255,255,255,.035),0 0 60px 10px rgba(255,180,200,.16),0 22px 44px rgba(0,0,0,.6)}
+/* v624 (Partha): Resources link hover = the Platform menu hover (same padding, radius and fill), not a tight strip */
+@media (min-width:901px){.nav .mega.m3 .mg.mx>.mcols>.mcol a.mr{padding:12px 14px!important;margin:-6px 0 -6px -14px!important;border-radius:6px!important;width:auto!important;justify-self:start;transition:background .15s}
+.nav .mega.m3 .mg.mx>.mcols>.mcol{gap:14px!important}
+.nav .mega.m3 .mg.mx>.mcols>.mcol .ph{margin-bottom:6px!important}}
