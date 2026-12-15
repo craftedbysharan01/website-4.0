@@ -3225,11 +3225,10 @@ section.dark,section.x-dark,footer.dark,.ps5 .ps-def,.ps5 .ps-proof,.ps5 .ps-und
 #om.p-field::before{inset:0!important;transform:none!important}
 #om.p-field::after{display:none!important}
 /* v659 (Partha: "make it dark theme"): the remaining light homepage sections (Where to start, 8x proof, FAQ) go dark, so the whole homepage is one dark theme */
-.doors-s,.proof,.faq{background:#0a0a0b!important;color:#f2f2f3!important;--ink:#f2f2f3;--muted:rgba(255,255,255,.55);--hair:rgba(255,255,255,.1)}
-.doors-s h2,.doors-s h3,.proof h2,.proof h3,.faq h2,.faq h3,.faq summary,.faq .q,.faq button{color:#f2f2f3!important}
-.doors-s p,.proof p,.faq p{color:rgba(255,255,255,.6)}
-.doors-s .mono,.proof .mono,.faq .mono{color:rgba(255,255,255,.5)!important}
-.faq details,.faq .qa,.faq .item,.faq li{border-color:rgba(255,255,255,.1)!important}
+.doors-s,.proof{background:#0a0a0b!important;color:#f2f2f3!important;--ink:#f2f2f3;--muted:rgba(255,255,255,.55);--hair:rgba(255,255,255,.1)}
+.doors-s h2,.doors-s h3,.proof h2,.proof h3{color:#f2f2f3!important}
+.doors-s p,.proof p{color:rgba(255,255,255,.6)}
+.doors-s .mono,.proof .mono{color:rgba(255,255,255,.5)!important}
 .trust-s{background:#0a0a0b!important}
 /* v660 (Partha: no blue on the homepage): Operating-model stage = dark red hero texture, 8x proof card = sage texture */
 #om.p-field::before{background:linear-gradient(180deg,#0a0a0b 0,rgba(10,10,11,0) 42%,rgba(10,10,11,0) 60%,#0a0a0b 100%),linear-gradient(180deg,rgba(10,10,11,.2),rgba(10,10,11,.2)),url(../assets/img/tx-hero-red-dark.jpg) 50% 60%/cover!important}
@@ -3237,3 +3236,10 @@ section.dark,section.x-dark,footer.dark,.ps5 .ps-def,.ps5 .ps-proof,.ps5 .ps-und
 /* v661 (Partha): Operating model = one filled gradient card on the dark section, not a full-bleed faded background */
 #om.p-field{margin-left:0!important;margin-right:0!important;width:auto!important;border-radius:6px!important;overflow:hidden!important;background:#0a0a0b!important}
 #om.p-field::before{background:linear-gradient(180deg,rgba(10,10,11,.22),rgba(10,10,11,.3)),url(../assets/img/tx-context-studio.jpg) 50% 50%/cover!important;inset:0!important;transform:none!important;opacity:1!important}
+/* v663 (Partha): the blog section (Why we build it this way) and the FAQ go back to the light theme */
+section.pov{background:#fff!important;color:#0a0a0b!important;--dtext:#0a0a0b;--dmuted:#5d6168}
+section.pov h2,section.pov h3,section.pov .head h2{color:#0a0a0b!important}
+section.pov p,section.pov .head p{color:#5d6168!important}
+section.pov .mono,section.pov .head .mono{color:#6b6f76!important}
+section.pov .thesis .side b{color:#0a0a0b!important}
+section.pov .more{color:#0a0a0b!important}
