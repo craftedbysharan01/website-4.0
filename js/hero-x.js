@@ -117,7 +117,7 @@
   var s=el('hx-side');st.appendChild(s);
   // v651: uneven, one-sided chain; left reads, right dissolves into the background (not mirrored)
   // v679 (Partha): left = two cards only; right card keeps its place and a straight line leaves it at 35% of its height and runs off the screen, with light moving right
-  var P=[['1.6%','30%',.95,.2,'hk-lc'],['-64px','66%',.9,.17,'hk-lc'],['calc(100% - 140px)','31%',1,.2,'hk-rc']],N=P.map(function(p,i){var n=place(shell(),p[0],p[1]);n.style.setProperty('--s',p[2]);n.style.setProperty('--o',p[3]);if(p[4])n.classList.add(p[4]);n.style.animationDelay=(-i*2.3)+'s';s.appendChild(n);return n});
+  var P=[['1.6%','30%',.95,.13,'hk-lc'],['-64px','66%',.9,.17,'hk-lc'],['calc(100% - 140px)','31%',1,.2,'hk-rc']],N=P.map(function(p,i){var n=place(shell(),p[0],p[1]);n.style.setProperty('--s',p[2]);n.style.setProperty('--o',p[3]);if(p[4])n.classList.add(p[4]);n.style.animationDelay=(-i*2.3)+'s';s.appendChild(n);return n});
   var w=wires(s,[[N[0],'B',N[1],'T'],[N[2],'b30',null,'X2']],1);
   return all(f,w)};
  // v654 (Partha: 10 colour variations of the Nodes background): same Nodes hero, the texture swaps to another Platform hero texture

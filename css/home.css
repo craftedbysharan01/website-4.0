@@ -3297,3 +3297,9 @@ section.pov .more{color:#0a0a0b!important}
 .hero .prompt:focus-within .pcaret,.hero .prompt.has .pcaret,.hero .prompt:has(.pin:not(:placeholder-shown)) .pcaret{display:none}
 @keyframes pcBlink{0%{opacity:1}50%{opacity:0}}
 @media (prefers-reduced-motion:reduce){.hero .prompt .pcaret{animation:none}}
+/* v686 (Partha): more room under the navbar, content a little lower; trusted-by logos pinned to the bottom of the hero */
+.hero{padding-top:144px!important}
+.hero>.wrap{flex:1 1 auto}
+main .hero>.wrap>.h-tl{margin-top:auto!important}
+@media (max-width:700px){.hero{padding-top:112px!important}main .hero>.wrap>.h-tl{margin-top:24px!important}}
+main .hero>.wrap::after{flex:0 0 0!important;height:0!important;min-height:0!important}
