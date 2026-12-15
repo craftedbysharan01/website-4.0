@@ -37,12 +37,12 @@ var n=document.getElementById('pzn'),pl=document.getElementById('pzp'),t=documen
 function annual(){var b=document.querySelector('.pz-tg button[data-bill="a"]');return !b||b.getAttribute('aria-pressed')==='true'}
 function upd(){var k=+r.value,a=annual(),plan,price;
  if(k<=1){plan='Free';price='$0';}else if(k<=2){plan='Starter';price='$'+(k*(a?20:25));}else if(k<=5){plan='Growth';price='$'+(k*(a?199:249)).toLocaleString('en-US');}else{plan='Enterprise';price='Custom';}
- n.textContent=k;if(pl)pl.textContent=plan;t.textContent=price;
+ n.textContent=k;if(pl)pl.textContent=plan;var bd=document.getElementById('pzbd');if(bd)bd.textContent=plan==='Free'?'1 repo, no credit card':plan==='Enterprise'?'6+ repos, priced with our team':(k+' repos × $'+(plan==='Starter'?(a?20:25):(a?199:249))+' per repo');var ct=document.getElementById('pzcta');if(ct)ct.textContent=plan==='Free'?'Start Building':plan==='Enterprise'?'Talk to Sales':'Get Started';est.setAttribute('data-plan',plan.toLowerCase());t.textContent=price;
  u.textContent=plan==='Free'?'free forever':plan==='Enterprise'?'volume pricing, annual contract':('/ month, '+(a?'billed annually':'billed monthly'));
  var us=document.getElementById('pzus'),ud=document.getElementById('pzud');if(us){us.textContent=plan==='Free'?'Up to 3 users':plan==='Starter'?'Up to 10 users':'Unlimited users';ud.textContent=plan==='Free'?'On the Free plan':plan==='Starter'?'On the Starter plan':'Everyone on your team, at no extra cost'}
  r.style.setProperty('--p',((k-1)/9*100)+'%');
  tiles.forEach(function(el,i){el.classList.toggle('on',i<k)});
  document.querySelectorAll('.pz-cards .pz-card').forEach(function(c){var h=c.querySelector('h3,h2,.pz-cn');c.classList.toggle('is-rec',!!h&&h.textContent.trim().indexOf(plan)===0)});}
-r.addEventListener('input',upd);
+r.addEventListener('input',upd);est.querySelectorAll('.pz-est__b').forEach(function(b){b.addEventListener('click',function(){r.value=Math.max(1,Math.min(10,+r.value+(+b.dataset.d)));upd()})});
 document.querySelectorAll('.pz-tg button').forEach(function(b){b.addEventListener('click',function(){setTimeout(upd,0)})});
 upd();})();
