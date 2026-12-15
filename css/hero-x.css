@@ -334,3 +334,6 @@ html[data-hero="37"] .hero .chips .chip,html[data-hero="37"] .hero .wrap>.hx-int
 .hk-nodes .hx-side .hk-node.hk-lc,.hk-nodes .hx-side .hk-node.hk-rc{animation:none!important;transform:scale(var(--s))!important}
 .hk-nodes .hk-wire circle{fill:rgba(255,255,255,.55);stroke:none;r:2.4px}
 .hk-nodes .hk-wire{opacity:.5}
+/* v668 (Partha: "fade the lines"): connectors fainter and fading toward the page edge like the cards */
+.hk-nodes .hk-wire{opacity:.3!important;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 16%);mask-image:linear-gradient(90deg,transparent 0,#000 16%)}
+.hk-nodes .hk-wire .f{stroke:rgba(255,255,255,.6)}
