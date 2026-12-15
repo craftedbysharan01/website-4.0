@@ -3334,3 +3334,5 @@ main .hero>.wrap::after{flex:0 0 0!important;height:0!important;min-height:0!imp
 .hero .chips{margin-top:26px!important;gap:8px!important}
 .hero .chips .chip{font-size:12.5px!important;padding:6px 12px 6px 10px!important}
 .hero .chips .chip .ic,.hero .chips .chip svg{width:13px;height:13px}
+/* v691 (Partha): hero chips have no stroke */
+main .hero .chips .chip,main .hero .chips .chip:hover{border-color:transparent!important;box-shadow:none!important;outline:0!important}
