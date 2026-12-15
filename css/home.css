@@ -2764,3 +2764,30 @@ section.dark,section.x-dark,footer.dark,.ps5 .ps-def,.ps5 .ps-proof,.ps5 .ps-und
 .nav .mega .mcols .mcol.mcol--blog>a.mpost b{line-height:1.35!important}
 }
 .mfeat.mfblog .mft>b{display:none!important}
+/* v590 (Partha): Why Revolte menu card = the real trust badges from the Enterprise page */
+.mfeat.mfx .mfp.mbdg{position:relative!important;z-index:1;flex:none!important;width:100%!important;height:auto!important;min-height:0!important;margin:0!important;
+  display:grid!important;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center;padding:16px 18px!important;box-sizing:border-box;border-radius:9px;overflow:hidden!important;
+  background:#0c0c0d!important;box-shadow:0 0 0 1px rgba(255,255,255,.14),0 18px 40px -18px rgba(0,0,0,.7);color:#f5f5f5;text-align:left;-webkit-mask-image:none!important;mask-image:none!important}
+.mfeat.mfx .mfp.mbdg::before,.mfeat.mfx .mfp.mbdg::after{display:none!important}
+.mbdg__s{display:flex;flex-direction:column;gap:10px}
+.mbdg__s .bl-seal{width:64px;height:64px;display:block}
+.mbdg .bl-seal .s1{fill:rgba(255,255,255,.03);stroke:rgba(255,255,255,.34)}
+.mbdg .bl-seal .s2{fill:none;stroke:rgba(255,255,255,.18)}
+.mbdg .bl-seal .st,.mbdg .bl-seal .ss{fill:rgba(255,255,255,.62);font-size:6.2px;letter-spacing:.08em;font-family:inherit}
+.mbdg .bl-seal .ss{font-size:5.6px}
+.mbdg .bl-seal .sb{fill:#fff;font-size:11px;font-weight:600;font-family:inherit}
+.mbdg .bl-seal .sd{fill:rgba(255,255,255,.5)}
+.nav .mega .mbdg__l{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.nav .mega .mbdg__l li{display:grid;grid-template-columns:34px minmax(0,1fr);column-gap:12px;align-items:center;padding:10px 0;border-top:1px solid rgba(255,255,255,.1);margin:0}
+.nav .mega .mbdg__l li:first-child{border-top:0;padding-top:0}
+.nav .mega .mbdg__l li:last-child{padding-bottom:0}
+.mbdg__l li>img,.mbdg__l li>svg{grid-row:span 2;justify-self:center}
+.mbdg__l .bl-tie{height:26px;width:auto;border-radius:3px;background:#fff;padding:2px 4px;box-sizing:content-box;max-width:30px}
+.mbdg__l .bl-ph{width:28px;height:28px}
+.mbdg__l .bl-pat{width:24px;height:24px;color:#fff;opacity:.9}
+.nav .mega .mbdg__l b{font-size:14px;font-weight:500;color:#fff;line-height:1.2;display:block}
+.nav .mega .mbdg__l span{font-size:12px;color:rgba(255,255,255,.6);line-height:1.3;display:block}
+.nav .mega .mfeat .mfp.mbdg ul.mbdg__l{align-self:stretch;display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:0!important;margin:0!important;padding:0!important;width:100%}
+.nav .mega .mfeat .mfp.mbdg ul.mbdg__l>li{display:grid!important;grid-template-columns:34px minmax(0,1fr)!important;column-gap:12px!important;justify-items:start;text-align:left!important;width:100%!important;max-width:none!important;margin:0!important;box-sizing:border-box}
+.nav .mega .mfeat .mfp.mbdg ul.mbdg__l>li>img,.nav .mega .mfeat .mfp.mbdg ul.mbdg__l>li>svg{grid-column:1;grid-row:1/span 2;justify-self:center;margin:0!important}
+.nav .mega .mfeat .mfp.mbdg ul.mbdg__l>li>b,.nav .mega .mfeat .mfp.mbdg ul.mbdg__l>li>span{grid-column:2}
