@@ -2759,9 +2759,9 @@ section.dark,section.x-dark,footer.dark,.ps5 .ps-def,.ps5 .ps-proof,.ps5 .ps-und
 .mbl__t{position:relative;z-index:1;max-width:78%;text-align:center;font:300 24px/1.1 var(--head);letter-spacing:-.03em;color:#fff;text-wrap:balance}
 .mfeat.mfblog .mft b{font-size:20px!important}
 @media (min-width:901px){
-.nav .mega .mcols .mcol.mcol--blog>a.mpost:not(.mr):not(.mall){display:grid!important;grid-template-columns:72px minmax(0,1fr)!important;column-gap:14px;align-items:center!important}
-.nav .mega .mcols .mcol.mcol--blog>a.mpost .mpost__i{display:block!important;grid-row:auto}
-.nav .mega .mcols .mcol.mcol--blog>a.mpost b{line-height:1.35!important}
+.nav .mega .mrblog .mcol.mcol--blog>a.mpost:not(.mr):not(.mall){display:grid!important;grid-template-columns:72px minmax(0,1fr)!important;column-gap:14px;align-items:center!important}
+.nav .mega .mrblog .mcol.mcol--blog>a.mpost .mpost__i{display:block!important;grid-row:auto}
+.nav .mega .mrblog .mcol.mcol--blog>a.mpost b{line-height:1.35!important}
 }
 .mfeat.mfblog .mft>b{display:none!important}
 /* v590 (Partha): Why Revolte menu card = the real trust badges from the Enterprise page */
@@ -2791,3 +2791,18 @@ section.dark,section.x-dark,footer.dark,.ps5 .ps-def,.ps5 .ps-proof,.ps5 .ps-und
 .nav .mega .mfeat .mfp.mbdg ul.mbdg__l>li{display:grid!important;grid-template-columns:34px minmax(0,1fr)!important;column-gap:12px!important;justify-items:start;text-align:left!important;width:100%!important;max-width:none!important;margin:0!important;box-sizing:border-box}
 .nav .mega .mfeat .mfp.mbdg ul.mbdg__l>li>img,.nav .mega .mfeat .mfp.mbdg ul.mbdg__l>li>svg{grid-column:1;grid-row:1/span 2;justify-self:center;margin:0!important}
 .nav .mega .mfeat .mfp.mbdg ul.mbdg__l>li>b,.nav .mega .mfeat .mfp.mbdg ul.mbdg__l>li>span{grid-column:2}
+/* v592 (Partha): Resources = the usual pages on the left, the blog (latest posts + featured post) on the right, split by a divider */
+@media (min-width:901px){
+.nav .mega.m3 .mg.mx{grid-template-columns:minmax(0,1fr) minmax(0,1.9fr)!important;gap:0!important;align-items:stretch}
+.nav .mega.m3 .mcols{grid-template-columns:minmax(140px,180px) minmax(140px,180px)!important;column-gap:clamp(24px,3vw,48px)!important}
+.nav .mega.m3 .mcols>.mcol--blog{display:none!important}
+.nav .mega.m3 .mrblog{display:grid;grid-template-columns:minmax(0,1fr) clamp(300px,24vw,380px);column-gap:clamp(28px,3vw,48px);padding-left:clamp(28px,3vw,48px);border-left:1px solid rgba(255,255,255,.1)}
+.nav:not(.ondark) .mega.m3 .mrblog{border-left-color:rgba(0,0,0,.1)}
+.nav .mega.m3 .mrblog>.mcol--blog{display:flex!important;flex-direction:column}
+}
+@media (min-width:901px){
+.nav .mega.m3 .mg.mx>.mrblog{order:3;min-width:0;display:grid!important;grid-template-columns:minmax(220px,1fr) clamp(300px,24vw,380px)!important;align-items:start}
+.nav .mega.m3 .mg.mx>.mcols{grid-auto-flow:row!important;grid-auto-columns:auto!important;grid-template-columns:repeat(2,minmax(120px,170px))!important;align-content:start}
+.nav .mega.m3 .mrblog>.mcol--blog{order:1;min-width:0}
+.nav .mega.m3 .mrblog>.mfeat{order:2;width:auto!important;max-width:none!important}
+}
