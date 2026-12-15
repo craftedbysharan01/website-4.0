@@ -90,7 +90,8 @@ def build():
     sv=txt(sl.find('span'));src_=''
     mm=re.search(r'\.?\s*(Stack Overflow Developer Survey.*?)\.?$',sv)
     if mm: src_=mm.group(1);sv=sv[:mm.start()].strip()+'.'
-    stat=(f'<div class="dv-stat"><b>{txt(sl.b)}</b><p>{sv}</p>'+(f'<span class="dv-stat__s">{lg("stackoverflow-icon","dv-tl")}{src_}</span>' if src_ else '')+'</div>')
+    dots=''.join(f'<i{" class=on" if k<24 else ""}></i>' for k in range(50))
+    stat=(f'<div class="dv-stat"><div class="dv-stat__l"><b>{txt(sl.b)}</b><p>{sv}</p>'+(f'<span class="dv-stat__s">{lg("stackoverflow-icon","dv-tlg")}{src_}</span>' if src_ else '')+f'</div><div class="dv-stat__v" aria-hidden="true"><div class="dv-dots">{dots}</div></div></div>')
     out.append(sec(head(s)+f'<div class="dv-vs3">{tiles}</div>{stat}',True,'dv-ver'))
     # 6 how a run works: the site's timeline, six steps
     s=S[5];sp=s.select_one('.a-split');ph=sp.select('.a-journey > div');TLI=['i-play','i-folder','i-box','i-check','i-pr','i-refresh']
@@ -150,7 +151,7 @@ def build():
     ld=src.find('script',type='application/ld+json')
     html=str(doc)
     html=re.sub(r'assets/img/tx-[a-z-]+\.jpg',BG+'term.jpg',html)  # no shared site photos here
-    io="<script>(function(){var c=document.querySelectorAll('.ps-tl,.dv-vs3,.dv-term,.dv-nv,.dv-qa');if(!('IntersectionObserver'in window)){[].forEach.call(c,function(x){x.classList.add('is-in')});return}[].forEach.call(c,function(x){var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){x.classList.add('is-in');io.disconnect()}},{threshold:.2});io.observe(x)})})();</script>"
+    io="<script>(function(){var c=document.querySelectorAll('.ps-tl,.dv-vs3,.dv-term,.dv-nv,.dv-qa,.dv-stat');if(!('IntersectionObserver'in window)){[].forEach.call(c,function(x){x.classList.add('is-in')});return}[].forEach.call(c,function(x){var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){x.classList.add('is-in');io.disconnect()}},{threshold:.2});io.observe(x)})})();</script>"
     html=html.replace('</body>',(str(ld)+'\n' if ld else '')+'<script src="js/rv.js" defer></script>\n'+io+'\n</body>')
     html=re.sub(r'<p class="au-note">Illustrative[^<]*</p>','',html)
     html=brandify(html)

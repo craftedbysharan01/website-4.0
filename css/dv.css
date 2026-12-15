@@ -220,3 +220,21 @@
 }
 /* v559 (Partha): quickstart checklist card is solid black, no transparency, on the Get Started background */
 .adv .dv-qa{background:#0a0a0b;-webkit-backdrop-filter:none;backdrop-filter:none}
+/* v561 (Partha "make it good here"): the Nearly half stat as one panel, figure + line + Stack Overflow source left, a 50-dot field (half lit) right */
+.adv .dv-stat{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:clamp(32px,5vw,80px);margin-top:clamp(40px,5vw,64px);padding:clamp(28px,4vw,56px);border:1px solid rgba(255,255,255,.1);border-top:1px solid rgba(255,255,255,.1);border-radius:14px;background:#141416}
+.adv .dv-stat__l{display:flex;flex-direction:column;align-items:flex-start;gap:18px}
+.adv .dv-stat b{font-size:clamp(48px,5.6vw,84px);line-height:.95}
+.adv .dv-stat p{font-size:clamp(17px,1.4vw,20px);line-height:1.45;color:rgba(255,255,255,.72);max-width:30ch;text-wrap:pretty}
+.adv .dv-stat__s{margin-top:6px;padding-top:18px;border-top:1px solid rgba(255,255,255,.08);width:100%}
+.adv .dv-stat__s .dv-tlg{width:18px;height:18px}
+.adv .dv-dots{display:grid;grid-template-columns:repeat(10,1fr);gap:clamp(8px,1.1vw,14px)}
+.adv .dv-dots i{aspect-ratio:1;border-radius:50%;background:rgba(255,255,255,.08);transform:scale(.6);opacity:0;transition:transform .5s cubic-bezier(.2,.8,.2,1),opacity .5s,background .5s}
+.adv .dv-dots i.on{background:#3ccf73;box-shadow:0 0 18px rgba(60,207,115,.35)}
+.adv .dv-stat.is-in .dv-dots i{transform:none;opacity:1}
+@media (prefers-reduced-motion:reduce){.adv .dv-dots i{transform:none;opacity:1;transition:none}}
+@media (max-width:760px){.adv .dv-stat{grid-template-columns:1fr;gap:28px}}
+.adv .dv-stat.is-in .dv-dots i:nth-child(n+11){transition-delay:.08s}.adv .dv-stat.is-in .dv-dots i:nth-child(n+21){transition-delay:.16s}.adv .dv-stat.is-in .dv-dots i:nth-child(n+31){transition-delay:.24s}.adv .dv-stat.is-in .dv-dots i:nth-child(n+41){transition-delay:.32s}
+.adv .dv-stat__v{display:flex;justify-content:flex-end}
+.adv .dv-dots{width:100%;max-width:400px;gap:10px}
+.adv .dv-dots i.on{background:#3ccf73;box-shadow:none}
+@media (max-width:760px){.adv .dv-stat__v{justify-content:flex-start}.adv .dv-dots{gap:8px}}
