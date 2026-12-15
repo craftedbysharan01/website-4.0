@@ -3278,3 +3278,9 @@ section.pov .more{color:#0a0a0b!important}
 .nav .mega .mwy>a.mwc .mwc__x{position:relative;z-index:3}
 .nav .mega .mwy>a.mwc .mwc__x::before{content:"";position:absolute;left:-16px;right:-16px;bottom:-16px;top:-96px;z-index:-1;pointer-events:none;background:linear-gradient(to top,rgba(10,10,11,.9) 0,rgba(10,10,11,.7) 45%,rgba(10,10,11,0) 100%)}
 .nav .mega .mwy>a.mwc .mwc__x span{color:rgba(255,255,255,.88)!important}
+/* v681 (Partha): chips a little smaller, stroke kept, shadow halved; prompt slightly taller; a bit more room under the intro pill */
+.hero .chips .chip{font-size:14px!important;padding:9px 16px 9px 13px!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.2),0 10px 30px -12px rgba(0,0,0,.25)!important}
+.hero .chips .chip .ic,.hero .chips .chip svg{width:15px;height:15px}
+.hero .prompt{min-height:144px!important}
+.hero .hx-intro{margin-bottom:20px!important}
+@media (max-width:700px){.hero .prompt{min-height:112px!important}.hero .hx-intro{margin-bottom:14px!important}.hero .chips .chip{font-size:13px!important;padding:8px 13px 8px 11px!important}}
