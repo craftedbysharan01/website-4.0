@@ -3179,3 +3179,7 @@ main>section.gv-aud{padding-bottom:64px!important}
 main>section.gv-pol{padding-top:64px!important;padding-bottom:64px!important}
 main>section.gv-rr{padding-top:64px!important}
 @media(max-width:800px){main>section.gv-aud{padding-bottom:48px!important}main>section.gv-pol{padding-top:48px!important;padding-bottom:48px!important}main>section.gv-rr{padding-top:48px!important}}
+/* v573 (Partha): IDE prompt card plain grey, no orange edge; the real Revolte mark in the agent header */
+.plx-ide__q{border-left:0}
+.plx-ide__agh svg.plx-ide__mk{width:20px;height:auto;stroke:none}
+.plx-ide__agh svg.plx-ide__mk path{fill:#fff}
