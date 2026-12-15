@@ -168,16 +168,17 @@ body=f'''
 </div>
 <div class="ps-w pz-plans pz-plans--hx" id="plans">
 <div class="pz-panel"><div class="pz-cards">{"".join(card(p,i) for i,p in enumerate(PLANS))}</div></div>
-<div class="pz-every gx-rv"><h3>On every plan, including Free</h3><ul>{"".join(f'<li><span class="pz-pi">{LI(EVI[k])}</span><b>{a}</b><p>{b}</p></li>' for k,(a,b) in enumerate(EVERY))}</ul></div>
+<div class="pz-row gx-rv"><div class="pz-every"><h3>On every plan, including Free</h3><ul>{"".join(f'<li><span class="pz-pi">{LI(EVI[k])}</span><b>{a}</b><p>{b}</p></li>' for k,(a,b) in enumerate(EVERY))}</ul></div>
+<div class="pz-est pz-est--side" id="pzest" data-n="3">
+<div class="pz-est__h"><span>Estimate your plan</span><b><output id="pzn">3</output> <em>repos</em></b></div>
+<input aria-label="Number of services" class="pz-est__r" id="pzr" max="10" min="1" step="1" type="range" value="3"/>
+<div class="pz-est__f"><div class="pz-est__pr"><b id="pzt">$597</b><span id="pzu">/ month, billed annually</span></div></div>
+<div class="pz-est__u"><p><b id="pzus">Unlimited users</b><span id="pzud">Everyone on your team, at no extra cost</span></p></div>
+</div>
+</div>
 </div>
 </section>
-<section class="pz-esx"><div class="ps-w"><div class="pz-est pz-est--w" id="pzest" data-n="3">
-<div class="pz-est__h"><span>Your services</span><b><output id="pzn">3</output> <em>repos</em></b></div>
-<input aria-label="Number of services" class="pz-est__r" id="pzr" max="10" min="1" step="1" type="range" value="3"/>
-<div class="pz-est__s" aria-hidden="true"><i><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3v12M18 9a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM6 21a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM18 9a9 9 0 0 1-9 9"/></svg></i><i><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3v12M18 9a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM6 21a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM18 9a9 9 0 0 1-9 9"/></svg></i><i><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3v12M18 9a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM6 21a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM18 9a9 9 0 0 1-9 9"/></svg></i><i><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3v12M18 9a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM6 21a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM18 9a9 9 0 0 1-9 9"/></svg></i><i><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3v12M18 9a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM6 21a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM18 9a9 9 0 0 1-9 9"/></svg></i><i><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3v12M18 9a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM6 21a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM18 9a9 9 0 0 1-9 9"/></svg></i><i><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3v12M18 9a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM6 21a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM18 9a9 9 0 0 1-9 9"/></svg></i><i><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3v12M18 9a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM6 21a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM18 9a9 9 0 0 1-9 9"/></svg></i><i><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3v12M18 9a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM6 21a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM18 9a9 9 0 0 1-9 9"/></svg></i><i><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3v12M18 9a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM6 21a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM18 9a9 9 0 0 1-9 9"/></svg></i></div>
-<div class="pz-est__u"><span class="pz-est__av"><img alt="" src="assets/av/maya.jpg"/><img alt="" src="assets/av/priya.jpg"/><img alt="" src="assets/av/tl.jpg"/><i>+</i></span><p><b id="pzus">Unlimited users</b><span id="pzud">Everyone on your team, at no extra cost</span></p></div>
-<div class="pz-est__f"><div class="pz-est__pr"><b id="pzt">$597</b><span id="pzu">/ month, billed annually</span></div></div>
-</div></div></section><section class="gx-sec pz-cmp">
+<section class="gx-sec pz-cmp">
 <div class="ps-w">
 <div class="pz-hd gx-rv"><div><span class="gx-eb">Compare plans</span><h2 class="gx-h2">Every plan, side by side.</h2></div><p class="gx-lede">Priced per service, with unlimited users on every plan.</p></div>
 <div aria-label="Plan shown" class="pz-pick" role="group">{pick}</div>

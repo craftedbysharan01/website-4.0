@@ -650,3 +650,21 @@ header.nav:not(.away)~main#p-gloss.prc .pz-tbl:not(.pz-tbl--mx) thead th{top:60p
 #p-gloss.prc .pz-sec .seal .ss{fill:rgba(10,10,11,.55)}
 #p-gloss.prc .pz-sec .pz-zr{width:30px;height:30px;margin:0 5px;fill:none;stroke:#0a0a0b;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 @media (max-width:760px){#p-gloss.prc .pz-sec em{margin-left:0;flex-basis:100%}}
+/* v633 (Partha): "On every plan" (about 64%) and a simplified repo estimator (about 36%) share one row */
+#p-gloss.prc .pz-row{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(0,1fr);margin-top:clamp(28px,3vw,40px);border:1px solid #e6e8eb;background:#fff}
+#p-gloss.prc .pz-row .pz-every{margin:0;border:0;background:none}
+#p-gloss.prc .pz-row .pz-every ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 32px}
+#p-gloss.prc .pz-est--side{border-left:1px solid #e6e8eb;border-radius:0;box-shadow:none;padding:clamp(24px,2.6vw,32px);display:flex;flex-direction:column;background:#fafafa}
+#p-gloss.prc .pz-est--side .pz-est__h{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:18px}
+#p-gloss.prc .pz-est--side .pz-est__h span{font:400 20px/1.2 var(--head);letter-spacing:-.01em;color:#0a0a0b}
+#p-gloss.prc .pz-est--side .pz-est__r{width:100%;margin:0 0 22px}
+#p-gloss.prc .pz-est--side .pz-est__u{border-bottom:0;padding:16px 0 0;margin-top:auto}
+#p-gloss.prc .pz-est--side .pz-est__f{padding-top:14px}
+#p-gloss.prc .pz-est--side .pz-est__pr{align-items:flex-start;text-align:left}
+@media (max-width:900px){#p-gloss.prc .pz-row{grid-template-columns:1fr}#p-gloss.prc .pz-est--side{border-left:0;border-top:1px solid #e6e8eb}}
+@media (max-width:560px){#p-gloss.prc .pz-row .pz-every ul{grid-template-columns:1fr}}
+#p-gloss.prc .pz-est--side .pz-est__h span{text-transform:none;font:400 20px/1.2 var(--head);letter-spacing:-.01em}
+#p-gloss.prc .pz-est--side .pz-est__f{padding:0}
+#p-gloss.prc .pz-est--side .pz-est__pr b{font:400 36px/1 var(--head);letter-spacing:-.02em}
+#p-gloss.prc .pz-est--side .pz-est__u{border-top:1px solid #e6e8eb;padding-top:18px}
+#p-gloss.prc .pz-est--side .pz-est__f .pz-est__pr b{font:400 40px/1 var(--head)!important;letter-spacing:-.02em!important;margin-bottom:4px}
