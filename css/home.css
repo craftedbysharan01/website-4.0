@@ -2687,3 +2687,49 @@ section.dark,section.x-dark,footer.dark,.ps5 .ps-def,.ps5 .ps-proof,.ps5 .ps-und
 @media (min-width:901px){.nav .mega .mfeat.mfx{padding:20px!important}}
 .mwn__run li.is-rv{margin-left:0}
 @media (min-width:901px){.nav .mega .mfeat{height:332px!important}}
+/* ===== v586 navbar (Dec 15, Partha): descriptions on Solutions jobs; cards sized to their content and wider;
+   no hover arrows colliding with text; Platform card workflow runs to the card edge (no fade); integrations as a clean
+   two-column list with descriptions; Why Revolte (no roles) centred like Resources. tools/build_nav3.py */
+@media (min-width:901px){
+.nav .mega .mg.mx{grid-template-columns:minmax(0,1fr) clamp(340px,31vw,460px)!important}
+.nav .mega .mfeat,.nav .mega .mfeat.mfx{height:auto!important;min-height:0!important;gap:18px!important;justify-content:flex-start!important}
+.nav .mega .mcol a::after,.nav .mega .mjobs a::after,.nav .mega .mpf a::after{display:none!important}
+.nav .mega .mcol>a,.nav .mega .mpf>a,.nav .mega .mjobs>a{padding-right:10px!important}
+.nav .mega .mjobs>a{display:grid!important;grid-template-columns:20px 1fr;column-gap:12px;row-gap:2px;align-items:start;white-space:normal!important;margin-left:-10px!important;padding:9px 10px!important;border-radius:6px}
+.nav .mega .mjobs>a .mic{grid-row:span 2}
+.nav .mega .mjobs>a b{line-height:20px;margin:0!important;font-weight:500}
+.nav .mega .mjobs>a span:not(.mic){margin:0!important;line-height:1.4;font-size:13px;color:var(--muted)}
+.nav.ondark .mega .mjobs>a{color:#fff}.nav.ondark .mega .mjobs>a span:not(.mic){color:rgba(255,255,255,.55)!important}
+.nav.ondark .mega .mjobs>a:hover{background:rgba(255,255,255,.05)!important}
+.nav .mega .mjobs>a:hover{background:rgba(17,17,16,.04)}
+.nav .mega .mjobs{grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-template-rows:repeat(4,auto);grid-auto-flow:column;gap:0 clamp(16px,2.4vw,40px)!important}
+/* integrations: same list style as Platform, two columns, descriptions on */
+.nav .mega .mcol--int{grid-template-columns:repeat(2,minmax(0,1fr))!important;column-gap:clamp(16px,2.4vw,40px)!important;row-gap:0!important}
+.nav .mega .mcol--int a.mlg{grid-template-columns:20px 1fr!important;align-items:start!important;row-gap:2px;white-space:normal!important}
+.nav .mega .mcol--int a.mlg span:not(.mic){display:block!important}
+.nav .mega .mcol--int a.mlg b{align-self:start!important;line-height:20px}
+.nav .mega .mcol--int a.mlg .mic{grid-row:span 2}
+.nav .mega.m1:not(.m5) .mcols{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+/* Why Revolte and Resources: few links, centred */
+.nav .mega.m5 .mg.mx,.nav .mega.m3 .mg.mx{grid-template-columns:minmax(0,420px) clamp(340px,31vw,460px)!important;justify-content:center!important}
+.nav .mega.m5 .mcols{grid-auto-columns:minmax(0,420px)}
+}
+@media (max-width:1320px) and (min-width:901px){.nav .mega .mjobs>a span:not(.mic),.nav .mega .mcol--int a.mlg span:not(.mic){display:none!important}}
+/* Platform card: the workflow runs to the card's edge, no fade */
+.mfeat.mfx .mfp.mflow{-webkit-mask-image:none!important;mask-image:none!important}
+.mfeat.mfx .mfp.mflow .mfv{-webkit-mask-image:none!important;mask-image:none!important;filter:none!important}
+@media (min-width:901px){
+.nav .mega.m1:not(.m5) .mcols{grid-template-columns:minmax(0,2fr) minmax(0,1fr)!important}
+.nav .mega .mcol--int a.mlg span:not(.mic){display:none!important}
+.nav .mega .mcol--int a.mlg{align-items:center!important;padding-top:9px!important;padding-bottom:9px!important}
+.nav .mega .mcol--int a.mlg .mic{grid-row:auto}
+.nav .mega.m5 .mcols{display:block!important}.nav .mega.m5 .mcol{width:100%}
+.nav .mega .mpf>a span:not(.mic){white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+}
+.mfeat.mfx .mfp.mwn.mwn--blog{height:128px!important}
+@media (min-width:901px){
+.nav .mega .mpf>a span:not(.mic){white-space:normal!important;overflow:visible;text-overflow:clip}
+.nav .mega .mcol--int a.mlg b{white-space:nowrap}
+.nav .mega.m1:not(.m5) .mg.mx{grid-template-columns:minmax(0,1fr) clamp(320px,26vw,400px)!important}
+.nav .mega.m1:not(.m5) .mcols{grid-template-columns:minmax(0,5fr) minmax(220px,2fr)!important}
+}
