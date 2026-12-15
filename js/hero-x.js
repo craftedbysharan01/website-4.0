@@ -112,9 +112,10 @@
  function shell(){return el('hk-node hk-ol','<header><i class="kk"></i><i class="ln" style="width:38%"></i><i class="st"></i></header><div class="in"><i class="ln" style="width:70%"></i><i class="ln s" style="width:48%"></i><i class="sep"></i><i class="ln s" style="width:84%"></i><i class="ln s" style="width:62%"></i></div>')}
  C[71]=function(st){var f=base(st,'hk-nodes');st.insertAdjacentHTML('afterbegin','<i class="hk-bgim"></i><i class="hk-bgsc"></i>');dots(st,[['2%','8%','22%','30%'],['74%','4%','24%','26%'],['8%','70%','20%','26%'],['82%','62%','18%','34%']]);
   var s=el('hx-side');st.appendChild(s);
-  var P=[['2.4%','18%'],['-90px','44%'],['1.8%','70%'],['80.6%','12%'],['calc(100% - 110px)','38%'],['81.6%','64%']],N=P.map(function(p,i){var n=place(shell(),p[0],p[1]);n.style.animationDelay=(-i*2.1)+'s';s.appendChild(n);return n});
-  var w=wires(s,[[N[0],'b',N[1],'t'],[N[1],'b',N[2],'t'],[N[3],'b',N[4],'t'],[N[4],'b',N[5],'t']]);
-  return all(f,w)};
+  // v651: uneven, one-sided chain; left reads, right dissolves into the background (not mirrored)
+  var P=[['3.4%','13%',1,.17,''],['-74px','39%',.9,.14,''],['8.6%','62%',.8,.11,''],['1.6%','84%',.7,.08,''],['calc(100% - 176px)','22%',.8,.07,'hk-fo'],['86.5%','57%',.66,.045,'hk-fo']],N=P.map(function(p,i){var n=place(shell(),p[0],p[1]);n.style.setProperty('--s',p[2]);n.style.setProperty('--o',p[3]);if(p[4])n.classList.add(p[4]);n.style.animationDelay=(-i*2.3)+'s';s.appendChild(n);return n});
+  var w=wires(s,[[N[0],'b',N[1],'t'],[N[1],'b',N[2],'t'],[N[2],'b',N[3],'t']]),w2=wires(s,[[N[4],'b',N[5],'t']]);var sv=s.querySelectorAll('svg.hk-wire');sv[0]&&sv[0].classList.add('hk-fo');
+  return all(f,w,w2)};
  // 72 Horizon: a planet-scale arc of light below the logos, sparse stars, a slow dawn
  C[72]=function(st){var f=base(st,'hk-hz');dots(st,[['4%','6%','30%','40%'],['68%','10%','28%','36%']]);
   st.insertAdjacentHTML('beforeend','<i class="hk-hz__glow"></i><i class="hk-hz__arc"></i><i class="hk-hz__rim"></i><i class="hk-hz__sun"></i>');return f};
