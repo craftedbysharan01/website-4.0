@@ -201,3 +201,5 @@
 .ast .st-pl .ps-btn{margin-top:auto;justify-content:center;width:100%}
 .ast .st-plk{display:inline-flex;align-items:center;gap:8px;color:#fff;font-weight:500;font-size:15px}
 .ast .st-plk svg{width:16px;height:16px}
+/* v566 (Partha): row labels in the sprint table stay on one line */
+@media (min-width:761px){.ast .st-tb th[scope=row]{white-space:nowrap}}
