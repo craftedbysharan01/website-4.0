@@ -3231,3 +3231,6 @@ section.dark,section.x-dark,footer.dark,.ps5 .ps-def,.ps5 .ps-proof,.ps5 .ps-und
 .doors-s .mono,.proof .mono,.faq .mono{color:rgba(255,255,255,.5)!important}
 .faq details,.faq .qa,.faq .item,.faq li{border-color:rgba(255,255,255,.1)!important}
 .trust-s{background:#0a0a0b!important}
+/* v660 (Partha: no blue on the homepage): Operating-model stage = dark red hero texture, 8x proof card = sage texture */
+#om.p-field::before{background:linear-gradient(180deg,#0a0a0b 0,rgba(10,10,11,0) 42%,rgba(10,10,11,0) 60%,#0a0a0b 100%),linear-gradient(180deg,rgba(10,10,11,.2),rgba(10,10,11,.2)),url(../assets/img/tx-hero-red-dark.jpg) 50% 60%/cover!important}
+.proof .oxt-stat{background-image:url(../assets/img/tx-context-studio.jpg)!important;background-size:cover!important;background-position:50% 50%!important}
