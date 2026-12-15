@@ -252,3 +252,11 @@
 .adv .dv-stat p{max-width:none}
 .adv .dv-stat__s{border-top:0;padding-top:0;margin-top:2px}
 .adv .dv-dots{max-width:210px;gap:5px}
+/* v564 (Partha): figure and line on one single row; dot field wide and short (2 rows x 25, half lit from the left) */
+.adv .dv-stat{grid-template-columns:auto minmax(0,1fr);align-items:center}
+.adv .dv-stat__t{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 16px;margin:0;max-width:none!important}
+.adv .dv-stat__t b{font-size:clamp(30px,2.6vw,40px);line-height:1;white-space:nowrap}
+.adv .dv-stat__t span{font-size:16px;line-height:1.4;color:rgba(255,255,255,.72);white-space:nowrap}
+.adv .dv-stat__v{justify-content:flex-end}
+.adv .dv-dots{grid-template-columns:none;grid-template-rows:repeat(2,auto);grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);max-width:440px;width:100%;gap:6px}
+@media (max-width:1100px){.adv .dv-stat{grid-template-columns:1fr}.adv .dv-stat__v{justify-content:flex-start}.adv .dv-stat__t span{white-space:normal}}
