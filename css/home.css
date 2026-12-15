@@ -2858,3 +2858,24 @@ section.dark,section.x-dark,footer.dark,.ps5 .ps-def,.ps5 .ps-proof,.ps5 .ps-und
 .nav:not(.ondark) .mega.m3 .mrblog>.mfeat .mft span{background:#111!important;color:#fff!important}
 .nav:not(.ondark) .mega.m3 .mrblog>.mfeat .mft em{color:rgba(0,0,0,.5)!important}
 }
+/* v597 (Partha): Platform card back on the Platform hero background with the workflow running edge to edge; Solutions card on a Solutions page background; divider between Platform list and Integrations; Resources links with descriptions + Recognition row; Why Revolte strip = compliance and trust */
+@media (min-width:901px){
+.nav .mega.m1:not(.m5) .mfeat.mfx{background:linear-gradient(rgba(255,255,255,.09),rgba(255,255,255,.09)) 0 38px/100% 1px no-repeat,#0b0b0c url(../assets/img/tx-platform.jpg) 30% 40%/cover no-repeat!important}
+.nav .mega.m1:not(.m5) .mfeat.mfx .mfp.mflow{margin-left:-20px!important;margin-right:-20px!important;width:calc(100% + 40px)!important;max-width:none!important;border-radius:0!important}
+.nav .mega.m2 .mfeat.mfx{background:linear-gradient(rgba(255,255,255,.09),rgba(255,255,255,.09)) 0 38px/100% 1px no-repeat,linear-gradient(180deg,rgba(8,8,9,.1),rgba(8,8,9,.55)),#0b0b0c url(../assets/dw/g5.jpg) 50% 50%/cover no-repeat!important}
+.nav .mega.m1:not(.m5) .mcols>.mcol--int{border-left:1px solid rgba(0,0,0,.1);padding-left:clamp(28px,3vw,48px)!important}
+.nav.ondark .mega.m1:not(.m5) .mcols>.mcol--int{border-left-color:rgba(255,255,255,.1)}
+.nav .mega.m3 .mg.mx>.mcols{grid-template-columns:repeat(2,minmax(150px,220px))!important;row-gap:22px!important}
+.nav .mega.m3 .mcols .mcol>a.mr{display:grid!important;grid-template-columns:20px 1fr;column-gap:12px;row-gap:2px;align-items:start;padding-top:10px!important;padding-bottom:10px!important}
+.nav .mega.m3 .mcols .mcol>a.mr>svg{grid-row:span 2;margin-top:2px}
+.nav .mega.m3 .mcols .mcol>a.mr b{line-height:20px;margin:0!important;font-weight:500}
+.nav .mega.m3 .mcols .mcol>a.mr span{display:block!important;margin:0!important;font-size:13px;line-height:1.4;color:var(--muted)}
+.nav.ondark .mega.m3 .mcols .mcol>a.mr span{color:rgba(255,255,255,.55)!important}
+.nav .mega.m3 .mrec{grid-column:1/-1;padding-top:18px;border-top:1px solid rgba(0,0,0,.1)}
+.nav.ondark .mega.m3 .mrec{border-top-color:rgba(255,255,255,.1)}
+.nav .mega.m3 .mrec__l{display:flex;flex-wrap:wrap;gap:14px 28px;margin-top:14px}
+.nav .mega .mtr--i>svg{width:22px;height:22px;justify-self:center}
+.nav .mega .mtr--i{grid-template-columns:40px auto}
+}
+@media (max-width:1320px) and (min-width:901px){.nav .mega.m3 .mcols .mcol>a.mr span{display:none!important}}
+@media (min-width:901px){.nav .mega.m3 .mrec__l{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 18px}.nav .mega.m3 .mrec .mtr{grid-template-columns:30px minmax(0,1fr);column-gap:10px}.nav .mega.m3 .mrec .mtr .bl-tie{height:20px;max-width:28px;box-sizing:content-box}.nav .mega.m3 .mrec .mtr span{font-size:11.5px}.nav .mega.m3 .mrec .mtr b{font-size:13.5px}.nav .mega .mtrust{border-top:0;padding-top:20px;position:relative}.nav .mega .mtrust::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:rgba(0,0,0,.1)}.nav.ondark .mega .mtrust::before{background:rgba(255,255,255,.1)}}
