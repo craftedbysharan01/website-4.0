@@ -238,3 +238,6 @@
 .adv .dv-dots{width:100%;max-width:400px;gap:10px}
 .adv .dv-dots i.on{background:#3ccf73;box-shadow:none}
 @media (max-width:760px){.adv .dv-stat__v{justify-content:flex-start}.adv .dv-dots{gap:8px}}
+/* v562 (Partha): no top line on the Customise parts */
+.adv .dv-parts li{border-top:0;padding-top:0}
+@media (max-width:960px){.adv .dv-parts{row-gap:28px}}
