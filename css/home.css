@@ -3042,3 +3042,14 @@ section.dark,section.x-dark,footer.dark,.ps5 .ps-def,.ps5 .ps-proof,.ps5 .ps-und
 .mwc__ln .ig-tr path{stroke:rgba(255,255,255,.22)}
 .nav .mega .mwy>a.mwc .mwc__core{width:76px;height:76px;border-radius:20px;box-shadow:0 0 0 6px rgba(255,255,255,.035),0 0 60px 10px rgba(160,140,255,.22),0 22px 44px rgba(0,0,0,.6)}
 .nav .mega .mwy>a.mwc .mwc__core svg{width:40px;height:26px}
+/* v616 (Partha): Startups card = Revolte tile with the four kinds of recurring work around it, all done (same family as Security and Enterprises) */
+.nav .mega .mwy>a.mwc .mwc__v--sto{position:relative;display:block!important;flex:1 1 auto;min-height:118px;padding:0!important;border:0!important;background:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.nav .mega .mwy>a.mwc .mwc__sl{position:absolute;left:50%;top:50%;width:300px;height:120px;transform:translate(-50%,-50%);overflow:visible}
+.mwc__sl path{fill:none;stroke:rgba(255,255,255,.3);stroke-width:1;vector-effect:non-scaling-stroke}
+.nav .mega .mwy>a.mwc .mwc__nd{position:absolute;display:grid!important;place-items:center;width:38px;height:38px;border-radius:50%;background:rgba(8,12,9,.72);border:1px solid rgba(255,255,255,.16);color:#fff;transform:translate(-50%,-50%);box-shadow:0 10px 22px rgba(0,0,0,.4)}
+.nav .mega .mwy>a.mwc .mwc__nd>svg{width:17px;height:17px}
+.nav .mega .mwy>a.mwc .mwc__nd i{position:absolute;right:-3px;top:-3px;display:grid;place-items:center;width:15px;height:15px;border-radius:50%;background:#3ccf73;border:2px solid #0c140e}
+.nav .mega .mwy>a.mwc .mwc__nd i svg{width:9px;height:9px;fill:none;stroke:#06140b;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
+.mwc__nd--a{left:calc(50% - 98px);top:calc(50% - 30px)}.mwc__nd--b{left:calc(50% - 98px);top:calc(50% + 30px)}
+.mwc__nd--c{left:calc(50% + 98px);top:calc(50% - 30px)}.mwc__nd--d{left:calc(50% + 98px);top:calc(50% + 30px)}
+.nav .mega .mwy>a.mwc--startups .mwc__core{box-shadow:0 0 0 6px rgba(255,255,255,.035),0 0 60px 10px rgba(140,220,160,.18),0 22px 44px rgba(0,0,0,.6)}
