@@ -27,6 +27,7 @@ for f in glob.glob('*.html')+glob.glob('src/*.html')+glob.glob('src/ps5-base/*.h
             c=m.group(0);s=s[:m.start()]+s[m.end():]
             a=s.index('<div class="mrec">')
             s=s[:a]+f'<div class="mcol mcol--touch"><p class="ph">Get in touch</p>{c}</div>'+s[a:]
+            s=s.replace('<div class="mrec"><p class="ph">Recognition</p>','<div class="mrec" aria-label="Recognition">')
             s=s.replace('<b>TiE50</b><span>Global Finalist 2026</span>','<b>TiE50 Global Finalist</b>')
             s=s.replace('<b>#4</b><span>Product of the Day, Product Hunt</span>','<b>#4 Product of the Day</b>')
             s=s.replace('<b>2 patents</b><span>filed in the US and UK</span>','<b>2 patents filed</b>')
