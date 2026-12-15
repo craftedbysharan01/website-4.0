@@ -3155,3 +3155,26 @@ section.dark,section.x-dark,footer.dark,.ps5 .ps-def,.ps5 .ps-proof,.ps5 .ps-und
 .hero .prompt .psend svg,.hero .prompt .psend .ic{stroke:currentColor!important;color:inherit!important;width:18px;height:18px}
 .hero .prompt:has(.pin.typed) .psend,.hero .prompt:has(.pin:not(:placeholder-shown)) .psend,.hero .prompt .psend:hover{background:#0a0a0b!important;color:#fff!important}
 @media (max-width:700px){.hero .prompt,.hero .prompt:focus-within{padding-right:10px!important;padding-bottom:10px!important}.hero .prompt .psend{width:38px!important;height:38px!important}}
+/* v628 (Partha: trajectory looked childish): Startups = glass mark + long-exposure echo trailing left (speed, restrained) */
+.nav .mega .mwy>a.mwc--startups .mwc__v--lt .mwc__glass{left:60%;top:80px;animation:none;z-index:2}
+.nav .mega .mwy>a.mwc .mwc__echo{position:absolute;left:0;top:80px;width:60%;height:76px;transform:translateY(-50%);pointer-events:none}
+.mwc__echo b{position:absolute;right:0;top:50%;width:150%;height:56px;transform:translateY(-50%);border-radius:40px;
+ background:linear-gradient(90deg,transparent,rgba(220,255,228,.10) 45%,rgba(240,255,244,.32));filter:blur(14px)}
+.mwc__echo i{position:absolute;top:0;width:76px;height:76px;border-radius:22px;border:1px solid rgba(255,255,255,.22);
+ background:linear-gradient(160deg,rgba(255,255,255,.16),rgba(255,255,255,.03));animation:mwc-echo 4.8s cubic-bezier(.45,0,.2,1) infinite}
+.mwc__echo i:nth-child(1){right:-8px;opacity:.55;filter:blur(2px);--x:-8px}
+.mwc__echo i:nth-child(2){right:30px;opacity:.3;filter:blur(5px);animation-delay:.12s;--x:30px}
+.mwc__echo i:nth-child(3){right:72px;opacity:.14;filter:blur(9px);animation-delay:.24s;--x:72px}
+@keyframes mwc-echo{0%,100%{transform:translateX(0)}50%{transform:translateX(10px)}}
+@media (prefers-reduced-motion:reduce){.mwc__echo i{animation:none}}
+.mwc__echo i:nth-child(1){right:18px;opacity:.5;filter:blur(1.5px)}
+.mwc__echo i:nth-child(2){right:50px;opacity:.28;filter:blur(4px)}
+.mwc__echo i:nth-child(3){right:86px;opacity:.13;filter:blur(8px)}
+.mwc__echo{transform:translate(38px,-50%)!important}
+.mwc__echo{transform:translateY(-50%)!important}
+.mwc__echo i:nth-child(1){right:28px;opacity:.55}
+.mwc__echo i:nth-child(2){right:66px;opacity:.32}
+.mwc__echo i:nth-child(3){right:106px;opacity:.16}
+.mwc__echo i:nth-child(1){opacity:.6;filter:blur(1px)}
+.mwc__echo i:nth-child(2){opacity:.42;filter:blur(3px)}
+.mwc__echo i:nth-child(3){opacity:.26;filter:blur(6px)}
