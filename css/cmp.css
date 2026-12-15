@@ -1,6 +1,6 @@
 /* Compare hub and "Revolte vs X" pages. Built by tools/build_compare.py.
    v2 (Dec 11): Revolte is always the larger, brighter side; the alternative is small and muted. No name pairing. */
-main.cp{--ink:#111110;--mut:#5c5c59;--mut2:#8a8a84;--hair:#e7e7e5;--dk:#0e0e0f;--dk2:#141416;--dk3:#1b1b1e;--soft:#f4f4f3;--sec:clamp(88px,9vw,136px);background:#fff;color:var(--ink)}
+main.cp{--ink:#111110;--mut:#5c5c59;--mut2:#8a8a84;--hair:#e7e7e5;--dk:#0a0a0b;--dk2:#141416;--dk3:#1b1b1e;--soft:#f4f4f3;--sec:clamp(88px,9vw,136px);background:#fff;color:var(--ink)}
 main.cp .cp-w{width:min(1200px,100% - 48px);margin:0 auto;position:relative}
 main.cp :is(.cp-hero,.cp-sec) a{color:inherit;text-decoration:none}
 main.cp .cp-sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;margin:0!important}
@@ -40,7 +40,7 @@ main.cp .cp-hero__g .cp-ctas{flex-wrap:nowrap}
 main.cp .cp-band{position:relative;overflow:hidden;isolation:isolate;background:#101014}
 main.cp .cp-band__ph{position:absolute;inset:0;z-index:-1;background:center/cover no-repeat}
 main.cp .cp-band__in{display:flex;align-items:center;justify-content:center;width:min(1200px,100% - 48px);margin:0 auto;padding:clamp(48px,5.6vw,84px) 0}
-main.cp .cp-them{flex:0 1 300px;margin-right:-28px;padding:22px 52px 22px 24px;border-radius:8px 0 0 8px;background:rgba(14,14,15,.46);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.1);color:rgba(255,255,255,.62)}
+main.cp .cp-them{flex:0 1 300px;margin-right:-28px;padding:22px 52px 22px 24px;border-radius:8px 0 0 8px;background:rgba(10,10,11,.46);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.1);color:rgba(255,255,255,.62)}
 main.cp .cp-them__h{display:block;margin-bottom:8px;font:500 11px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.55)}
 main.cp .cp-them dl,main.cp .cp-us dl{margin:0}
 main.cp .cp-them dl>div{padding:12px 0;border-top:1px solid rgba(255,255,255,.1)}
@@ -132,7 +132,7 @@ main.cp .cp-plist span{font:400 15.5px/1.55 var(--body);color:color-mix(in srgb,
 /* which one fits: Revolte card large on the photo, the alternative a small grey panel */
 main.cp .cp-choose{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:clamp(12px,1.6vw,24px);align-items:stretch}
 main.cp .cp-ch{border-radius:8px;background:var(--soft);color:var(--mut)}
-main.cp .cp-ch.is-rv{order:-1;padding:clamp(14px,2.4vw,36px);background:#0e0e0f center/cover no-repeat;color:#fff}
+main.cp .cp-ch.is-rv{order:-1;padding:clamp(14px,2.4vw,36px);background:#0a0a0b center/cover no-repeat;color:#fff}
 main.cp .cp-ch__in{padding:clamp(24px,2.6vw,36px);height:100%;box-sizing:border-box;display:flex;flex-direction:column}
 main.cp .cp-ch.is-rv>.cp-ch__in{padding:clamp(28px,3.4vw,52px);border-radius:8px;background:var(--dk2);border:1px solid rgba(255,255,255,.12);box-shadow:0 40px 80px rgba(0,0,0,.4)}
 main.cp .cp-ch h3{margin:0 0 22px;font:400 13px/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--mut2)}
@@ -165,7 +165,7 @@ main.cp .cp-ld p{margin:0 0 14px;font:400 15px/1.5 var(--body)}
 main.cp .cp-ld .cp-eb{margin-bottom:10px}
 main.cp .cp-ld__t{font:500 14px/1.5 var(--body);color:var(--ink)}
 main.cp .cp-ld__t a{text-decoration:underline;text-underline-offset:3px}
-main.cp .cp-ld.is-rv{grid-column:2;grid-row:1/span 3;border:0;border-radius:8px;padding:clamp(14px,2.4vw,36px);background:#0e0e0f center/cover no-repeat;color:#fff}
+main.cp .cp-ld.is-rv{grid-column:2;grid-row:1/span 3;border:0;border-radius:8px;padding:clamp(14px,2.4vw,36px);background:#0a0a0b center/cover no-repeat;color:#fff}
 main.cp .cp-ld.is-rv>.cp-ch__in{padding:clamp(28px,3.4vw,48px);border-radius:8px;background:var(--dk2);border:1px solid rgba(255,255,255,.12);box-shadow:0 40px 80px rgba(0,0,0,.4)}
 main.cp .cp-ld.is-rv .cp-eb{color:rgba(255,255,255,.5)}
 main.cp .cp-ld.is-rv h3{margin-bottom:20px;font-size:clamp(34px,3.6vw,54px);line-height:1;letter-spacing:-.04em;color:#fff}
@@ -182,7 +182,7 @@ main.cp .cp-pick a:last-child span{color:var(--ink)}
 main.cp .cp-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(12px,1.4vw,20px)}
 main.cp .cp-card{display:flex;flex-direction:column;border-radius:8px;border:1px solid var(--hair);overflow:hidden;background:#fff;transition:border-color .2s}
 main.cp .cp-card:hover{border-color:#c9c9c5}
-main.cp .cp-card__v{display:flex;flex-direction:column;justify-content:flex-end;gap:6px;aspect-ratio:16/8;padding:24px;background:#0e0e0f center/220% no-repeat;color:#fff}
+main.cp .cp-card__v{display:flex;flex-direction:column;justify-content:flex-end;gap:6px;aspect-ratio:16/8;padding:24px;background:#0a0a0b center/220% no-repeat;color:#fff}
 main.cp .cp-card:nth-child(2) .cp-card__v{background-position:20% 30%}
 main.cp .cp-card:nth-child(3) .cp-card__v{background-position:80% 20%}
 main.cp .cp-card:nth-child(4) .cp-card__v{background-position:10% 70%}
@@ -301,7 +301,7 @@ main.cp .cp-tbl thead th .cp-lg{display:grid;margin:0 0 8px}
 .cp-dk__t>i svg{width:100%;height:100%;display:block}
 a.cp-dk__t:hover,a.cp-dk__t:focus-visible{transform:scale(1.12);background:rgba(255,255,255,.42)}
 a.cp-dk__t:focus-visible{outline:2px solid #fff;outline-offset:4px}
-.cp-dk__rv{--s:216px;margin:0 4px;background:#fff;color:#0e0e0f;box-shadow:0 0 0 1.5px #fff,0 0 0 9px rgba(255,255,255,.2),0 0 70px 12px rgba(255,255,255,.6),0 0 180px 50px rgba(255,236,214,.38),0 30px 50px -20px rgba(0,0,0,.45);-webkit-backdrop-filter:none;backdrop-filter:none;animation-delay:0s;animation-name:cp-dk-rv;z-index:2}
+.cp-dk__rv{--s:216px;margin:0 4px;background:#fff;color:#0a0a0b;box-shadow:0 0 0 1.5px #fff,0 0 0 9px rgba(255,255,255,.2),0 0 70px 12px rgba(255,255,255,.6),0 0 180px 50px rgba(255,236,214,.38),0 30px 50px -20px rgba(0,0,0,.45);-webkit-backdrop-filter:none;backdrop-filter:none;animation-delay:0s;animation-name:cp-dk-rv;z-index:2}
 .cp-dk__rv::before{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(#ececee,#ececee) 28% 0/1px 100% no-repeat,linear-gradient(#ececee,#ececee) 0 30%/100% 1px no-repeat;pointer-events:none}
 .cp-dk__rv>i{position:relative;width:52%;height:auto;opacity:1}
 .cp-dk__rv::after{content:"";position:absolute;left:50%;top:calc(100% + 9px);width:6px;height:6px;margin-left:-3px;border-radius:50%;background:#16161a}
@@ -362,7 +362,7 @@ a.cp-dk__t:hover .cp-dk__n,a.cp-dk__t:focus-visible .cp-dk__n,.cp-dk--vs .cp-dk_
 .cp-dk__t{background:rgba(255,255,255,.58);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.85),0 10px 24px -12px rgba(10,40,70,.4);color:rgba(22,48,70,.62)}
 a.cp-dk__t:hover,a.cp-dk__t:focus-visible{background:rgba(255,255,255,.82);color:rgba(22,48,70,.9)}
 .cp-dk__g{background:rgba(255,255,255,.42)}
-.cp-dk__rv{background:#fff;color:#0e0e0f;box-shadow:0 0 0 1.5px #fff,0 0 0 9px rgba(255,255,255,.34),0 0 70px 14px rgba(255,255,255,.85),0 0 190px 60px rgba(255,255,255,.5),0 30px 50px -22px rgba(10,40,70,.5)}
+.cp-dk__rv{background:#fff;color:#0a0a0b;box-shadow:0 0 0 1.5px #fff,0 0 0 9px rgba(255,255,255,.34),0 0 70px 14px rgba(255,255,255,.85),0 0 190px 60px rgba(255,255,255,.5),0 30px 50px -22px rgba(10,40,70,.5)}
 .cp-dk__k{color:rgba(16,44,66,.7)}
 @media (max-width:760px){.cp-dk{padding-top:64px;padding-bottom:22px}.cp-dk__rv{box-shadow:0 0 0 1px #fff,0 0 0 4px rgba(255,255,255,.34),0 0 40px 8px rgba(255,255,255,.85),0 0 90px 28px rgba(255,255,255,.5)}}
 main.cp .cp-hero a.cp-dk__t{color:rgba(22,48,70,.6)}main.cp .cp-hero a.cp-dk__t:hover,main.cp .cp-hero a.cp-dk__t:focus-visible{color:rgba(22,48,70,.92)}
@@ -378,11 +378,11 @@ main.cp .cp-hero a.cp-dk__t{color:rgba(22,48,70,.6)}main.cp .cp-hero a.cp-dk__t:
 .cp-dk__rv{background:#fff;box-shadow:0 0 0 1.5px #fff,0 0 0 8px rgba(255,255,255,.24),0 0 60px 10px rgba(255,255,255,.6),0 0 160px 50px rgba(190,215,245,.4),0 30px 50px -22px rgba(0,0,0,.6)}
 /* v364 (Partha): seven-product table. Header sticks while the page scrolls, rows breathe, Revolte column is a quiet
    grey lane with an orange line under its header instead of a black fill. */
-main.cp .cp-tbl :is(th,td).x-us{background:#f5f5f6!important;color:var(--ink,#0e0e0f)!important;border-color:var(--hair,#e7e7ea)!important;border-radius:0!important}
-main.cp .cp-tbl table :is(th,td).x-us,main.cp .cp-tbl table :is(th,td).x-us *,main.cp .cp-tbl.cp-tbl table:not(.rv-tbl) tbody td.x-us:not(:first-child),main.cp .cp-tbl.cp-tbl table:not(.rv-tbl) thead th.x-us{color:#0e0e0f!important}
+main.cp .cp-tbl :is(th,td).x-us{background:#f5f5f6!important;color:var(--ink,#0a0a0b)!important;border-color:var(--hair,#e7e7ea)!important;border-radius:0!important}
+main.cp .cp-tbl table :is(th,td).x-us,main.cp .cp-tbl table :is(th,td).x-us *,main.cp .cp-tbl.cp-tbl table:not(.rv-tbl) tbody td.x-us:not(:first-child),main.cp .cp-tbl.cp-tbl table:not(.rv-tbl) thead th.x-us{color:#0a0a0b!important}
 main.cp .cp-tbl table tbody td.x-us{font-weight:500}
 main.cp .cp-tbl thead th.x-us{box-shadow:inset 0 -2px 0 #FF473A!important}
-main.cp .cp-tbl thead th .cp-lg--rv{background:#0e0e0f;color:#fff!important;box-shadow:none}
+main.cp .cp-tbl thead th .cp-lg--rv{background:#0a0a0b;color:#fff!important;box-shadow:none}
 main.cp .cp-tbl thead th .cp-lg--rv svg,main.cp .cp-tbl thead th .cp-lg--rv svg *{color:#fff!important}
 main.cp .cp-tbl table tbody :is(th,td){padding-top:34px!important;padding-bottom:34px!important;vertical-align:top}
 main.cp .cp-tbl table tbody td{font-size:14px!important;line-height:1.5!important}
@@ -407,7 +407,7 @@ main.cp .cp-hero--dock .cp-dk{margin-top:0;padding-bottom:clamp(40px,6svh,72px)}
 /* v366: lighter Revolte lane, competitor names not underlined, competitor columns narrower than Revolte's */
 main.cp .cp-tbl :is(th,td).x-us{background:#fafafb!important}
 main.cp .cp-tbl thead a{text-decoration:none}
-main.cp .cp-tbl thead a:hover{text-decoration:none;color:#0e0e0f!important}
+main.cp .cp-tbl thead a:hover{text-decoration:none;color:#0a0a0b!important}
 main.cp .cp-tbl table{table-layout:fixed;width:100%}
 main.cp .cp-tbl thead th:first-child{width:10.5%}
 main.cp .cp-tbl thead th.x-us{width:23.5%}
@@ -422,7 +422,7 @@ main.cp .cp-tbl table tbody td.x-us{font-size:15px!important}
 .cp-dk__k{color:rgba(60,32,14,.72)}
 .cp-hero--dock .cp-lede{color:rgba(255,255,255,.92)}
 /* v368: dark hero, warm glow only behind the dock, text higher up */
-.cp-hero--dock{background:#0e0e0f}
+.cp-hero--dock{background:#0a0a0b}
 main.cp .cp-hero--dock>.cp-w{margin-top:0;margin-bottom:auto;padding-top:clamp(24px,4svh,48px)}
 .cp-hero--dock .cp-btn--od{background:rgba(255,255,255,.1)!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.16)!important}
 .cp-hero--dock .cp-btn--od:hover{background:rgba(255,255,255,.18)!important}
@@ -430,7 +430,7 @@ main.cp .cp-hero--dock>.cp-w{margin-top:0;margin-bottom:auto;padding-top:clamp(2
 .cp-dk__k{color:rgba(255,255,255,.66)}
 /* v369 (Partha): hero is plain dark; the dock bar itself carries the warm gradient image, no dark overlay
    (like the Solutions gradient cards). Tiles are frosted white on it. */
-.cp-hero--dock{background:#0e0e0f}
+.cp-hero--dock{background:#0a0a0b}
 .cp-dk__bar{background:url(../assets/img/cmp-bar.jpg?v1) 50% 55%/cover no-repeat;box-shadow:inset 0 0 0 1px rgba(255,255,255,.35),0 40px 90px -30px rgba(255,140,80,.35);-webkit-backdrop-filter:none;backdrop-filter:none}
 .cp-dk__t{background:rgba(255,255,255,.4);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.7),0 10px 24px -12px rgba(60,20,0,.35);color:rgba(60,28,10,.7)}
 main.cp .cp-hero a.cp-dk__t{color:rgba(60,28,10,.7)}
@@ -439,7 +439,7 @@ main.cp .cp-hero a.cp-dk__t:hover{background:rgba(255,255,255,.62);color:rgba(40
 .cp-dk__rv{box-shadow:0 0 0 1.5px #fff,0 0 0 8px rgba(255,255,255,.3),0 0 50px 8px rgba(255,236,214,.5),0 30px 50px -22px rgba(60,20,0,.5)}
 .cp-dk__sp{display:none}
 .cp-dk__k{color:rgba(255,255,255,.55)}
-.cp-dk .cp-dk__t.cp-dk__rv{background:#fff;color:#0e0e0f;-webkit-backdrop-filter:none;backdrop-filter:none}
+.cp-dk .cp-dk__t.cp-dk__rv{background:#fff;color:#0a0a0b;-webkit-backdrop-filter:none;backdrop-filter:none}
 /* v371 (Partha): the gradient lives in one closed, full-width rectangle box; the dock sits inside it on the gradient.
    Everything around the box stays dark. Dock bar is frosted white glass again (reference dock look). */
 main.cp .cp-hero--dock .cp-dk{width:min(1200px,100% - 48px);margin:0 auto clamp(40px,6svh,72px);padding:clamp(72px,7vw,96px) 24px clamp(30px,3vw,40px);box-sizing:border-box;border-radius:8px;background:url(../assets/img/cmp-bar.jpg?v1) 50% 55%/cover no-repeat;overflow:hidden}
@@ -461,7 +461,7 @@ main.cp .cp-l4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12
 main.cp .cp-l4__c{display:flex;flex-direction:column;border:1px solid #e6e6e6;border-radius:6px;padding:22px 20px 20px;background:#fff;color:var(--mut)}
 main.cp .cp-l4__ic{width:36px;height:36px;border-radius:6px;background:#f2f2f2;display:grid;place-items:center;color:#33322f}
 main.cp .cp-l4__ic svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-main.cp .cp-l4__ic--rv{background:#fff;color:#0e0e0f}
+main.cp .cp-l4__ic--rv{background:#fff;color:#0a0a0b}
 main.cp .cp-l4__ic--rv svg{fill:currentColor;stroke:none;width:18px;height:18px}
 main.cp .cp-l4__c h3{margin:18px 0 14px;padding-bottom:14px;border-bottom:1px solid #efefef;font:400 19px/1.2 var(--head);letter-spacing:-.02em;color:var(--ink)}
 main.cp .cp-l4__c p{margin:0 0 20px;font:400 14px/1.55 var(--body)}
@@ -477,8 +477,8 @@ main.cp .cp-l4__t a.cp-bl{display:inline-flex;align-items:center}
 main.cp .cp-l4__c:not(.is-rv) .cp-l4__t{font-size:0;flex-direction:column;align-items:flex-start;gap:8px}main.cp .cp-l4__t a{font-size:13.5px}
 /* v375 (Partha): "Which one fits" follows the Plan and specify "Under the hood" rows: dark section on the Platform texture,
    big name with its logo on the left, the need on the right, arrow; more space */
-main.cp .cp-sec--pick{position:relative;background:#0e0e0f url(../assets/img/tx-platform.jpg) 50% 50%/cover no-repeat;padding-top:clamp(96px,10vw,160px);padding-bottom:clamp(96px,10vw,160px)}
-main.cp .cp-sec--pick::before{content:"";position:absolute;inset:0;background:rgba(14,14,15,.55);pointer-events:none}
+main.cp .cp-sec--pick{position:relative;background:#0a0a0b url(../assets/img/tx-platform.jpg) 50% 50%/cover no-repeat;padding-top:clamp(96px,10vw,160px);padding-bottom:clamp(96px,10vw,160px)}
+main.cp .cp-sec--pick::before{content:"";position:absolute;inset:0;background:rgba(10,10,11,.55);pointer-events:none}
 main.cp .cp-sec--pick>.cp-w{position:relative}
 main.cp .cp-sec--pick .cp-eb{color:rgba(255,255,255,.6)}
 main.cp .cp-sec--pick .cp-h2{color:#fff}
@@ -488,7 +488,7 @@ main.cp .cp-pk a:hover{padding-left:12px}
 main.cp .cp-pk .cp-pk__n{display:flex;align-items:center;font:300 clamp(28px,3.35vw,48px)/1.1 var(--head);letter-spacing:-.03em;color:#fff}
 main.cp .cp-pk .cp-pk__n .cp-lg{width:52px;height:52px;margin-right:20px;border-radius:12px;background:rgba(255,255,255,.1);color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.16)}
 main.cp .cp-pk .cp-pk__n .cp-lg svg{width:26px;height:26px}
-main.cp .cp-pk .cp-pk__n .cp-lg--rv{background:#fff;color:#0e0e0f}
+main.cp .cp-pk .cp-pk__n .cp-lg--rv{background:#fff;color:#0a0a0b}
 main.cp .cp-pk a>span{font:400 16px/1.5 var(--body);color:rgba(255,255,255,.82)}
 main.cp .cp-pk .cp-ar{width:22px;height:22px;color:#fff}
 main.cp .cp-pk a.is-rv{border-bottom-color:#FF473A}
@@ -496,7 +496,7 @@ main.cp .cp-pk a.is-rv{border-bottom-color:#FF473A}
 main.cp .cp-pk a>span{grid-column:1;font-size:14px}main.cp .cp-pk .cp-ar{grid-row:1/3;grid-column:2}
 main.cp .cp-pk .cp-pk__n .cp-lg{width:40px;height:40px;margin-right:14px;border-radius:10px}main.cp .cp-pk .cp-pk__n .cp-lg svg{width:20px;height:20px}}
 main.cp .cp-pk .cp-pk__n small{margin-left:14px;font:400 15px/1.3 var(--body);letter-spacing:0;color:rgba(255,255,255,.6);white-space:nowrap}
-main.cp .cp-sec.cp-sec--pick{background:#0e0e0f url(../assets/img/tx-platform.jpg) 50% 50%/cover no-repeat!important}
+main.cp .cp-sec.cp-sec--pick{background:#0a0a0b url(../assets/img/tx-platform.jpg) 50% 50%/cover no-repeat!important}
 main.cp .cp-pk a.is-rv{border-bottom:1px solid rgba(255,140,90,.9)}
 @media (max-width:760px){main.cp .cp-pk .cp-pk__n{flex-wrap:wrap}main.cp .cp-pk .cp-pk__n small{flex-basis:100%;margin:6px 0 0 54px}}
 /* v376 (Partha): no caption under the dock; tools in the four cards sit two per row */
@@ -513,7 +513,7 @@ main.cp .cp-card__v .cp-lg{background:rgba(255,255,255,.55);color:#1a0e06;box-sh
 /* v379 (Partha): keep the taller card height from the three-line version; logos stay two per row */
 @media (min-width:1001px){main.cp .cp-l4__c{min-height:346px}}
 /* v380 (Partha): Revolte card on a dark, subtle background (Platform texture under a dark wash), white text */
-main.cp .cp-l4__c.is-rv{background:linear-gradient(rgba(14,14,15,.5),rgba(14,14,15,.5)),url(../assets/img/tx-platform.jpg) 50% 50%/cover no-repeat;color:rgba(255,255,255,.78)}
+main.cp .cp-l4__c.is-rv{background:linear-gradient(rgba(10,10,11,.5),rgba(10,10,11,.5)),url(../assets/img/tx-platform.jpg) 50% 50%/cover no-repeat;color:rgba(255,255,255,.78)}
 main.cp .cp-l4__c.is-rv h3{color:#fff;border-bottom-color:rgba(255,255,255,.16)}
 main.cp .cp-l4__c.is-rv .cp-l4__t{color:#fff}
 /* v381 (Partha): the warm orange/teal gradient "doesn't suit". Box and versus cards use the Solutions gradient g2 (soft blue with warm light) */
@@ -578,7 +578,7 @@ main.cp .dark .cp-vt__h .cp-rvh{color:#fff}
 main.cp .dark .cp-vt__h .cp-rvh i{background:#fff;color:var(--ink)}
 main.cp .cp-choose{grid-template-columns:1fr;gap:clamp(28px,3vw,44px)}
 main.cp .cp-ch.is-rv{padding:clamp(16px,3.6vw,56px);background:#2a1c12 url(../assets/dw/g1.jpg) center/cover no-repeat!important}
-main.cp .cp-ch.is-rv>.cp-ch__in{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);grid-template-rows:auto 1fr;column-gap:clamp(28px,4vw,64px);padding:clamp(26px,3.6vw,56px);background:#0e0e0f;box-shadow:none}
+main.cp .cp-ch.is-rv>.cp-ch__in{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);grid-template-rows:auto 1fr;column-gap:clamp(28px,4vw,64px);padding:clamp(26px,3.6vw,56px);background:#0a0a0b;box-shadow:none}
 main.cp .cp-ch.is-rv h3{grid-column:1;grid-row:1;margin:0;font-size:clamp(36px,4.4vw,64px)}
 main.cp .cp-ch.is-rv ul{grid-column:2;grid-row:1/3;align-self:start}
 main.cp .cp-ch.is-rv li:first-child{border-top:0;padding-top:6px}
@@ -663,7 +663,7 @@ main.cp .cp-ov.is-mid li .cp-ck{opacity:.9}
 @media (max-width:760px){main.cp .cp-venn__n .cp-lg{display:none}}
 /* v395: no fill until the header sticks */
 main.cp .cp-vt__h{background:#fff;box-shadow:0 0 0 100vmax #fff;transition:top .3s ease,background-color .2s ease,box-shadow .2s ease}
-main.cp .dark .cp-vt__h{background:#0e0e0f;box-shadow:0 0 0 100vmax #0e0e0f}
+main.cp .dark .cp-vt__h{background:#0a0a0b;box-shadow:0 0 0 100vmax #0a0a0b}
 main.cp .cp-vt__h.is-stuck{background:#f5f5f6;box-shadow:0 0 0 100vmax #f5f5f6}
 main.cp .dark .cp-vt__h.is-stuck{background:#141416;box-shadow:0 0 0 100vmax #141416}
 /* v396: overlap section is one large two-circle infographic; each point is a chip inside its region */

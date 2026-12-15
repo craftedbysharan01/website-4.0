@@ -1,5 +1,5 @@
 /* Blog listing (blog.html) and article template (blog-*.html). Built by tools/build_blog.py. */
-#p-blog{--ink:#111110;--mut:#5c5c59;--mut2:#8a8a84;--hair:#e7e7e5;--dk:#0e0e0f;--dk2:#141416;--dk3:#1b1b1e;--sec:clamp(80px,8.4vw,120px);background:#fff;color:var(--ink)}
+#p-blog{--ink:#111110;--mut:#5c5c59;--mut2:#8a8a84;--hair:#e7e7e5;--dk:#0a0a0b;--dk2:#141416;--dk3:#1b1b1e;--sec:clamp(80px,8.4vw,120px);background:#fff;color:var(--ink)}
 #p-blog .fs{color:#FF473A}
 #p-blog .bl-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 #p-blog .bl-eb{display:block;margin:0 0 18px;font:500 11px/1.5 var(--mono)!important;letter-spacing:.08em!important;text-transform:uppercase;color:var(--mut2)}

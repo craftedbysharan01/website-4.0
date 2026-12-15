@@ -28,7 +28,7 @@ main.pg a,main.pg button,main.x a,main.x button{touch-action:manipulation}
 .pg-ctas .btn,.x-ctas .btn{height:48px;padding:0 20px;font-size:14.5px}
 
 /* ---------- hero: the page's photograph, centred statement ---------- */
-.pg-hero,.x-hero{position:relative;isolation:isolate;overflow:hidden;color:#fff;background:#0d0e10;text-align:center;padding:calc(72px + clamp(72px,12vh,140px)) 0 clamp(88px,12vh,140px);min-height:min(100svh,940px);display:flex;flex-direction:column;justify-content:center}
+.pg-hero,.x-hero{position:relative;isolation:isolate;overflow:hidden;color:#fff;background:#0a0a0b;text-align:center;padding:calc(72px + clamp(72px,12vh,140px)) 0 clamp(88px,12vh,140px);min-height:min(100svh,940px);display:flex;flex-direction:column;justify-content:center}
 .pg-hero>.wrap,.x-hero>.wrap{width:100%}
 .pg-hero .pg-hero__t,.x-hero .x-hero__t{display:grid;justify-items:center;gap:26px;max-width:1040px;margin:0 auto}
 .pg-hero h1,.x-hero h1{color:#fff;text-shadow:0 2px 40px rgba(0,0,0,.25)}
@@ -63,7 +63,7 @@ main.pg a,main.pg button,main.x a,main.x button{touch-action:manipulation}
 .pg-sec>.wrap>.pg-lede{margin:-36px 0 48px}
 
 /* dark bands become photo chapters */
-.pg-sec.dark{color:var(--dtext);background:#0e0f11;isolation:isolate;overflow:hidden}
+.pg-sec.dark{color:var(--dtext);background:#0a0a0b;isolation:isolate;overflow:hidden}
 .pg-sec.dark>.x-wash{background:rgba(7,8,10,.62)}
 .pg-sec.dark .pg-eb{color:rgba(245,245,245,.75)}
 .pg-sec.dark .pg-lede,.pg-sec.dark .a-mut,.pg-sec.dark p{color:rgba(245,245,245,.78)}
@@ -96,7 +96,7 @@ main.pg a,main.pg button,main.x a,main.x button{touch-action:manipulation}
 .pg-faq .pg-qs{border-top:1px solid var(--x-line)}
 .pg-faq .q{border-bottom:1px solid var(--x-line)}
 .pg-faq .q button{font-size:18px;padding:26px 0}
-.pg-close.close,.x-close.close{position:relative;isolation:isolate;overflow:hidden;background:#0d0e10;padding:clamp(140px,16vw,220px) 0!important}
+.pg-close.close,.x-close.close{position:relative;isolation:isolate;overflow:hidden;background:#0a0a0b;padding:clamp(140px,16vw,220px) 0!important}
 .pg-close.close::before,.x-close.close::before{display:none}
 .pg-close h2,.x-close h2{font-family:var(--head);font-weight:300;font-size:clamp(40px,5.4vw,84px)!important;line-height:1;letter-spacing:-.045em;max-width:16ch;margin:0 auto 44px!important;color:#fff}
 .pg-close .btn-ghost,.x-close .btn-ghost{background:rgba(255,255,255,.16);color:#fff}

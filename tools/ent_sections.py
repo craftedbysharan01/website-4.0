@@ -134,7 +134,7 @@ def challenge(s, txt, inner, head):
     st = lambda d, b, em, sm, c='': f'<div class="rv-st"><span class="dd">{d}</span><b>{b}</b><em{c}>{em}</em><small>{sm}</small></div>'.replace('<span class="dd">', '').replace('</span><b>', '<b>', 1) if False else f'<div class="rv-st">{d}<b>{b}</b><em{c}>{em}</em><small>{sm}</small></div>'
     amber = ' style="color:var(--rv-am)"'
     red = ' style="color:var(--rv-rd)"'
-    pill = lambda ic, t: f'<div style="display:flex;justify-content:center;padding:8px 0 2px"><span class="rv-pill s-plain" style="gap:6px;padding:4px 10px;border:1px solid var(--rv-hl2);background:#0f0f10"><svg class="i" style="width:12px;height:12px"><use href="#{ic}"></use></svg>{t}</span></div>'
+    pill = lambda ic, t: f'<div style="display:flex;justify-content:center;padding:8px 0 2px"><span class="rv-pill s-plain" style="gap:6px;padding:4px 10px;border:1px solid var(--rv-hl2);background:#0a0a0b"><svg class="i" style="width:12px;height:12px"><use href="#{ic}"></use></svg>{t}</span></div>'
     v = [
         '<div class="rv-card" style="padding:8px">'
         + st(ok, 'Code written with AI', '12 min', 'Editor assistant', ' style="color:var(--rv-mu)"')

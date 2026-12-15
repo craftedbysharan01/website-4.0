@@ -77,12 +77,12 @@
 .pg-intro .pg-logos{margin-top:88px}
 
 /* dark bands: a quiet echo of the landscape at the bottom edge */
-.ax .dark,.pg-loop{background:#0E0F11}
+.ax .dark,.pg-loop{background:#0a0a0b}
 .ax .dark::after,.pg-loop::after{content:"";position:absolute;inset:auto 0 0;height:55%;pointer-events:none;background:var(--land) center 82%/cover no-repeat;opacity:.16;-webkit-mask-image:linear-gradient(180deg,transparent,#000 75%);mask-image:linear-gradient(180deg,transparent,#000 75%)}
 .ax .dark>.wrap{position:relative;z-index:1}
 
 /* closing band: the same landscape */
-.pg-close{background:#0E0F11 var(--land) center 70%/cover no-repeat!important}
+.pg-close{background:#0a0a0b var(--land) center 70%/cover no-repeat!important}
 .pg-close::before{filter:none!important;inset:0!important;background:linear-gradient(180deg,rgba(9,10,12,.82) 0%,rgba(9,10,12,.45) 55%,rgba(9,10,12,.7) 100%)!important;opacity:1!important}
 
 @media (max-width:1100px){

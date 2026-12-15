@@ -49,10 +49,10 @@
 #p-gloss.clg .cl-flow u{width:1px;height:16px;margin-left:24px}
 }
 /* v312: close has a photo background, buttons centred against the text */
-#p-gloss.clg .gx-close{background:#0e0e0f url(../assets/dw/ig-jira-d.jpg) center/cover no-repeat}
+#p-gloss.clg .gx-close{background:#0a0a0b url(../assets/dw/ig-jira-d.jpg) center/cover no-repeat}
 #p-gloss.clg .gx-close__g{align-items:center}
 /* v315: product visuals are dark cards on a gradient photo */
-#p-gloss.clg .cl-vis{background:#0e0e0f url(../assets/dw/ig-github-d.jpg) center/cover no-repeat}
+#p-gloss.clg .cl-vis{background:#0a0a0b url(../assets/dw/ig-github-d.jpg) center/cover no-repeat}
 #p-gloss.clg .cl-e:nth-of-type(2n) .cl-vis{background-image:url(../assets/dw/ig-mcp-d.jpg)}
 #p-gloss.clg .cl-ui,#p-gloss.clg .cl-flow>div{background:#141416;border-color:rgba(255,255,255,.1);color:#fff}
 #p-gloss.clg .cl-ui>div{border-bottom-color:rgba(255,255,255,.08)}

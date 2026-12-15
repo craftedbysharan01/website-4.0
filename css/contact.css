@@ -1,6 +1,6 @@
 /* Contact page (ct-). Content from the live revolte.ai/contact; look follows the site rules: Platform landscape hero,
    white stroked form card, channels as plain rows with hairlines, shared FAQ and close from Pricing. */
-#p-gloss.ctc .ct-hero{position:relative;isolation:isolate;overflow:hidden;padding:clamp(128px,11vw,168px) 0 clamp(72px,7vw,104px);background:#0e0e0f;color:#fff}
+#p-gloss.ctc .ct-hero{position:relative;isolation:isolate;overflow:hidden;padding:clamp(128px,11vw,168px) 0 clamp(72px,7vw,104px);background:#0a0a0b;color:#fff}
 #p-gloss.ctc .ct-ph{position:absolute;inset:0;z-index:-1;background:url(../assets/platform/landscape.jpg) center/cover}
 #p-gloss.ctc .ct-ph::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,9,11,.78),rgba(8,9,11,.42) 60%,rgba(8,9,11,.3))}
 #p-gloss.ctc .ct-g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,520px);gap:clamp(40px,6vw,96px);align-items:start}
@@ -29,7 +29,7 @@
 #p-gloss.ctc .ct-f.is-bad input,#p-gloss.ctc .ct-f.is-bad textarea{border-color:#d93025}
 #p-gloss.ctc .ct-ok{margin:18px 0 0;font:400 13px/1.5 var(--body);color:rgba(20,20,20,.62)}
 #p-gloss.ctc .ct-ok a{color:#141414;text-decoration:underline;text-underline-offset:3px}
-#p-gloss.ctc .ct-sub{all:unset;box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:48px;margin-top:20px;border-radius:6px;background:var(--dk,#0e0e0f);color:#fff;font:500 15px/1 var(--body);cursor:pointer;transition:background .2s}
+#p-gloss.ctc .ct-sub{all:unset;box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:48px;margin-top:20px;border-radius:6px;background:var(--dk,#0a0a0b);color:#fff;font:500 15px/1 var(--body);cursor:pointer;transition:background .2s}
 #p-gloss.ctc .ct-sub:hover{background:#000}
 #p-gloss.ctc .ct-sub:focus-visible{outline:2px solid #141414;outline-offset:3px}
 #p-gloss.ctc .ct-sub .gx-ar{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s}
@@ -65,11 +65,11 @@
 #p-gloss.ctc .ct-ch .ct-soc a:focus-visible{outline:2px solid #fff;outline-offset:2px}
 #p-gloss.ctc .ct-ch .ct-soc svg{width:20px;height:20px;fill:currentColor;stroke:none}
 @media(max-width:640px){#p-gloss.ctc .ct-ch .ct-soc a{width:44px;height:44px}}
-/* v458 (Partha): hero background exactly like the Platform pages: the Platform motion-blur photo (tx-platform) on #0e0e0f, .35 dark wash, fading into the dark at the bottom */
-#p-gloss.ctc .ct-hero{background:#0e0e0f}
+/* v458 (Partha): hero background exactly like the Platform pages: the Platform motion-blur photo (tx-platform) on #0a0a0b, .35 dark wash, fading into the dark at the bottom */
+#p-gloss.ctc .ct-hero{background:#0a0a0b}
 #p-gloss.ctc .ct-ph{background:url(../assets/img/tx-platform.jpg) center/cover;-webkit-mask:linear-gradient(#000 0,#000 calc(100% - 260px),transparent 100%);mask:linear-gradient(#000 0,#000 calc(100% - 260px),transparent 100%)}
-#p-gloss.ctc .ct-ph::after{background:rgba(14,14,15,.35)}
-@media (max-width:760px){#p-gloss.ctc .ct-ph{background-image:url(../assets/img/tx-platform-m.jpg)}#p-gloss.ctc .ct-ph::after{background:rgba(14,14,15,.35)}}
+#p-gloss.ctc .ct-ph::after{background:rgba(10,10,11,.35)}
+@media (max-width:760px){#p-gloss.ctc .ct-ph{background-image:url(../assets/img/tx-platform-m.jpg)}#p-gloss.ctc .ct-ph::after{background:rgba(10,10,11,.35)}}
 /* v459 (Partha): logo links are bare icons, no containers; no rule above the first channel row or below the last */
 #p-gloss.ctc .ct-ch{border-top:0}
 #p-gloss.ctc .ct-ch li:first-child{padding-top:0}
@@ -81,8 +81,8 @@
 @media(max-width:640px){#p-gloss.ctc .ct-ch .ct-soc a{width:auto;height:auto;padding:11px;margin:-11px}}
 /* v460 (Partha): its own premium colour field like the Workflows & Agents hero (tools/make_contact_bg.py), not the Platform photo */
 #p-gloss.ctc .ct-ph{background-image:url(../assets/img/tx-contact.jpg)}
-#p-gloss.ctc .ct-ph::after{background:rgba(14,14,15,.22)}
-@media (max-width:760px){#p-gloss.ctc .ct-ph{background-image:url(../assets/img/tx-contact-m.jpg)}#p-gloss.ctc .ct-ph::after{background:rgba(14,14,15,.22)}}
+#p-gloss.ctc .ct-ph::after{background:rgba(10,10,11,.22)}
+@media (max-width:760px){#p-gloss.ctc .ct-ph{background-image:url(../assets/img/tx-contact-m.jpg)}#p-gloss.ctc .ct-ph::after{background:rgba(10,10,11,.22)}}
 /* v461 (Partha): six colour options for the hero colour field, with a TEMPORARY review switcher (remove .ct-opt once he picks) */
 #p-gloss.ctc[data-bg="blue"] .ct-ph{background-image:url(../assets/img/tx-contact-blue.jpg)}
 #p-gloss.ctc[data-bg="purple"] .ct-ph{background-image:url(../assets/img/tx-contact-purple.jpg)}

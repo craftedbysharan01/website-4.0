@@ -8,7 +8,7 @@ var URL='https://meetings-na2.hubspot.com/revolte-demo/revolte-product-demo';
 var CSS='.rvdm{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:20px;visibility:hidden;opacity:0;transition:opacity .25s ease,visibility 0s .25s}'
 +'.rvdm.is-on{visibility:visible;opacity:1;transition:opacity .25s ease}'
 +'.rvdm__bg{position:absolute;inset:0;background:rgba(14,14,15,.58);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px)}'
-+'.rvdm__p{position:relative;display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);width:min(1040px,100%);height:min(680px,calc(100dvh - 40px));border-radius:10px;overflow:hidden;background:#0e0e0f;color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);transform:translateY(16px) scale(.985);transition:transform .45s cubic-bezier(.16,1,.3,1)}'
++'.rvdm__p{position:relative;display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);width:min(1040px,100%);height:min(680px,calc(100dvh - 40px));border-radius:10px;overflow:hidden;background:#0a0a0b;color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);transform:translateY(16px) scale(.985);transition:transform .45s cubic-bezier(.16,1,.3,1)}'
 +'.rvdm.is-on .rvdm__p{transform:none}'
 +'.rvdm__l{position:relative;isolation:isolate;display:flex;flex-direction:column;padding:32px;overflow:hidden}'
 +'.rvdm__l::before{content:"";position:absolute;inset:0;z-index:-1;background:url(assets/img/tx-contact.jpg) 30% center/cover}'
