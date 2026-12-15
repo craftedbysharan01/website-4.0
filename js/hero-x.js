@@ -3,10 +3,10 @@
    pause when the hero is off screen and draw a single still frame under prefers-reduced-motion.
    Remove this file and css/hero-x.css's unused concepts once one is chosen. */
 (function(){
- var N={0:'Current',2:'Paper',11:'Image',31:'Noir',32:'Grid',33:'Canvas',34:'Horizon',35:'Colour field',36:'Lines',37:'Daylight'},K=[0,2,11,31,32,33,34,35,36,37]; /* v598 (Partha): Drift and concepts 3-10 removed for good; new variations get new ids */
+ var N={0:'Current',2:'Paper',11:'Image'},K=[0,2,11]; /* v610 (Partha): the seven extra backgrounds were rejected; Image is the strongest */ /* v598 (Partha): Drift and concepts 3-10 removed for good; new variations get new ids */
  var hero=document.querySelector('.hero'),bg=hero&&hero.querySelector('.bg');if(!bg)return;
  var RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
- var stage=null,stop=null,cur=2,vis=true;
+ var stage=null,stop=null,cur=11,vis=true;
  new IntersectionObserver(function(e){vis=e[0].isIntersecting}).observe(hero);
 
  /* ---------- helpers ---------- */
@@ -74,14 +74,14 @@
 
  /* ---------- review switcher ---------- */
  var q=new URLSearchParams(location.search).get('hero');
- try{var s=localStorage.getItem('rv-hero2');if(s!==null)cur=+s}catch(e){}
+ try{var s=localStorage.getItem('rv-hero3');if(s!==null)cur=+s}catch(e){}
  if(q!==null&&!isNaN(+q))cur=+q;
  var sw=document.createElement('nav');sw.className='hx-sw';sw.setAttribute('aria-label','Hero concepts');
  sw.innerHTML='<span>Hero</span>'+K.map(function(i,j){return '<button type="button" data-i="'+i+'">'+(j?j+' ':'')+N[i]+'</button>'}).join('');
  document.body.appendChild(sw);
- function set(i){if(K.indexOf(i)<0)i=2;cur=i;document.documentElement.setAttribute('data-hero',cur);mount(cur);
+ function set(i){if(K.indexOf(i)<0)i=11;cur=i;document.documentElement.setAttribute('data-hero',cur);mount(cur);
   [].forEach.call(sw.querySelectorAll('button'),function(b){var on=+b.dataset.i===cur;b.setAttribute('aria-pressed',on);if(on&&b.scrollIntoView)b.scrollIntoView({block:'nearest',inline:'nearest'})});
-  try{localStorage.setItem('rv-hero2',cur)}catch(e){}
+  try{localStorage.setItem('rv-hero3',cur)}catch(e){}
   var u=new URL(location.href);u.searchParams.set('hero',cur);history.replaceState(null,'',u)}
  sw.addEventListener('click',function(e){var b=e.target.closest('button');if(b)set(+b.dataset.i)});
  document.addEventListener('keydown',function(e){if(e.metaKey||e.ctrlKey||e.altKey||e.defaultPrevented)return;var t=e.target;if(t&&(t.isContentEditable||/INPUT|TEXTAREA|SELECT/.test(t.tagName)))return;
