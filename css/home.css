@@ -3210,3 +3210,17 @@ section.dark,section.x-dark,footer.dark,.ps5 .ps-def,.ps5 .ps-proof,.ps5 .ps-und
 .film{background:#0a0a0b;padding:24px 0 120px!important}
 @media (max-width:760px){.film{padding:16px 0 64px!important}.hero::after{height:140px}}
 .hero{overflow:hidden}
+/* v658 (Partha): definition + Operating model join the dark hero/film band (one theme from the top down to the Platform section); the operating-model stage uses the Ocean hero texture, faded into #0a0a0b top and bottom */
+.def,.om{background:#0a0a0b!important;color:#f2f2f3}
+.def p.d,.om .head h2{color:#f2f2f3!important}
+.def .vp-i h3{color:#f2f2f3!important}
+.def .vp-i p,.def .row p{color:rgba(255,255,255,.55)!important}
+.def .vp-i .vp-ic{background:#141416!important;box-shadow:0 0 0 1px rgba(255,255,255,.1)!important;color:#f2f2f3!important}
+.om .head .mono{color:rgba(255,255,255,.5)!important}
+.om .head .link{color:#f2f2f3!important}
+.def{padding-top:96px!important}
+.om{padding-bottom:0!important}
+#om.p-field{background:#0a0a0b!important}
+#om.p-field::before{background:linear-gradient(180deg,#0a0a0b 0,rgba(10,10,11,0) 42%,rgba(10,10,11,0) 60%,#0a0a0b 100%),linear-gradient(180deg,rgba(10,10,11,.25),rgba(10,10,11,.25)),url(../assets/img/tx-idp.jpg) 50% 60%/cover!important;opacity:1!important}
+#om.p-field::before{inset:0!important;transform:none!important}
+#om.p-field::after{display:none!important}
