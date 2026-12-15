@@ -241,3 +241,14 @@
 /* v562 (Partha): no top line on the Customise parts */
 .adv .dv-parts li{border-top:0;padding-top:0}
 @media (max-width:960px){.adv .dv-parts{row-gap:28px}}
+/* v563 (Partha): stat panel at half its height */
+.adv .dv-stat{padding:clamp(20px,2.2vw,30px) clamp(24px,3vw,40px);gap:clamp(24px,4vw,56px)}
+.adv .dv-stat__l{gap:8px}
+.adv .dv-stat b{font-size:clamp(36px,3.4vw,48px)}
+.adv .dv-stat p{font-size:16px;max-width:40ch}
+.adv .dv-stat__s{margin-top:4px;padding-top:10px}
+.adv .dv-dots{max-width:250px;gap:6px}
+.adv .dv-stat{padding:20px clamp(24px,3vw,36px)}
+.adv .dv-stat p{max-width:none}
+.adv .dv-stat__s{border-top:0;padding-top:0;margin-top:2px}
+.adv .dv-dots{max-width:210px;gap:5px}
