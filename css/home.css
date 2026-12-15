@@ -2988,3 +2988,8 @@ section.dark,section.x-dark,footer.dark,.ps5 .ps-def,.ps5 .ps-proof,.ps5 .ps-und
 .nav .mega.m3 .mrblog>.mfeat.mfblog .mbl__t{transform:translateY(-28px)}
 .nav .mega.m3 .mrblog>.mfeat.mfblog .mft{left:50%!important;bottom:auto!important;top:calc(50% + 22px);transform:translateX(-50%);width:max-content}
 }
+/* v607 (Partha): Resources descriptions on one line */
+@media (min-width:901px){
+.nav .mega.m3 .mg.mx>.mcols>.mcol{max-width:none!important}
+.nav .mega.m3 .mg.mx>.mcols>.mcol a.mr span{white-space:nowrap!important}
+}
