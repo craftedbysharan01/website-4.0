@@ -3053,3 +3053,6 @@ section.dark,section.x-dark,footer.dark,.ps5 .ps-def,.ps5 .ps-proof,.ps5 .ps-und
 .mwc__nd--a{left:calc(50% - 98px);top:calc(50% - 30px)}.mwc__nd--b{left:calc(50% - 98px);top:calc(50% + 30px)}
 .mwc__nd--c{left:calc(50% + 98px);top:calc(50% - 30px)}.mwc__nd--d{left:calc(50% + 98px);top:calc(50% + 30px)}
 .nav .mega .mwy>a.mwc--startups .mwc__core{box-shadow:0 0 0 6px rgba(255,255,255,.035),0 0 60px 10px rgba(140,220,160,.18),0 22px 44px rgba(0,0,0,.6)}
+/* v617 (Partha): Resources headings sit closer to their links; Why Revolte trust strip gets more room above and below */
+.nav .mega.m3 .mcol .ph{padding-bottom:0!important;margin-bottom:-12px!important}
+.nav .mega .mtrust{padding-top:44px!important;padding-bottom:30px!important}
