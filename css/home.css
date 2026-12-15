@@ -3084,3 +3084,11 @@ section.dark,section.x-dark,footer.dark,.ps5 .ps-def,.ps5 .ps-proof,.ps5 .ps-und
 .mwc__v--spd .mwc__nd--a{left:calc(50% + 52px)}.mwc__v--spd .mwc__nd--b{left:calc(50% + 52px)}
 .mwc__v--spd .mwc__nd--c{left:calc(50% + 94px)}.mwc__v--spd .mwc__nd--d{left:calc(50% + 94px)}
 .mwc__sp .b line{stroke-dasharray:70 30}@keyframes mwc-spd{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
+/* v620 (Partha): Platform card = IDP page hero background (Platform page hero family; tx-platform banned in menus) */
+.nav .mega.m1:not(.m5) .mfeat.mfx,.nav .mega.m1:not(.m5) .mfeat.mfx:hover{background:linear-gradient(180deg,rgba(8,8,9,.05),rgba(8,8,9,.45)),#0b0b0c url(../assets/img/tx-idp.jpg) 50% 50%/cover no-repeat!important}
+/* v620: trust strip with separator lines between items */
+@media (min-width:901px){.nav .mega .mwhy>.mtrust{grid-template-columns:repeat(5,minmax(0,1fr))!important;justify-content:stretch!important;column-gap:0!important}
+.nav .mega .mwhy>.mtrust>.mtr{padding:4px clamp(16px,2vw,28px);border-left:1px solid rgba(255,255,255,.12)}
+.nav .mega .mwhy>.mtrust>.mtr:first-child{border-left:0;padding-left:0}}
+/* v620: TiE mark in grey, no white box */
+.nav .mega .bl-tie{background:none!important;padding:0!important;box-shadow:none!important;filter:grayscale(1) invert(1) brightness(.85);mix-blend-mode:lighten;border-radius:0!important}
