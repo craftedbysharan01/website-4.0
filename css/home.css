@@ -3058,3 +3058,29 @@ section.dark,section.x-dark,footer.dark,.ps5 .ps-def,.ps5 .ps-proof,.ps5 .ps-und
 .nav .mega .mtrust{padding-top:44px!important;padding-bottom:30px!important}
 /* v618 (Partha): tx-platform.jpg is BANNED in the Platform menu card; no header line in the card. Background = Harness landscape (night valley, light trails) */
 .nav .mega.m1:not(.m5) .mfeat.mfx,.nav .mega.m1:not(.m5) .mfeat.mfx:hover{background:linear-gradient(180deg,rgba(8,8,9,.12),rgba(8,8,9,.55)),#0b0b0c url(../assets/img/harness.jpg) 50% 55%/cover no-repeat!important}
+/* v619 (Partha): Startups = speed (streaks rush into the tile, four finished jobs come out); Developers = scale and order (tile on a bus between two tidy repository grids) */
+.nav .mega .mwy>a.mwc .mwc__v--spd,.nav .mega .mwy>a.mwc .mwc__v--org{position:relative;display:block!important;flex:1 1 auto;min-height:118px;padding:0!important;border:0!important;background:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.nav .mega .mwy>a.mwc--startups,.nav .mega .mwy>a.mwc--developers{overflow:hidden}
+.nav .mega .mwy>a.mwc .mwc__sp,.nav .mega .mwy>a.mwc .mwc__gr{position:absolute;left:50%;top:50%;width:480px;height:120px;transform:translate(-50%,-50%);overflow:visible}
+.mwc__sp .b line{stroke:url(#mwc-spg);stroke-linecap:round;stroke-dasharray:46 26;animation:mwc-spd .55s linear infinite;animation-delay:var(--d)}
+@keyframes mwc-spd{from{stroke-dashoffset:72}to{stroke-dashoffset:0}}
+.mwc__sp .o path{fill:none;stroke:rgba(255,255,255,.35);stroke-width:1}
+.nav .mega .mwy>a.mwc .mwc__v--spd .mwc__nd{width:32px;height:32px}
+.nav .mega .mwy>a.mwc .mwc__v--spd .mwc__nd>svg{width:15px;height:15px}
+.mwc__v--spd .mwc__nd--a{left:calc(50% + 100px);top:calc(50% - 22px)}.mwc__v--spd .mwc__nd--b{left:calc(50% + 100px);top:calc(50% + 22px)}
+.mwc__v--spd .mwc__nd--c{left:calc(50% + 142px);top:calc(50% - 22px)}.mwc__v--spd .mwc__nd--d{left:calc(50% + 142px);top:calc(50% + 22px)}
+.mwc__v--spd .mwc__sp .o{display:none}
+.nav .mega .mwy>a.mwc--startups .mwc__core{left:calc(50% - 10px)}
+.mwc__gr rect{fill:rgba(255,255,255,.04);stroke:rgba(255,255,255,.28);stroke-width:1}
+.mwc__gr rect.on{fill:rgba(190,170,255,.85);stroke:rgba(220,210,255,.9)}
+.mwc__gr .bus,.mwc__gr .sp{fill:none;stroke:rgba(255,255,255,.3);stroke-width:1}
+.mwc__gr .run{fill:none;stroke:#fff;stroke-width:1.6;stroke-linecap:round;stroke-dasharray:8 92;pathLength:100;animation:mwc-run 2.4s linear infinite}
+.mwc__gr .run.r2{animation-delay:-1.2s}
+@keyframes mwc-run{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){.mwc__sp .b line,.mwc__gr .run{animation:none}}
+.nav .mega .mwy>a.mwc--developers .mwc__core{box-shadow:0 0 0 6px rgba(255,255,255,.035),0 0 60px 10px rgba(170,150,255,.2),0 22px 44px rgba(0,0,0,.6)}
+.nav .mega .mwy>a.mwc--startups .mwc__core{left:calc(50% - 42px)}
+.nav .mega .mwy>a.mwc .mwc__sp{left:calc(50% - 32px)}
+.mwc__v--spd .mwc__nd--a{left:calc(50% + 52px)}.mwc__v--spd .mwc__nd--b{left:calc(50% + 52px)}
+.mwc__v--spd .mwc__nd--c{left:calc(50% + 94px)}.mwc__v--spd .mwc__nd--d{left:calc(50% + 94px)}
+.mwc__sp .b line{stroke-dasharray:70 30}@keyframes mwc-spd{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
