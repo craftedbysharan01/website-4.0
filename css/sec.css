@@ -241,3 +241,7 @@
 .asc .sc-card .sc-sh::before{content:"";position:absolute;left:50%;top:calc(50% + 9.6cqw);width:30cqw;height:5cqw;transform:translateX(-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.85),rgba(0,0,0,.45) 55%,transparent);filter:blur(6px);pointer-events:none;z-index:0}
 .asc .sc-card .sc-sh::after{content:"";position:absolute;left:50%;top:calc(50% + 12.1cqw);width:60cqw;height:1px;transform:translateX(-50%);background:linear-gradient(90deg,transparent,rgba(255,255,255,.16),transparent);pointer-events:none;z-index:0}
 .asc .sc-card .sc-shd{z-index:1}
+/* v578 (Partha: "make it closed"): the card is a closed box again (rounded, thin border, clipped), but its light still
+   darkens towards the bottom so the floor under the shield melts into black; the contact shadow stays. */
+.asc .sc-card{overflow:hidden;border:1px solid rgba(255,255,255,.08);background:#0a0a0b}
+.asc .sc-card::before{inset:0;opacity:.6;-webkit-mask-image:linear-gradient(180deg,#000 0%,#000 45%,transparent 100%);mask-image:linear-gradient(180deg,#000 0%,#000 45%,transparent 100%)}
