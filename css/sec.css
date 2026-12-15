@@ -249,3 +249,9 @@
 .asc .sc-card .sc-sh::before,.asc .sc-card .sc-sh::after{display:none}
 .asc .sc-shd{-webkit-mask-image:linear-gradient(180deg,#000 38%,rgba(0,0,0,.55) 66%,transparent 96%);mask-image:linear-gradient(180deg,#000 38%,rgba(0,0,0,.55) 66%,transparent 96%)}
 @media (min-width:901px){.asc .sc-card .sc-shd{top:58%}}
+/* v580 (Partha): Okta stat source on the next line under the text, left; no Claude logo in the journey title; workflow icons without their box */
+.asc .sc-stat{flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:18px}
+.asc .sc-jr--card h3 .bl-in svg,.asc .sc-jr--card h3 .bl-in .bl-t{display:none!important}.asc .sc-jr--card h3 .bl-in{gap:0;padding:0;margin:0}
+.asc .sc-wf__b .au-ic{background:none!important;border:0!important;box-shadow:none!important;width:auto!important;height:auto!important;padding:0!important;border-radius:0!important;justify-content:flex-start}
+.asc .sc-wf__b .au-ic svg{width:22px!important;height:22px!important;color:#fff}
+.asc .sc-jr--card h3 .bl-in,.asc .sc-jr--card h3 .bl-in *{font:inherit!important;letter-spacing:inherit!important;vertical-align:baseline!important;display:inline!important;color:inherit!important;background:none!important;border:0!important}
