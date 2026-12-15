@@ -245,3 +245,7 @@
    darkens towards the bottom so the floor under the shield melts into black; the contact shadow stays. */
 .asc .sc-card{overflow:hidden;border:1px solid rgba(255,255,255,.08);background:#0a0a0b}
 .asc .sc-card::before{inset:0;opacity:.6;-webkit-mask-image:linear-gradient(180deg,#000 0%,#000 45%,transparent 100%);mask-image:linear-gradient(180deg,#000 0%,#000 45%,transparent 100%)}
+/* v579 (Partha): the shield's lower part fades into the background; no floor line, no contact shadow */
+.asc .sc-card .sc-sh::before,.asc .sc-card .sc-sh::after{display:none}
+.asc .sc-shd{-webkit-mask-image:linear-gradient(180deg,#000 38%,rgba(0,0,0,.55) 66%,transparent 96%);mask-image:linear-gradient(180deg,#000 38%,rgba(0,0,0,.55) 66%,transparent 96%)}
+@media (min-width:901px){.asc .sc-card .sc-shd{top:58%}}
