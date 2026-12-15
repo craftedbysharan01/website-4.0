@@ -3,7 +3,7 @@
    pause when the hero is off screen and draw a single still frame under prefers-reduced-motion.
    Remove this file and css/hero-x.css's unused concepts once one is chosen. */
 (function(){
- var N={0:'Current',2:'Paper',11:'Threshold',12:'Summit',13:'Horizon',14:'Light'},K=[0,2,11,12,13,14]; /* v598 (Partha): Drift and concepts 3-10 removed for good; new variations get new ids */
+ var N={0:'Current',2:'Paper',11:'Image',21:'Product',22:'Split',23:'Blueprint',24:'Statement'},K=[0,2,11,21,22,23,24]; /* v598 (Partha): Drift and concepts 3-10 removed for good; new variations get new ids */
  var hero=document.querySelector('.hero'),bg=hero&&hero.querySelector('.bg');if(!bg)return;
  var RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
  var stage=null,stop=null,cur=2,vis=true;
@@ -46,11 +46,33 @@
   var svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="1.4 2 27.4 17"><path fill="#000" d="'+d+'"/></svg>';
   document.documentElement.style.setProperty('--hx-mark','url("data:image/svg+xml,'+encodeURIComponent(svg)+'")')})();
 
- // v599 (Partha: one message, Revolte 2.0; cinematic photography from 50+ Pinterest references). Photos only, a slow settle-in, no effects.
- [[11,'threshold'],[12,'summit'],[13,'horizon'],[14,'light']].forEach(function(c){C[c[0]]=function(st){st.classList.add('hx-pho','hx-pho--'+c[1]);st.append(el('im'),el('sc'));var H=document.documentElement;
-   function fit(){st.style.height=hero.offsetHeight+'px';if(c[1]==='horizon'){var b=hero.getBoundingClientRect();H.classList.toggle('hx-navlight',b.top<=30&&b.bottom>30)}}
-   fit();addEventListener('resize',fit);addEventListener('scroll',fit,{passive:true});
-   return function(){removeEventListener('resize',fit);removeEventListener('scroll',fit);H.classList.remove('hx-navlight')}}});
+ // v601 (Partha): a photo is ONE variation (the image is swappable); the rest are different hero LAYOUTS taken from landing-page references.
+ var wrap=hero.querySelector('.wrap'),H=document.documentElement;
+ function fitTo(st){function f(){st.style.height=hero.offsetHeight+'px'}f();addEventListener('resize',f);var ro=window.ResizeObserver?new ResizeObserver(f):null;ro&&ro.observe(hero);return function(){removeEventListener('resize',f);ro&&ro.disconnect()}}
+ function light(on){function u(){var b=hero.getBoundingClientRect();H.classList.toggle('hx-navlight',on&&b.top<=30&&b.bottom>30)}H.classList.toggle('hx-light',on);u();addEventListener('scroll',u,{passive:true});return function(){removeEventListener('scroll',u);H.classList.remove('hx-navlight','hx-light')}}
+ function steps(){return [].map.call(document.querySelectorAll('#notes .note'),function(n){return {n:n.querySelector('.mono').textContent,t:n.querySelector('h3').textContent,d:n.querySelector('p').textContent}})}
+ var CK='<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5l3 3 6-7"/></svg>';
+ function add(cls,html){var d=el(cls,html);wrap.appendChild(d);return d}
+ function cycle(rows,ms){if(RM){rows.forEach(function(r){r.classList.add('is-done')});return function(){}}
+  var i=0,t=setInterval(function(){if(!vis)return;if(i>=rows.length+2){rows.forEach(function(r){r.classList.remove('is-done','is-on')});i=0;return}
+   rows.forEach(function(r,k){r.classList.toggle('is-done',k<i);r.classList.toggle('is-on',k===i)});i++},ms);return function(){clearInterval(t)}}
+ // 11 Image: one photo behind the current layout (swap the file to change it)
+ C[11]=function(st){st.classList.add('hx-pho');st.append(el('im'),el('sc'));return fitTo(st)};
+ // 21 Product: centred message, the product window rises from the bottom edge
+ C[21]=function(st){var f=fitTo(st),src=document.querySelector('.mfeat .mfv svg');
+  var w=add('hx-pw','<div class="hx-pw__b"><i></i><i></i><i></i><span>'+(document.querySelector('#run .mono')||{}).textContent+'</span></div><div class="hx-pw__c"></div>');
+  if(src){var c=src.cloneNode(true);c.removeAttribute('width');c.removeAttribute('height');w.querySelector('.hx-pw__c').appendChild(c)}
+  return function(){f();w.remove()}};
+ // 22 Split: message and prompt left, a run on the right
+ C[22]=function(st){var f=fitTo(st),S=steps();
+  var w=add('hx-run','<div class="hx-pw__b"><i></i><i></i><i></i><span>'+(document.querySelector('#run .mono')||{}).textContent+'</span></div><ol>'+S.map(function(x){return '<li><em>'+x.n+'</em><div><b>'+x.t+'</b><p>'+x.d+'</p></div><u>'+CK+'</u></li>'}).join('')+'</ol>');
+  var c=cycle([].slice.call(w.querySelectorAll('li')),1400);return function(){f();c();w.remove()}};
+ // 23 Blueprint: light, ruled grid; message, prompt and the five steps each in a cell
+ C[23]=function(st){var f=fitTo(st),l=light(true),S=steps();
+  var w=add('hx-bp','<ol>'+S.map(function(x){return '<li><em>'+x.n+'</em><b>'+x.t+'</b><p>'+x.d+'</p></li>'}).join('')+'</ol>');
+  var c=cycle([].slice.call(w.querySelectorAll('li')),1600);return function(){f();l();c();w.remove()}};
+ // 24 Statement: the headline as the picture, prompt docked beneath
+ C[24]=function(st){return fitTo(st)};
  function mount(i){if(stop){stop();stop=null}if(stage){stage.remove();stage=null}
   if(!i||!C[i])return;stage=el('hx-st');stage.setAttribute('aria-hidden','true');var f=bg.querySelector('.fade');bg.insertBefore(stage,f||null);
   stop=C[i](stage)||null}
