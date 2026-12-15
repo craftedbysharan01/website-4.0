@@ -2947,3 +2947,23 @@ section.dark,section.x-dark,footer.dark,.ps5 .ps-def,.ps5 .ps-proof,.ps5 .ps-und
 .nav .mega .mwy>a.mwc .mwc__x b,.nav .mega .mwy>a.mwc .mwc__x span{align-self:flex-start!important}
 @media (min-width:901px){.nav .mega .mwhy>.mtrust{align-items:center!important}}
 @media (min-width:901px) and (max-width:1320px){.nav .mega .mwhy>.mtrust .mtr b{grid-row:1/span 2;align-self:center}}
+/* v602 (Partha): Resources = Learn, Company, Get in touch; Recognition is a plain strip along the bottom (text + badge, no links). Security leaders card = Security hero card with the shield. */
+@media (min-width:901px){
+.nav .mega.m3 .mg.mx>.mcols>.mrec{grid-column:1/-1!important;max-width:none!important;display:flex!important;align-items:center;gap:22px;margin-top:22px!important;padding-top:16px!important;border-top:1px solid rgba(0,0,0,.1)!important}
+.nav.ondark .mega.m3 .mg.mx>.mcols>.mrec{border-top-color:rgba(255,255,255,.1)!important}
+.nav .mega.m3 .mrec>.ph{margin:0!important;white-space:nowrap}
+.nav .mega.m3 .mrec__l{display:flex!important;flex-wrap:wrap;gap:8px 22px!important;margin-top:0!important}
+.nav .mega.m3 .mrec .mtr{display:flex!important;align-items:center;gap:8px;padding:0!important;grid-template-columns:none!important}
+.nav .mega.m3 .mrec .mtr b{font-weight:400!important;font-size:12.5px!important;white-space:nowrap}
+.nav .mega.m3 .mrec .mtr img,.nav .mega.m3 .mrec .mtr svg{height:16px!important;width:auto!important;flex:none}
+}
+.nav .mega .mwy>a.mwc .mwc__v--shd{position:relative;flex:1 1 auto;min-height:118px;padding:0!important;border:0!important;background:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;align-items:center;justify-content:center}
+.nav .mega .mwy>a.mwc--security{background-image:url(../assets/security/bg/hero-card.jpg)!important}
+.nav .mega .mwy>a.mwc--security::after{background:linear-gradient(180deg,rgba(10,10,11,.25) 0%,rgba(10,10,11,.85) 100%)!important}
+.nav .mega .mwy>a.mwc .mwc__sh{display:block;width:auto;height:118px;overflow:visible;filter:drop-shadow(0 14px 22px rgba(0,0,0,.6))}
+.mwc__sh .sc-shd__b{stroke:rgba(255,255,255,.1);stroke-width:1}
+.mwc__sh .sc-shd__p{stroke:rgba(255,255,255,.09);stroke-width:1}
+.mwc__sh .sc-shd__hi{fill:none;stroke-width:1.6}
+.mwc__sh .sc-shd__lv,.mwc__sh .sc-shd__in,.mwc__sh .sc-shd__n{display:none}
+.mwc__sh .sc-mk0 path{fill:rgba(255,255,255,.08)}
+.mwc__sh .sc-mk1 path{fill:url(#nsc-dot)}
