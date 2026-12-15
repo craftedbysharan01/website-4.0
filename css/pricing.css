@@ -581,3 +581,27 @@ header.nav:not(.away)~main#p-gloss.prc .pz-tbl:not(.pz-tbl--mx) thead th{top:60p
 #p-gloss.prc .pz-hx__g{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
 #p-gloss.prc .pz-hx__t .gx-h1{font-size:clamp(40px,4.6vw,72px)}
 #p-gloss.prc .pz-hx__v{background:#2b3442 url(../assets/img/platform.jpg) center 40%/cover no-repeat;box-shadow:none}
+/* v626 (Partha): hero laid out like the homepage (centred pill, title, line) with the billing toggle in place of the buttons;
+   plan cards sit on plain white; the repo estimator moves below the compare table at the width of the four cards */
+#p-gloss.prc .pz-hx{padding:clamp(120px,10vw,152px) 0 clamp(28px,3vw,40px)!important;background:#fff!important}
+#p-gloss.prc .pz-hx__g{display:block!important}
+#p-gloss.prc .pz-hx__t{align-items:center!important;text-align:center!important;max-width:920px;margin:0 auto}
+#p-gloss.prc .pz-hx__t .gx-h1{font-size:clamp(44px,5.6vw,84px)!important}
+#p-gloss.prc .pz-hx__t .gx-lede{max-width:46ch;margin-left:auto;margin-right:auto}
+#p-gloss.prc .pz-bill--hx{flex-direction:column!important;align-items:center!important;gap:14px;margin:36px 0 0!important}
+#p-gloss.prc .pz-bill--hx p{order:2;font-size:13.5px;color:var(--mut)!important}
+#p-gloss.prc .pz-plans{background:#fff!important;padding-top:clamp(24px,3vw,40px)!important}
+#p-gloss.prc .pz-esx{padding:0 0 var(--sec,clamp(80px,8vw,120px));background:#fff}
+#p-gloss.prc .pz-est--w{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(0,1fr);grid-template-areas:"h u f" "r u f" "s u f";column-gap:clamp(24px,3vw,48px);align-items:center;padding:clamp(24px,2.6vw,36px);box-shadow:0 0 0 1px #e6e8eb}
+#p-gloss.prc .pz-est--w .pz-est__h{grid-area:h}
+#p-gloss.prc .pz-est--w .pz-est__r{grid-area:r}
+#p-gloss.prc .pz-est--w .pz-est__s{grid-area:s;margin-bottom:0}
+#p-gloss.prc .pz-est--w .pz-est__u{grid-area:u;align-self:stretch;border:0;border-left:1px solid #eceef1;border-right:1px solid #eceef1;padding:0 clamp(20px,2.4vw,40px)}
+#p-gloss.prc .pz-est--w .pz-est__f{grid-area:f;flex-direction:column;align-items:flex-start;padding:0}
+#p-gloss.prc .pz-est--w .pz-est__pr{align-items:flex-start;text-align:left}
+@media (max-width:900px){
+#p-gloss.prc .pz-est--w{grid-template-columns:1fr;grid-template-areas:"h" "r" "s" "u" "f";row-gap:0}
+#p-gloss.prc .pz-est--w .pz-est__u{border:0;border-top:1px solid #eceef1;border-bottom:1px solid #eceef1;padding:16px 0;margin-top:22px}
+#p-gloss.prc .pz-est--w .pz-est__f{flex-direction:row;justify-content:space-between;align-items:flex-end;padding-top:18px}
+#p-gloss.prc .pz-est--w .pz-est__pr{align-items:flex-end;text-align:right}}
+#p-gloss.prc .pz-est--w{border-radius:0}
