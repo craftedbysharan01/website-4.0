@@ -103,12 +103,12 @@ def shield(h):
         f'<g clip-path="url(#sc-clip)"><rect class="sc-shd__lv" x="-130" y="-150" width="260" height="305"/></g>'
         f'<path class="sc-shd__hi" d="{FULL}" transform="scale(.8)" stroke="url(#sc-hi)"/>'
         f'<g class="sc-shd__sg">{segs}</g>'
-        f'<svg class="sc-shd__m" x="-34" y="-34" width="68" height="42.2" viewBox="1.4 2 27.4 17" fill="none">{mark()}</svg>'
-        f'<text class="sc-shd__n" x="0" y="56" text-anchor="middle"><tspan class="sc-cnt">{total}</tspan>/{total}</text></svg>')
+        f'<svg class="sc-shd__m" x="-38" y="-30" width="76" height="47.2" viewBox="1.4 2 27.4 17" fill="none">{mark()}</svg>'
+        f'</svg>')
     return (f'<div class="sc-sh" style="--n:{total};--t:{total}" role="group" aria-label="Controls on every Revolte run. Switch one off or on to see the shield change.">'
             f'<svg class="sc-sh__w" viewBox="0 0 {W} {H}" aria-hidden="true"><g class="sc-ln">{lines}</g><g class="sc-pu">{pulses}</g><g class="sc-nd">{nodes}</g></svg>'
             f'{sh}{pills}</div>'
-            f'<p class="sc-sh__st is-all" aria-live="polite"><i></i><span data-base="{total} of {total} controls on">{total} of {total} controls on</span></p>')
+            f'<p class="sc-sh__st" aria-live="polite"><span data-base=""></span></p>')
 
 def build():
     raw=open(ROOT+'/src/why-revolte-security.html').read().replace('{{AR}}','')

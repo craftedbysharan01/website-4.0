@@ -10,7 +10,7 @@
     var on=count(),all=on===n;
     r.style.setProperty('--n',on);r.classList.toggle('is-all',all);
     if(cnt)cnt.textContent=on;
-    if(stw){stw.classList.toggle('is-all',all);st.setAttribute('data-base',on+' of '+n+' controls on');if(!hov)st.textContent=st.getAttribute('data-base')}
+    
   }
   function set(p,v){
     p.setAttribute('aria-pressed',v?'true':'false');p.classList.toggle('is-on',v);
