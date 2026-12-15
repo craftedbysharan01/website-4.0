@@ -117,12 +117,15 @@ def build():
     hd2=(f'<div class="ps-cx__head en-dih"><div><span class="ps-mono ps-eb">{inner(sp.select_one(".pg-eb"))}</span><h2 class="ps-h2">{inner(sp.find("h2"))}</h2></div>'
          f'<div><p class="ps-cx__lede">{inner(sp.select_one(".pg-lede"))}</p>'+(f'<a class="ps-btn ps-btn--d dv-docs" href="{cta.get("href","#")}">{txt(cta)} {ARROW}</a>' if cta else '')+'</div></div>')
     out.append(sec(f'{hd2}<div class="en-dis dv-studio"><div aria-hidden="true" class="x-ph" style="background-image:url({BG}studio.jpg)"></div><div class="en-dis__in">{shot("workflows-and-agents.html")}</div></div><ul class="dv-parts">{parts}</ul>',True,'dv-cus'))
-    # 10 quickstart: four steps on one panel
-    s=S[9];QI=['i-usercheck','i-gh','i-play','i-doc'];st=''
-    for k,d in enumerate(s.select('.a-wk > div, .a-steps > div, .a-q4 > div') or s.select('.wrap > div > div')):
-        l=d.select_one('.a-t, .a-n, .a-lab');tt=txt(l) if l else f'Step {k+1}'
-        st+=f'<li><span class="dv-q__ic">{use(QI[k%4])}</span><span class="ps-mono">{tt}</span><h3>{inner(d.h3)}</h3><p>{inner(d.p)}</p></li>'
-    out.append(sec(head(s)+f'<div class="dv-quick"><div aria-hidden="true" class="x-ph" style="background-image:url({BG}quick.jpg)"></div><ol class="dv-q">{st}</ol></div>',True,'dv-qs'))
+    # 10 quickstart (v556, Partha: make it about taking action): a get-started checklist, every step is a button you can press now
+    s=S[9];docs=ct[1].get('href','#')
+    QA=[('#','i-usercheck'),('integrations-github.html',None),('workflows.html','i-play'),(docs,'i-doc')];st=''
+    for k,d in enumerate(s.select('.a-wk > div')):
+        href,ic=QA[k];lab=txt(d.select_one('.a-t'));h3=txt(d.h3)
+        btn=f'<a class="ps-btn {"ps-btn--w" if k==0 else "ps-btn--d"} dv-qa__b" href="{href}">{h3} {ARROW}</a>'
+        st+=(f'<li class="{"is-next" if k==0 else ""}"><span class="dv-qa__n">{k+1}</span><div class="dv-qa__t"><span class="ps-mono">{lab}</span>'
+             f'<h3>{inner(d.h3)}</h3><p>{inner(d.p)}</p></div>{btn}</li>')
+    out.append(sec(f'<div class="dv-qs2"><div class="dv-qs2__h">{head(s)}</div><div class="dv-quick"><div aria-hidden="true" class="x-ph" style="background-image:url({BG}quick.jpg)"></div><ol class="dv-qa">{st}</ol></div></div>',True,'dv-qs'))
     # 11 FAQ
     s=S[10];qs=''
     for q_,a in re.findall(r'\{\{Q\|(.*?)\|(.*?)\}\}',str(s)):
@@ -147,7 +150,7 @@ def build():
     ld=src.find('script',type='application/ld+json')
     html=str(doc)
     html=re.sub(r'assets/img/tx-[a-z-]+\.jpg',BG+'term.jpg',html)  # no shared site photos here
-    io="<script>(function(){var c=document.querySelectorAll('.ps-tl,.dv-vs3,.dv-term,.dv-nv,.dv-q');if(!('IntersectionObserver'in window)){[].forEach.call(c,function(x){x.classList.add('is-in')});return}[].forEach.call(c,function(x){var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){x.classList.add('is-in');io.disconnect()}},{threshold:.2});io.observe(x)})})();</script>"
+    io="<script>(function(){var c=document.querySelectorAll('.ps-tl,.dv-vs3,.dv-term,.dv-nv,.dv-qa');if(!('IntersectionObserver'in window)){[].forEach.call(c,function(x){x.classList.add('is-in')});return}[].forEach.call(c,function(x){var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){x.classList.add('is-in');io.disconnect()}},{threshold:.2});io.observe(x)})})();</script>"
     html=html.replace('</body>',(str(ld)+'\n' if ld else '')+'<script src="js/rv.js" defer></script>\n'+io+'\n</body>')
     html=re.sub(r'<p class="au-note">Illustrative[^<]*</p>','',html)
     html=brandify(html)
