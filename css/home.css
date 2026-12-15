@@ -3329,9 +3329,9 @@ main .hero .chips .chip,main .hero .chips .chip:hover{border-color:transparent!i
 .integ-b .icard[data-ibg="7"]{--ibgi:url(../assets/home/ibg-slate-ink.jpg)}
 .integ-b .iruns{flex-wrap:wrap!important;row-gap:10px}
 .integ-b .iruns small{flex-basis:100%!important;margin:0!important}
-/* v697 (Partha: no ring, logos must read, keep them in colour): soft glass circle with no stroke; brand-coloured logos lifted so they read on Slate ink; only black wordmark brands (GitHub etc.) are white */
+/* v698 (Partha: actual logos in their actual colours; only a logo that can't be read on the dark card goes fully white) */
 .integ-b .orb{background:rgba(255,255,255,.13)!important;box-shadow:none!important;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
-.integ-b .orb .si{width:48%!important;height:48%!important;filter:brightness(1.5) saturate(1.15)}
-.integ-b .orb .si[fill="#000000"],.integ-b .orb .si[fill="#111110"],.integ-b .orb .si[fill="#181717"],.integ-b .orb .si[fill="#343434"]{fill:#fff!important;filter:none}
-.integ-b .orb .si[fill="#362D59"]{fill:#9d86e6!important;filter:none}
+.integ-b .orb .si{width:48%!important;height:48%!important;filter:none!important}
+/* contrast under 2:1 on the card: black marks (GitHub and others), Sentry, Datadog, Jira dark blue */
+.integ-b .orb .si[fill="#000000"],.integ-b .orb .si[fill="#111110"],.integ-b .orb .si[fill="#181717"],.integ-b .orb .si[fill="#343434"],.integ-b .orb .si[fill="#362D59"],.integ-b .orb .si[fill="#632CA6"],.integ-b .orb .si[fill="#0052CC"]{fill:#fff!important}
 .integ-b .orb.nat::after{background:#fff;border-color:#2a2d33}
