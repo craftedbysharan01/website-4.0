@@ -112,7 +112,7 @@
 
  // 71 Nodes (v648, Partha): only the workflow node OUTLINES, no text, ~10% opacity, wires with slow moving light. Pure background.
  function shell(){return el('hk-node hk-ol','<header><i class="kk"></i><i class="ln" style="width:38%"></i><i class="st"></i></header><div class="in"><i class="ln" style="width:70%"></i><i class="ln s" style="width:48%"></i><i class="sep"></i><i class="ln s" style="width:84%"></i><i class="ln s" style="width:62%"></i></div>')}
- C[71]=function(st){var f=base(st,'hk-nodes');st.insertAdjacentHTML('afterbegin','<i class="hk-bgim"></i><i class="hk-bgsc"></i>');dots(st,[['2%','8%','22%','30%'],['74%','4%','24%','26%'],['8%','70%','20%','26%'],['82%','62%','18%','34%']]);
+ C[71]=function(st){var f=base(st,'hk-nodes');st.insertAdjacentHTML('afterbegin','<i class="hk-bgim"></i><i class="hk-bgsc"></i>');dots(st,[['1.5%','13%','21%','78%'],['83.5%','19%','15%','52%']]);var dq=st.querySelectorAll('.hk-dp');dq.forEach(function(d){d.classList.add('hk-dp--n')});
   var s=el('hx-side');st.appendChild(s);
   // v651: uneven, one-sided chain; left reads, right dissolves into the background (not mirrored)
   var P=[['3.4%','13%',1,.17,''],['-74px','39%',.9,.14,''],['8.6%','62%',.8,.11,''],['1.6%','84%',.7,.08,''],['calc(100% - 176px)','22%',.8,.07,'hk-fo'],['86.5%','57%',.66,.045,'hk-fo']],N=P.map(function(p,i){var n=place(shell(),p[0],p[1]);n.style.setProperty('--s',p[2]);n.style.setProperty('--o',p[3]);if(p[4])n.classList.add(p[4]);n.style.animationDelay=(-i*2.3)+'s';s.appendChild(n);return n});
