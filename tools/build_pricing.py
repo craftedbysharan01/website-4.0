@@ -150,13 +150,22 @@ BKW={'20':4,'50':10,'500':100,'Committed':100}
 bkt=''.join(f'<li class="{"is-g" if a=="Growth" else ""}"><span>{a}</span><div class="pz-bb"><i style="--w:{BKW[v]}%"></i></div><b>{v}</b></li>' for a,v in STEPS[0][3])
 xr=''.join(f'<li class="{"is-g" if a=="Growth" else ""}"><span>{a}</span><b>{v}</b></li>' for a,v in STEPS[1][3])
 body=f'''
-<section class="pz-hero">
-<div class="ps-w">
-<div class="pz-hero__t"><span class="pz-pill">Outcome-based pricing</span>
-<h1 class="gx-h1">Priced per service. <br/>Unlimited users<span class="fs">.</span></h1></div>
+<section class="pz-hero pz-hx">
+<div class="ps-w pz-hx__g">
+<div class="pz-hx__t"><span class="pz-pill">Outcome-based pricing</span>
+<h1 class="gx-h1">Priced per service. <br/>Unlimited users<span class="fs">.</span></h1>
+<p class="gx-lede">Priced per service, with unlimited users on every plan.</p>
+<div class="pz-hx__cta"><a class="pz-hx__b" href="#plans">See plans</a><a class="pz-hx__l" href="contact.html">Talk to Sales</a></div></div>
+<div class="pz-hx__v"><div class="pz-est" id="pzest" data-n="3">
+<div class="pz-est__h"><span>Your services</span><b><output id="pzn">3</output> <em>repos</em></b></div>
+<input aria-label="Number of services" class="pz-est__r" id="pzr" max="10" min="1" step="1" type="range" value="3"/>
+<div class="pz-est__s" aria-hidden="true"><i><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3v12M18 9a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM6 21a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM18 9a9 9 0 0 1-9 9"/></svg></i><i><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3v12M18 9a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM6 21a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM18 9a9 9 0 0 1-9 9"/></svg></i><i><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3v12M18 9a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM6 21a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM18 9a9 9 0 0 1-9 9"/></svg></i><i><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3v12M18 9a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM6 21a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM18 9a9 9 0 0 1-9 9"/></svg></i><i><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3v12M18 9a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM6 21a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM18 9a9 9 0 0 1-9 9"/></svg></i><i><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3v12M18 9a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM6 21a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM18 9a9 9 0 0 1-9 9"/></svg></i><i><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3v12M18 9a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM6 21a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM18 9a9 9 0 0 1-9 9"/></svg></i><i><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3v12M18 9a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM6 21a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM18 9a9 9 0 0 1-9 9"/></svg></i><i><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3v12M18 9a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM6 21a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM18 9a9 9 0 0 1-9 9"/></svg></i><i><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3v12M18 9a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM6 21a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM18 9a9 9 0 0 1-9 9"/></svg></i></div>
+<div class="pz-est__u"><span class="pz-est__av"><img alt="" src="assets/av/maya.jpg"/><img alt="" src="assets/av/priya.jpg"/><img alt="" src="assets/av/tl.jpg"/><i>+</i></span><p><b>Unlimited users</b><span>Everyone on your team, at no extra cost</span></p></div>
+<div class="pz-est__f"><div><span>Recommended plan</span><b id="pzp">Growth</b></div><div class="pz-est__pr"><b id="pzt">$597</b><span id="pzu">/ month, billed annually</span></div></div>
+</div></div>
 </div>
 </section>
-<section class="pz-plans">
+<section class="pz-plans" id="plans">
 <div class="ps-w">
 <div class="pz-panel"><div class="pz-bill"><p>Prices in USD. Annual billing saves 20%.</p>
 <div aria-label="Billing period" class="pz-tg" role="group"><button aria-pressed="false" data-bill="m" type="button">Monthly</button><button aria-pressed="true" data-bill="a" type="button">Annual <em>Save 20%</em></button></div></div>
