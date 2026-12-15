@@ -328,3 +328,5 @@ html[data-hero="37"] .hero .chips .chip,html[data-hero="37"] .hero .wrap>.hx-int
 @media (max-width:900px){.hk-dp.hk-dp--n{display:none}}
 /* v664 (Partha): right side = ONE clear node card, ~70% on the page, its outer ~30% fading into the background (no blur) */
 .hk-nodes .hx-side .hk-node.hk-rc{-webkit-mask-image:linear-gradient(90deg,#000 42%,transparent 72%);mask-image:linear-gradient(90deg,#000 42%,transparent 72%)}
+/* v665 (Partha): left side = only three node cards (1st runs off-screen, 2nd fully on, 3rd partly off); every card fades out over its outer ~40% */
+.hk-nodes .hx-side .hk-node.hk-lc{-webkit-mask-image:linear-gradient(270deg,#000 52%,transparent 100%);mask-image:linear-gradient(270deg,#000 52%,transparent 100%)}
