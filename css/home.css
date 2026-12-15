@@ -2733,3 +2733,11 @@ section.dark,section.x-dark,footer.dark,.ps5 .ps-def,.ps5 .ps-proof,.ps5 .ps-und
 .nav .mega.m1:not(.m5) .mg.mx{grid-template-columns:minmax(0,1fr) clamp(320px,26vw,400px)!important}
 .nav .mega.m1:not(.m5) .mcols{grid-template-columns:minmax(0,5fr) minmax(220px,2fr)!important}
 }
+/* v588 (Partha): more breathing room between items in the Platform list and the integrations */
+@media (min-width:901px){
+.nav .mega .mpf>a,.nav .mega .mcol--int a.mlg{padding-top:13px!important;padding-bottom:13px!important}
+.nav .mega .mpf{row-gap:6px;column-gap:clamp(24px,3vw,56px)!important}
+.nav .mega .mcol--int{row-gap:6px!important;column-gap:clamp(24px,3vw,56px)!important}
+.nav .mega .mcol--int a.mall{margin-top:10px!important}
+.nav .mega.m1:not(.m5) .mcols{column-gap:clamp(32px,4vw,72px)!important}
+}

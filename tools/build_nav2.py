@@ -12,7 +12,7 @@ CHECK=IC.format('<circle cx="12" cy="12" r="9"></circle><path d="m8.5 12.5 2.5 2
 JOBS=['Plan &amp; specify','Forward engineering','Quality engineering','Security &amp; compliance','Modernisation &amp; migration','Fleet operations','Run &amp; operate','Architecture &amp; code reviews']
 STAGES=['Plan','Build','Assure','Secure','Modernise','Scale','Run','Assess']
 def win(title,body,cls=''):
-    return (f'<div class="mfp mwn{cls}"><div class="mwn__bar"><i></i><i></i><i></i><span>{title}</span></div>'
+    return (f'<div class="mfp mwn{cls}"><div class="mwn__bar"><i></i><i></i><i></i>'+(f'<span>{title}</span>' if title else '')+'</div>'
             f'<div class="mwn__b">{body}</div></div>')
 def fix(s):
     if 'mcol--pf' in s or '<header class="nav"' not in s: return s,0
@@ -31,7 +31,7 @@ def fix(s):
         icons=re.findall(r'<svg.*?</svg>',m.group(1),flags=re.S)
         rows=''.join(f'<p>{icons[i] if i<len(icons) else ""}<em>{STAGES[i]}</em><b>{JOBS[i]}</b></p>' for i in range(8))
         body=f'<div class="mwn__l">{rows}{rows}</div>'
-        s=s[:m.start()]+win('Workflow templates',body,' mwn--sol')+s[m.end():];n+=1
+        s=s[:m.start()]+win('',body,' mwn--sol')+s[m.end():];n+=1
     # 3. Why Revolte card: the three-step promise as a run
     m=re.search(r'<div class="mfp plate p-steel"><div class="mquote">Your people decide\. Revolte does the work\. Your people sign off\.</div></div>',s)
     if m:
