@@ -347,3 +347,5 @@ body section.pov{padding-top:64px!important;padding-bottom:64px!important}
 .nav .wrap{padding-left:max(var(--gut),env(safe-area-inset-left))!important;padding-right:max(var(--gut),env(safe-area-inset-right))!important}
 footer .legal{padding-bottom:env(safe-area-inset-bottom,0px)}
 }
+/* v649: real product film is 16:9, keep its shape on phones */
+#film.fvid{aspect-ratio:16/9!important}
