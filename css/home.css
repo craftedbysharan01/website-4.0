@@ -3259,3 +3259,8 @@ section.pov .more{color:#0a0a0b!important}
 .hero .prompt .phint kbd{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.14);color:rgba(255,255,255,.7)}
 .hero .prompt .psend,.hero .prompt .psend.btn-red{background:rgba(255,255,255,.1)!important;color:rgba(255,255,255,.55)!important}
 .hero .prompt:has(.pin.typed) .psend,.hero .prompt:has(.pin:not(:placeholder-shown)) .psend,.hero .prompt .psend:hover{background:#fff!important;color:#0a0a0b!important}
+/* v676 (Partha): lift title and prompt; tighter gap between the intro pill and the headline */
+.hero{padding-top:108px!important}
+.hero .hx-intro{margin-bottom:10px!important}
+.hero h1{margin-top:0!important}
+@media (max-width:700px){.hero{padding-top:92px!important}.hero .hx-intro{margin-bottom:8px!important}}
