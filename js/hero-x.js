@@ -3,7 +3,7 @@
    pause when the hero is off screen and draw a single still frame under prefers-reduced-motion.
    Remove this file and css/hero-x.css's unused concepts once one is chosen. */
 (function(){
- var N={0:'Current',2:'Paper',11:'Image',21:'Product',22:'Split',23:'Blueprint',24:'Statement'},K=[0,2,11,21,22,23,24]; /* v598 (Partha): Drift and concepts 3-10 removed for good; new variations get new ids */
+ var N={0:'Current',2:'Paper',11:'Image',31:'Noir',32:'Grid',33:'Canvas',34:'Horizon',35:'Colour field',36:'Lines',37:'Daylight'},K=[0,2,11,31,32,33,34,35,36,37]; /* v598 (Partha): Drift and concepts 3-10 removed for good; new variations get new ids */
  var hero=document.querySelector('.hero'),bg=hero&&hero.querySelector('.bg');if(!bg)return;
  var RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
  var stage=null,stop=null,cur=2,vis=true;
@@ -58,21 +58,16 @@
    rows.forEach(function(r,k){r.classList.toggle('is-done',k<i);r.classList.toggle('is-on',k===i)});i++},ms);return function(){clearInterval(t)}}
  // 11 Image: one photo behind the current layout (swap the file to change it)
  C[11]=function(st){st.classList.add('hx-pho');st.append(el('im'),el('sc'));return fitTo(st)};
- // 21 Product: centred message, the product window rises from the bottom edge
- C[21]=function(st){var f=fitTo(st),src=document.querySelector('.mfeat .mfv svg');
-  var w=add('hx-pw','<div class="hx-pw__b"><i></i><i></i><i></i><span>'+(document.querySelector('#run .mono')||{}).textContent+'</span></div><div class="hx-pw__c"></div>');
-  if(src){var c=src.cloneNode(true);c.removeAttribute('width');c.removeAttribute('height');w.querySelector('.hx-pw__c').appendChild(c)}
-  return function(){f();w.remove()}};
- // 22 Split: message and prompt left, a run on the right
- C[22]=function(st){var f=fitTo(st),S=steps();
-  var w=add('hx-run','<div class="hx-pw__b"><i></i><i></i><i></i><span>'+(document.querySelector('#run .mono')||{}).textContent+'</span></div><ol>'+S.map(function(x){return '<li><em>'+x.n+'</em><div><b>'+x.t+'</b><p>'+x.d+'</p></div><u>'+CK+'</u></li>'}).join('')+'</ol>');
-  var c=cycle([].slice.call(w.querySelectorAll('li')),1400);return function(){f();c();w.remove()}};
- // 23 Blueprint: light, ruled grid; message, prompt and the five steps each in a cell
- C[23]=function(st){var f=fitTo(st),l=light(true),S=steps();
-  var w=add('hx-bp','<ol>'+S.map(function(x){return '<li><em>'+x.n+'</em><b>'+x.t+'</b><p>'+x.d+'</p></li>'}).join('')+'</ol>');
-  var c=cycle([].slice.call(w.querySelectorAll('li')),1600);return function(){f();l();c();w.remove()}};
- // 24 Statement: the headline as the picture, prompt docked beneath
- C[24]=function(st){return fitTo(st)};
+ // v608 (Partha): BACKGROUND variations only; the layout never changes. Each is a different thing a hero background can be.
+ function simple(cls,html,isLight){return function(st){st.classList.add(cls);if(html)st.innerHTML=html;var f=fitTo(st),l=isLight?light(true):null;return function(){f();l&&l()}}}
+ C[31]=simple('hx-noir','<i class="g"></i>');                         // material: black, grey light, grain
+ C[32]=simple('hx-grid','<i class="l"></i><i class="c c1"></i><i class="c c2"></i><i class="c c3"></i><i class="c c4"></i>'); // structure: ruled grid
+ C[33]=function(st){st.classList.add('hx-cv');var f=fitTo(st),src=document.querySelector('.mfeat .mfv svg'); // product: the workflow canvas
+  if(src){['s sl','s sr'].forEach(function(k){var d=el(k),c=src.cloneNode(true);c.removeAttribute('width');c.removeAttribute('height');d.appendChild(c);st.appendChild(d)})}return f};
+ C[34]=simple('hx-hz','<i class="o"></i><i class="g"></i>');           // light: a horizon arc
+ C[35]=simple('hx-cf','<i class="im"></i><i class="g"></i>');          // colour: grainy colour field
+ C[36]=simple('hx-ln','<i class="d"></i>',true);                       // drawing: line illustration on light
+ C[37]=simple('hx-day','<i class="im"></i>',true);                     // light theme photo: daylight sky
  function mount(i){if(stop){stop();stop=null}if(stage){stage.remove();stage=null}
   if(!i||!C[i])return;stage=el('hx-st');stage.setAttribute('aria-hidden','true');var f=bg.querySelector('.fade');bg.insertBefore(stage,f||null);
   stop=C[i](stage)||null}
