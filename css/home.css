@@ -3238,3 +3238,5 @@ section.pov p,section.pov .head p{color:#5d6168!important}
 section.pov .mono,section.pov .head .mono{color:#6b6f76!important}
 section.pov .thesis .side b{color:#0a0a0b!important}
 section.pov .more{color:#0a0a0b!important}
+/* v669 (Partha): no black vignette, no blur on the Operating model card texture */
+#om.p-field::before{filter:none!important;background:linear-gradient(rgba(10,10,11,.1),rgba(10,10,11,.1)),url(../assets/img/tx-context-studio.jpg) 50% 50%/cover!important}
