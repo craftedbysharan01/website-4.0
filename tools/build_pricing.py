@@ -174,7 +174,7 @@ body=f'''
 <div class="pz-est__h"><span>Repos</span><div class="pz-est__step"><button aria-label="Fewer repos" class="pz-est__b" data-d="-1" type="button"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M6 12h12"/></svg></button><b><output id="pzn">3</output></b><button aria-label="More repos" class="pz-est__b" data-d="1" type="button"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M6 12h12M12 6v12"/></svg></button></div></div>
 <input aria-label="Number of repos" class="pz-est__r" id="pzr" max="10" min="1" step="1" type="range" value="3"/>
 <div class="pz-est__sc" aria-hidden="true"><span>1 repo</span><span>10 repos</span></div>
-<div class="pz-est__f"><div class="pz-est__pr"><b id="pzt">$597</b><span id="pzu">/ month, billed annually</span></div><p class="pz-est__bd" id="pzbd">3 repos × $199</p></div>
+<div class="pz-est__f"><div class="pz-est__pr"><b id="pzt">$597</b><span id="pzu">/ month, billed annually</span></div></div>
 <div class="pz-est__u"><span class="pz-est__ui"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M16 19v-1.5a3.5 3.5 0 0 0-3.5-3.5h-5A3.5 3.5 0 0 0 4 17.5V19M10 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM20 19v-1.5a3.5 3.5 0 0 0-2.5-3.35M15.5 5.15a3 3 0 0 1 0 5.7"/></svg></span><p><b id="pzus">Unlimited users</b><span id="pzud">Everyone on your team, at no extra cost</span></p></div>
 <a class="pz-est__cta" href="#" id="pzcta">Get Started</a>
 </div>
