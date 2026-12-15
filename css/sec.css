@@ -175,3 +175,19 @@
 .asc .sc-shd__m{opacity:.55}
 .asc .sc-shd__n{fill:rgba(255,255,255,.45)}
 .asc .sc-shd__lv{fill:rgba(60,207,115,.045)}
+
+/* v572 (Partha's reference): raised shield in the Revolte tile material, dotted mark */
+.asc .sc-shd{filter:drop-shadow(0 28px 50px rgba(0,0,0,.7))}
+.asc .sc-shd__b{stroke:rgba(255,255,255,.1);stroke-width:1}
+.asc .sc-shd__g{stroke:none}
+.asc .sc-shd__p{stroke:rgba(255,255,255,.09);stroke-width:1}
+.asc .sc-shd__hi{fill:none;stroke-width:1.6}
+.asc .sc-shd__sg path{stroke-width:3!important}
+.asc .sc-shd__m{opacity:1!important}
+.asc .sc-shd__m .sc-mk0 path{fill:rgba(255,255,255,.08)!important}
+.asc .sc-shd__m .sc-mk1 path{fill:url(#sc-dot)!important;opacity:.55;transition:opacity .4s}
+.asc .sc-sh.is-all .sc-shd__m .sc-mk1 path{opacity:1}
+.asc .sc-shd__b{fill:url(#sc-rim)!important}
+.asc .sc-shd__p{fill:url(#sc-pl)!important}
+.asc .sc-shd__lv{fill:rgba(60,207,115,.03)!important}
+.asc .sc-shd__sg path{stroke-width:2.4!important}
