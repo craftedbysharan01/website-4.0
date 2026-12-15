@@ -115,7 +115,7 @@
  C[71]=function(st){var f=base(st,'hk-nodes');st.insertAdjacentHTML('afterbegin','<i class="hk-bgim"></i><i class="hk-bgsc"></i>');dots(st,[['1%','12%','19%','74%'],['82%','20%','17%','40%']]);var dq=st.querySelectorAll('.hk-dp');dq.forEach(function(d){d.classList.add('hk-dp--n')});
   var s=el('hx-side');st.appendChild(s);
   // v651: uneven, one-sided chain; left reads, right dissolves into the background (not mirrored)
-  var P=[['-72px','13%',1,.2,'hk-lc'],['5.6%','40%',.95,.2,'hk-lc'],['-46px','68%',.9,.17,'hk-lc'],['calc(100% - 140px)','31%',1,.2,'hk-rc']],N=P.map(function(p,i){var n=place(shell(),p[0],p[1]);n.style.setProperty('--s',p[2]);n.style.setProperty('--o',p[3]);if(p[4])n.classList.add(p[4]);n.style.animationDelay=(-i*2.3)+'s';s.appendChild(n);return n});
+  var P=[['-112px','13%',1,.2,'hk-lc'],['1.6%','40%',.95,.2,'hk-lc'],['8.4%','74%',.9,.17,'hk-lc'],['calc(100% - 140px)','31%',1,.2,'hk-rc']],N=P.map(function(p,i){var n=place(shell(),p[0],p[1]);n.style.setProperty('--s',p[2]);n.style.setProperty('--o',p[3]);if(p[4])n.classList.add(p[4]);n.style.animationDelay=(-i*2.3)+'s';s.appendChild(n);return n});
   var w=wires(s,[[N[0],'B',N[1],'T'],[N[1],'B',N[2],'T']],1);
   return all(f,w)};
  // v654 (Partha: 10 colour variations of the Nodes background): same Nodes hero, the texture swaps to another Platform hero texture
