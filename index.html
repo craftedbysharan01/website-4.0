@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Stack+Sans+Headline:wght@300;400&family=Geist+Mono:wght@400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/home.css?v=688">
+<link rel="stylesheet" href="css/home.css?v=689">
 <link rel="stylesheet" href="css/mobile.css">
 <link rel="stylesheet" href="css/hero-x.css?v=682">
 </head>
@@ -383,8 +383,9 @@ setInterval(step,4500)})();
 
 
 <!-- v677: static placeholder (rotating text removed) -->
-<script>/* r191 */(function(){var p=document.getElementById('pin');if(!p)return;p.addEventListener('keydown',function(e){if(e.key.length===1||e.key==='Backspace')p.classList.add('typed')});p.addEventListener('input',function(){p.classList.add('typed')});p.addEventListener('blur',function(){if(!p.value)p.classList.remove('typed')})})();</script>
+<script>/* r191 */(function(){var p=document.getElementById('pin');if(!p)return;p.addEventListener('input',function(){p.classList.add('typed')});p.addEventListener('blur',function(){if(!p.value)p.classList.remove('typed')})})();</script>
 <script src="js/mobile.js"></script>
 <script>/* v688 review switcher: Integrations card backgrounds */(function(){var c=document.querySelector(".integ-b .icard"),w=document.querySelector(".ibg-sw");if(!c||!w)return;function set(v){if(v==="1")c.removeAttribute("data-ibg");else c.setAttribute("data-ibg",v);[].forEach.call(w.children,function(b){b.setAttribute("aria-pressed",b.dataset.v===v)});try{var u=new URL(location.href);u.searchParams.set("ibg",v);history.replaceState(null,"",u)}catch(e){}}w.addEventListener("click",function(e){var b=e.target.closest("button");if(b)set(b.dataset.v)});var q=null;try{q=new URL(location.href).searchParams.get("ibg")}catch(e){}set(q&&/^[1-8]$/.test(q)?q:"1")})();</script>
+<script>/* v689: typing anywhere while the hero is in view goes straight into the prompt */(function(){var p=document.getElementById("pin");if(!p)return;document.addEventListener("keydown",function(e){if(e.defaultPrevented||e.metaKey||e.ctrlKey||e.altKey||e.key.length!==1)return;var a=document.activeElement;if(a&&(a===p||/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)||a.isContentEditable))return;if(scrollY>window.innerHeight*.6)return;p.focus({preventScroll:true})},true)})();</script>
 </body>
 </html>
