@@ -2967,3 +2967,10 @@ section.dark,section.x-dark,footer.dark,.ps5 .ps-def,.ps5 .ps-proof,.ps5 .ps-und
 .mwc__sh .sc-shd__lv,.mwc__sh .sc-shd__in,.mwc__sh .sc-shd__n{display:none}
 .mwc__sh .sc-mk0 path{fill:rgba(255,255,255,.08)}
 .mwc__sh .sc-mk1 path{fill:url(#nsc-dot)}
+/* v604 (Partha): Resources featured post = taller card, no "Blog" label, Read article button inside the card */
+.nav .mega.m3 .mrblog>.mfeat.mfblog{position:relative!important}
+.nav .mega.m3 .mrblog>.mfeat.mfblog .mfp.mbl{height:264px!important;place-items:center}
+.nav .mega.m3 .mrblog>.mfeat.mfblog .mbl__t{transform:translateY(-22px)}
+.nav .mega.m3 .mrblog>.mfeat.mfblog .mft{position:absolute!important;z-index:2;left:16px;bottom:16px;margin:0!important;padding:0!important;background:none!important;border:0!important}
+.nav .mega.m3 .mrblog>.mfeat.mfblog .mft>em{display:none!important}
+.nav .mega.m3 .mrblog>.mfeat.mfblog .mft>span{margin:0!important}
