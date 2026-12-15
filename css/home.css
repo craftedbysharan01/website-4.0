@@ -2974,3 +2974,8 @@ section.dark,section.x-dark,footer.dark,.ps5 .ps-def,.ps5 .ps-proof,.ps5 .ps-und
 .nav .mega.m3 .mrblog>.mfeat.mfblog .mft{position:absolute!important;z-index:2;left:16px;bottom:16px;margin:0!important;padding:0!important;background:none!important;border:0!important}
 .nav .mega.m3 .mrblog>.mfeat.mfblog .mft>em{display:none!important}
 .nav .mega.m3 .mrblog>.mfeat.mfblog .mft>span{margin:0!important}
+/* v605: Why Revolte cards keep their image on hover (a generic link hover rule was clearing it) */
+.nav .mega .mwy>a.mwc--startups,.nav .mega .mwy>a.mwc--startups:hover{background:#0a0a0b url(../assets/startups/bg/plat.jpg) center/cover no-repeat!important}
+.nav .mega .mwy>a.mwc--developers,.nav .mega .mwy>a.mwc--developers:hover{background:#0a0a0b url(../assets/developers/bg/quick.jpg) center/cover no-repeat!important}
+.nav .mega .mwy>a.mwc--security,.nav .mega .mwy>a.mwc--security:hover{background:#0a0a0b url(../assets/security/bg/hero-card.jpg) center/cover no-repeat!important}
+.nav .mega .mwy>a.mwc--enterprise,.nav .mega .mwy>a.mwc--enterprise:hover{background:#0a0a0b url(../assets/ent/bg/close.jpg) center/cover no-repeat!important}

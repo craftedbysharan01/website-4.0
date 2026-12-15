@@ -200,3 +200,7 @@ html[data-hero="23"] .hero,html[data-hero="23"] .hero .bg,html[data-hero="23"] .
 html[data-hero="22"] .hero .wrap>.hx-run{align-self:start!important}
 @media (min-width:1000px){html[data-hero="23"] .hero h1{padding-left:40px!important;margin:0 0 40px!important;align-self:end!important}
 html[data-hero="23"] .hero .wrap>.hx-intro{margin-bottom:60px!important}}
+/* v605 (Partha: "why is there a black gradient?"): layout variations end the hero on a clean edge; no fade-out mask, no dot or constellation texture */
+html[data-hero="11"] .hero .bg,html[data-hero="21"] .hero .bg,html[data-hero="22"] .hero .bg,html[data-hero="23"] .hero .bg,html[data-hero="24"] .hero .bg{-webkit-mask-image:none!important;mask-image:none!important;bottom:0!important;inset:0!important;height:auto!important}
+html[data-hero="11"] .hero .bg::after,html[data-hero="21"] .hero .bg::after,html[data-hero="22"] .hero .bg::after,html[data-hero="23"] .hero .bg::after,html[data-hero="24"] .hero .bg::after,html[data-hero="11"] .hero .wrap::before,html[data-hero="21"] .hero .wrap::before,html[data-hero="22"] .hero .wrap::before,html[data-hero="23"] .hero .wrap::before,html[data-hero="24"] .hero .wrap::before,html[data-hero="11"] .hero .bg .fade,html[data-hero="21"] .hero .bg .fade,html[data-hero="22"] .hero .bg .fade,html[data-hero="23"] .hero .bg .fade,html[data-hero="24"] .hero .bg .fade{display:none!important}
+html[data-hero="11"] .hero,html[data-hero="21"] .hero,html[data-hero="22"] .hero,html[data-hero="23"] .hero,html[data-hero="24"] .hero{padding-bottom:0!important}
