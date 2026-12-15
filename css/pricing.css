@@ -693,3 +693,6 @@ header.nav:not(.away)~main#p-gloss.prc .pz-tbl:not(.pz-tbl--mx) thead th{top:60p
 #p-gloss.prc .pz-hx{background-size:max(100%,1600px) clamp(400px,30vw,470px)!important}
 /* v636 (Partha): the "Outcome-based pricing" chip takes the hero's sage tone */
 #p-gloss.prc .pz-hx .pz-pill{background:rgba(236,245,241,.72)!important;border:1px solid rgba(96,140,122,.28)!important;color:#2f5a4b!important;box-shadow:0 1px 0 rgba(255,255,255,.7) inset,0 6px 18px -10px rgba(47,90,75,.35)!important;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+/* v638 (Partha): Growth top line black, not orange; hero chip without shadow */
+#p-gloss.prc .pz-card.is-hl::before{background:#0a0a0b!important}
+#p-gloss.prc .pz-hx .pz-pill{box-shadow:none!important}
