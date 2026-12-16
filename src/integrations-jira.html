@@ -1,0 +1,84 @@
+<!--
+title: Revolte for Jira: Trigger AI engineering workflows from tickets
+description: Start Revolte AI workflows from Jira status changes, and get progress, results and evidence links written back to the same issue.
+parts: css/parts-integrations.css
+photo: idp
+script: js/platform.js
+-->
+<main class="pg ax" id="p-jira">
+
+<section class="pg-hero">
+  <div class="wrap">
+    <div class="pg-hero__t"><nav aria-label="Breadcrumb" class="x-crumb"><a href="integrations.html">Integrations</a><span>›</span><span>Jira</span></nav><h1 class="x-h1eb">Jira integration · AI workflows triggered from Jira</h1><p class="x-dh1">Move a ticket. Start the work<span class="fs">.</span></p><p class="pg-lede">With Revolte connected, a Jira status change can start a workflow: refine an epic, build a story, fix a defect. Progress and results come back to the same issue, with links to the evidence, so nobody has to leave Jira to follow the work.</p><div class="pg-ctas"><a class="btn btn-ink" href="#">Start free {{AR}}</a><a class="btn btn-ghost" href="integrations.html">Back to all integrations </a></div></div>
+    <div class="pg-hero__v"><div class="a-sf"><div class="a-sfh"><span>PAY-412 · Story</span><span class="a-st a-ok">In review</span></div><div class="a-sfb"><span class="a-lab">Comment from Revolte</span><p style="margin-top:8px;font-size:14.5px">Pull request #1182 opened: 18 new tests, all checks passing, 3 consumers verified. One open question on partial-capture refunds. <u>View evidence</u></p></div></div><p class="a-illu">Illustrative comment.</p></div>
+  </div>
+</section>
+
+<section class="pg-sec pg-paper x-after"><div class="wrap"><div class="a-defq"><h2>How does Revolte work with Jira?</h2><p>Revolte connects to Jira so that ticket changes can start AI workflows, such as a story moving to Ready or a defect being assigned. It reads the ticket and its context, then writes progress, results and evidence links back to the same issue, so the team follows the work where it already lives.</p></div></div></section>
+
+<section class="pg-sec pg-paper"><div class="wrap">
+
+<span class="mono pg-eb">Status changes that start work</span>
+<h2>Your workflow already has the triggers.</h2>
+<div class="a-scroll"><table class="a-src a-stack" style="margin-top:28px">
+<thead><tr><th>When a ticket…</th><th>Revolte starts</th><th>And writes back</th></tr></thead>
+<tbody>
+<tr><td data-l="When">Epic reaches Ready for refinement</td><td data-l="Starts">Requirement grooming</td><td data-l="Writes">Stories with acceptance criteria and linked components, after approval</td></tr>
+<tr><td data-l="When">Story reaches Ready for development</td><td data-l="Starts">Full stack feature development</td><td data-l="Writes">A pull request link, test results and open questions</td></tr>
+<tr><td data-l="When">Defect is assigned</td><td data-l="Starts">Triage and defect resolution</td><td data-l="Writes">Reproduction result, root cause and the fix pull request</td></tr>
+<tr><td data-l="When">Support ticket is assigned</td><td data-l="Starts">Production support</td><td data-l="Writes">A resolution record, or an escalation with context</td></tr>
+<tr><td data-l="When">Ticket on an API or data component</td><td data-l="Starts">API or data pipeline development</td><td data-l="Writes">Consumer impact and verification results</td></tr>
+</tbody>
+</table></div>
+<p class="a-illu">Example mapping. You choose which statuses and projects trigger which workflows.</p>
+</div></section>
+
+<section class="pg-sec"><div class="wrap">
+
+<div class="a-split">
+<div><span class="mono pg-eb">Written back to the issue</span><h2>Follow the work without leaving Jira.</h2>
+<ul class="a-plist" style="margin-top:24px">
+<li><b>Progress comments</b><span>When a run starts, waits for approval and finishes.</span></li>
+<li><b>Status updates</b><span>The ticket moves as the work moves, as you configure. </span></li>
+<li><b>Evidence links</b><span>Pull requests, test results and run records, one click away.</span></li>
+<li><b>Questions, not guesses</b><span>Anything unclear comes back as a comment for the ticket owner.</span></li>
+</ul></div>
+<div class="a-sf"><div class="a-sfh"><span>PAY-412 · activity</span><span>Today</span></div><ul class="a-tline">
+<li><span class="a-tm">09:12</span><span>Status → Ready for development</span><span></span></li>
+<li><span class="a-tm">09:13</span><span>Revolte: Story to PR started. Plan ready for approval</span><span></span></li>
+<li><span class="a-tm">09:31</span><span>Plan approved by tech lead</span><span class="a-ap">Approved</span></li>
+<li><span class="a-tm">13:40</span><span>Revolte: PR #1182 opened · evidence linked · 1 open question</span><span></span></li>
+<li><span class="a-tm">13:41</span><span>Status → In review</span><span></span></li>
+</ul></div>
+</div>
+<p class="a-illu">Illustrative activity.</p>
+</div></section>
+
+<section class="pg-sec pg-paper"><div class="wrap">
+<span class="mono pg-eb">Access</span>
+<h2>What Revolte reads and writes in Jira.</h2>
+<div class="a-bounds" style="margin-top:28px"><div><span class="a-lab">Reads</span><ul><li>Issues, epics and their fields</li><li>Status and components</li><li>Linked designs and pull requests</li></ul></div><div><span class="a-lab">Writes</span><ul><li>Comments with evidence links</li><li>Status updates you configure</li><li>New stories, after approval</li></ul></div><div><span class="a-lab">Can start a workflow</span><ul><li>Status changes you choose, per project</li></ul><p class="a-sm a-mut" style="margin-top:12px">Writes made by: A bot identity scoped to the run</p></div></div>
+<p class="a-illu">Draft scopes from the integration registry. </p>
+</div></section>
+
+<section class="faq pg-faq" id="faq">
+  <div class="wrap g">
+    <div class="l rv"><span class="mono">FAQ</span><h2>Questions about Jira.</h2></div>
+    <div class="pg-qs rv">
+      {{Q|Which Jira editions are supported?|Jira Cloud is supported. Ask us about Jira Data Center.}}
+      {{Q|Can we choose which projects Revolte sees?|Yes. Connect only the projects you want, and choose which statuses start which workflows.}}
+      {{Q|We use Linear, not Jira. Can we still use Revolte?|Yes. Linear and other trackers connect through MCP.}}
+      {{Q|Will Revolte create tickets on its own?|Only where a workflow is designed to, such as stories from requirement grooming, and only after a person approves them.}}
+    </div>
+  </div>
+</section>
+
+<section class="close pg-close">
+  <div class="wrap">
+    <h2 class="rv">Move your first ticket. Watch it get built<span class="fs">.</span></h2>
+    <div class="pg-ctas pg-ctas--c rv"><a class="btn btn-white" href="#">Start free {{AR}}</a><a class="btn btn-ghost" href="integrations-figma.html">See Figma </a></div>
+  </div>
+</section>
+
+</main>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "name": "Revolte for Jira: Trigger AI engineering workflows from tickets", "url": "https://revolte.ai/integrations/jira", "description": "Start Revolte AI workflows from Jira status changes, and get progress, results and evidence links written back to the same issue.", "about": [{"@type": "SoftwareApplication", "name": "Revolte", "applicationCategory": "DeveloperApplication"}, {"@type": "Thing", "name": "Jira"}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://revolte.ai/"}, {"@type": "ListItem", "position": 2, "name": "Integrations", "item": "https://revolte.ai/integrations"}, {"@type": "ListItem", "position": 3, "name": "Jira", "item": "https://revolte.ai/integrations/jira"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How does Revolte work with Jira?", "acceptedAnswer": {"@type": "Answer", "text": "Revolte connects to Jira so that ticket changes can start AI workflows, such as a story moving to Ready or a defect being assigned. It reads the ticket and its context, then writes progress, results and evidence links back to the same issue, so the team follows the work where it already lives."}}, {"@type": "Question", "name": "Which Jira editions are supported?", "acceptedAnswer": {"@type": "Answer", "text": "Jira Cloud is supported. Ask us about Jira Data Center."}}, {"@type": "Question", "name": "Can we choose which projects Revolte sees?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Connect only the projects you want, and choose which statuses start which workflows."}}, {"@type": "Question", "name": "We use Linear, not Jira. Can we still use Revolte?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Linear and other trackers connect through MCP."}}, {"@type": "Question", "name": "Will Revolte create tickets on its own?", "acceptedAnswer": {"@type": "Answer", "text": "Only where a workflow is designed to, such as stories from requirement grooming, and only after a person approves them."}}]}]}</script>

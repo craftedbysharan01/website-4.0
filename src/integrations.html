@@ -1,0 +1,97 @@
+<!--
+title: Integrations: GitHub, Jira, Figma, AWS, Google Cloud and MCP | Revolte
+description: Revolte connects natively to GitHub, Jira and Figma, runs in your AWS or Google Cloud account, and connects any other tool through MCP, with least-privilege access.
+parts: css/parts-integrations.css
+photo: integrations
+script: js/platform.js
+-->
+<main class="pg ax" id="p-integrations">
+
+<section class="pg-hero">
+  <div class="wrap">
+    <div class="pg-hero__t"><nav aria-label="Breadcrumb" class="x-crumb"><a href="integrations.html">Home</a><span>›</span><span>Integrations</span></nav><h1 class="x-h1eb">Integrations · Connect Revolte to GitHub, Jira, Figma, AWS, Google Cloud and any tool via MCP</h1><p class="x-dh1">Works with the tools you already run<span class="fs">.</span></p><p class="pg-lede">No migration and no new inbox. Revolte reads what each run needs from your existing tools and delivers its work back into them, as pull requests, comments and tickets your team already reviews.</p><div class="pg-ctas"><a class="btn btn-ink" href="#">Start free {{AR}}</a><a class="btn btn-ghost" href="#int-find">Check your stack </a></div></div>
+    <div class="pg-hero__v"><div class="a-sf"><div class="a-sfh"><span>Connections · Acme Corp</span><span>7 connected</span></div><div class="a-sfb a-ans">
+<div><span class="a-lab">Native</span>GitHub · Jira · Figma</div><div><span class="a-lab">Cloud</span>AWS (BYOC) · Google Cloud</div><div><span class="a-lab">Through MCP</span>Datadog · Slack · internal deploy API</div></div></div><p class="a-illu">Illustrative example.</p></div>
+  </div>
+</section>
+
+<section class="pg-sec pg-paper x-after"><div class="wrap"><div class="a-defq"><h2>How does Revolte integrate with existing tools?</h2><p>Revolte connects natively to GitHub, Jira and Figma, to AWS and Google Cloud for deployment and cloud workflows, and to any other tool through MCP (the Model Context Protocol). It reads what a run needs from these tools and writes results back where your team already works, as pull requests, comments and tickets.</p></div></div></section>
+
+<section class="pg-sec pg-paper" id="int-find"><div class="wrap">
+
+<span class="mono pg-eb">Check your stack</span>
+<h2>Pick what you use. See how it connects.</h2>
+<div class="a-tabset"><div aria-label="Tool categories" class="a-tabs" role="tablist"><button aria-selected="true" role="tab">Code and CI</button><button aria-selected="false" role="tab">Tickets</button><button aria-selected="false" role="tab">Design</button><button aria-selected="false" role="tab">Cloud</button><button aria-selected="false" role="tab">Observability and incidents</button><button aria-selected="false" role="tab">Chat</button><button aria-selected="false" role="tab">Internal tools</button></div>
+<div class="a-tp a-on" role="tabpanel"><div class="a-ctx2"><div><span class="a-lab">Native</span><h3 style="font-size:26px;font-weight:400;margin-top:6px">GitHub</h3><p class="a-mut" style="margin-top:6px">Repositories, branches, pull requests and checks. Every code change arrives as a pull request.</p><a class="a-doc" href="integrations-github.html">How Revolte works with GitHub →</a></div><div><span class="a-lab">Other CI tools</span><p style="margin-top:6px">Connect through MCP to read build results and trigger pipelines. </p><a class="a-doc" href="integrations-mcp.html">MCP connections →</a></div></div></div>
+<div class="a-tp" role="tabpanel"><div class="a-ctx2"><div><span class="a-lab">Native</span><h3 style="font-size:26px;font-weight:400;margin-top:6px">Jira</h3><p class="a-mut" style="margin-top:6px">Status changes start workflows, and results are written back to the issue.</p><a class="a-doc" href="integrations-jira.html">How Revolte works with Jira →</a></div><div><span class="a-lab">Other trackers, such as Linear</span><p style="margin-top:6px">Connect through MCP to read issues and post updates.</p><a class="a-doc" href="integrations-mcp.html">MCP connections →</a></div></div></div>
+<div class="a-tp" role="tabpanel"><div class="a-ctx2"><div><span class="a-lab">Native</span><h3 style="font-size:26px;font-weight:400;margin-top:6px">Figma</h3><p class="a-mut" style="margin-top:6px">Read-only. Linked frames become context for stories and interface code.</p><a class="a-doc" href="integrations-figma.html">How Revolte uses Figma →</a></div><div></div></div></div>
+<div class="a-tp" role="tabpanel"><div class="a-ctx2"><div><span class="a-lab">Cloud</span><h3 style="font-size:26px;font-weight:400;margin-top:6px">AWS</h3><p class="a-mut" style="margin-top:6px">Run Revolte in your account, review against Well-Architected, find savings.</p><a class="a-doc" href="integrations-aws.html">Revolte on AWS →</a></div><div><span class="a-lab">Cloud</span><h3 style="font-size:26px;font-weight:400;margin-top:6px">Google Cloud</h3><p class="a-mut" style="margin-top:6px">Run Revolte in your project, find and verify savings, test resilience.</p><a class="a-doc" href="integrations-google-cloud.html">Revolte on Google Cloud →</a></div></div></div>
+<div class="a-tp" role="tabpanel"><div class="a-ctx2"><div><span class="a-lab">Through MCP, such as Datadog or ServiceNow</span><p style="margin-top:6px">Pull alerts, traces and logs into incident and support runs, and record notes and change records where you allow it.</p><a class="a-doc" href="integrations-mcp.html">MCP connections →</a></div><div></div></div></div>
+<div class="a-tp" role="tabpanel"><div class="a-ctx2"><div><span class="a-lab">Through MCP, such as Slack</span><p style="margin-top:6px">Keep teams in the loop: progress and approval requests land in the channels you choose.</p><a class="a-doc" href="integrations-mcp.html">MCP connections →</a></div><div></div></div></div>
+<div class="a-tp" role="tabpanel"><div class="a-ctx2"><div><span class="a-lab">Through MCP</span><p style="margin-top:6px">Expose an internal API, such as a deploy service or a feature-flag system, as an MCP server. Workflows can then use it, within the scope you set.</p><a class="a-doc" href="integrations-mcp.html">MCP connections →</a></div><div></div></div></div>
+</div>
+</div></section>
+
+<section class="pg-sec"><div class="wrap">
+
+<span class="mono pg-eb">Three ways to connect</span>
+<h2>Native where it matters most. Open to everything else.</h2>
+<div class="a-ways">
+<div><span class="a-lab">Native</span><h3 style="margin-top:8px">GitHub, Jira, Figma</h3><p>Built into the platform: install once, choose what Revolte can see, and workflows use them out of the box.</p><span class="a-best"><a href="integrations-github.html">GitHub</a> · <a href="integrations-jira.html">Jira</a> · <a href="integrations-figma.html">Figma</a></span></div>
+<div><span class="a-lab">Cloud</span><h3 style="margin-top:8px">AWS, Google Cloud</h3><p>Run Revolte inside your own account, and let cloud workflows read your estate to review, optimise and test it.</p><span class="a-best"><a href="integrations-aws.html">AWS</a> · <a href="integrations-google-cloud.html">Google Cloud</a></span></div>
+<div><span class="a-lab">MCP</span><h3 style="margin-top:8px">Everything else</h3><p>Observability, chat, other trackers, ITSM and your internal tools, connected through the Model Context Protocol.</p><span class="a-best"><a href="integrations-mcp.html">How MCP connections work</a></span></div>
+</div>
+</div></section>
+
+<section class="pg-sec dark"><div class="wrap">
+
+<span class="mono pg-eb">Access principles</span>
+<h2>Every connection gets the least access it needs.</h2>
+<div class="a-secgrid">
+<div><span class="a-cat">Scope</span><h3>You choose what's visible</h3><p>Pick the repositories, projects and accounts Revolte can see. Nothing else is read.</p></div>
+<div><span class="a-cat">Scope</span><h3>Read-only by default</h3><p>Wherever a tool allows it, connections start read-only. Writes are opt-in.</p></div>
+<div><span class="a-cat">Identity</span><h3>Writes by a scoped identity </h3><p>Changes are made by a bot identity limited to the run, never by a shared admin token.</p></div>
+<div><span class="a-cat">Control</span><h3>Revocable at any time </h3><p>Disconnect a tool and Revolte loses access to it immediately.</p></div>
+<div><span class="a-cat">Record</span><h3>Every call on record</h3><p>Each read and write a run makes is logged in its audit trail.</p></div>
+<div><span class="a-cat">Review</span><h3>Scopes listed up front </h3><p>Each integration publishes the scopes it requests, so security can review before you connect.</p></div>
+</div>
+</div></section>
+
+<section class="pg-sec pg-paper"><div class="wrap">
+
+<span class="mono pg-eb">In a run</span>
+<h2>What each connection does, at a glance.</h2>
+<div class="a-scroll"><table class="a-src a-stack" style="margin-top:28px">
+<thead><tr><th>Tool</th><th>Starts workflows</th><th>Revolte reads</th><th>Revolte writes</th></tr></thead>
+<tbody>
+<tr><td data-l="Tool">GitHub</td><td data-l="Starts">Scheduled and on-demand runs on chosen repositories</td><td data-l="Reads">Code, branches, pull requests, checks</td><td data-l="Writes">Branches, draft pull requests, comments</td></tr>
+<tr><td data-l="Tool">Jira</td><td data-l="Starts">Status changes, such as Ready or assigned</td><td data-l="Reads">Issues, epics, fields, components</td><td data-l="Writes">Comments, status updates, new stories (on approval)</td></tr>
+<tr><td data-l="Tool">Figma</td><td data-l="Starts">None</td><td data-l="Reads">Linked frames and specs</td><td data-l="Writes">Nothing</td></tr>
+<tr><td data-l="Tool">AWS and Google Cloud</td><td data-l="Starts">Cost anomalies, schedules</td><td data-l="Reads">Inventory, configuration, utilisation</td><td data-l="Writes">Infrastructure changes as pull requests, applied on approval</td></tr>
+<tr><td data-l="Tool">MCP tools</td><td data-l="Starts">Alerts and events, where the tool supports it</td><td data-l="Reads">What the workflow declares</td><td data-l="Writes">Only actions on the workflow's allowlist</td></tr>
+</tbody>
+</table></div>
+<p class="a-illu">Draft summary. </p>
+</div></section>
+
+<section class="faq pg-faq" id="faq">
+  <div class="wrap g">
+    <div class="l rv"><span class="mono">FAQ</span><h2>Questions about integrations.</h2></div>
+    <div class="pg-qs rv">
+      {{Q|Do we have to move our repositories or pipelines?|No. Revolte works with the tools where your code, tickets and designs already live, and delivers results back into them.}}
+      {{Q|Is Revolte a GitHub App or a token-based integration?|Connect your GitHub organisation and choose the repositories Revolte can see. Engineering can confirm the exact mechanism and scopes.}}
+      {{Q|Our tool isn't listed. Can we still use it?|Very likely. Any tool with an MCP server can be connected, including your own internal systems.}}
+      {{Q|Can we limit what Revolte can see?|Yes. You choose the repositories, projects and accounts for each connection, and workflows only use what they declare.}}
+    </div>
+  </div>
+</section>
+
+<section class="close pg-close">
+  <div class="wrap">
+    <h2 class="rv">Connect your first repository in minutes<span class="fs">.</span></h2>
+    <div class="pg-ctas pg-ctas--c rv"><a class="btn btn-white" href="#">Start free {{AR}}</a><a class="btn btn-ghost" href="integrations-mcp.html">How MCP works </a></div>
+  </div>
+</section>
+
+</main>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "CollectionPage", "name": "Revolte integrations", "url": "https://revolte.ai/integrations", "description": "Revolte connects natively to GitHub, Jira and Figma, to AWS and Google Cloud for deployment and cloud workflows, and to any other tool through MCP (the Model Context Protocol). It reads what a run needs from these tools and writes results back where your team already works, as pull requests, comments and tickets."}, {"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "GitHub", "url": "https://revolte.ai/integrations/github"}, {"@type": "ListItem", "position": 2, "name": "Jira", "url": "https://revolte.ai/integrations/jira"}, {"@type": "ListItem", "position": 3, "name": "Figma", "url": "https://revolte.ai/integrations/figma"}, {"@type": "ListItem", "position": 4, "name": "AWS", "url": "https://revolte.ai/integrations/aws"}, {"@type": "ListItem", "position": 5, "name": "Google Cloud", "url": "https://revolte.ai/integrations/google-cloud"}, {"@type": "ListItem", "position": 6, "name": "MCP connections", "url": "https://revolte.ai/integrations/mcp"}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://revolte.ai/"}, {"@type": "ListItem", "position": 2, "name": "Integrations", "item": "https://revolte.ai/integrations"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How does Revolte integrate with existing tools?", "acceptedAnswer": {"@type": "Answer", "text": "Revolte connects natively to GitHub, Jira and Figma, to AWS and Google Cloud for deployment and cloud workflows, and to any other tool through MCP (the Model Context Protocol). It reads what a run needs from these tools and writes results back where your team already works, as pull requests, comments and tickets."}}, {"@type": "Question", "name": "Do we have to move our repositories or pipelines?", "acceptedAnswer": {"@type": "Answer", "text": "No. Revolte works with the tools where your code, tickets and designs already live, and delivers results back into them."}}, {"@type": "Question", "name": "Is Revolte a GitHub App or a token-based integration?", "acceptedAnswer": {"@type": "Answer", "text": "Connect your GitHub organisation and choose the repositories Revolte can see. Engineering can confirm the exact mechanism and scopes."}}, {"@type": "Question", "name": "Our tool isn't listed. Can we still use it?", "acceptedAnswer": {"@type": "Answer", "text": "Very likely. Any tool with an MCP server can be connected, including your own internal systems."}}, {"@type": "Question", "name": "Can we limit what Revolte can see?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. You choose the repositories, projects and accounts for each connection, and workflows only use what they declare."}}]}]}</script>

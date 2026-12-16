@@ -1,0 +1,205 @@
+/* Why Revolte for startups (tools/build_startups.py). Builds on aud.css + ent.css (main has .aud .aent .ast).
+   Backgrounds: assets/startups/bg only (calm Platform-overview-style fields, no orange or red). */
+.ast{--st-line:rgba(255,255,255,.1);--st-mu:rgba(255,255,255,.62)}
+
+/* ---------- hero: copy left, the "This week" screen right, customer logos at the foot ---------- */
+.ast .st-hero{padding:clamp(150px,13.5vw,210px) 0 0!important;background:#0a0a0b}
+.ast .st-hero__g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.04fr);gap:clamp(40px,5vw,88px);align-items:center}
+.ast .st-hero .en-h1{font-size:clamp(44px,5.3vw,84px);max-width:11ch;margin-top:0}
+.ast .st-hero .en-lede{max-width:560px}
+.ast .st-trust{list-style:none;margin:36px 0 0;padding:22px 0 0;border-top:1px solid var(--st-line);display:flex;flex-wrap:wrap;gap:12px 26px}
+.ast .st-trust li{display:flex;align-items:center;gap:9px;font-size:13.5px;color:var(--st-mu)}
+.ast .st-trust .i{width:16px;height:16px;color:#3ccf73;stroke-width:2}
+.ast .st-trust li:last-child .i{color:rgba(255,255,255,.7)}
+.ast .st-trust .bl-seal,.ast .st-trust img,.ast .st-trust svg:not(.i){height:26px;width:auto}
+.ast .st-weekf{margin:0;padding:clamp(22px,3vw,48px)}
+.ast .st-weekf>.x-ph{position:absolute;inset:0;z-index:0;background-size:cover;background-position:center}
+.ast .st-week ul,.ast .st-ev ul{list-style:none;margin:0;padding:6px 0}
+.ast .st-week li,.ast .st-ev li{display:grid;grid-template-columns:32px 92px minmax(0,1fr) auto;align-items:center;gap:14px;padding:14px 18px;border-top:1px solid rgba(255,255,255,.07)}
+.ast .st-week li:first-child,.ast .st-ev li:first-child{border-top:0}
+.ast .st-week .ic,.ast .st-ev .ic{width:32px;height:32px;border-radius:8px;background:rgba(255,255,255,.06);display:grid;place-items:center}
+.ast .st-week .ic .i,.ast .st-ev .ic .i{width:16px;height:16px;color:#fff}
+.ast .st-week .k,.ast .st-ev .k{font:500 10.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.5)}
+.ast .st-week .t{display:flex;flex-direction:column;gap:3px;min-width:0}
+.ast .st-week .t b{font-weight:500;font-size:14.5px;color:#fff}
+.ast .st-week .t small{font-size:12.5px;color:rgba(255,255,255,.55)}
+.ast .st-week li.is-rev{background:rgba(255,255,255,.035)}
+.ast .st-week .rv-btn,.ast .st-ev .rv-btn{display:inline-flex;align-items:center;height:30px;padding:0 14px;border-radius:7px;font-size:12.5px;white-space:nowrap}
+.ast .st-week .rv-btn.pri{background:#fff;color:#0a0a0b;font-weight:500}
+.ast .st-logos{margin-top:clamp(72px,7vw,112px);border-top:1px solid var(--st-line);padding:clamp(36px,4vw,56px) 0!important;background:transparent}
+
+/* ---------- short answer statement ---------- */
+
+/* ---------- what Revolte covers: four cards ---------- */
+.ast .st-cvs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:clamp(36px,4vw,56px)}
+.ast .st-cv{border:1px solid var(--ps-line);border-radius:10px;overflow:hidden;background:#fff;display:flex;flex-direction:column}
+.ast .st-cv__v{position:relative;height:210px;background-size:cover;background-position:center;padding:20px;display:flex;flex-direction:column;justify-content:space-between}
+.ast .st-cv__lg{display:flex;gap:10px}
+.ast .st-lg{width:46px;height:46px;border-radius:10px;background:rgba(255,255,255,.92);display:grid;place-items:center}
+.ast .st-lg svg{width:26px;height:26px}
+.ast .st-cv__q{align-self:flex-start;font-size:12.5px;color:#fff;padding:6px 11px;border-radius:999px;background:rgba(10,10,11,.38);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)}
+.ast .st-cv__b{padding:22px 22px 24px}
+.ast .st-cv__b h3{font:400 24px/1.15 var(--head);letter-spacing:-.02em;margin:0 0 14px}
+.ast .st-cv__b ul{list-style:none;margin:0;padding:0}
+.ast .st-cv__b li{display:flex;gap:10px;align-items:flex-start;padding:11px 0;border-top:1px solid var(--ps-line);font-size:14.5px;line-height:1.45}
+.ast .st-cv__b .au-ck{width:16px;height:16px;flex:none;margin-top:2px;color:#1f9d55}
+.ast .st-cvs .st-cv{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.7,.2,1)}
+.ast .st-cvs.is-in .st-cv{opacity:1;transform:none}
+.ast .st-cvs.is-in .st-cv:nth-child(2){transition-delay:.08s}.ast .st-cvs.is-in .st-cv:nth-child(3){transition-delay:.16s}.ast .st-cvs.is-in .st-cv:nth-child(4){transition-delay:.24s}
+
+/* ---------- where the time goes: master table with icons ---------- */
+.ast .st-tb{width:100%;margin-top:clamp(28px,3vw,44px)}
+.ast .st-tb th[scope=row]{display:table-cell;white-space:normal}
+.ast .st-tb th[scope=row]{padding-right:24px}
+.ast .st-ti{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:8px;background:rgba(255,255,255,.06);margin-right:14px;vertical-align:middle}
+.ast .st-ti .i{width:15px;height:15px;color:#fff}
+.ast .st-tb td>svg{width:16px;height:16px;flex:none;vertical-align:-3px;margin-right:10px}
+.ast .st-tb .st-x{color:rgba(255,255,255,.35)}
+.ast .st-tb .au-ck{color:#3ccf73}
+.ast .st-tb td.a-y{color:#fff!important}
+
+/* ---------- selling to larger customers: evidence screen ---------- */
+.ast .st-soc .au-uic{margin:0}
+.ast .st-ev__s{display:flex;gap:14px;padding:18px 18px 8px;align-items:center}
+.ast .st-ev__s img,.ast .st-ev__s svg,.ast .st-ev__s .bl-seal{height:54px;width:auto}
+.ast .st-ev li{grid-template-columns:32px minmax(0,1fr) auto}
+.ast .st-ev .k{font:500 14.5px var(--body,inherit);text-transform:none;letter-spacing:0;color:#fff}
+
+/* ---------- customers ---------- */
+.ast .st-story{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);border:1px solid var(--ps-line);border-radius:10px;overflow:hidden;margin-top:clamp(32px,3.5vw,52px)}
+.ast .st-story__v{position:relative;min-height:320px;background-size:cover;background-position:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px}
+.ast .st-story__v::before{content:"";position:absolute;inset:0;background:rgba(10,10,11,.22)}
+.ast .st-story__v>*{position:relative}
+.ast .st-story__v .bl-c svg,.ast .st-story__v .bl-img{filter:grayscale(1) brightness(0) invert(1);height:46px;max-width:200px}
+.ast .st-story__v .ps-mono{font-size:11px;color:#fff;opacity:.85}
+.ast .st-story__b{padding:clamp(28px,3.2vw,48px);display:flex;flex-direction:column;justify-content:space-between;gap:28px}
+.ast .st-story__b>p{margin:0;font:300 clamp(20px,1.7vw,25px)/1.4 var(--head);letter-spacing:-.015em}
+.ast .st-story__b dl{margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.ast .st-story__b dl>div{border-top:1px solid var(--ps-line);padding-top:14px}
+.ast .st-story__b dt{font-size:10.5px;color:var(--ps-fa);margin-bottom:8px}
+.ast .st-story__b dd{margin:0;font-size:15px;line-height:1.45}
+.ast .st-also{display:flex;flex-wrap:wrap;align-items:center;gap:18px 36px;margin-top:clamp(28px,3vw,40px);padding-top:24px;border-top:1px solid var(--ps-line)}
+.ast .st-also>.ps-mono{font-size:11px;color:var(--ps-fa)}
+.ast .st-also ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;align-items:center;gap:18px 40px}
+.ast .st-also li{display:flex;align-items:center}
+.ast .st-also .bl-c svg,.ast .st-also .bl-img{filter:grayscale(1) brightness(0);opacity:.72;height:24px;max-width:140px}
+.ast .st-also .st-tx{font:500 18px var(--head);letter-spacing:-.02em;opacity:.72}
+.ast .st-also__m{font-size:14px;color:var(--ps-mu)}
+
+/* ---------- pricing ---------- */
+.ast .st-pls{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:clamp(32px,3.5vw,52px)}
+.ast .st-pl{position:relative;isolation:isolate;overflow:hidden;background:#141416;border:1px solid var(--st-line);border-radius:10px;padding:28px 26px;min-height:230px;display:flex;flex-direction:column;gap:10px}
+.ast .st-pl>.x-ph{position:absolute;inset:0;z-index:-2;background-size:cover;background-position:center}
+.ast .st-pl.is-hl::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(10,10,11,.15),rgba(10,10,11,.55))}
+.ast .st-pl.is-hl{border-color:rgba(255,255,255,.22)}
+.ast .st-pl h3{font:400 30px/1.05 var(--head);letter-spacing:-.03em;margin:0}
+.ast .st-pl .ps-mono{font-size:10.5px;color:rgba(255,255,255,.55)}
+.ast .st-pl p{margin:auto 0 0;padding-top:18px;border-top:1px solid var(--st-line);font-size:15px;line-height:1.5;color:rgba(255,255,255,.82)}
+.ast .st-pl.is-hl p{border-color:rgba(255,255,255,.25);color:#fff}
+.ast .st-plc{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+
+/* ---------- phones and tablets ---------- */
+@media(max-width:1100px){.ast .st-cvs,.ast .st-pls{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:960px){
+ .ast .st-hero__g{grid-template-columns:minmax(0,1fr)}
+ .ast .st-hero .en-h1{max-width:13ch}
+ .ast .st-story{grid-template-columns:1fr}.ast .st-story__v{min-height:220px}
+}
+@media(max-width:640px){
+ .ast .st-hero{padding-top:128px!important}
+ .ast .st-cvs,.ast .st-pls{grid-template-columns:1fr}
+ .ast .st-weekf{padding:14px}
+ .ast .st-week li{grid-template-columns:28px minmax(0,1fr) auto;gap:10px;padding:12px 12px}
+ .ast .st-week .k{display:none}
+ .ast .st-week .ic{width:28px;height:28px}
+ .ast .st-story__b dl{grid-template-columns:1fr}
+ .ast .st-ti{display:none}
+ .ast .st-trust{gap:10px 18px}
+}
+/* fixes after first check */
+.ast .st-hero .en-h1{white-space:normal!important;width:auto!important;overflow-wrap:break-word}
+.ast .st-hero__t{min-width:0}
+.ast .st-hero .en-ctas{justify-content:flex-start!important}
+.ast .st-c{display:flex;align-items:flex-start;gap:10px}
+.ast .st-c>svg{width:16px;height:16px;flex:none;margin-top:3px}
+@media(max-width:700px){
+ .ast .st-week .au-win__s{display:none}
+ .ast .st-tb thead{display:none}
+ .ast .st-tb,.ast .st-tb tbody,.ast .st-tb tr,.ast .st-tb th,.ast .st-tb td{display:block!important;width:100%!important;text-align:left!important}
+ .ast .st-tb tr{padding:20px 0;border-bottom:1px solid var(--st-line)}
+ .ast .st-tb th[scope=row]{padding:0 0 12px!important;border:0!important;font-size:17px;color:#fff!important}
+ .ast .st-tb td{padding:8px 0!important;border:0!important}
+ .ast .st-tb td::before{content:attr(data-l);display:block;font:500 10px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.42);margin-bottom:6px}
+}
+@media(max-width:700px){.ast .st-ev .au-win__s{display:none}.ast .st-pl{min-height:0}}
+/* v541 (Partha): the whole Startups page runs on the black dark theme */
+.ast .st-cov,.ast .st-start,.ast .st-cust{background:#0a0a0b;color:#fff}
+.ast .st-start,.ast .st-cust,.ast .st-time,.ast .st-price{border-top:1px solid rgba(255,255,255,.06)}
+.ast .st-cv{background:#141416;border-color:var(--st-line)}
+.ast .st-cv__b li{border-color:var(--st-line);color:rgba(255,255,255,.86)}
+.ast .st-cv__b .au-ck{color:#3ccf73}
+.ast .st-story{border-color:var(--st-line);background:#141416}
+.ast .st-story__b dl>div{border-color:var(--st-line)}
+.ast .st-story__b dt{color:rgba(255,255,255,.45)}
+.ast .st-story__b dd{color:rgba(255,255,255,.86)}
+.ast .st-also{border-color:var(--st-line)}
+.ast .st-also>.ps-mono{color:rgba(255,255,255,.45)}
+.ast .st-also .bl-c svg,.ast .st-also .bl-img{filter:grayscale(1) brightness(0) invert(1);opacity:.75}
+.ast .st-also .st-tx{color:#fff}
+.ast .st-also__m{color:rgba(255,255,255,.55)}
+/* v542 (Partha): Goal / Workflows / Control with lines between them, label and text the same size, small icon before the label */
+.ast .st-story__b dl{gap:0}
+.ast .st-story__b dl>div{border-top:0!important;padding:0 22px;border-left:1px solid var(--st-line)}
+.ast .st-story__b dl>div:first-child{padding-left:0;border-left:0}
+.ast .st-story__b dt{display:flex;align-items:center;gap:8px;font:500 15px/1.45 var(--body,inherit)!important;letter-spacing:0;text-transform:none;color:#fff!important;margin-bottom:6px}
+.ast .st-story__b dt .i{width:14px;height:14px;color:rgba(255,255,255,.6);flex:none}
+.ast .st-story__b dd{font-size:15px;color:rgba(255,255,255,.62)!important}
+/* "Also used by" row aligned on one line: label, equal-height logos, "and more." */
+.ast .st-also{flex-wrap:nowrap;align-items:center;gap:40px}
+.ast .st-also>.ps-mono{flex:none;line-height:1}
+.ast .st-also ul{flex:1;flex-wrap:nowrap;justify-content:space-between;align-items:center;gap:32px}
+.ast .st-also li{height:28px;align-items:center}
+.ast .st-also .bl-c svg,.ast .st-also .bl-img{height:22px!important;width:auto;max-width:130px;object-fit:contain;display:block}
+.ast .st-also .bl-img.bl-swimlab{height:26px!important}
+.ast .st-also .st-tx{font-size:19px;line-height:28px;opacity:.75}
+.ast .st-also__m{flex:none;line-height:1}
+@media(max-width:760px){
+ .ast .st-story__b dl>div{padding:14px 0 0;border-left:0;border-top:1px solid var(--st-line)!important;margin-top:14px}
+ .ast .st-story__b dl>div:first-child{border-top:0!important;margin-top:0;padding-top:0}
+ .ast .st-also{flex-wrap:wrap;gap:18px}.ast .st-also ul{flex-wrap:wrap;justify-content:flex-start;gap:20px 32px;flex-basis:100%}
+}
+/* v543: four trust items on one line */
+.ast .st-trust{flex-wrap:nowrap;gap:16px;justify-content:flex-start}
+.ast .st-trust li{white-space:nowrap;font-size:13.5px}
+@media(max-width:1360px){.ast .st-trust{flex-wrap:wrap;gap:10px 20px}}
+@media(max-width:1360px){.ast .st-trust{display:grid;grid-template-columns:repeat(2,max-content);gap:10px 28px}}
+/* v545 (Partha): the evidence screen stays in view while the left column scrolls, until the section ends */
+@media(min-width:961px){.ast .st-soc{align-items:start!important}.ast .st-soc>.au-split__r{position:sticky;top:110px;align-self:start}}
+/* v546 (Partha): more room between the Lucid description and the three items, items sit at the foot of the card */
+@media(min-width:961px){.ast .st-story__v{min-height:420px}.ast .st-story__b{justify-content:space-between;gap:72px;padding:clamp(36px,3.6vw,56px)}}
+@media(max-width:960px){.ast .st-story__b{gap:44px}}
+/* v547 (Partha): no stroke lines in the hero (trust row, around the logo strip) */
+.ast .st-trust{border-top:0!important;padding-top:0!important;margin-top:40px}
+.ast .st-logos,.ast .st-logos .en-mq{border-top:0!important;border-bottom:0!important}
+.ast .st-def{border-top:0!important}
+/* v548 (Partha, second "remove the stroke line"): no divider lines between the dark sections either */
+.ast .st-start,.ast .st-cust,.ast .st-time,.ast .st-price,.ast .st-cov,.ast .st-socs,.ast .au-sib{border-top:0!important}
+.ast .st-weekf .au-win{border-color:transparent}
+/* v549 (Partha): pricing cards with the numbers from the Pricing page */
+.ast .st-pl{min-height:0;gap:0;padding:28px 26px 26px}
+.ast .st-pl h3{font-size:26px}
+.ast .st-pl__tag{margin:10px 0 0!important;padding:0!important;border:0!important;font-size:14px!important;line-height:1.45;color:rgba(255,255,255,.62)!important;min-height:62px}
+.ast .st-pl__p{display:flex;align-items:baseline;gap:8px;margin-top:22px}
+.ast .st-pl__p b{font:300 clamp(40px,3.6vw,54px)/1 var(--head);letter-spacing:-.04em;color:#fff}
+.ast .st-pl__p sup{font-size:.45em;vertical-align:.9em;margin-right:2px}
+.ast .st-pl__p small{font-size:13px;color:rgba(255,255,255,.55)}
+.ast .st-pl__n{margin:8px 0 0!important;padding:0!important;border:0!important;font-size:12.5px!important;color:rgba(255,255,255,.5)!important}
+.ast .st-pl ul{list-style:none;margin:22px 0 24px;padding:0}
+.ast .st-pl li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--st-line);font-size:14px;color:rgba(255,255,255,.62)}
+.ast .st-pl li b{font-weight:500;color:#fff}
+.ast .st-pl.is-hl li{border-color:rgba(255,255,255,.22);color:rgba(255,255,255,.8)}
+.ast .st-pl .ps-btn{margin-top:auto;justify-content:center;width:100%}
+.ast .st-plk{display:inline-flex;align-items:center;gap:8px;color:#fff;font-weight:500;font-size:15px}
+.ast .st-plk svg{width:16px;height:16px}
+/* v566 (Partha): row labels in the sprint table stay on one line */
+@media (min-width:761px){.ast .st-tb th[scope=row]{white-space:nowrap}}

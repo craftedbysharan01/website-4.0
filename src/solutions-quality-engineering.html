@@ -1,0 +1,98 @@
+<!--
+title: AI Test Automation and Quality Engineering | Revolte
+description: AI that writes tests proven to catch defects, fixes or quarantines flaky tests, migrates test frameworks and prunes duplicate tests, with evidence.
+parts: css/parts-solutions.css
+photo: workflows
+script: js/platform.js
+-->
+<main class="pg ax" id="p-quality-engineering">
+
+<section class="pg-hero">
+  <div class="wrap">
+    <div class="pg-hero__t"><nav aria-label="Breadcrumb" class="x-crumb"><a href="solutions.html">Solutions</a><span>›</span><span>Quality engineering</span></nav><h1 class="x-h1eb">Quality engineering · AI test automation</h1><p class="x-dh1">A test suite you can actually trust<span class="fs">.</span></p><p class="pg-lede">Revolte writes the tests your changes need, stabilises the flaky ones, migrates suites between frameworks and prunes what no longer earns its place, so a green build means something again.</p><div class="pg-ctas"><a class="btn btn-ink" href="#">Start free {{AR}}</a><a class="btn btn-ghost" href="#qe-rules">The rules Revolte follows </a></div></div>
+    <div class="pg-hero__v"><div class="a-sf"><div class="a-sfh"><span>Test suite · checkout</span><span>This month</span></div><div class="a-health" style="background:var(--hair)"><div style="background:#fff"><span class="a-lab">New tests</span><div class="a-v">126</div><span class="a-mut a-sm">each proven to catch a defect</span></div><div style="background:#fff"><span class="a-lab">Flaky tests</span><div class="a-v">31 → 4</div><span class="a-mut a-sm">4 quarantined with owners</span></div><div style="background:#fff"><span class="a-lab">Duplicates removed</span><div class="a-v">212</div><span class="a-mut a-sm">with evidence</span></div><div style="background:#fff"><span class="a-lab">Suite run time</span><div class="a-v">−38%</div><span class="a-mut a-sm">fewer, better tests</span></div></div></div><p class="a-illu">Illustrative figures.</p></div>
+  </div>
+</section>
+
+<section class="pg-sec pg-paper x-after"><div class="wrap"><div class="a-defq"><h2>What is AI quality engineering?</h2><p>Quality engineering is Revolte's solution for keeping test suites trustworthy. AI workflows write tests proven to catch defects, fix or quarantine flaky tests, migrate suites between frameworks, prune duplicate tests and fix accessibility failures. QE leads approve every change.</p></div></div></section>
+
+<section class="pg-sec dark" id="qe-rules"><div class="wrap">
+
+<span class="mono pg-eb">Rules that keep your suite honest</span>
+<h2>More tests isn't the goal. Tests that matter are.</h2>
+<div class="a-rules5">
+<div><span class="a-n">1</span><h3>A test must be able to fail</h3><p>Every new test runs against the code without the change. If it passes anyway, it tests nothing and is discarded.</p></div>
+<div><span class="a-n">2</span><h3>Quarantine comes with an owner and an expiry</h3><p>A flaky test is never silently skipped. Someone owns it, and the quarantine ends on a date.</p></div>
+<div><span class="a-n">3</span><h3>Migration is proven test by test</h3><p>When tests move framework, old and new must give the same result before the batch merges.</p></div>
+<div><span class="a-n">4</span><h3>The only cover for a risk is never removed</h3><p>Pruning stops short of any test that is the sole check on a risky path, however low it scores.</p></div>
+<div><span class="a-n">5</span><h3>Accessibility failures get fixed, not filed</h3><p>Findings arrive as a fix to review, with the criteria that need a human listed separately.</p></div>
+</div>
+</div></section>
+
+<section class="pg-sec"><div class="wrap">
+
+<span class="mono pg-eb">The test estate, managed</span>
+<h2>Generate, stabilise, migrate, prune. Continuously.</h2>
+<div class="a-cyc">
+<div><h3>Generate</h3><p>Tests written for every change, proven to catch what they target.</p><span class="a-wfn">Regression automation · Accessibility</span></div>
+<div><h3>Stabilise</h3><p>Flaky tests diagnosed, then fixed or quarantined with an owner.</p><span class="a-wfn">Flaky tests</span></div>
+<div><h3>Migrate</h3><p>Suites moved to new frameworks with results matched test by test.</p><span class="a-wfn">Test migration</span></div>
+<div><h3>Prune</h3><p>Duplicates and dead tests removed, with risk cover protected.</p><span class="a-wfn">Test rationalisation</span></div>
+</div>
+</div></section>
+
+<section class="pg-sec pg-paper"><div class="wrap">
+<span class="mono pg-eb">The workflows</span><h2>Five workflows for a healthier suite.</h2><p class="pg-lede">Each one runs in its own sandbox against your real suite.</p>
+<div class="a-tabset"><div aria-label="Workflows" class="a-tabs" role="tablist"><button aria-selected="true" role="tab">Regression automation</button><button aria-selected="false" role="tab">Accessibility</button><button aria-selected="false" role="tab">Flaky tests</button><button aria-selected="false" role="tab">Test migration</button><button aria-selected="false" role="tab">Test rationalisation</button></div><div class="a-tp a-on" role="tabpanel"><div class="a-wfx">
+<div class="a-facts"><div><span class="a-lab">What it does</span><p>Writes or repairs tests for changed code and keeps them aligned as the code moves.</p></div><div><span class="a-lab">Starts when</span><p>A pull request opens, or a test fails on main.</p></div><div><span class="a-lab">Hands back</span><p>A test set, the coverage change and run evidence.</p></div></div>
+<div><span class="a-lab" style="display:block;margin-bottom:6px">The steps</span><ol class="a-steps"><li><span>Work out what behaviour changed</span><span class="a-t a-ag">Agent</span></li><li><span>Write or repair the tests</span><span class="a-t a-ag">Agent</span></li><li><span>Run the tests in a sandbox</span><span class="a-t">Action</span></li><li><span>Does each test fail against the unpatched code?</span><span class="a-t">Condition</span></li><li><span>Commit the tests to the pull request</span><span class="a-t">Action</span></li></ol></div>
+<div class="a-facts"><div><span class="a-lab">People approve</span><p>The tests, as part of the pull request review.</p></div><div><span class="a-lab">Proof it's done</span><p>Each new test catches the change it targets. Tests that can't fail are discarded.</p></div><div><span class="a-lab">If it can't finish</span><p>Behaviour it couldn't test is listed in the pull request.</p></div></div>
+</div></div><div class="a-tp" role="tabpanel"><div class="a-wfx">
+<div class="a-facts"><div><span class="a-lab">What it does</span><p>Tests interfaces against WCAG and fixes the failures instead of just reporting them.</p></div><div><span class="a-lab">Starts when</span><p>A release candidate build.</p></div><div><span class="a-lab">Hands back</span><p>Conformance evidence, a fix pull request and a manual-audit list.</p></div></div>
+<div><span class="a-lab" style="display:block;margin-bottom:6px">The steps</span><ol class="a-steps"><li><span>Run automated WCAG checks</span><span class="a-t">Action</span></li><li><span>Triage findings by criterion and severity</span><span class="a-t a-ag">Agent</span></li><li><span>Generate the fixes</span><span class="a-t a-ag">Agent</span></li><li><span>Re-test</span><span class="a-t">Action</span></li><li><span>Critical journeys clean at level AA?</span><span class="a-t">Condition</span></li><li><span>Open the pull request</span><span class="a-t">Action</span></li></ol></div>
+<div class="a-facts"><div><span class="a-lab">People approve</span><p>The fixes, through your normal review.</p></div><div><span class="a-lab">Proof it's done</span><p>A re-test shows critical journeys pass at level AA.</p></div><div><span class="a-lab">If it can't finish</span><p>Criteria that need human judgement go on a manual-audit list.</p></div></div>
+</div></div><div class="a-tp" role="tabpanel"><div class="a-wfx">
+<div class="a-facts"><div><span class="a-lab">What it does</span><p>Spots tests that pass and fail at random, diagnoses why, and either repairs them or parks them under a named owner until a set date.</p></div><div><span class="a-lab">Starts when</span><p>Scheduled, against test run history.</p></div><div><span class="a-lab">Hands back</span><p>A stability report, fixes and a quarantine list with owners and expiry dates.</p></div></div>
+<div><span class="a-lab" style="display:block;margin-bottom:6px">The steps</span><ol class="a-steps"><li><span>Spot instability in run history</span><span class="a-t">Action</span></li><li><span>Re-run under different timing, order and load</span><span class="a-t a-lp">Loop</span></li><li><span>Classify the cause</span><span class="a-t a-ag">Agent</span></li><li><span>Fixable?</span><span class="a-t">Condition</span></li><li><span>Fix it, or quarantine it with an owner and expiry</span><span class="a-t a-ag">Agent</span></li><li><span>QE lead approves</span><span class="a-t a-ap">Approval</span></li></ol></div>
+<div class="a-facts"><div><span class="a-lab">People approve</span><p>Every fix and every quarantine.</p></div><div><span class="a-lab">Proof it's done</span><p>Stable across repeated runs under varied timing and load.</p></div><div><span class="a-lab">If it can't finish</span><p>Quarantines expire, so nothing is hidden forever.</p></div></div>
+</div></div><div class="a-tp" role="tabpanel"><div class="a-wfx">
+<div class="a-facts"><div><span class="a-lab">What it does</span><p>Moves tests to a new framework and proves each one still checks the same thing.</p></div><div><span class="a-lab">Starts when</span><p>Scheduled within a framework migration programme.</p></div><div><span class="a-lab">Hands back</span><p>The migrated batch, parity evidence per test and a list of differences.</p></div></div>
+<div><span class="a-lab" style="display:block;margin-bottom:6px">The steps</span><ol class="a-steps"><li><span>Read the source tests</span><span class="a-t a-ag">Agent</span></li><li><span>Translate to the target framework</span><span class="a-t a-ag">Agent</span></li><li><span>Run both suites against the same build</span><span class="a-t">Action</span></li><li><span>Same result for every test?</span><span class="a-t">Condition</span></li><li><span>QE lead approves each batch</span><span class="a-t a-ap">Approval</span></li><li><span>Open the pull request</span><span class="a-t">Action</span></li></ol></div>
+<div class="a-facts"><div><span class="a-lab">People approve</span><p>Each batch, by the QE lead.</p></div><div><span class="a-lab">Proof it's done</span><p>Old and new tests give the same result, test by test.</p></div><div><span class="a-lab">If it can't finish</span><p>Tests that behave differently are listed, not merged.</p></div></div>
+</div></div><div class="a-tp" role="tabpanel"><div class="a-wfx">
+<div class="a-facts"><div><span class="a-lab">What it does</span><p>Finds duplicate, dead and low-value tests and maps what remains to risk.</p></div><div><span class="a-lab">Starts when</span><p>Scheduled, or as part of a programme.</p></div><div><span class="a-lab">Hands back</span><p>A leaner suite, a risk coverage map and evidence for every removal.</p></div></div>
+<div><span class="a-lab" style="display:block;margin-bottom:6px">The steps</span><ol class="a-steps"><li><span>Build the coverage map</span><span class="a-t">Action</span></li><li><span>Find duplicate and unreachable tests</span><span class="a-t a-ag">Agent</span></li><li><span>Score the rest by the risk they cover</span><span class="a-t a-ag">Agent</span></li><li><span>Is this the only test covering a risky path?</span><span class="a-t">Condition</span></li><li><span>QE lead approves removals</span><span class="a-t a-ap">Approval</span></li><li><span>Open the pull request</span><span class="a-t">Action</span></li></ol></div>
+<div class="a-facts"><div><span class="a-lab">People approve</span><p>Every removal, by the QE lead.</p></div><div><span class="a-lab">Proof it's done</span><p>Each removal has evidence, and no risky path loses its only test.</p></div><div><span class="a-lab">If it can't finish</span><p>Sole-cover tests are kept, whatever their score.</p></div></div>
+</div></div></div>
+<p class="a-illu">Based on each template's design.</p>
+</div></section>
+
+<section class="pg-sec"><div class="wrap"><span class="mono pg-eb">Scope</span><h2>Where it helps, and where people stay in charge.</h2>
+<div class="a-bounds"><div><span class="a-lab">Works on</span><ul><li>Test suites that already run in CI</li><li>Frameworks with a supported translation path</li><li>Interfaces reachable in a sandbox</li></ul></div><div><span class="a-lab">Stays with your people</span><ul><li>Exploratory testing</li><li>Deleting tests without approval</li><li>Performance and security testing (see Non-functional assurance)</li></ul></div><div><span class="a-lab">Ready to start when you have</span><ul><li>Repositories connected</li><li>CI and test run history available</li><li>A sandbox that can run your suite</li><li>A named QE lead</li></ul></div></div></div></section>
+
+<section class="pg-sec dark"><div class="wrap">
+
+<div class="a-proofb a-two"><div><span class="mono pg-eb">Under the hood</span><h2 style="font-size:clamp(26px,3vw,38px)">Runs on the Revolte platform.</h2><div class="a-pcs"><a class="a-pc" href="harness.html"><b>Revolte Harness</b><span>Re-runs suites under varied timing and load to expose flakiness</span></a><a class="a-pc" href="context-studio.html"><b>Context Studio</b><span>Maps tests to the code and risks they cover</span></a><a class="a-pc" href="delivery-intelligence.html"><b>Delivery Intelligence</b><span>Tracks suite stability and first-review pass rates over time</span></a></div></div><div><div class="a-cstat"><div class="a-k2">Up to 3x</div><p>earlier issue detection, depending on team, codebase and workflow</p></div></div></div>
+<div class="a-relr"><span class="a-lab">Related solutions</span><div><a href="solutions-forward-engineering.html"><b>Forward engineering</b><span>Tests for every change</span></a><a href="solutions-non-functional-assurance.html"><b>Non-functional assurance</b><span>Performance and security testing</span></a><a href="solutions-modernisation-and-migration.html"><b>Modernisation and migration</b><span>Migrate test suites</span></a></div></div>
+</div></section>
+
+<section class="faq pg-faq" id="faq">
+  <div class="wrap g">
+    <div class="l rv"><span class="mono">FAQ</span><h2>Questions about quality engineering.</h2></div>
+    <div class="pg-qs rv">
+      {{Q|Can Revolte test user interfaces end to end?|Yes, wherever the interface is reachable in a sandbox. Accessibility checks run on every release candidate.}}
+      {{Q|Does it work with our CI?|Yes. Revolte reads your CI and test run history, runs suites in its own sandbox and returns changes as pull requests.}}
+      {{Q|Which test frameworks are supported?|The common unit, integration and end-to-end frameworks. Check the docs for current translation paths.}}
+    </div>
+  </div>
+</section>
+
+<section class="close pg-close">
+  <div class="wrap">
+    <h2 class="rv">Make your green builds mean something<span class="fs">.</span></h2>
+    <div class="pg-ctas pg-ctas--c rv"><a class="btn btn-white" href="#">Start free {{AR}}</a><a class="btn btn-ghost" href="solutions-non-functional-assurance.html">See non-functional assurance </a></div>
+  </div>
+</section>
+
+</main>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Service", "name": "Revolte Quality engineering", "serviceType": "AI test automation", "description": "Quality engineering is Revolte's solution for keeping test suites trustworthy. AI workflows write tests proven to catch defects, fix or quarantine flaky tests, migrate suites between frameworks, prune duplicate tests and fix accessibility failures. QE leads approve every change.", "provider": {"@type": "Organization", "name": "Revolte", "url": "https://revolte.ai"}, "url": "https://revolte.ai/solutions/quality-engineering", "isRelatedTo": [{"@type": "SoftwareApplication", "name": "Revolte Revolte Harness"}, {"@type": "SoftwareApplication", "name": "Revolte Context Studio"}, {"@type": "SoftwareApplication", "name": "Revolte Delivery Intelligence"}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://revolte.ai/"}, {"@type": "ListItem", "position": 2, "name": "Solutions", "item": "https://revolte.ai/solutions"}, {"@type": "ListItem", "position": 3, "name": "Quality engineering", "item": "https://revolte.ai/solutions/quality-engineering"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is AI quality engineering?", "acceptedAnswer": {"@type": "Answer", "text": "Quality engineering is Revolte's solution for keeping test suites trustworthy. AI workflows write tests proven to catch defects, fix or quarantine flaky tests, migrate suites between frameworks, prune duplicate tests and fix accessibility failures. QE leads approve every change."}}, {"@type": "Question", "name": "Can Revolte test user interfaces end to end?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, wherever the interface is reachable in a sandbox. Accessibility checks run on every release candidate."}}, {"@type": "Question", "name": "Does it work with our CI?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Revolte reads your CI and test run history, runs suites in its own sandbox and returns changes as pull requests."}}, {"@type": "Question", "name": "Which test frameworks are supported?", "acceptedAnswer": {"@type": "Answer", "text": "The common unit, integration and end-to-end frameworks. Check the docs for current translation paths."}}]}]}</script>

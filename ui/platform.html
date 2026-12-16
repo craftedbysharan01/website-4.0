@@ -1,0 +1,44 @@
+<!-- Platform overview: a finished workflow run (Figma R01, Run detail: summary) -->
+<div data-slot="hero">
+<div class="rv-fit" data-w="1440" data-h="812" data-mw="520" data-mh="760" role="img" aria-label="A Revolte workflow run: Jira ticket DEV-248 taken to a verified draft pull request, with each stage, its timing, one routed-back review and a named approval.">
+<div class="rvp"><div class="rv-shell">
+{{SIDE:|workflows|RW-001}}
+<div class="rv-main">
+ <div class="rv-col rv-hide-m">
+  <div class="rv-top" style="height:54px;padding:0 28px"><span>Workflows</span>/<span>Jira ticket to pull request</span>/<span>RW-001</span>/<b>Summary</b></div>
+  <div class="rv-body" style="padding:24px 28px;gap:16px">
+   <div class="rv-h">Execution summary</div>
+   <div class="rv-card" style="padding:14px 16px;color:var(--rv-mu);line-height:1.6;font-size:13.5px">This run picked up Jira story DEV-248 (Add account lockout after failed login attempts). It read the authentication service, planned the change, added a lockout after five failed attempts with a 15-minute cooldown, and covered it with unit and regression tests. The first review asked for a fix to token expiry handling. The second attempt passed every check, was approved by James Hall, and is ready for review as PR #334.</div>
+   <div class="rv-h" style="margin-top:6px">History</div>
+   <div class="rv-card rv-hist">
+    <div class="rv-hi"><time><span class="rv-g">●</span> 14:06:14</time><b>Send notification</b><p>Emailed the payments team with a link to PR #334.</p></div>
+    <div class="rv-hi"><time>14:06:12</time><b><svg class="i"><use href="#i-jira"/></svg>Update Jira status</b><p>DEV-248 moved to In review with a link to PR #334.</p></div>
+    <div class="rv-hi"><time>14:06:04</time><b><svg class="i"><use href="#i-gh"/></svg>Create draft pull request</b><p>Opened PR #334 on customer-banking-api from revolte/DEV-248-account-lockout.</p></div>
+    <div class="rv-hi"><time>14:05:46</time><b>Script action</b><p><span class="rv-mono" style="font-size:12px">npm run build &amp;&amp; npm test</span> passed.</p></div>
+    <div class="rv-hi"><time>14:05:40</time><b>Approval gate</b><p>Approved by James Hall.</p></div>
+    <div class="rv-hi"><time>14:04:02</time><b>Code review agent · attempt 2</b><p>All checks passed. 40 tests, no lint issues.</p></div>
+    <div class="rv-hi"><time>14:03:18</time><b>Developer agent · attempt 2</b><p>Fixed the expired-token handling flagged in review.</p></div>
+   </div>
+  </div>
+ </div>
+ <div class="rv-aside rv-keep-m" style="width:380px;padding:20px 18px">
+  <div class="rv-runhd"><b>RW-001</b><span class="rv-pill s-ok">Success</span><span class="rv-dim" style="display:flex;gap:4px;align-items:center;font-size:12px"><svg class="i" style="width:13px"><use href="#i-clock"/></svg>4m 10s</span></div>
+  <div class="rv-who"><span class="rv-av" style="width:20px;height:20px;font-size:8px">JH</span><b style="font-weight:500;color:var(--rv-tx)">James Hall</b><svg class="i" style="width:13px"><use href="#i-jira"/></svg>from Jira DEV-248 · 5 min ago</div>
+  <div class="rv-menu"><i class="on"><svg class="i"><use href="#i-doc"/></svg>Summary</i><i><svg class="i"><use href="#i-layers"/></svg>Artifacts</i><i><svg class="i"><use href="#i-code"/></svg>Code changes<small><span class="rv-dim">4 files</span> <span class="rv-g">+312</span> <span class="rv-r">−125</span></small></i></div>
+  <div class="rv-cap" style="padding:8px 8px 4px">Stages · Jira ticket to pull request</div>
+  <div class="rv-stages">
+   <div class="rv-st"><span class="d"><svg class="i"><use href="#i-check"/></svg></span><b>Jira event trigger</b><em>0s</em><small>DEV-248 moved to Ready for development</small></div>
+   <div class="rv-st"><span class="d"><svg class="i"><use href="#i-check"/></svg></span><b>Developer agent</b><em>2m 10s</em></div>
+   <div class="rv-st"><span class="d"><svg class="i"><use href="#i-check"/></svg></span><b>Code review agent</b><em>34s</em></div>
+   <div class="rv-st"><span class="d x"><svg class="i"><use href="#i-x"/></svg></span><b>If / else condition</b><em class="rv-r">Routed back</em><small>Attempt 1 · checks failed</small></div>
+   <div class="rv-st"><span class="d"><svg class="i"><use href="#i-check"/></svg></span><b>Developer agent</b><em>48s</em><small>Attempt 2</small></div>
+   <div class="rv-st"><span class="d"><svg class="i"><use href="#i-check"/></svg></span><b>Code review agent</b><em>22s</em><small>Attempt 2</small></div>
+   <div class="rv-st"><span class="d"><svg class="i"><use href="#i-check"/></svg></span><b>If / else condition</b><em>Passed</em><small>Attempt 2</small></div>
+   <div class="rv-st"><span class="d"><svg class="i"><use href="#i-check"/></svg></span><b>Approval gate</b><em>Approved</em><small>James Hall</small></div>
+   <div class="rv-st"><span class="d"><svg class="i"><use href="#i-check"/></svg></span><b>Script action</b><em>18s</em><small>npm run build &amp;&amp; npm test</small></div>
+   <div class="rv-st"><span class="d"><svg class="i"><use href="#i-check"/></svg></span><b>Create draft pull request</b><em>6s</em><small>PR #334</small></div>
+   <div class="rv-st"><span class="d"><svg class="i"><use href="#i-check"/></svg></span><b>Update Jira status</b><em>2s</em><small>DEV-248 moved to In review</small></div>
+  </div>
+ </div>
+</div></div></div></div>
+</div>

@@ -1,0 +1,103 @@
+<!--
+title: AI Incident Management and Production Support | Revolte
+description: Triage incidents against your live code under a human commander, resolve L2 and L3 tickets or escalate with context, and keep runbooks and release records current.
+parts: css/parts-solutions.css
+photo: harness
+script: js/platform.js
+-->
+<main class="pg ax" id="p-run-and-operate">
+
+<section class="pg-hero">
+  <div class="wrap">
+    <div class="pg-hero__t"><nav aria-label="Breadcrumb" class="x-crumb"><a href="solutions.html">Solutions</a><span>›</span><span>Run and operate</span></nav><h1 class="x-h1eb">Run and operate · AI incident management and production support</h1><p class="x-dh1">Calmer incidents. Shorter queues<span class="fs">.</span></p><p class="pg-lede">Revolte triages incidents against your live code under a human commander, works L2 and L3 tickets through to resolution or a clean escalation, and keeps runbooks and release records current, so your on-call team spends its time deciding, not digging.</p><div class="pg-ctas"><a class="btn btn-ink" href="#">Start free {{AR}}</a><a class="btn btn-ghost" href="#ro-inc">See an incident run </a></div></div>
+    <div class="pg-hero__v"><div class="a-sf"><div class="a-sfh"><span>INC-3107 · checkout latency</span><span class="a-st a-wait">Awaiting commander</span></div><div class="a-sfb a-ans"><div><span class="a-lab">Likely cause</span>Deploy 14:02 added a synchronous ledger call (82% confidence)</div><div><span class="a-lab">Proposed mitigation</span>Roll back checkout-service to 4.12.1</div><div><span class="a-lab">Fix prepared</span>Async call, with test · PR ready</div></div><div aria-hidden="true" class="a-acts"><span>Approve rollback</span><span>Investigate further</span></div></div><p class="a-illu">Illustrative incident.</p></div>
+  </div>
+</section>
+
+<section class="pg-sec pg-paper x-after"><div class="wrap"><div class="a-defq"><h2>What is run and operate?</h2><p>Run and operate is Revolte's solution for the work after release. AI workflows triage incidents against live code under a human incident commander, resolve or escalate L2 and L3 support tickets, keep runbooks tested and current, and assemble release notes and change records.</p></div></div></section>
+
+<section class="pg-sec pg-paper" id="ro-inc"><div class="wrap">
+
+<span class="mono pg-eb">An incident with Revolte</span>
+<h2>Revolte does the digging. Your commander makes the calls.</h2>
+<div class="a-proofx" style="margin-top:36px">
+<div class="a-sf"><div class="a-sfh"><span>INC-3107 · timeline</span><span>Resolved in 41 min</span></div><ul class="a-tline">
+<li><span class="a-tm">14:31</span><span>Alert: checkout p95 latency above threshold</span><span></span></li>
+<li><span class="a-tm">14:33</span><span>Signals correlated with deploy 14:02 on checkout-service</span><span></span></li>
+<li><span class="a-tm">14:36</span><span>Likely cause: new synchronous ledger call. Similar to INC-2291</span><span></span></li>
+<li><span class="a-tm">14:38</span><span>Rollback to 4.12.1 proposed</span><span class="a-ap">Commander approves</span></li>
+<li><span class="a-tm">14:44</span><span>Latency back to normal</span><span></span></li>
+<li><span class="a-tm">15:05</span><span>Fix prepared: async call, with test · PR raised</span><span class="a-ap">Owner reviews</span></li>
+<li><span class="a-tm">15:12</span><span>Timeline and mitigation record attached to the incident</span><span></span></li>
+</ul></div>
+<ul class="a-anno">
+<li><b>Minutes, not hours, to a likely cause</b><span>Alerts, traces and recent changes are correlated against your code and incident history.</span></li>
+<li><b>Every action approved</b><span>Nothing runs in production without the commander's say.</span></li>
+<li><b>The fix, not just the mitigation</b><span>A tested fix arrives for review after the fire is out.</span></li>
+<li><b>The record writes itself</b><span>The timeline is ready for the post-incident review.</span></li>
+</ul>
+</div>
+<p class="a-illu">Illustrative incident.</p>
+</div></section>
+
+<section class="pg-sec dark"><div class="wrap">
+
+<span class="mono pg-eb">Support tickets</span>
+<h2>Resolved, or escalated with the homework done.</h2>
+<div class="a-fork">
+<div><span class="a-lab" style="color:#E8FAA3">When it can be resolved</span><h3 style="margin-top:8px">Fixed and recorded</h3><p>The issue is confirmed from logs and traces, matched against known issues and fixed through review.</p><ul><li>Resolution record on the ticket</li><li>New known-issue entry for next time</li></ul></div>
+<div><span class="a-lab" style="color:var(--red)">When it can't</span><h3 style="margin-top:8px">Escalated with full context</h3><p>The next engineer gets everything already learned, so nobody starts the investigation again.</p><ul><li>What was checked, and what was ruled out</li><li>Relevant logs, traces and recent changes</li><li>Suggested owner</li></ul></div>
+</div>
+</div></section>
+
+<section class="pg-sec pg-paper"><div class="wrap">
+<span class="mono pg-eb">The workflows</span><h2>Four workflows for everything after release.</h2><p class="pg-lede">Flaky test triage and defect resolution are closely related. See Quality engineering and Forward engineering.</p>
+<div class="a-tabset"><div aria-label="Workflows" class="a-tabs" role="tablist"><button aria-selected="true" role="tab">Incident management</button><button aria-selected="false" role="tab">Production support</button><button aria-selected="false" role="tab">Runbooks</button><button aria-selected="false" role="tab">Release notes</button></div><div class="a-tp a-on" role="tabpanel"><div class="a-wfx">
+<div class="a-facts"><div><span class="a-lab">What it does</span><p>Works out what broke and why, using live code, traces and recent deploys, then prepares a fix while a human commander stays in control.</p></div><div><span class="a-lab">Starts when</span><p>An incident is raised.</p></div><div><span class="a-lab">Hands back</span><p>Cause analysis, a mitigation record, a fix pull request and the timeline.</p></div></div>
+<div><span class="a-lab" style="display:block;margin-bottom:6px">The steps</span><ol class="a-steps"><li><span>Correlate alerts, traces and recent changes</span><span class="a-t">Action</span></li><li><span>Find the likely cause</span><span class="a-t a-ag">Agent</span></li><li><span>Propose mitigation</span><span class="a-t a-ag">Agent</span></li><li><span>Incident commander approves every action</span><span class="a-t a-ap">Approval</span></li><li><span>Write the fix with a test</span><span class="a-t a-ag">Agent</span></li><li><span>Raise the pull request and attach it to the incident</span><span class="a-t">Action</span></li></ol></div>
+<div class="a-facts"><div><span class="a-lab">People approve</span><p>Every action. Nothing runs unattended.</p></div><div><span class="a-lab">Proof it's done</span><p>The commander signs off, and the timeline is complete.</p></div><div><span class="a-lab">If it can't finish</span><p>The commander can stop, redirect or take over at any point.</p></div></div>
+</div></div><div class="a-tp" role="tabpanel"><div class="a-wfx">
+<div class="a-facts"><div><span class="a-lab">What it does</span><p>Investigates an L2 or L3 ticket against the live system and resolves it, or escalates with everything already gathered.</p></div><div><span class="a-lab">Starts when</span><p>A support ticket is assigned.</p></div><div><span class="a-lab">Hands back</span><p>A resolution record, or an escalation pack, plus a known-issue entry.</p></div></div>
+<div><span class="a-lab" style="display:block;margin-bottom:6px">The steps</span><ol class="a-steps"><li><span>Confirm the issue from logs and traces</span><span class="a-t">Action</span></li><li><span>Known issue?</span><span class="a-t">Condition</span></li><li><span>Generate the fix or configuration change</span><span class="a-t a-ag">Agent</span></li><li><span>Resolved?</span><span class="a-t">Condition</span></li><li><span>Update the ticket or escalate with context</span><span class="a-t">Action</span></li></ol></div>
+<div class="a-facts"><div><span class="a-lab">People approve</span><p>Fixes, through normal review.</p></div><div><span class="a-lab">Proof it's done</span><p>The ticket is resolved, or escalated with a complete context pack.</p></div><div><span class="a-lab">If it can't finish</span><p>Escalations include the logs, traces and everything already ruled out.</p></div></div>
+</div></div><div class="a-tp" role="tabpanel"><div class="a-wfx">
+<div class="a-facts"><div><span class="a-lab">What it does</span><p>Generates runbooks from the real system, tests every step and refreshes them when the system changes.</p></div><div><span class="a-lab">Starts when</span><p>A service is registered, or linked code changes.</p></div><div><span class="a-lab">Hands back</span><p>A current runbook, step validation evidence and a list of untested steps.</p></div></div>
+<div><span class="a-lab" style="display:block;margin-bottom:6px">The steps</span><ol class="a-steps"><li><span>Find dependencies, alerts and recovery paths</span><span class="a-t">Action</span></li><li><span>Write or update the runbook steps</span><span class="a-t a-ag">Agent</span></li><li><span>Run each step in a non-production environment</span><span class="a-t">Action</span></li><li><span>Every step executed?</span><span class="a-t">Condition</span></li><li><span>Service owner approves</span><span class="a-t a-ap">Approval</span></li><li><span>Publish</span><span class="a-t">Action</span></li></ol></div>
+<div class="a-facts"><div><span class="a-lab">People approve</span><p>The runbook, by the service owner.</p></div><div><span class="a-lab">Proof it's done</span><p>Every published step has been executed.</p></div><div><span class="a-lab">If it can't finish</span><p>Steps that couldn't be run are published as gaps, clearly marked.</p></div></div>
+</div></div><div class="a-tp" role="tabpanel"><div class="a-wfx">
+<div class="a-facts"><div><span class="a-lab">What it does</span><p>Assembles release notes, approval evidence and a rollback plan for a change record.</p></div><div><span class="a-lab">Starts when</span><p>A release candidate is promoted.</p></div><div><span class="a-lab">Hands back</span><p>Notes by audience, a change record and a rollback plan.</p></div></div>
+<div><span class="a-lab" style="display:block;margin-bottom:6px">The steps</span><ol class="a-steps"><li><span>Collect merged changes, tests, scans and approvals</span><span class="a-t">Action</span></li><li><span>Write notes for each audience</span><span class="a-t a-ag">Agent</span></li><li><span>Derive the rollback plan from deployment history</span><span class="a-t a-ag">Agent</span></li><li><span>Any missing approval or test evidence?</span><span class="a-t">Condition</span></li><li><span>Change authority approves</span><span class="a-t a-ap">Approval</span></li><li><span>Publish</span><span class="a-t">Action</span></li></ol></div>
+<div class="a-facts"><div><span class="a-lab">People approve</span><p>The change record, by your change authority.</p></div><div><span class="a-lab">Proof it's done</span><p>Every change in the release has its approvals and tests on record.</p></div><div><span class="a-lab">If it can't finish</span><p>Missing evidence blocks the record and is listed by name.</p></div></div>
+</div></div></div>
+<p class="a-illu">Based on each template's design.</p>
+</div></section>
+
+<section class="pg-sec"><div class="wrap"><span class="mono pg-eb">Scope</span><h2>What it does, and what it never does.</h2>
+<div class="a-bounds"><div><span class="a-lab">Works on</span><ul><li>Services mapped in Context Studio</li><li>Tickets with logs or traces available</li><li>Release candidates with delivery records</li></ul></div><div><span class="a-lab">Stays with your people</span><ul><li>Any production action without approval</li><li>Security incidents that need forensics</li><li>Bugs that need production data to reproduce</li></ul></div><div><span class="a-lab">Ready to start when you have</span><ul><li>Observability and incident tools connected</li><li>Named incident commanders</li><li>A change authority identified</li></ul></div></div></div></section>
+
+<section class="pg-sec dark"><div class="wrap">
+
+<div class="a-proofb a-two"><div><span class="mono pg-eb">Under the hood</span><h2 style="font-size:clamp(26px,3vw,38px)">Runs on the Revolte platform.</h2><div class="a-pcs"><a class="a-pc" href="context-studio.html"><b>Context Studio</b><span>Knows which service owns the failing path, and what broke before</span></a><a class="a-pc" href="governance.html"><b>Governance</b><span>The incident commander approves every action</span></a><a class="a-pc" href="delivery-intelligence.html"><b>Delivery Intelligence</b><span>Records time to restore and the cost of each incident</span></a></div></div><div><div class="a-cust"><span class="a-lab">In production</span><h3>Kaseya · IT Glue</h3><span class="a-ind">IT management software</span><p>The IT Glue team uses Revolte to trace support issues to code, reproduce them and prepare fixes, with every step recorded and engineers approving the change. </p><a class="a-doc" href="solutions-run-and-operate.html">Read the story →</a></div></div></div>
+<div class="a-relr"><span class="a-lab">Related solutions</span><div><a href="solutions-forward-engineering.html"><b>Forward engineering</b><span>Defect resolution</span></a><a href="solutions-quality-engineering.html"><b>Quality engineering</b><span>Flaky test triage</span></a><a href="solutions-non-functional-assurance.html"><b>Non-functional assurance</b><span>Resilience testing</span></a></div></div>
+</div></section>
+
+<section class="faq pg-faq" id="faq">
+  <div class="wrap g">
+    <div class="l rv"><span class="mono">FAQ</span><h2>Questions about run and operate.</h2></div>
+    <div class="pg-qs rv">
+      {{Q|Can Revolte change production during an incident?|Only with the incident commander's approval, action by action. Nothing runs unattended.}}
+      {{Q|Which monitoring and incident tools does it work with?|Your observability and incident tools, connected through MCP. The docs list the integrations we've tested.}}
+      {{Q|How are runbooks kept accurate?|Every step is executed in a non-production environment before publishing, and runbooks refresh when the system changes.}}
+    </div>
+  </div>
+</section>
+
+<section class="close pg-close">
+  <div class="wrap">
+    <h2 class="rv">Give your on-call team their nights back<span class="fs">.</span></h2>
+    <div class="pg-ctas pg-ctas--c rv"><a class="btn btn-white" href="#">Start free {{AR}}</a><a class="btn btn-ghost" href="solutions-one-off-assessments.html">See one-off assessments </a></div>
+  </div>
+</section>
+
+</main>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Service", "name": "Revolte Run and operate", "serviceType": "AI incident management and production support", "description": "Run and operate is Revolte's solution for the work after release. AI workflows triage incidents against live code under a human incident commander, resolve or escalate L2 and L3 support tickets, keep runbooks tested and current, and assemble release notes and change records.", "provider": {"@type": "Organization", "name": "Revolte", "url": "https://revolte.ai"}, "url": "https://revolte.ai/solutions/run-and-operate", "isRelatedTo": [{"@type": "SoftwareApplication", "name": "Revolte Context Studio"}, {"@type": "SoftwareApplication", "name": "Revolte Governance"}, {"@type": "SoftwareApplication", "name": "Revolte Delivery Intelligence"}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://revolte.ai/"}, {"@type": "ListItem", "position": 2, "name": "Solutions", "item": "https://revolte.ai/solutions"}, {"@type": "ListItem", "position": 3, "name": "Run and operate", "item": "https://revolte.ai/solutions/run-and-operate"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is run and operate?", "acceptedAnswer": {"@type": "Answer", "text": "Run and operate is Revolte's solution for the work after release. AI workflows triage incidents against live code under a human incident commander, resolve or escalate L2 and L3 support tickets, keep runbooks tested and current, and assemble release notes and change records."}}, {"@type": "Question", "name": "Can Revolte change production during an incident?", "acceptedAnswer": {"@type": "Answer", "text": "Only with the incident commander's approval, action by action. Nothing runs unattended."}}, {"@type": "Question", "name": "Which monitoring and incident tools does it work with?", "acceptedAnswer": {"@type": "Answer", "text": "Your observability and incident tools, connected through MCP. The docs list the integrations we've tested."}}, {"@type": "Question", "name": "How are runbooks kept accurate?", "acceptedAnswer": {"@type": "Answer", "text": "Every step is executed in a non-production environment before publishing, and runbooks refresh when the system changes."}}]}]}</script>

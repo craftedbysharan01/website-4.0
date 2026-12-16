@@ -1,0 +1,87 @@
+<!--
+title: Revolte for GitHub: AI workflows that deliver pull requests
+description: Revolte delivers AI-built changes as GitHub pull requests with tests, checks and reasoning attached. It never merges on its own and respects your branch protections.
+parts: css/parts-integrations.css
+photo: integrations
+script: js/platform.js
+-->
+<main class="pg ax" id="p-github">
+
+<section class="pg-hero">
+  <div class="wrap">
+    <div class="pg-hero__t"><nav aria-label="Breadcrumb" class="x-crumb"><a href="integrations.html">Integrations</a><span>›</span><span>GitHub</span></nav><h1 class="x-h1eb">GitHub integration · AI workflows that deliver pull requests to GitHub</h1><p class="x-dh1">Your next reviewer is already in your pull requests<span class="fs">.</span></p><p class="pg-lede">Revolte reads your repositories, works in its own sandbox, and delivers every change as a GitHub pull request with tests, checks and reasoning attached. It never merges on its own, and your branch protections apply as usual.</p><div class="pg-ctas"><a class="btn btn-ink" href="#">Start free {{AR}}</a><a class="btn btn-ghost" href="integrations.html">Back to all integrations </a></div></div>
+    <div class="pg-hero__v"><div class="a-sf a-pr"><div class="a-prh"><b>revolte-bot opened #1182</b><span class="a-st a-ok">Checks passing</span></div><div class="a-blk"><span class="a-lab">Branch</span><span>revolte/pay-412-split-capture</span></div><div class="a-blk"><span class="a-lab">Checks</span><span>CI ✓ · lint ✓ · policy ✓</span></div><div class="a-blk"><span class="a-lab">Reviewers</span><span>Requested from code owners</span></div><div class="a-blk"><span class="a-lab">Merge</span><span>Blocked until approved</span></div></div><p class="a-illu">Illustrative pull request.</p></div>
+  </div>
+</section>
+
+<section class="pg-sec pg-paper x-after"><div class="wrap"><div class="a-defq"><h2>How does Revolte work with GitHub?</h2><p>Revolte connects to your GitHub organisation, reads the repositories you choose, and delivers every code change as a branch and a pull request for your normal review. It never merges on its own, respects your branch protections, and attaches tests, checks and reasoning to every pull request it opens.</p></div></div></section>
+
+<section class="pg-sec pg-paper"><div class="wrap">
+
+<span class="mono pg-eb">A run, seen from GitHub</span>
+<h2>What shows up in your repository, step by step.</h2>
+<div class="a-proofx" style="margin-top:36px">
+<div class="a-sf"><div class="a-sfh"><span>payments-api · activity</span><span>Today</span></div><ul class="a-tline">
+<li><span class="a-tm">09:14</span><span>Branch <code>revolte/pay-412-split-capture</code> created from main</span><span></span></li>
+<li><span class="a-tm">11:02</span><span>4 commits pushed: change, tests, contract updates</span><span></span></li>
+<li><span class="a-tm">11:05</span><span>Your CI runs on the branch: all checks pass</span><span></span></li>
+<li><span class="a-tm">11:06</span><span>Draft pull request #1182 opened, with reasoning, test results and open questions</span><span></span></li>
+<li><span class="a-tm">11:06</span><span>Review requested from code owners </span><span></span></li>
+<li><span class="a-tm">14:20</span><span>Reviewer asks for a change. Revolte pushes a follow-up commit</span><span></span></li>
+<li><span class="a-tm">15:02</span><span>Approved and merged by a person</span><span class="a-ap">Human merge</span></li>
+</ul></div>
+<ul class="a-anno">
+<li><b>Its own branch, every time</b><span>Revolte never commits to main or to anyone else's branch.</span></li>
+<li><b>Your CI decides</b><span>Your existing checks run on Revolte's branches like any other.</span></li>
+<li><b>Drafts with context</b><span>Every pull request explains the why, shows the evidence and flags open questions.</span></li>
+<li><b>Responds to review</b><span>Comments on the pull request can be addressed with follow-up commits. </span></li>
+</ul>
+</div>
+<p class="a-illu">Illustrative timeline.</p>
+</div></section>
+
+<section class="pg-sec dark"><div class="wrap">
+
+<span class="mono pg-eb">Guardrails</span>
+<h2>Your GitHub rules still apply. All of them.</h2>
+<div class="a-secgrid">
+<div><h3>Branch protection</h3><p>Protected branches stay protected. Revolte works on its own branches only.</p></div>
+<div><h3>Required reviews</h3><p>Pull requests need the same approvals as anyone else's.</p></div>
+<div><h3>Required checks</h3><p>Merges wait for your CI and status checks.</p></div>
+<div><h3>Repository scope</h3><p>Revolte sees only the repositories you select.</p></div>
+<div><h3>Attributed writes</h3><p>Every commit and comment is clearly attributed to Revolte. </p></div>
+<div><h3>On the record</h3><p>Each run's GitHub actions are logged in its audit trail.</p></div>
+</div>
+</div></section>
+
+<section class="pg-sec"><div class="wrap">
+
+<span class="mono pg-eb">Access</span>
+<h2>What Revolte reads and writes in GitHub.</h2>
+<div class="a-bounds" style="margin-top:28px"><div><span class="a-lab">Reads</span><ul><li>Repositories you select</li><li>Branches, pull requests and review comments</li><li>Check and CI results</li><li>Dependency manifests, for SBOMs</li></ul></div><div><span class="a-lab">Writes</span><ul><li>Branches named revolte/…</li><li>Commits to its own branches</li><li>Draft pull requests and comments</li></ul></div><div><span class="a-lab">Can start a workflow</span><ul><li>Scheduled runs on chosen repositories</li><li>On-demand runs from the console or CLI</li></ul><p class="a-sm a-mut" style="margin-top:12px">Writes made by: A bot identity scoped to the run</p></div></div>
+<p class="a-illu">Draft scopes from the integration registry. </p>
+<h3 style="margin-top:48px">Solutions that use GitHub most</h3>
+<div class="a-relr" style="border:0;padding:0;margin-top:28px"><div><a href="integrations.html"><b>Forward engineering</b><span>Features, fixes, API and pipeline changes</span></a><a href="integrations.html"><b>Quality engineering</b><span>Tests committed to pull requests</span></a><a href="integrations.html"><b>Fleet operations</b><span>One pull request per repository, estate-wide</span></a></div></div>
+</div></section>
+
+<section class="faq pg-faq" id="faq">
+  <div class="wrap g">
+    <div class="l rv"><span class="mono">FAQ</span><h2>Questions about GitHub.</h2></div>
+    <div class="pg-qs rv">
+      {{Q|Can Revolte push directly to main?|No. Revolte only works on its own branches. A person merges every pull request, with your protections and required reviews applied.}}
+      {{Q|Does Revolte support GitHub Enterprise?|GitHub Enterprise Cloud is supported. Check with us for GitHub Enterprise Server.}}
+      {{Q|What about GitLab or Bitbucket?|GitHub is native today. Other Git hosts can be connected through MCP.}}
+      {{Q|Does Revolte keep a copy of our code?|No. Code is used during a run and isn't retained afterwards, and it's never used to train models.}}
+    </div>
+  </div>
+</section>
+
+<section class="close pg-close">
+  <div class="wrap">
+    <h2 class="rv">Connect a repository. Get your first pull request<span class="fs">.</span></h2>
+    <div class="pg-ctas pg-ctas--c rv"><a class="btn btn-white" href="#">Start free {{AR}}</a><a class="btn btn-ghost" href="integrations-jira.html">See Jira </a></div>
+  </div>
+</section>
+
+</main>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "name": "Revolte for GitHub: AI workflows that deliver pull requests", "url": "https://revolte.ai/integrations/github", "description": "Revolte delivers AI-built changes as GitHub pull requests with tests, checks and reasoning attached. It never merges on its own and respects your branch protections.", "about": [{"@type": "SoftwareApplication", "name": "Revolte", "applicationCategory": "DeveloperApplication"}, {"@type": "Thing", "name": "GitHub"}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://revolte.ai/"}, {"@type": "ListItem", "position": 2, "name": "Integrations", "item": "https://revolte.ai/integrations"}, {"@type": "ListItem", "position": 3, "name": "GitHub", "item": "https://revolte.ai/integrations/github"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How does Revolte work with GitHub?", "acceptedAnswer": {"@type": "Answer", "text": "Revolte connects to your GitHub organisation, reads the repositories you choose, and delivers every code change as a branch and a pull request for your normal review. It never merges on its own, respects your branch protections, and attaches tests, checks and reasoning to every pull request it opens."}}, {"@type": "Question", "name": "Can Revolte push directly to main?", "acceptedAnswer": {"@type": "Answer", "text": "No. Revolte only works on its own branches. A person merges every pull request, with your protections and required reviews applied."}}, {"@type": "Question", "name": "Does Revolte support GitHub Enterprise?", "acceptedAnswer": {"@type": "Answer", "text": "GitHub Enterprise Cloud is supported. Check with us for GitHub Enterprise Server."}}, {"@type": "Question", "name": "What about GitLab or Bitbucket?", "acceptedAnswer": {"@type": "Answer", "text": "GitHub is native today. Other Git hosts can be connected through MCP."}}, {"@type": "Question", "name": "Does Revolte keep a copy of our code?", "acceptedAnswer": {"@type": "Answer", "text": "No. Code is used during a run and isn't retained afterwards, and it's never used to train models."}}]}]}</script>

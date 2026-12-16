@@ -1,0 +1,456 @@
+{
+ "cats": [
+  {
+   "slug": "why-we-build-it-this-way",
+   "n": "Why we build it this way",
+   "d": "The reasoning behind the golden workflows: why each one is designed the way it is. Point of view, not how-to."
+  },
+  {
+   "slug": "governance-and-trust",
+   "n": "Governance and trust",
+   "d": "How autonomy stays accountable: gates, permissions, audit records and honest limits."
+  },
+  {
+   "slug": "agentic-sdlc",
+   "n": "The agentic SDLC",
+   "d": "Where AI-run delivery is heading, what is hype, and where the line between assistant and platform falls."
+  },
+  {
+   "slug": "evidence-and-quality",
+   "n": "Evidence and quality",
+   "d": "What it means for work to be done: closure on evidence rather than on claims."
+  },
+  {
+   "slug": "platform-and-context",
+   "n": "Platform and context",
+   "d": "Context, golden paths and organisational memory as the foundation under every workflow."
+  },
+  {
+   "slug": "leadership-and-operating-model",
+   "n": "Leadership and operating model",
+   "d": "What changes for leaders, platform teams and tech leads when agents execute delivery work."
+  }
+ ],
+ "posts": [
+  {
+   "slug": "why-every-workflow-gets-its-own-sandbox",
+   "cat": "why-we-build-it-this-way",
+   "aud": "Security and compliance",
+   "t": "Why every workflow gets its own sandbox",
+   "d": "Shared environments are where agent mistakes become incidents. Why we provision per run, and tear down on every exit path."
+  },
+  {
+   "slug": "why-the-reproduction-gate-cannot-be-configured-away",
+   "cat": "why-we-build-it-this-way",
+   "aud": "Developer",
+   "t": "Why the reproduction gate cannot be configured away",
+   "d": "A fix to a defect nobody has reproduced is a guess. Why triage puts the gate on the bug, not on the fix."
+  },
+  {
+   "slug": "why-a-test-that-passes-twice-is-discarded",
+   "cat": "why-we-build-it-this-way",
+   "aud": "QE lead",
+   "t": "Why a test that passes before and after is discarded",
+   "d": "A test that never failed proves nothing. The directional-assertion rule behind regression automation."
+  },
+  {
+   "slug": "why-we-cap-retries-and-then-stop",
+   "cat": "why-we-build-it-this-way",
+   "aud": "Engineering leader",
+   "t": "Why we cap retries at a fixed number, then stop",
+   "d": "Unbounded loops hide failure behind effort. Why feature development exits on a declared path instead of trying forever."
+  },
+  {
+   "slug": "why-grooming-starts-from-the-code",
+   "cat": "why-we-build-it-this-way",
+   "aud": "Architect",
+   "t": "Why requirement grooming starts from the code, not the document",
+   "d": "Documents describe intent; the codebase describes reality. Why decomposition resolves to components before it writes a story."
+  },
+  {
+   "slug": "why-the-blueprint-offers-options",
+   "cat": "why-we-build-it-this-way",
+   "aud": "Architect",
+   "t": "Why the solution blueprint offers options, not an answer",
+   "d": "A single recommendation hides the trade-offs. Why we score two or three options on cost, blast radius and risk, and leave the choice to the architect."
+  },
+  {
+   "slug": "why-we-check-every-consumer-before-an-interface-merges",
+   "cat": "why-we-build-it-this-way",
+   "aud": "Developer",
+   "t": "Why we check every consumer before an interface change merges",
+   "d": "Declared consumers are never the whole list. Why API work verifies registered and observed consumers, and returns a breakage list."
+  },
+  {
+   "slug": "why-pipeline-changes-check-who-reads-the-columns",
+   "cat": "why-we-build-it-this-way",
+   "aud": "Data owner",
+   "t": "Why data pipeline changes check who actually reads the columns",
+   "d": "Lineage in a manifest is a claim; query history is evidence. Why we compare declared and observed consumers before a model change."
+  },
+  {
+   "slug": "why-mobile-work-is-proven-on-a-device-matrix",
+   "cat": "why-we-build-it-this-way",
+   "aud": "Developer",
+   "t": "Why mobile changes are proven on a device matrix",
+   "d": "It passes on one simulator is not a release criterion. Why mobile development names the combinations it could not provision."
+  },
+  {
+   "slug": "why-pipeline-optimisation-raises-a-pr-per-repo",
+   "cat": "why-we-build-it-this-way",
+   "aud": "Platform team",
+   "t": "Why pipeline optimisation raises changes per repository",
+   "d": "Estate-wide CI tuning fails when it is one giant change. Why we benchmark per repository against its own baseline."
+  },
+  {
+   "slug": "why-accessibility-work-ends-in-a-pull-request",
+   "cat": "why-we-build-it-this-way",
+   "aud": "QE lead",
+   "t": "Why accessibility work ends in a pull request, not a report",
+   "d": "Audits that end as PDFs rarely end as fixes. Why the workflow remediates, re-tests, and lists what automation cannot cover."
+  },
+  {
+   "slug": "why-quarantine-needs-an-owner-and-an-expiry",
+   "cat": "why-we-build-it-this-way",
+   "aud": "QE lead",
+   "t": "Why quarantine always carries an owner and an expiry date",
+   "d": "A disabled test with no owner is a deleted test. Why flaky-test triage fixes first and quarantines with a clock."
+  },
+  {
+   "slug": "why-test-migration-proves-parity-per-test",
+   "cat": "why-we-build-it-this-way",
+   "aud": "QE lead",
+   "t": "Why test migration proves parity per test, per batch",
+   "d": "Translating a suite is easy; proving it still asserts the same thing is the work. Why we run both suites on one build."
+  },
+  {
+   "slug": "why-rationalisation-refuses-to-delete-sole-cover",
+   "cat": "why-we-build-it-this-way",
+   "aud": "QE lead",
+   "t": "Why test rationalisation refuses to delete sole cover",
+   "d": "Coverage by lines rewards redundancy. Why we map tests to risk and block removal of the only test on a risk-scored path."
+  },
+  {
+   "slug": "why-performance-regressions-are-attributed",
+   "cat": "why-we-build-it-this-way",
+   "aud": "Reliability lead",
+   "t": "Why performance regressions are attributed to a component",
+   "d": "Knowing a release is slower is not knowing why. Why the workflow traces a regression to an owner before it recommends blocking."
+  },
+  {
+   "slug": "why-a-finding-closes-on-a-rescan",
+   "cat": "why-we-build-it-this-way",
+   "aud": "Security and compliance",
+   "t": "Why a security finding closes on a re-scan, not a pull request",
+   "d": "A merged fix is a claim. A clean re-scan is evidence. Why closure is verified before a finding is called remediated."
+  },
+  {
+   "slug": "why-vapt-findings-are-mapped-to-components",
+   "cat": "why-we-build-it-this-way",
+   "aud": "Security and compliance",
+   "t": "Why penetration-test findings are mapped to components first",
+   "d": "Reports describe symptoms; owners fix components. Why remediation starts with mapping, and what happens to findings that cannot be mapped."
+  },
+  {
+   "slug": "why-resilience-tests-run-in-approved-windows",
+   "cat": "why-we-build-it-this-way",
+   "aud": "Reliability lead",
+   "t": "Why resilience tests run in approved windows and auto-abort",
+   "d": "Failure injection is only safe when its blast radius is bounded. Why we approve the window and abort on containment loss."
+  },
+  {
+   "slug": "why-soc2-evidence-has-a-gap-branch",
+   "cat": "why-we-build-it-this-way",
+   "aud": "Security and compliance",
+   "t": "Why SOC 2 evidence capture has a gap branch",
+   "d": "An evidence pack that looks complete but infers its gaps is a liability. Why uncovered controls are listed, never filled in."
+  },
+  {
+   "slug": "why-licence-policy-blocks-before-release",
+   "cat": "why-we-build-it-this-way",
+   "aud": "Security and compliance",
+   "t": "Why open-source licence checks block at the release build",
+   "d": "Licence risk found after shipping is cheap to find and expensive to fix. Why the check sits on the build, with a legal exception gate."
+  },
+  {
+   "slug": "why-an-edited-test-voids-a-framework-upgrade",
+   "cat": "why-we-build-it-this-way",
+   "aud": "Engineering leader",
+   "t": "Why an edited test voids a framework upgrade",
+   "d": "If the tests changed, the proof changed. Why upgrades must pass the existing suite unmodified, and hold otherwise."
+  },
+  {
+   "slug": "why-parity-beats-review-for-legacy-translation",
+   "cat": "why-we-build-it-this-way",
+   "aud": "Architect",
+   "t": "Why parity beats review for legacy translation",
+   "d": "Nobody can read COBOL fast enough to certify a translation. Why we prove equivalence with a harness built from production-shaped inputs."
+  },
+  {
+   "slug": "why-a-failed-migration-batch-rolls-back-whole",
+   "cat": "why-we-build-it-this-way",
+   "aud": "Data owner",
+   "t": "Why a failed migration batch rolls back whole",
+   "d": "Partial migrations are the hardest to reason about. Why we reconcile per batch and roll the whole batch back when it falls outside tolerance."
+  },
+  {
+   "slug": "why-vulnerability-fixes-move-in-waves",
+   "cat": "why-we-build-it-this-way",
+   "aud": "Security and compliance",
+   "t": "Why vulnerability fixes move in waves with a halt condition",
+   "d": "Patching the whole estate at once spreads a bad patch at the same speed as a good one. Why waves, and why a failure rate halts them."
+  },
+  {
+   "slug": "why-sboms-are-regenerated-on-every-build",
+   "cat": "why-we-build-it-this-way",
+   "aud": "Security and compliance",
+   "t": "Why SBOMs are regenerated on every build",
+   "d": "The blast list is only as fresh as the last SBOM. Why we maintain inventory continuously, and flag what cannot be resolved."
+  },
+  {
+   "slug": "why-documentation-refresh-ignores-cosmetic-drift",
+   "cat": "why-we-build-it-this-way",
+   "aud": "Platform team",
+   "t": "Why documentation refresh ignores cosmetic drift",
+   "d": "Reformatted sentences are noise. Why we raise only semantic drift between a document and the code it describes."
+  },
+  {
+   "slug": "why-savings-are-measured-after-the-window",
+   "cat": "why-we-build-it-this-way",
+   "aud": "Engineering leader",
+   "t": "Why savings are measured after the window, not forecast",
+   "d": "A forecast saving is a hypothesis. Why FinOps and Snowflake workflows verify after a full measurement window and defer during sensitive ones."
+  },
+  {
+   "slug": "why-an-incident-commander-approves-every-action",
+   "cat": "why-we-build-it-this-way",
+   "aud": "Reliability lead",
+   "t": "Why an incident commander approves every action",
+   "d": "During an incident, speed without accountability is a second incident. Why nothing runs unattended in incident management."
+  },
+  {
+   "slug": "why-escalations-carry-their-context",
+   "cat": "why-we-build-it-this-way",
+   "aud": "Reliability lead",
+   "t": "Why escalations carry the context already gathered",
+   "d": "Handing a ticket up the chain should not restart the investigation. Why production support escalates with a context pack."
+  },
+  {
+   "slug": "why-unexecutable-runbook-steps-publish-as-gaps",
+   "cat": "why-we-build-it-this-way",
+   "aud": "Reliability lead",
+   "t": "Why unexecutable runbook steps publish as gaps",
+   "d": "A runbook step nobody has run is a hope. Why we execute each step in non-production and mark what we could not."
+  },
+  {
+   "slug": "why-release-records-block-on-missing-approvals",
+   "cat": "why-we-build-it-this-way",
+   "aud": "Security and compliance",
+   "t": "Why release records block on missing approvals",
+   "d": "A change record with silent holes fails the audit it exists for. Why missing evidence is named and blocks."
+  },
+  {
+   "slug": "why-vendor-handover-starts-with-a-clean-checkout",
+   "cat": "why-we-build-it-this-way",
+   "aud": "Engineering leader",
+   "t": "Why vendor handover starts with a clean-checkout build",
+   "d": "Delivered code that does not build from scratch is not delivered. Why buildability is a blocking finding, not a footnote."
+  },
+  {
+   "slug": "why-well-architected-reviews-map-findings-to-workloads",
+   "cat": "why-we-build-it-this-way",
+   "aud": "Architect",
+   "t": "Why Well-Architected findings map to the workloads that carry them",
+   "d": "A pillar scorecard nobody can act on is decoration. Why every finding names its workload, and thin evidence gets a gap branch."
+  },
+  {
+   "slug": "why-eight-use-cases",
+   "cat": "why-we-build-it-this-way",
+   "aud": "Engineering leader",
+   "t": "Why we organise delivery into eight use cases",
+   "d": "Lifecycle stages, jobs and tools each cut the work differently. Why these eight groupings, and what we deliberately left out."
+  },
+  {
+   "slug": "why-modernisation-is-a-campaign",
+   "cat": "why-we-build-it-this-way",
+   "aud": "Engineering leader",
+   "t": "Why modernisation is a campaign, not a project",
+   "d": "Large moves fail in the middle. Why we run migration work in waves with an approver per unit."
+  },
+  {
+   "slug": "why-assessments-are-fixed-scope-and-manual",
+   "cat": "why-we-build-it-this-way",
+   "aud": "Engineering leader",
+   "t": "Why assessments are fixed-scope and manually triggered",
+   "d": "Continuous assessment sounds modern and produces noise. Why one-off assessments start from a named scope and end in a ranked backlog."
+  },
+  {
+   "slug": "why-plan-and-specify-comes-first",
+   "cat": "why-we-build-it-this-way",
+   "aud": "Architect",
+   "t": "Why Plan and specify comes before any code is written",
+   "d": "The cheapest defect to fix is the one in the specification. Why we put analysis workflows ahead of implementation."
+  },
+  {
+   "slug": "gates-belong-where-blast-radius-is",
+   "cat": "governance-and-trust",
+   "aud": "Security and compliance",
+   "t": "Gates belong where blast radius is",
+   "d": "A gate on every step is a delay; a gate on the right step is control. A framework for placing human sign-off."
+  },
+  {
+   "slug": "gaps-are-listed-never-inferred",
+   "cat": "governance-and-trust",
+   "aud": "Security and compliance",
+   "t": "Gaps are listed, never inferred",
+   "d": "Why a system that can say \"I could not establish this\" is worth more than one that always has an answer."
+  },
+  {
+   "slug": "what-an-agent-audit-record-should-contain",
+   "cat": "governance-and-trust",
+   "aud": "Security and compliance",
+   "t": "What an audit record for an agent should contain",
+   "d": "Logs are not records. The minimum a reviewer needs to reconstruct what an agent did, who approved it and what it produced."
+  },
+  {
+   "slug": "scope-permissions-to-the-run",
+   "cat": "governance-and-trust",
+   "aud": "Security and compliance",
+   "t": "Scope permissions to the run, not to the bot",
+   "d": "Long-lived broad credentials turn every agent into an insider. Why access should be declared per run and gone afterwards."
+  },
+  {
+   "slug": "why-we-do-not-claim-compliance",
+   "cat": "governance-and-trust",
+   "aud": "Security and compliance",
+   "t": "Why we do not claim to make you compliant",
+   "d": "Evidence capture supports an audit; it does not replace the auditor. Where the line sits and why we keep it there."
+  },
+  {
+   "slug": "what-an-ai-sdlc-platform-is-and-is-not",
+   "cat": "agentic-sdlc",
+   "aud": "Engineering leader",
+   "t": "What an AI SDLC platform is, and is not",
+   "d": "A working definition of the category, and the three things it is mistaken for."
+  },
+  {
+   "slug": "assistants-versus-platforms",
+   "cat": "agentic-sdlc",
+   "aud": "Engineering leader",
+   "t": "Assistants versus platforms: where the line falls",
+   "d": "An assistant helps a person; a platform executes a workflow. Why the distinction changes governance, cost and evidence."
+  },
+  {
+   "slug": "the-unit-of-work-is-a-run",
+   "cat": "agentic-sdlc",
+   "aud": "Engineering leader",
+   "t": "The unit of work is a run, not a prompt",
+   "d": "Prompts are conversations. Runs have triggers, gates, exits and records. Why the shift matters to anyone accountable for delivery."
+  },
+  {
+   "slug": "autonomous-is-the-wrong-word",
+   "cat": "agentic-sdlc",
+   "aud": "Engineering leader",
+   "t": "\"Autonomous\" is the wrong word for what enterprises need",
+   "d": "Enterprises do not want unattended software; they want bounded software. A better vocabulary for how much freedom agents get."
+  },
+  {
+   "slug": "where-agents-should-not-be-in-the-lifecycle",
+   "cat": "agentic-sdlc",
+   "aud": "Engineering leader",
+   "t": "Where agents should not be in the lifecycle",
+   "d": "An honest list of decisions we keep human, and why that list is a feature of the product, not a gap."
+  },
+  {
+   "slug": "evidence-closes-work-not-claims",
+   "cat": "evidence-and-quality",
+   "aud": "Engineering leader",
+   "t": "Evidence closes work, not claims",
+   "d": "The principle behind every workflow exit: done means a re-check agrees, not a ticket says so."
+  },
+  {
+   "slug": "red-before-green",
+   "cat": "evidence-and-quality",
+   "aud": "QE lead",
+   "t": "Red before green: the case for tests that fail first",
+   "d": "Directional assertions as a general principle, and why they beat coverage numbers as a measure of test value."
+  },
+  {
+   "slug": "confidence-scores-need-exits",
+   "cat": "evidence-and-quality",
+   "aud": "Engineering leader",
+   "t": "Confidence scores need exits",
+   "d": "A number without a consequence is decoration. Why confidence should change what happens next in a workflow."
+  },
+  {
+   "slug": "telling-a-closed-finding-from-a-reported-one",
+   "cat": "evidence-and-quality",
+   "aud": "Security and compliance",
+   "t": "Telling a closed finding from a reported one",
+   "d": "Most dashboards count reports. A short taxonomy of closure, from claimed to verified, and what to ask for."
+  },
+  {
+   "slug": "context-that-compounds",
+   "cat": "platform-and-context",
+   "aud": "Architect",
+   "t": "Context that compounds: writing findings back",
+   "d": "Every run learns something about a service. Why that knowledge should be written back to the component, not lost with the ticket."
+  },
+  {
+   "slug": "why-we-model-the-codebase-as-a-graph",
+   "cat": "platform-and-context",
+   "aud": "Architect",
+   "t": "Why we model the codebase as a graph",
+   "d": "Files and folders are a storage layout. Components, dependencies and owners are how work is actually routed. The case for a graph."
+  },
+  {
+   "slug": "golden-paths-are-the-unit-of-reuse",
+   "cat": "platform-and-context",
+   "aud": "Platform team",
+   "t": "Golden paths are the unit of reuse",
+   "d": "Why each sandbox is created from the service's own golden path, and what that does for repeatability."
+  },
+  {
+   "slug": "declared-versus-observed",
+   "cat": "platform-and-context",
+   "aud": "Architect",
+   "t": "Declared versus observed: two views of every dependency",
+   "d": "Manifests say what should depend on what; traffic says what does. Why safe change needs both."
+  },
+  {
+   "slug": "what-changes-for-a-tech-lead",
+   "cat": "leadership-and-operating-model",
+   "aud": "Engineering leader",
+   "t": "What changes for a tech lead when agents execute",
+   "d": "From reviewing code to reviewing evidence. Where a tech lead's judgement moves when the first draft is not human."
+  },
+  {
+   "slug": "measuring-ai-delivery-without-vanity-metrics",
+   "cat": "leadership-and-operating-model",
+   "aud": "Engineering leader",
+   "t": "Measuring AI delivery without vanity metrics",
+   "d": "Lines generated and hours saved are easy to count and hard to trust. Measures that survive a CFO: outcome, cost and exit."
+  },
+  {
+   "slug": "choosing-the-first-use-case",
+   "cat": "leadership-and-operating-model",
+   "aud": "Engineering leader",
+   "t": "Choosing the first use case",
+   "d": "A selection frame for a pilot: repeated, judgement-heavy, evidence-closable and owned. And three to avoid."
+  },
+  {
+   "slug": "who-owns-a-workflow",
+   "cat": "leadership-and-operating-model",
+   "aud": "Platform team",
+   "t": "Who owns a workflow?",
+   "d": "Every workflow needs a named owner, a named approver and a review date. A short operating model for workflow ownership."
+  },
+  {
+   "slug": "the-platform-teams-new-job",
+   "cat": "leadership-and-operating-model",
+   "aud": "Platform team",
+   "t": "The platform team's new job",
+   "d": "From building paved roads to publishing runnable ones. How golden paths and workflow templates change platform engineering."
+  }
+ ]
+}

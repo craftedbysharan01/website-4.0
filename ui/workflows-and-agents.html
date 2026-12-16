@@ -1,0 +1,243 @@
+<!-- Workflows & Agents: Studio canvas (Figma G05) and the six building blocks as component cards -->
+<div data-slot="hero">
+<div class="rv-fit" data-w="1300" data-h="656" data-mw="560" data-mh="1180" role="img" aria-label="Revolte Workflow Studio: a Jira trigger, Developer and Reviewer agents, build and test, an approval gate, a draft pull request and a Jira update, wired as one workflow.">
+<div class="rvp rv-studio">
+  <div class="rv-top" style="height:56px;padding:0 16px">
+    <svg class="i"><use href="#i-arrow" transform="rotate(180 12 12)"/></svg>
+    <div style="margin-left:8px"><b style="display:block;font-size:15px">Autonomous Jira development</b><span class="rv-dim" style="font-size:12px">Draft · based on version 4</span></div>
+    <span class="sp"></span>
+    <span class="rv-tabs rv-hide-m" style="position:absolute;left:50%;transform:translateX(-50%)"><i class="on">Workspace</i><i>Published</i></span>
+    <span class="rv-btn rv-hide-m"><svg class="i"><use href="#i-settings"/></svg>Settings</span>
+    <span class="rv-g rv-hide-m" style="display:flex;align-items:center;gap:5px;font-size:12.5px"><svg class="i"><use href="#i-check"/></svg><span class="rv-mu">Saved at 11:23</span></span>
+    <span class="rv-btn pri">Publish</span>
+  </div>
+  <div class="rv-canvas" style="height:600px">
+    <svg class="rv-wire" viewBox="0 0 1300 600" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M358 139H406M626 139H675M895 139H943M1053 210V289M943 362H895M675 362H626"/>
+      <circle cx="358" cy="139" r="3.3"/><circle cx="406" cy="139" r="3.3"/><circle cx="626" cy="139" r="3.3"/><circle cx="675" cy="139" r="3.3"/>
+      <circle cx="895" cy="139" r="3.3"/><circle cx="943" cy="139" r="3.3"/><circle cx="1053" cy="210" r="3.3"/><circle cx="1053" cy="289" r="3.3"/>
+      <circle cx="943" cy="362" r="3.3"/><circle cx="895" cy="362" r="3.3"/><circle cx="675" cy="362" r="3.3"/><circle cx="626" cy="362" r="3.3"/>
+    </svg>
+    <div class="rv-node" style="left:137px;top:66px"><header><span class="k k-tr"><svg class="i"><use href="#i-play"/></svg></span>Trigger<span class="dots">···</span></header>
+      <div class="in"><div class="t"><span class="rv-ic"><svg class="i"><use href="#i-jira"/></svg></span><div><b>Jira trigger</b><span>When a ticket changes status</span></div></div>
+      <dl><dt>Project</dt><dd>Customer banking</dd><dt>Status</dt><dd>Ready for dev</dd></dl></div></div>
+    <div class="rv-node" style="left:406px;top:66px"><header><span class="k k-ag"><svg class="i"><use href="#i-bot"/></svg></span>Agent<span class="dots">···</span></header>
+      <div class="in"><div class="t"><span class="rv-ic"><svg class="i"><use href="#i-code"/></svg></span><div><b>Developer</b><span>Builds the change</span></div></div>
+      <dl><dt>Model</dt><dd>Sonnet 5</dd><dt>Effort</dt><dd>Medium</dd></dl></div></div>
+    <div class="rv-node sel" style="left:675px;top:66px"><header><span class="k k-ag"><svg class="i"><use href="#i-bot"/></svg></span>Agent<span class="dots">···</span></header>
+      <div class="in"><div class="t"><span class="rv-ic"><svg class="i"><use href="#i-eye"/></svg></span><div><b>Reviewer</b><span>Reviews the change</span></div></div>
+      <dl><dt>Model</dt><dd>Sonnet 5</dd><dt>Effort</dt><dd>High</dd></dl></div></div>
+    <div class="rv-node" style="left:943px;top:66px"><header><span class="k k-ac"><svg class="i"><use href="#i-zap"/></svg></span>Action<span class="dots">···</span></header>
+      <div class="in"><div class="t"><span class="rv-ic"><svg class="i"><use href="#i-term"/></svg></span><div><b>Build and test</b><span>Runs a script</span></div></div>
+      <dl><dt>Command</dt><dd class="rv-mono" style="font-size:11px">npm run build</dd><dt>On failure</dt><dd>Stop</dd></dl></div></div>
+    <div class="rv-node" style="left:406px;top:289px"><header><span class="k k-ac"><svg class="i"><use href="#i-zap"/></svg></span>Action<span class="dots">···</span></header>
+      <div class="in"><div class="t"><span class="rv-ic"><svg class="i"><use href="#i-gh"/></svg></span><div><b>Create draft PR</b><span>Opens a draft pull request</span></div></div>
+      <dl><dt>Repository</dt><dd>customer-banking</dd><dt>Base branch</dt><dd>main</dd></dl></div></div>
+    <div class="rv-node" style="left:675px;top:289px"><header><span class="k k-ap"><svg class="i"><use href="#i-usercheck"/></svg></span>Approval<span class="dots">···</span></header>
+      <div class="in"><div class="t"><span class="rv-ic"><svg class="i"><use href="#i-hand"/></svg></span><div><b>Approval gate</b><span>Waits for a person</span></div></div>
+      <dl><dt>Approver</dt><dd>Tech lead</dd><dt>Timeout</dt><dd>24 hours</dd></dl></div></div>
+    <div class="rv-node" style="left:943px;top:289px"><header><span class="k k-ac"><svg class="i"><use href="#i-zap"/></svg></span>Action<span class="dots">···</span></header>
+      <div class="in"><div class="t"><span class="rv-ic"><svg class="i"><use href="#i-jira"/></svg></span><div><b>Update Jira</b><span>Moves the ticket</span></div></div>
+      <dl><dt>Move to</dt><dd>In review</dd><dt>Comment</dt><dd>PR link</dd></dl></div></div>
+    <div class="rv-dock rv-hide-m" style="left:24px;bottom:22px"><i><svg class="i"><use href="#i-undo"/></svg></i><i><svg class="i"><use href="#i-redo"/></svg></i></div>
+    <div class="rv-dock" style="left:50%;transform:translateX(-50%);bottom:22px"><i class="on"><svg class="i"><use href="#i-plus"/></svg></i><i><svg class="i"><use href="#i-cursor"/></svg></i><i><svg class="i"><use href="#i-hand"/></svg></i></div>
+    <div class="rv-dock rv-hide-m" style="right:16px;bottom:22px;width:122px;height:72px;padding:8px"><span style="display:grid;grid-template-columns:repeat(4,1fr);gap:5px;width:100%;align-content:center"><i style="width:auto;height:9px;background:#2a2a2d;border-radius:2px"></i><i style="width:auto;height:9px;background:#2a2a2d;border-radius:2px"></i><i style="width:auto;height:9px;background:#3a3a3e;border-radius:2px"></i><i style="width:auto;height:9px;background:#2a2a2d;border-radius:2px"></i><i></i><i style="width:auto;height:9px;background:#2a2a2d;border-radius:2px"></i><i style="width:auto;height:9px;background:#2a2a2d;border-radius:2px"></i><i style="width:auto;height:9px;background:#2a2a2d;border-radius:2px"></i></span></div>
+  </div>
+</div>
+</div>
+</div>
+
+<section data-sec="1" class="pg-sec rvx"><div class="wrap">
+<span class="mono pg-eb">How a workflow is built</span>
+<h2>Six building blocks. Any engineering process.</h2>
+<div class="rvx-grid c3">
+
+<article class="rvx-c"><div class="rvx-v"><div class="rvc">
+  <div class="rv-node"><header><span class="k k-tr"><svg class="i"><use href="#i-play"/></svg></span>Trigger<span class="dots">···</span></header>
+  <div class="in"><div class="t"><span class="rv-ic"><svg class="i"><use href="#i-jira"/></svg></span><div><b>Jira trigger</b><span>When a ticket changes status</span></div></div>
+  <dl><dt>Project</dt><dd>Customer banking</dd><dt>Status</dt><dd>Ready for dev</dd></dl></div></div>
+</div></div><div class="rvx-t"><h3>Trigger</h3><p>Starts a run from a ticket, an alert, a schedule or a manual request</p></div></article>
+
+<article class="rvx-c"><div class="rvx-v"><div class="rvc" style="display:grid;gap:8px">
+  <div class="rv-node"><header><span class="k k-ag"><svg class="i"><use href="#i-bot"/></svg></span>Agent<span class="dots">···</span></header>
+  <div class="in"><div class="t"><span class="rv-ic"><svg class="i"><use href="#i-code"/></svg></span><div><b>Developer</b><span>Builds the change</span></div></div>
+  <dl><dt>Model</dt><dd>Sonnet 5</dd><dt>Effort</dt><dd>Medium</dd></dl></div></div>
+  <div class="rv-card" style="padding:6px;margin:-4px 16px 0;box-shadow:0 20px 40px rgba(0,0,0,.5)"><div class="rv-cap" style="padding:4px 8px">Effort</div>
+  <div class="rv-nav">Low</div><div class="rv-nav on">Medium<svg class="i" style="margin-left:auto"><use href="#i-check"/></svg></div><div class="rv-nav">High</div></div>
+</div></div><div class="rvx-t"><h3>Agent</h3><p>Reasons and acts: plans, writes code, reviews, analyses. Each agent step names its own model.</p></div></article>
+
+<article class="rvx-c"><div class="rvx-v"><div class="rvc">
+  <div class="rv-node"><header><span class="k k-ac"><svg class="i"><use href="#i-zap"/></svg></span>Action<span class="dots">···</span></header>
+  <div class="in"><div class="t"><span class="rv-ic"><svg class="i"><use href="#i-term"/></svg></span><div><b>Build and test</b><span>Runs a script</span></div></div>
+  <dl><dt>Command</dt><dd class="rv-mono" style="font-size:11px">npm run build &amp;&amp; npm test</dd><dt>On failure</dt><dd>Stop</dd><dt>Timeout</dt><dd>10 min</dd></dl></div></div>
+</div></div><div class="rvx-t"><h3>Action</h3><p>Runs a deterministic step with no model involved, so it's fast, cheap and predictable</p></div></article>
+
+<article class="rvx-c"><div class="rvx-v"><div class="rvc">
+  <div class="rv-node"><header><span class="k k-co"><svg class="i"><use href="#i-split"/></svg></span>Condition<span class="dots">···</span></header>
+  <div class="in"><div class="t"><span class="rv-ic"><svg class="i"><use href="#i-split"/></svg></span><div><b>If / else</b><span>Did the QA checks pass?</span></div></div>
+  <dl><dt>If</dt><dd>QA passed</dd><dt>Else</dt><dd>Back to Developer</dd></dl></div></div>
+</div></div><div class="rvx-t"><h3>Condition</h3><p>Routes the run based on a result</p></div></article>
+
+<article class="rvx-c"><div class="rvx-v"><div class="rvc"><div class="rv-card" style="padding:8px">
+  <div class="rv-st"><span class="d x"><svg class="i"><use href="#i-x"/></svg></span><b>If / else condition</b><em class="rv-r">Routed back</em><small>Attempt 1 · checks failed</small></div>
+  <div class="rv-st"><span class="d"><svg class="i"><use href="#i-check"/></svg></span><b>Developer agent</b><em>48s</em><small>Attempt 2</small></div>
+  <div class="rv-st"><span class="d"><svg class="i"><use href="#i-check"/></svg></span><b>If / else condition</b><em>Passed</em><small>Attempt 2</small></div>
+  <div style="display:flex;justify-content:center;padding:8px 0 2px"><span class="rv-pill s-plain" style="gap:6px;padding:4px 10px;border:1px solid var(--rv-hl2);background:#0f0f10"><svg class="i" style="width:12px;height:12px"><use href="#i-repeat"/></svg>Else: retry, up to 3 times</span></div>
+</div></div></div><div class="rvx-t"><h3>Loop</h3><p>Repeats a step with a fixed retry limit, so a run never loops forever</p></div></article>
+
+<article class="rvx-c"><div class="rvx-v"><div class="rvc"><div class="rv-card" style="padding:14px">
+  <div class="rv-h" style="font-size:14px">Approval gate <span class="rv-pill s-wait">Waiting for you</span></div>
+  <div class="rv-stats" style="grid-template-columns:1fr 1fr;margin:12px 0"><div class="rv-stat"><span>Tests</span><b style="font-size:14px">40 passed</b></div><div class="rv-stat"><span>Security scan</span><b style="font-size:14px">No high or critical</b></div></div>
+  <div style="display:flex;gap:8px"><span class="rv-btn pri">Approve and continue</span><span class="rv-btn">Reject with a note</span></div>
+</div></div></div><div class="rvx-t"><h3>Approval</h3><p>Pauses the run until a named person approves</p></div></article>
+
+</div>
+<p class="rvx-note">Every workflow also declares what it must produce and how it ends, so even a stopped run leaves a clear record of what happened.</p>
+</div></section>
+
+<section data-sec="4" class="pg-sec" id="wf-lib"><div class="wrap">
+<div class="a-split">
+<div>
+<span class="mono pg-eb">Template library</span>
+<h2>Templates for the whole lifecycle.</h2>
+<p class="pg-lede">Every template is a starting point, designed to be adapted to your codebase, standards and approvals rather than run as-is.</p>
+<div class="a-groups">
+<a href="workflows-and-agents.html">Plan and specify</a><a href="workflows-and-agents.html">Forward engineering</a><a href="workflows-and-agents.html">Quality engineering</a><a href="workflows-and-agents.html">Non-functional assurance</a><a href="workflows-and-agents.html">Modernisation and migration</a><a href="workflows-and-agents.html">Fleet operations</a><a href="workflows-and-agents.html">Run and operate</a><a href="workflows-and-agents.html">One-off assessments</a>
+</div>
+</div>
+<div>
+<span class="mono pg-eb">Versioned like code</span>
+<h3 style="font-size:24px;font-weight:400;letter-spacing:-.015em">Change workflows without breaking teams.</h3>
+<ul class="a-plist" style="margin-top:20px">
+<li><b>Every change is versioned</b><span>Each run records exactly which version it ran.</span></li>
+<li><b>Teams move at their own pace</b><span>Teams can pin a version and upgrade when they're ready.</span></li>
+<li><b>Edit rights follow roles</b><span>You decide who can fork, edit or publish a workflow.</span></li>
+</ul>
+</div>
+</div>
+<div class="rvc rvc-light rvx-cards rvx-g3"><div class="rv-card" style="padding:14px;position:relative;display:flex;flex-direction:column;gap:6px;min-height:156px"><span class="rv-pill s-plain" style="position:absolute;right:12px;top:12px">Recommended</span><span class="rv-ic lg"><svg class="i"><use href="#i-doc"/></svg></span><b style="font-weight:500;margin-top:8px">Jira ticket to pull request</b><span class="rv-mu" style="font-size:12.5px;line-height:1.45">A Jira ticket moves to Ready for development. Revolte builds it and opens a draft PR.</span><span style="margin-top:auto;display:flex;align-items:center;justify-content:space-between"><span class="rv-pill s-plain">Build</span><span style="display:flex;gap:6px"><svg class="i" style="width:14px"><use href="#i-jira"/></svg><svg class="i" style="width:14px"><use href="#i-gh"/></svg></span></span></div><div class="rv-card" style="padding:14px;position:relative;display:flex;flex-direction:column;gap:6px;min-height:156px"><span class="rv-ic lg"><svg class="i"><use href="#i-code"/></svg></span><b style="font-weight:500;margin-top:8px">Chat to pull request</b><span class="rv-mu" style="font-size:12.5px;line-height:1.45">Runs a plan from chat on its own and opens a draft pull request.</span><span style="margin-top:auto;display:flex;align-items:center;justify-content:space-between"><span class="rv-pill s-plain">Build</span><span style="display:flex;gap:6px"><svg class="i" style="width:14px"><use href="#i-gh"/></svg></span></span></div><div class="rv-card" style="padding:14px;position:relative;display:flex;flex-direction:column;gap:6px;min-height:156px"><span class="rv-ic lg"><svg class="i"><use href="#i-eye"/></svg></span><b style="font-weight:500;margin-top:8px">Review every PR</b><span class="rv-mu" style="font-size:12.5px;line-height:1.45">Reviews each new pull request for quality and security.</span><span style="margin-top:auto;display:flex;align-items:center;justify-content:space-between"><span class="rv-pill s-plain">Review</span><span style="display:flex;gap:6px"><svg class="i" style="width:14px"><use href="#i-gh"/></svg></span></span></div><div class="rv-card" style="padding:14px;position:relative;display:flex;flex-direction:column;gap:6px;min-height:156px"><span class="rv-ic lg"><svg class="i"><use href="#i-check"/></svg></span><b style="font-weight:500;margin-top:8px">Nightly test coverage</b><span class="rv-mu" style="font-size:12.5px;line-height:1.45">Finds coverage gaps every night and adds the missing tests.</span><span style="margin-top:auto;display:flex;align-items:center;justify-content:space-between"><span class="rv-pill s-plain">Tests</span><span style="display:flex;gap:6px"><svg class="i" style="width:14px"><use href="#i-gh"/></svg></span></span></div><div class="rv-card" style="padding:14px;position:relative;display:flex;flex-direction:column;gap:6px;min-height:156px"><span class="rv-ic lg"><svg class="i"><use href="#i-shield"/></svg></span><b style="font-weight:500;margin-top:8px">Chat to hotfix</b><span class="rv-mu" style="font-size:12.5px;line-height:1.45">Builds the fix, runs a security scan and opens a hotfix PR.</span><span style="margin-top:auto;display:flex;align-items:center;justify-content:space-between"><span class="rv-pill s-plain">Fix</span><span style="display:flex;gap:6px"><svg class="i" style="width:14px"><use href="#i-gh"/></svg></span></span></div><div class="rv-card" style="padding:14px;position:relative;display:flex;flex-direction:column;gap:6px;min-height:156px"><span class="rv-ic lg"><svg class="i"><use href="#i-alert"/></svg></span><b style="font-weight:500;margin-top:8px">Bug fix with regression test</b><span class="rv-mu" style="font-size:12.5px;line-height:1.45">Reproduces the bug, fixes it and adds a test so it stays fixed.</span><span style="margin-top:auto;display:flex;align-items:center;justify-content:space-between"><span class="rv-pill s-plain">Fix</span><span style="display:flex;gap:6px"><svg class="i" style="width:14px"><use href="#i-jira"/></svg><svg class="i" style="width:14px"><use href="#i-gh"/></svg></span></span></div></div>
+</div></section>
+
+<section data-sec="6" class="pg-sec rvx"><div class="wrap">
+<span class="mono pg-eb">Saved agents</span>
+<h2>Build an agent once. Use it in every workflow.</h2>
+<p class="pg-lede">A saved agent is a reusable specialist: a role, the skills it uses, the tools it can reach, the model it runs on and the context it reads. Define it once and any workflow on any team can call it, so your best practices are built into every run.</p>
+<div class="rvc rvx-agents"><div class="rvx-g2"><div class="rv-card" style="padding:14px;display:flex;flex-direction:column;gap:6px;min-height:128px"><div style="display:flex;align-items:center;gap:10px"><span class="rv-ic lg"><svg class="i"><use href="#i-bot"/></svg></span><div><b style="font-weight:500;display:block">Code reviewer</b><span class="rv-dim rv-mono" style="font-size:11px">AG-2LX7R</span></div><span class="rv-pill s-run s-plain" style="margin-left:auto">Custom</span></div><span class="rv-mu" style="font-size:12.5px;line-height:1.45">Reviews pull requests against your standards and architecture decisions before a person does.</span><span class="rv-dim" style="margin-top:auto;font-size:11.5px">Used in: story to PR, upgrades</span></div><div class="rv-card" style="padding:14px;display:flex;flex-direction:column;gap:6px;min-height:128px"><div style="display:flex;align-items:center;gap:10px"><span class="rv-ic lg"><svg class="i"><use href="#i-bot"/></svg></span><div><b style="font-weight:500;display:block">Test writer</b><span class="rv-dim rv-mono" style="font-size:11px">AG-8VC2M</span></div><span class="rv-pill s-run s-plain" style="margin-left:auto">Custom</span></div><span class="rv-mu" style="font-size:12.5px;line-height:1.45">Writes tests that prove a behaviour, in your framework and style.</span><span class="rv-dim" style="margin-top:auto;font-size:11.5px">Used in: regression automation, bug fixes</span></div><div class="rv-card" style="padding:14px;display:flex;flex-direction:column;gap:6px;min-height:128px"><div style="display:flex;align-items:center;gap:10px"><span class="rv-ic lg"><svg class="i"><use href="#i-bot"/></svg></span><div><b style="font-weight:500;display:block">Migration specialist</b><span class="rv-dim rv-mono" style="font-size:11px">AG-5TR1Q</span></div><span class="rv-pill s-run s-plain" style="margin-left:auto">Custom</span></div><span class="rv-mu" style="font-size:12.5px;line-height:1.45">Knows your target stack and moves code to it unit by unit.</span><span class="rv-dim" style="margin-top:auto;font-size:11.5px">Used in: legacy and framework migration</span></div><div class="rv-card" style="padding:14px;display:flex;flex-direction:column;gap:6px;min-height:128px"><div style="display:flex;align-items:center;gap:10px"><span class="rv-ic lg"><svg class="i"><use href="#i-bot"/></svg></span><div><b style="font-weight:500;display:block">Security fixer</b><span class="rv-dim rv-mono" style="font-size:11px">AG-6WN4H</span></div><span class="rv-pill s-run s-plain" style="margin-left:auto">Custom</span></div><span class="rv-mu" style="font-size:12.5px;line-height:1.45">Patches vulnerabilities the way your security team prefers.</span><span class="rv-dim" style="margin-top:auto;font-size:11.5px">Used in: vulnerability remediation</span></div></div><div class="rv-card" style="padding:18px;display:flex;flex-direction:column">
+ <div style="display:flex;align-items:center;gap:10px"><span class="rv-ic lg"><svg class="i"><use href="#i-bot"/></svg></span><div><b style="font-weight:500;display:block">Payments code reviewer</b><span class="rv-dim" style="font-size:11.5px">Saved agent · v3</span></div></div>
+ <div style="margin-top:12px;font-size:12.5px"><div style="padding:10px 0;border-top:1px solid var(--rv-hl)"><div class="rv-dim" style="font-size:11.5px;margin-bottom:3px">Role</div><div>Review changes to payment services</div></div><div style="padding:10px 0;border-top:1px solid var(--rv-hl)"><div class="rv-dim" style="font-size:11.5px;margin-bottom:3px">Skills</div><div>security review, idempotency checks, contract test review</div></div><div style="padding:10px 0;border-top:1px solid var(--rv-hl)"><div class="rv-dim" style="font-size:11.5px;margin-bottom:3px">Tools</div><div>GitHub, Jira, your logging (MCP)</div></div><div style="padding:10px 0;border-top:1px solid var(--rv-hl)"><div class="rv-dim" style="font-size:11.5px;margin-bottom:3px">Context</div><div>payments services, ADR-042, ADR-017</div></div><div style="padding:10px 0;border-top:1px solid var(--rv-hl)"><div class="rv-dim" style="font-size:11.5px;margin-bottom:3px">Model</div><div>Claude, most capable tier</div></div><div style="padding:10px 0;border-top:1px solid var(--rv-hl)"><div class="rv-dim" style="font-size:11.5px;margin-bottom:3px">Owner</div><div>Payments platform team</div></div></div>
+ <div style="display:flex;gap:8px;margin-top:auto"><span class="rv-btn pri">Use in a workflow</span><span class="rv-btn">Edit</span></div>
+</div></div>
+<p class="rvx-note">Illustrative agents.</p>
+</div></section>
+
+<section data-sec="2" class="pg-sec rvx rvx-tight"><div class="wrap">
+<span class="mono pg-eb">Three ways to start</span>
+<h2>Start from where your team already is.</h2>
+<div class="rvx-grid c3">
+
+<article class="rvx-c"><div class="rvx-v"><div class="rvc"><div class="rv-card" style="padding:14px">
+ <div style="display:flex;align-items:center;gap:10px"><span class="rv-ic lg"><svg class="i"><use href="#i-refresh"/></svg></span><div><b style="font-weight:500;display:block">Framework upgrade</b><span class="rv-dim" style="font-size:12px">Template · 6 steps</span></div></div>
+ <div style="margin:14px 0 6px" class="rv-dim">Run against</div>
+ <div class="rv-in" style="color:var(--rv-tx);justify-content:space-between"><span style="display:flex;gap:8px;align-items:center"><svg class="i"><use href="#i-gh"/></svg>customer-banking-api</span><svg class="i"><use href="#i-chev"/></svg></div>
+ <div style="display:flex;justify-content:flex-end;margin-top:12px"><span class="rv-btn pri"><svg class="i"><use href="#i-play"/></svg>Run now</span></div>
+</div></div></div><div class="rvx-t"><h3>Use a template</h3><p>Run a proven workflow. Pick a template from the library, such as framework upgrades or flaky test triage, point it at your repository and run it.</p><div class="ex"><b>Best for</b>getting a result this week.</div></div></article>
+
+<article class="rvx-c"><div class="rvx-v"><div class="rvc" style="display:grid;gap:8px">
+ <div class="rv-node"><header><span class="k k-ag"><svg class="i"><use href="#i-bot"/></svg></span>Agent<span class="rv-pill s-run s-plain" style="margin-left:auto">Custom</span></header>
+ <div class="in"><div class="t"><span class="rv-ic"><svg class="i"><use href="#i-eye"/></svg></span><div><b>Reviewer</b><span>Your review standards</span></div></div>
+ <dl><dt>Model</dt><dd>Opus 5.5 <span class="rv-dim">(was Sonnet 5)</span></dd><dt>Effort</dt><dd>High</dd></dl></div></div>
+ <div class="rv-node" style="margin:0 18px"><header><span class="k k-ap"><svg class="i"><use href="#i-usercheck"/></svg></span>Approval<span class="rv-pill s-ok" style="margin-left:auto">Added</span></header>
+ <div class="in" style="padding:8px 10px"><dl><dt>Approver</dt><dd>Payments tech lead</dd></dl></div></div>
+</div></div><div class="rvx-t"><h3>Customise</h3><p>Shape it to your process. Fork a template in Workflow Studio. Change the steps, the models, the approvals and the checks to match how your team works.</p><div class="ex"><b>Best for</b>teams with an established way of working.</div></div></article>
+
+<article class="rvx-c"><div class="rvx-v"><div class="rvc"><div class="rv-canvas" style="border:1px solid var(--rv-hl);border-radius:12px;padding:16px;display:flex;flex-direction:column;align-items:center;gap:0">
+ <div class="rv-node" style="position:relative;width:220px"><header><span class="k k-tr"><svg class="i"><use href="#i-play"/></svg></span>Trigger<span class="dots">···</span></header>
+ <div class="in" style="padding:8px 10px"><div class="t" style="padding:0;margin:0;border:0"><span class="rv-ic"><svg class="i"><use href="#i-clock"/></svg></span><div><b>Every Friday, 18:00</b><span>Release checklist</span></div></div></div></div>
+ <span style="width:1px;height:14px;background:#4e4e4e"></span>
+ <div class="rv-card" style="width:220px;padding:5px;box-shadow:0 16px 36px rgba(0,0,0,.5)"><div class="rv-cap" style="padding:4px 8px">Add a node</div>
+  <div class="rv-nav on"><span class="k-ag" style="display:flex"><svg class="i"><use href="#i-bot"/></svg></span>Agent</div>
+  <div class="rv-nav"><span class="k-ac" style="display:flex"><svg class="i"><use href="#i-zap"/></svg></span>Action</div>
+  <div class="rv-nav"><span class="k-co" style="display:flex"><svg class="i"><use href="#i-split"/></svg></span>Condition</div></div>
+</div></div></div><div class="rvx-t"><h3>Build from scratch</h3><p>Model a process of your own. Use the same building blocks on a blank canvas for work no template covers, such as your release checklist or an internal migration.</p><div class="ex"><b>Best for</b>processes unique to your organisation.</div></div></article>
+
+</div></div></section>
+
+<section data-sec="3" class="pg-sec dark rvx-econ"><div class="wrap">
+<div class="rvx-econ-g">
+<div class="rvx-econ-l">
+<span class="mono pg-eb">Built to be economical</span>
+<h2>Pay for intelligence only where it's needed.</h2>
+<p class="pg-lede">Not every step needs a frontier model, and many need no model at all. Revolte workflows mix deterministic actions with agent steps, and each agent step uses the Claude model that fits the job.</p>
+<ol class="rvx-princ">
+<li><b>Deterministic where possible</b><span>Running tests, opening pull requests and updating tickets are actions, not prompts.</span></li>
+<li><b>The right model per step</b><span>Use a fast model for triage and a more capable one for planning or review.</span></li>
+<li><b>Lean context per step</b><span>Each step gets only the context it needs, so prompts stay small and focused.</span></li>
+</ol>
+</div>
+<div class="rvc rvx-econ-r">
+<div class="rv-card" style="background:#141416;padding:6px 6px 0">
+ <div style="display:flex;align-items:center;gap:10px;padding:12px 14px 10px"><span class="x-tl" aria-hidden="true"><i></i><i></i><i></i></span><b style="font-weight:500;font-size:14px">Jira ticket to pull request</b><span class="rv-dim" style="font-size:12px">Cost per run</span><span class="rv-pill s-plain" style="margin-left:auto">8 steps</span></div>
+ <table class="rv-tbl rvq-econ"><thead><tr><th>Step</th><th>Type</th><th><span class="rvx-n">1 · 2</span>Runs on</th><th><span class="rvx-n">3</span>Context</th><th class="num">Cost</th></tr></thead><tbody><tr><td><span class="c"><span class="k-tr" style="display:flex"><svg class="i"><use href="#i-play"/></svg></span>Jira trigger</span></td><td class="rv-mu">Trigger</td><td><span class="rv-pill s-ok">No model</span></td><td class="rv-mu">—</td><td class="num"><span class="rvq-cost"><i style="width:0%"></i></span>$0.00</td></tr><tr><td><span class="c"><span class="k-ag" style="display:flex"><svg class="i"><use href="#i-bot"/></svg></span>Triage the ticket</span></td><td class="rv-mu">Agent</td><td><span class="rv-pill s-plain" style="background:#202023;color:#f7f6f3">Haiku 4.5</span></td><td class="rv-mu">3k tokens</td><td class="num"><span class="rvq-cost"><i style="width:2%"></i></span>$0.01</td></tr><tr><td><span class="c"><span class="k-ag" style="display:flex"><svg class="i"><use href="#i-bot"/></svg></span>Plan the change</span></td><td class="rv-mu">Agent</td><td><span class="rv-pill s-plain" style="background:#202023;color:#f7f6f3">Opus 5.5</span></td><td class="rv-mu">18k tokens</td><td class="num"><span class="rvq-cost"><i style="width:65%"></i></span>$0.34</td></tr><tr><td><span class="c"><span class="k-ag" style="display:flex"><svg class="i"><use href="#i-bot"/></svg></span>Implement and write tests</span></td><td class="rv-mu">Agent</td><td><span class="rv-pill s-plain" style="background:#202023;color:#f7f6f3">Sonnet 5</span></td><td class="rv-mu">24k tokens</td><td class="num"><span class="rvq-cost"><i style="width:100%"></i></span>$0.52</td></tr><tr><td><span class="c"><span class="k-ac" style="display:flex"><svg class="i"><use href="#i-zap"/></svg></span>Run the test suite</span></td><td class="rv-mu">Action</td><td><span class="rv-pill s-ok">No model</span></td><td class="rv-mu">—</td><td class="num"><span class="rvq-cost"><i style="width:0%"></i></span>$0.00</td></tr><tr><td><span class="c"><span class="k-ag" style="display:flex"><svg class="i"><use href="#i-bot"/></svg></span>Review the change</span></td><td class="rv-mu">Agent</td><td><span class="rv-pill s-plain" style="background:#202023;color:#f7f6f3">Opus 5.5</span></td><td class="rv-mu">9k tokens</td><td class="num"><span class="rvq-cost"><i style="width:40%"></i></span>$0.21</td></tr><tr><td><span class="c"><span class="k-ac" style="display:flex"><svg class="i"><use href="#i-zap"/></svg></span>Open the pull request</span></td><td class="rv-mu">Action</td><td><span class="rv-pill s-ok">No model</span></td><td class="rv-mu">—</td><td class="num"><span class="rvq-cost"><i style="width:0%"></i></span>$0.00</td></tr><tr><td><span class="c"><span class="k-ac" style="display:flex"><svg class="i"><use href="#i-zap"/></svg></span>Update the Jira ticket</span></td><td class="rv-mu">Action</td><td><span class="rv-pill s-ok">No model</span></td><td class="rv-mu">—</td><td class="num"><span class="rvq-cost"><i style="width:0%"></i></span>$0.00</td></tr></tbody></table>
+ <div class="rvq-econ-f">
+  <div><span>Actions</span><b>4 of 8 steps</b><em>No model, no tokens</em></div>
+  <div><span>Agent steps</span><b>3 models, 4 steps</b><em>Haiku, Sonnet or Opus, per job</em></div>
+  <div><span>Per run</span><b>$1.08</b><em>vs $2.90 with one frontier model everywhere</em></div>
+ </div>
+</div>
+<p class="rvx-note" style="margin-top:12px;font-size:13px">Illustrative figures.</p>
+</div>
+</div>
+</div></section>
+
+<section data-sec="5" class="pg-sec pg-paper rvw-sec"><div class="wrap">
+<span class="mono pg-eb">Explore a workflow</span>
+<h2>See exactly what a workflow does, step by step.</h2>
+<div class="a-tabset"><div aria-label="Workflow templates" class="a-tabs rvw-tabs" role="tablist"><button aria-selected="true" role="tab">Story to pull request</button><button aria-selected="false" role="tab">Vulnerability remediation</button><button aria-selected="false" role="tab">Flaky test triage</button><button aria-selected="false" role="tab">Framework upgrade</button><button aria-selected="false" role="tab">Incident management</button></div>
+<div class="a-tp a-on" role="tabpanel">
+<p class="rvw-what">Takes an accepted story and delivers a tested, reviewed pull request across API, data and interface layers.</p>
+<div class="rvc rvw">
+ <div class="rvw-bar"><span class="x-tl" aria-hidden="true"><i></i><i></i><i></i></span></div>
+ <div class="rvw-io"><span class="rvw-pin"><svg class="i"><use href="#i-play"/></svg>Starts when</span><b>A Jira story moves to Ready.</b></div>
+ <ol class="rvw-track"><li class="rvw-n t-ag"><span class="rvw-k"><svg class="i"><use href="#i-bot"/></svg>Agent</span><span class="rvw-x">Read the story and its codebase context</span><span class="rvw-i">01</span></li><li class="rvw-n t-ag"><span class="rvw-k"><svg class="i"><use href="#i-bot"/></svg>Agent</span><span class="rvw-x">Draft a plan and the files it will change</span><span class="rvw-i">02</span></li><li class="rvw-n t-ap"><span class="rvw-k"><svg class="i"><use href="#i-usercheck"/></svg>Approval</span><span class="rvw-x">Tech lead approves the plan</span><span class="rvw-i">03</span></li><li class="rvw-n t-ag"><span class="rvw-k"><svg class="i"><use href="#i-bot"/></svg>Agent</span><span class="rvw-x">Implement the change across layers</span><span class="rvw-i">04</span></li><li class="rvw-n t-ag"><span class="rvw-k"><svg class="i"><use href="#i-bot"/></svg>Agent</span><span class="rvw-x">Write tests for the new behaviour</span><span class="rvw-i">05</span></li><li class="rvw-n t-ac"><span class="rvw-k"><svg class="i"><use href="#i-zap"/></svg>Action</span><span class="rvw-x">Run the full test suite</span><span class="rvw-i">06</span></li><li class="rvw-n t-lp"><svg class="rvw-back" viewBox="0 0 100 30" preserveAspectRatio="none" aria-hidden="true"><path d="M92 28 C92 4, 8 4, 8 28"/><path d="M4 22 L8 28 L12 22"/></svg><span class="rvw-k"><svg class="i"><use href="#i-repeat"/></svg>Loop</span><span class="rvw-x">Fix and retest, up to 3 times</span><span class="rvw-i">07</span></li><li class="rvw-n t-ac"><span class="rvw-k"><svg class="i"><use href="#i-zap"/></svg>Action</span><span class="rvw-x">Open the pull request and update Jira</span><span class="rvw-i">08</span></li></ol>
+ <div class="rvw-io end"><span class="rvw-pin"><svg class="i"><use href="#i-check"/></svg>Hands back</span><b>A pull request with tests, the approved plan, test results and any open questions.</b></div>
+</div>
+<div class="rvw-facts"><div><h3>You approve</h3><p>The plan, before any code is written. The merge, through your normal review.</p></div><div><h3>Proof it's done</h3><p>The test suite passes and new tests cover the changed behaviour.</p></div><div><h3>Teams usually customise</h3><p>Coding standards, required reviewers, which checks must pass.</p></div></div>
+</div><div class="a-tp" role="tabpanel">
+<p class="rvw-what">Fixes a vulnerability everywhere it appears, in phases ordered by exposure, and proves each fix.</p>
+<div class="rvc rvw">
+ <div class="rvw-bar"><span class="x-tl" aria-hidden="true"><i></i><i></i><i></i></span></div>
+ <div class="rvw-io"><span class="rvw-pin"><svg class="i"><use href="#i-play"/></svg>Starts when</span><b>A new advisory is published or a scheduled scan finds issues.</b></div>
+ <ol class="rvw-track"><li class="rvw-n t-ac"><span class="rvw-k"><svg class="i"><use href="#i-zap"/></svg>Action</span><span class="rvw-x">Find every affected repository and service</span><span class="rvw-i">01</span></li><li class="rvw-n t-ag"><span class="rvw-k"><svg class="i"><use href="#i-bot"/></svg>Agent</span><span class="rvw-x">Plan phases by severity and exposure</span><span class="rvw-i">02</span></li><li class="rvw-n t-ap"><span class="rvw-k"><svg class="i"><use href="#i-usercheck"/></svg>Approval</span><span class="rvw-x">Security approves the phase plan</span><span class="rvw-i">03</span></li><li class="rvw-n t-ag"><span class="rvw-k"><svg class="i"><use href="#i-bot"/></svg>Agent</span><span class="rvw-x">Apply the patch in each repository</span><span class="rvw-i">04</span></li><li class="rvw-n t-ac"><span class="rvw-k"><svg class="i"><use href="#i-zap"/></svg>Action</span><span class="rvw-x">Build and run tests</span><span class="rvw-i">05</span></li><li class="rvw-n t-lp"><svg class="rvw-back" viewBox="0 0 100 30" preserveAspectRatio="none" aria-hidden="true"><path d="M92 28 C92 4, 8 4, 8 28"/><path d="M4 22 L8 28 L12 22"/></svg><span class="rvw-k"><svg class="i"><use href="#i-repeat"/></svg>Loop</span><span class="rvw-x">Resolve breakages, up to 3 times</span><span class="rvw-i">06</span></li><li class="rvw-n t-ac"><span class="rvw-k"><svg class="i"><use href="#i-zap"/></svg>Action</span><span class="rvw-x">Re-scan to confirm the fix</span><span class="rvw-i">07</span></li><li class="rvw-n t-ac"><span class="rvw-k"><svg class="i"><use href="#i-zap"/></svg>Action</span><span class="rvw-x">Open a pull request per repository</span><span class="rvw-i">08</span></li></ol>
+ <div class="rvw-io end"><span class="rvw-pin"><svg class="i"><use href="#i-check"/></svg>Hands back</span><b>One pull request per repository, scan results before and after, and a status for every affected service.</b></div>
+</div>
+<div class="rvw-facts"><div><h3>You approve</h3><p>The phase plan. Each merge, by the service owner.</p></div><div><h3>Proof it's done</h3><p>The re-scan comes back clean in every affected repository.</p></div><div><h3>Teams usually customise</h3><p>Severity thresholds, phase size, which services go first.</p></div></div>
+</div><div class="a-tp" role="tabpanel">
+<p class="rvw-what">Finds out why tests fail intermittently, then fixes them or quarantines them with an owner and an expiry date.</p>
+<div class="rvc rvw">
+ <div class="rvw-bar"><span class="x-tl" aria-hidden="true"><i></i><i></i><i></i></span></div>
+ <div class="rvw-io"><span class="rvw-pin"><svg class="i"><use href="#i-play"/></svg>Starts when</span><b>A scheduled check finds tests with inconsistent results.</b></div>
+ <ol class="rvw-track"><li class="rvw-n t-ac"><span class="rvw-k"><svg class="i"><use href="#i-zap"/></svg>Action</span><span class="rvw-x">Collect each test's pass and fail history</span><span class="rvw-i">01</span></li><li class="rvw-n t-lp"><svg class="rvw-back" viewBox="0 0 100 30" preserveAspectRatio="none" aria-hidden="true"><path d="M92 28 C92 4, 8 4, 8 28"/><path d="M4 22 L8 28 L12 22"/></svg><span class="rvw-k"><svg class="i"><use href="#i-repeat"/></svg>Loop</span><span class="rvw-x">Re-run in isolation to reproduce the failure</span><span class="rvw-i">02</span></li><li class="rvw-n t-ag"><span class="rvw-k"><svg class="i"><use href="#i-bot"/></svg>Agent</span><span class="rvw-x">Diagnose the cause: timing, data, order or environment</span><span class="rvw-i">03</span></li><li class="rvw-n t-ag"><span class="rvw-k"><svg class="i"><use href="#i-bot"/></svg>Agent</span><span class="rvw-x">Prepare a fix, or a quarantine with an owner and expiry</span><span class="rvw-i">04</span></li><li class="rvw-n t-ap"><span class="rvw-k"><svg class="i"><use href="#i-usercheck"/></svg>Approval</span><span class="rvw-x">QE lead approves fixes and quarantines</span><span class="rvw-i">05</span></li><li class="rvw-n t-ac"><span class="rvw-k"><svg class="i"><use href="#i-zap"/></svg>Action</span><span class="rvw-x">Open the pull request</span><span class="rvw-i">06</span></li></ol>
+ <div class="rvw-io end"><span class="rvw-pin"><svg class="i"><use href="#i-check"/></svg>Hands back</span><b>Fixed tests, or quarantined tests with an owner and an expiry date, plus a diagnosis for each.</b></div>
+</div>
+<div class="rvw-facts"><div><h3>You approve</h3><p>Every fix and every quarantine.</p></div><div><h3>Proof it's done</h3><p>The test passes consistently across repeated runs.</p></div><div><h3>Teams usually customise</h3><p>Re-run counts, quarantine expiry, who owns follow-up.</p></div></div>
+</div><div class="a-tp" role="tabpanel">
+<p class="rvw-what">Moves services to a new framework or runtime version in approved phases, with behaviour proven unchanged.</p>
+<div class="rvc rvw">
+ <div class="rvw-bar"><span class="x-tl" aria-hidden="true"><i></i><i></i><i></i></span></div>
+ <div class="rvw-io"><span class="rvw-pin"><svg class="i"><use href="#i-play"/></svg>Starts when</span><b>Started by your platform team for a chosen set of services.</b></div>
+ <ol class="rvw-track"><li class="rvw-n t-ag"><span class="rvw-k"><svg class="i"><use href="#i-bot"/></svg>Agent</span><span class="rvw-x">Assess each service and rank by risk</span><span class="rvw-i">01</span></li><li class="rvw-n t-ag"><span class="rvw-k"><svg class="i"><use href="#i-bot"/></svg>Agent</span><span class="rvw-x">Plan phases, starting low-risk</span><span class="rvw-i">02</span></li><li class="rvw-n t-ap"><span class="rvw-k"><svg class="i"><use href="#i-usercheck"/></svg>Approval</span><span class="rvw-x">Head of Platform approves each phase</span><span class="rvw-i">03</span></li><li class="rvw-n t-ag"><span class="rvw-k"><svg class="i"><use href="#i-bot"/></svg>Agent</span><span class="rvw-x">Upgrade code and dependencies</span><span class="rvw-i">04</span></li><li class="rvw-n t-ac"><span class="rvw-k"><svg class="i"><use href="#i-zap"/></svg>Action</span><span class="rvw-x">Build and run the existing tests</span><span class="rvw-i">05</span></li><li class="rvw-n t-lp"><svg class="rvw-back" viewBox="0 0 100 30" preserveAspectRatio="none" aria-hidden="true"><path d="M92 28 C92 4, 8 4, 8 28"/><path d="M4 22 L8 28 L12 22"/></svg><span class="rvw-k"><svg class="i"><use href="#i-repeat"/></svg>Loop</span><span class="rvw-x">Fix breakages, up to 3 times</span><span class="rvw-i">06</span></li><li class="rvw-n t-ac"><span class="rvw-k"><svg class="i"><use href="#i-zap"/></svg>Action</span><span class="rvw-x">Check behaviour against the previous version</span><span class="rvw-i">07</span></li><li class="rvw-n t-ac"><span class="rvw-k"><svg class="i"><use href="#i-zap"/></svg>Action</span><span class="rvw-x">Open a pull request per service</span><span class="rvw-i">08</span></li></ol>
+ <div class="rvw-io end"><span class="rvw-pin"><svg class="i"><use href="#i-check"/></svg>Hands back</span><b>A pull request per service, test results and a list of anything that needs a human decision.</b></div>
+</div>
+<div class="rvw-facts"><div><h3>You approve</h3><p>Each phase before it starts. Each merge, by the service owner.</p></div><div><h3>Proof it's done</h3><p>Existing tests pass unchanged. A run that edits a test to pass is void.</p></div><div><h3>Teams usually customise</h3><p>Phase sizes, target versions, which services are excluded.</p></div></div>
+</div><div class="a-tp" role="tabpanel">
+<p class="rvw-what">Triages an incident against the live codebase and recent changes, and prepares remediation under a human commander.</p>
+<div class="rvc rvw">
+ <div class="rvw-bar"><span class="x-tl" aria-hidden="true"><i></i><i></i><i></i></span></div>
+ <div class="rvw-io"><span class="rvw-pin"><svg class="i"><use href="#i-play"/></svg>Starts when</span><b>An alert fires or an incident is declared.</b></div>
+ <ol class="rvw-track"><li class="rvw-n t-ac"><span class="rvw-k"><svg class="i"><use href="#i-zap"/></svg>Action</span><span class="rvw-x">Gather alerts, logs and recent deployments</span><span class="rvw-i">01</span></li><li class="rvw-n t-ag"><span class="rvw-k"><svg class="i"><use href="#i-bot"/></svg>Agent</span><span class="rvw-x">Correlate signals with recent code changes</span><span class="rvw-i">02</span></li><li class="rvw-n t-ag"><span class="rvw-k"><svg class="i"><use href="#i-bot"/></svg>Agent</span><span class="rvw-x">Propose likely causes, ranked</span><span class="rvw-i">03</span></li><li class="rvw-n t-ap"><span class="rvw-k"><svg class="i"><use href="#i-usercheck"/></svg>Approval</span><span class="rvw-x">Incident commander approves each action</span><span class="rvw-i">04</span></li><li class="rvw-n t-ag"><span class="rvw-k"><svg class="i"><use href="#i-bot"/></svg>Agent</span><span class="rvw-x">Prepare the fix or rollback</span><span class="rvw-i">05</span></li><li class="rvw-n t-ac"><span class="rvw-k"><svg class="i"><use href="#i-zap"/></svg>Action</span><span class="rvw-x">Build the incident timeline and record</span><span class="rvw-i">06</span></li></ol>
+ <div class="rvw-io end"><span class="rvw-pin"><svg class="i"><use href="#i-check"/></svg>Hands back</span><b>Ranked likely causes, a prepared fix or rollback, and a complete incident timeline.</b></div>
+</div>
+<div class="rvw-facts"><div><h3>You approve</h3><p>Every action. Nothing runs without the commander.</p></div><div><h3>Proof it's done</h3><p>The commander signs off the resolution, and the record is complete.</p></div><div><h3>Teams usually customise</h3><p>Which alerts start it, who commands, which actions are allowed.</p></div></div>
+</div>
+</div>
+</div></section>

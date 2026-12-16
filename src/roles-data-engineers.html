@@ -1,0 +1,75 @@
+<!--
+title: Revolte for Data Engineers: Safer dbt Changes, Lower Cost
+description: Change dbt models knowing every real consumer, tune Snowflake credits with the saving measured, and migrate databases with per-batch reconciliation.
+parts: css/parts-roles.css
+photo: delivery-intelligence
+script: js/platform.js
+-->
+<main class="pg ax" id="p-data-engineers">
+
+<section class="pg-hero">
+  <div class="wrap">
+    <div class="pg-hero__t"><nav aria-label="Breadcrumb" class="x-crumb"><a href="roles-data-engineers.html">Roles</a><span>›</span><span>Data engineers</span></nav><h1 class="x-h1eb">Revolte for data engineers · AI workflows for dbt and pipeline changes, Snowflake cost optimisation and database migration</h1><p class="x-dh1">Change models and pipelines knowing who reads the data<span class="fs">.</span></p><p class="pg-lede">Data teams change dbt models and pipelines with consumers they can't always see. Revolte runs data work as AI workflows that check declared lineage against real query history, test on sample data, tune warehouse cost with the saving measured, and migrate databases batch by batch with reconciliation.</p><div class="pg-ctas"><a class="btn btn-ink" href="#">Start free {{AR}}</a><a class="btn btn-ghost" href="#">Book a demo </a></div><p class="a-trustline">SOC 2 Type 2 · GDPR · Zero code retention · Revolte Cloud or BYOC on AWS and Google Cloud</p></div>
+    <div class="pg-hero__v"><div class="a-sf a-pr"><div class="a-prh"><b>Rename customer_ltv in fct_customers · #1248</b><span class="a-st">On hold</span></div>
+<div class="a-blk"><span class="a-lab">Declared consumers</span><span>4 models in the dbt manifest</span></div>
+<div class="a-blk"><span class="a-lab">Observed consumers</span><span>6 from query history</span></div>
+<div class="a-blk"><span class="a-lab">Not in lineage</span><span>finance_weekly.sql · churn dashboard query</span></div>
+<div class="a-blk"><span class="a-lab">Data tests</span><span>Passed on sample data</span></div></div><p class="a-illu">Illustrative pull request.</p></div>
+  </div>
+</section>
+
+<section class="pg-sec"><div class="wrap"><div class="a-ans2"><span class="a-lab">Short answer</span><h2>How can AI safely change dbt models and data pipelines?</h2><p>A safe change to a dbt model accounts for everyone who reads the data, not only what the lineage declares. Revolte's data pipeline workflow compares declared lineage from the dbt manifest with observed consumers from warehouse query history, runs data quality tests on sample data, and raises a pull request showing the consumer difference. If a consumer can't be accounted for, the run stops and lists it.</p></div></div></section>
+
+<section class="pg-sec dark"><div class="wrap"><span class="mono pg-eb">The pressure on data teams</span><h2>Faster changes, with consumers you can't always see.</h2><div class="a-press"><div><h3>Hidden consumers</h3><p>Ad-hoc queries, scheduled scripts and BI queries read tables that lineage never declared.</p></div><div><h3>Costs move faster than reviews</h3><p>Warehouse spend changes with every new query and model, and savings are often estimated rather than measured.</p></div><div><h3>Migrations stall on reconciliation</h3><p>Moving to a new engine is slowed by the work of proving every batch matches.</p></div></div>
+<div class="a-statline"><div style="max-width:720px"><span style="color:#ddd;font-size:16px">AI is scaling analytics output faster than the trust and governance mechanisms designed to support it, while data quality, ownership and governance remain the core challenges.</span><span class="a-src">dbt Labs, 2026 State of Analytics Engineering Report</span></div></div></div></section>
+
+<section class="pg-sec"><div class="wrap">
+
+<span class="mono pg-eb">Declared versus observed</span><h2>Lineage shows what should read a column. Query history shows what does.</h2>
+<div class="a-two">
+<div><div class="a-th">Declared consumers</div><ol><li>Read from the dbt manifest.</li><li>Covers the models and exposures you've documented.</li><li>Misses ad-hoc queries, scheduled scripts and BI queries outside dbt.</li></ol></div>
+<div class="rv"><div class="a-th">Observed consumers</div><ol><li>Read from warehouse query history.</li><li>Shows every query that actually touched the columns.</li><li>Any consumer not in lineage is listed, and the run stops until it's accounted for.</li></ol></div>
+</div>
+<p class="a-illu">Each pull request shows the difference between the two, with data quality results from sample data.</p>
+</div></section>
+
+<section class="pg-sec pg-paper"><div class="wrap"><span class="mono pg-eb">Solutions and workflows for data teams</span><h2>The solutions data teams use most.</h2><p class="pg-lede">Ordered from day-to-day model changes to cost and migration programmes.</p><div class="a-solx"><div class="a-s"><div><span class="a-n">01 · Solution</span><h3>Forward engineering</h3><p class="a-why">Changes to models and pipelines that account for every consumer.</p><a class="a-go" href="https://claude.ai/artifact/HZN23189ATPvpsvz67kF1z#forward-engineering">Explore forward engineering →</a></div>
+<div><table><thead><tr><th>Workflow</th><th>Starts when</th><th>What you get</th></tr></thead><tbody><tr><th scope="row">Data pipeline development</th><td data-l="Starts when">A ticket on a data component</td><td class="rv" data-l="What you get">The model change, data quality results on sample data, and the declared-versus-observed consumer difference</td></tr></tbody></table></div></div><div class="a-s"><div><span class="a-n">02 · Solution</span><h3>Fleet operations</h3><p class="a-why">Ongoing cost and documentation upkeep.</p><a class="a-go" href="https://claude.ai/artifact/HZN23189ATPvpsvz67kF1z#fleet-operations">Explore fleet operations →</a></div>
+<div><table><thead><tr><th>Workflow</th><th>Starts when</th><th>What you get</th></tr></thead><tbody><tr><th scope="row">Snowflake cost optimisation</th><td data-l="Starts when">On a schedule, or a credit spike</td><td class="rv" data-l="What you get">Sizing, auto-suspend and query changes, with the credit saving measured after a full window</td></tr><tr><th scope="row">Documentation refresh</th><td data-l="Starts when">On a schedule, or a change to documented code</td><td class="rv" data-l="What you get">Corrections where data docs no longer match the models</td></tr></tbody></table></div></div><div class="a-s"><div><span class="a-n">03 · Solution</span><h3>Modernisation and migration</h3><p class="a-why">Moving to a new engine without losing behaviour.</p><a class="a-go" href="https://claude.ai/artifact/HZN23189ATPvpsvz67kF1z#modernisation-and-migration">Explore modernisation and migration →</a></div>
+<div><table><thead><tr><th>Workflow</th><th>Starts when</th><th>What you get</th></tr></thead><tbody><tr><th scope="row">Database migration</th><td data-l="Starts when">A migration wave starts</td><td class="rv" data-l="What you get">Migrated schema and logic, behavioural tests from captured production calls, and reconciliation per batch</td></tr></tbody></table></div></div></div></div></section>
+
+<section class="pg-sec dark"><div class="wrap"><div class="a-split">
+<div><span class="mono pg-eb">Cost and migration</span><h2>Savings measured, and migrations reconciled.</h2></div>
+<ul class="a-plist">
+<li style="border-color:var(--dhair)"><b>Credit savings you can show</b><span style="color:var(--dmut)">Changes to warehouse size, auto-suspend and clustering are approved by the data platform owner, and the saving is measured after a full window, not estimated.</span></li>
+<li style="border-color:var(--dhair)"><b>Costly queries ranked</b><span style="color:var(--dmut)">Credit consumption by warehouse and by query, so you know where the spend goes.</span></li>
+<li style="border-color:var(--dhair)"><b>Reconciled migrations</b><span style="color:var(--dmut)">Every batch is checked for rows, aggregates and referential integrity. If it doesn't reconcile within tolerance, the whole batch rolls back.</span></li>
+<li style="border-color:var(--dhair)"><b>Data owners approve</b><span style="color:var(--dmut)">The data owner signs off each migration wave.</span></li>
+</ul>
+</div></div></section>
+
+<section class="pg-sec pg-paper"><div class="wrap"><span class="mono pg-eb">Where to start</span><h2>Start with the model most people depend on.</h2><div class="a-wk"><div><span class="a-t">Step 1</span><h3>Connect your dbt repository</h3><p>And give query-history access for consumer checks.</p></div><div><span class="a-t">Step 2</span><h3>Change a widely read model</h3><p>Run the data pipeline workflow and review the consumer difference.</p></div><div><span class="a-t">Step 3</span><h3>Turn on cost optimisation</h3><p>Measure the first credit saving after a full window.</p></div><div><span class="a-t">Step 4</span><h3>Plan a migration</h3><p>If you are moving engines, run the first reconciled batch.</p></div></div></div></section>
+
+<section class="faq pg-faq" id="faq">
+  <div class="wrap g">
+    <div class="l rv"><span class="mono">FAQ</span><h2>Questions from data teams.</h2></div>
+    <div class="pg-qs rv">
+      {{Q|Does Revolte work with dbt?|Yes. The data pipeline workflow reads declared lineage from the dbt manifest, makes the model change, runs data tests on sample data and raises a pull request.}}
+      {{Q|Which warehouses are supported?|Cost optimisation is built for Snowflake. Query-history checks and migrations depend on the warehouse or database.}}
+      {{Q|Does Revolte read our production data?|Data quality tests run on sample data. Consumer checks use warehouse query history, which is metadata about queries.}}
+      {{Q|How is a Snowflake saving measured?|After a full measurement window, comparing credit consumption before and after the change, rather than as an estimate.}}
+    </div>
+  </div>
+</section>
+
+<section class="pg-sec pg-paper"><div class="wrap"><span class="mono pg-eb">By role</span><h2 style="font-size:30px">Revolte for other roles.</h2><div class="a-siblings a-sib4"><a href="roles-platform-engineers.html"><span class="a-lab">For platform engineers</span><h3>Fleet-wide upgrades, patches and CI improvements.</h3></a><a href="roles-qa.html"><span class="a-lab">For QA and test leads</span><h3>Tests proven to catch real failures.</h3></a><a href="roles-sre.html"><span class="a-lab">For SREs</span><h3>Incidents, support and runbooks, with people in command.</h3></a><a href="roles-architects.html"><span class="a-lab">For architects</span><h3>Decisions and standards applied by every agent.</h3></a></div></div></section>
+
+<section class="close pg-close">
+  <div class="wrap">
+    <h2 class="rv">Start with your riskiest model<span class="fs">.</span></h2>
+    <div class="pg-ctas pg-ctas--c rv"><a class="btn btn-white" href="#">Start free {{AR}}</a><a class="btn btn-ghost" href="#">Book a demo </a></div>
+  </div>
+</section>
+
+</main>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "name": "Revolte for Data Engineers: Safer dbt Changes, Lower Cost", "url": "https://revolte.ai/roles/data-engineers", "description": "Change dbt models knowing every real consumer, tune Snowflake credits with the saving measured, and migrate databases with per-batch reconciliation.", "dateModified": "2026-12-03", "audience": {"@type": "Audience", "audienceType": "Data engineers"}, "about": {"@type": "SoftwareApplication", "name": "Revolte", "applicationCategory": "DeveloperApplication"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://revolte.ai/"}, {"@type": "ListItem", "position": 2, "name": "Roles", "item": "https://revolte.ai/roles"}, {"@type": "ListItem", "position": 3, "name": "Data engineers", "item": "https://revolte.ai/roles/data-engineers"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How can AI safely change dbt models and data pipelines?", "acceptedAnswer": {"@type": "Answer", "text": "A safe change to a dbt model accounts for everyone who reads the data, not only what the lineage declares. Revolte's data pipeline workflow compares declared lineage from the dbt manifest with observed consumers from warehouse query history, runs data quality tests on sample data, and raises a pull request showing the consumer difference. If a consumer can't be accounted for, the run stops and lists it."}}, {"@type": "Question", "name": "Does Revolte work with dbt?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The data pipeline workflow reads declared lineage from the dbt manifest, makes the model change, runs data tests on sample data and raises a pull request."}}, {"@type": "Question", "name": "Which warehouses are supported?", "acceptedAnswer": {"@type": "Answer", "text": "Cost optimisation is built for Snowflake. Query-history checks and migrations depend on the warehouse or database."}}, {"@type": "Question", "name": "Does Revolte read our production data?", "acceptedAnswer": {"@type": "Answer", "text": "Data quality tests run on sample data. Consumer checks use warehouse query history, which is metadata about queries."}}, {"@type": "Question", "name": "How is a Snowflake saving measured?", "acceptedAnswer": {"@type": "Answer", "text": "After a full measurement window, comparing credit consumption before and after the change, rather than as an estimate."}}]}]}</script>

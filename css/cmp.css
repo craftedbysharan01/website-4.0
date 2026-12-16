@@ -1,0 +1,860 @@
+/* Compare hub and "Revolte vs X" pages. Built by tools/build_compare.py.
+   v2 (Dec 11): Revolte is always the larger, brighter side; the alternative is small and muted. No name pairing. */
+main.cp{--ink:#111110;--mut:#5c5c59;--mut2:#8a8a84;--hair:#e7e7e5;--dk:#0a0a0b;--dk2:#141416;--dk3:#1b1b1e;--soft:#f4f4f3;--sec:clamp(88px,9vw,136px);background:#fff;color:var(--ink)}
+main.cp .cp-w{width:min(1200px,100% - 48px);margin:0 auto;position:relative}
+main.cp :is(.cp-hero,.cp-sec) a{color:inherit;text-decoration:none}
+main.cp .cp-sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;margin:0!important}
+main.cp .cp-eb{display:block;margin:0 0 20px;font:500 11px/1.5 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mut2)}
+main.cp .cp-h1{margin:0;font:300 clamp(40px,5.2vw,80px)/1 var(--head);letter-spacing:-.045em;text-wrap:balance}
+main.cp .cp-h2{margin:0;font:300 clamp(34px,4vw,60px)/1.02 var(--head);letter-spacing:-.04em;color:inherit;text-wrap:balance;max-width:18ch}
+main.cp .cp-h3{margin:0;font:300 clamp(26px,2.4vw,34px)/1.1 var(--head);letter-spacing:-.03em}
+main.cp .cp-lede{margin:0;font:400 clamp(15px,1.15vw,17px)/1.55 var(--body);color:rgba(255,255,255,.72);text-wrap:pretty}
+main.cp .cp-sub{margin:20px 0 0;font:400 17px/1.6 var(--body);color:var(--mut);max-width:48ch}
+main.cp .cp-sec{padding:var(--sec) 0;position:relative}
+main.cp .cp-sec.dark,main.cp .cp-hero{background:var(--dk);color:#fff}
+main.cp .dark .cp-eb{color:rgba(255,255,255,.5)}
+main.cp .cp-sec.dark .cp-sub{color:rgba(255,255,255,.66)}
+main.cp .cp-head{margin-bottom:clamp(40px,4.4vw,64px)}
+main.cp .cp-note,main.cp .cp-cap{margin:24px 0 0;font:400 13px/1.5 var(--body);color:var(--mut2)}
+main.cp .cp-note a{text-decoration:underline;text-underline-offset:3px}
+main.cp .cp-ar,main.cp .cp-ck{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;flex:none}
+main.cp .cp-ar{transition:transform .25s}
+main.cp a:hover>.cp-ar,main.cp a:hover .cp-card__go .cp-ar{transform:translateX(3px)}
+main.cp .cp-rv{opacity:0;transform:translateY(18px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+main.cp .cp-rv.in{opacity:1;transform:none}
+main.cp .cp-ctas{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}
+main.cp .cp-btn{display:inline-flex;align-items:center;gap:10px;height:44px;padding:0 18px;border-radius:6px;font:500 15px/1 var(--body);white-space:nowrap;transition:background .2s,border-color .2s}
+main.cp .cp-btn--w{background:#fff;color:var(--ink)!important}
+main.cp .cp-btn--od{background:rgba(255,255,255,.1);color:#fff!important}
+main.cp .cp-btn--od:hover{background:rgba(255,255,255,.16)}
+/* Revolte name with its mark */
+main.cp .cp-rvh{display:inline-flex;align-items:center;gap:10px;font:500 15px/1 var(--body);letter-spacing:0;text-transform:none;color:inherit}
+main.cp .cp-rvh i{display:grid;place-items:center;width:28px;height:28px;border-radius:6px;background:#fff;color:var(--ink)}
+main.cp .cp-rvh svg{width:17px;height:14px}
+
+/* hero */
+main.cp .cp-hero{padding:118px 0 0}
+main.cp .cp-crumb{display:flex;gap:14px;font:500 11px/1.4 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.75)}
+main.cp .cp-hero__g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,372px);gap:40px 64px;align-items:end;padding:28px 0 clamp(64px,6.4vw,96px)}
+main.cp .cp-hero__g .cp-ctas{flex-wrap:nowrap}
+main.cp .cp-band{position:relative;overflow:hidden;isolation:isolate;background:#101014}
+main.cp .cp-band__ph{position:absolute;inset:0;z-index:-1;background:center/cover no-repeat}
+main.cp .cp-band__in{display:flex;align-items:center;justify-content:center;width:min(1200px,100% - 48px);margin:0 auto;padding:clamp(48px,5.6vw,84px) 0}
+main.cp .cp-them{flex:0 1 300px;margin-right:-28px;padding:22px 52px 22px 24px;border-radius:8px 0 0 8px;background:rgba(10,10,11,.46);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.1);color:rgba(255,255,255,.62)}
+main.cp .cp-them__h{display:block;margin-bottom:8px;font:500 11px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.55)}
+main.cp .cp-them dl,main.cp .cp-us dl{margin:0}
+main.cp .cp-them dl>div{padding:12px 0;border-top:1px solid rgba(255,255,255,.1)}
+main.cp .cp-them dt{font:400 12px/1.4 var(--body);color:rgba(255,255,255,.42)}
+main.cp .cp-them dd{margin:4px 0 0;font:400 14px/1.4 var(--body)}
+main.cp .cp-us{position:relative;flex:0 1 640px;border-radius:8px;background:var(--dk2);border:1px solid rgba(255,255,255,.12);box-shadow:0 40px 80px rgba(0,0,0,.45);color:#fff}
+main.cp .cp-us__h{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 28px;border-bottom:1px solid rgba(255,255,255,.08)}
+main.cp .cp-us__k{font:500 11px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.5)}
+main.cp .cp-dots{display:flex;gap:6px}
+main.cp .cp-dots i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.16)}
+main.cp .cp-us dl>div{display:grid;grid-template-columns:150px minmax(0,1fr);gap:20px;align-items:baseline;padding:26px 28px;border-bottom:1px solid rgba(255,255,255,.08)}
+main.cp .cp-us dl>div:last-child{border-bottom:0}
+main.cp .cp-us dt{font:500 11px/1.5 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.5)}
+main.cp .cp-us dd{margin:0;display:flex;gap:14px;align-items:flex-start;font:300 clamp(22px,2.2vw,30px)/1.12 var(--head);letter-spacing:-.03em}
+main.cp .cp-us dd .cp-ck{width:22px;height:22px;margin-top:4px;padding:4px;box-sizing:border-box;border-radius:50%;background:#fff;color:var(--ink);stroke-width:2.4}
+main.cp .cp-us nav a{display:flex;align-items:center;gap:16px;padding:20px 28px;border-bottom:1px solid rgba(255,255,255,.08);transition:background .2s}
+main.cp .cp-us nav a:last-child{border-bottom:0}
+main.cp .cp-us nav a:hover{background:rgba(255,255,255,.04)}
+main.cp .cp-us nav span{flex:1;display:grid;grid-template-columns:170px minmax(0,1fr);gap:20px;align-items:baseline;min-width:0}
+main.cp .cp-us nav b{font:300 24px/1.1 var(--head);letter-spacing:-.03em}
+main.cp .cp-us nav em{font:400 14px/1.4 var(--body);font-style:normal;color:rgba(255,255,255,.55)}
+main.cp .cp-us nav .cp-ar{color:rgba(255,255,255,.5)}
+main.cp .cp-us--links{flex-basis:820px}
+main.cp .cp-hero__f{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;padding:20px 0 0}
+main.cp .cp-hero__f p{margin:0;color:rgba(255,255,255,.5)}
+main.cp .cp-trust{font:400 13px/1.5 var(--body)}
+main.cp .cp-trust b{font-weight:500;color:rgba(255,255,255,.78)}
+
+/* short answer: Revolte sentences in white, the rest muted */
+main.cp .cp-sec--ans{padding-top:clamp(72px,7.4vw,112px)}
+main.cp .cp-ans{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3fr);gap:24px}
+main.cp .cp-ans h2{margin:12px 0 0;max-width:24ch;font:500 11px/1.5 var(--mono)!important;letter-spacing:.08em!important;text-transform:uppercase;color:rgba(255,255,255,.55)}
+main.cp .cp-ans p{margin:0;font:300 clamp(26px,2.9vw,44px)/1.16 var(--head);letter-spacing:-.028em;max-width:1000px;text-wrap:pretty}
+main.cp .cp-ans p span{color:rgba(255,255,255,.42)}
+
+/* two ways of working: a short muted list against the Revolte workflow canvas */
+main.cp .cp-two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:clamp(16px,2vw,28px);align-items:stretch}
+main.cp .cp-flow{border-radius:8px;background:var(--soft);padding:clamp(22px,2.4vw,32px);color:var(--mut)}
+main.cp .cp-flow h3{margin:0 0 20px;font:500 11px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mut2)}
+main.cp .cp-flow ol{list-style:none;margin:0;padding:0}
+main.cp .cp-flow li{display:flex;gap:14px;padding:14px 0;border-top:1px solid #e3e3e1;font:400 14.5px/1.5 var(--body)}
+main.cp .cp-flow i{flex:none;font:500 11px/1.9 var(--mono);font-style:normal;color:var(--mut2)}
+main.cp .cp-flow.is-rv{background:#0b0b0c radial-gradient(rgba(255,255,255,.1) 1px,transparent 1.2px) 0 0/14px 14px;color:#fff;padding:clamp(22px,2.6vw,36px)}
+main.cp .cp-flow.is-rv h3{margin-bottom:24px;color:#fff;font:inherit}
+main.cp .cp-flow.is-rv ol{display:grid;gap:14px;position:relative}
+main.cp .cp-flow.is-rv ol::before{content:"";position:absolute;left:33px;top:20px;bottom:20px;border-left:1px dashed rgba(255,255,255,.28)}
+main.cp .cp-flow.is-rv li{position:relative;align-items:center;gap:18px;padding:18px 22px 18px 16px;border:1px solid rgba(255,255,255,.12);border-radius:8px;background:var(--dk2);font:400 clamp(16px,1.3vw,18px)/1.4 var(--body);color:#fff}
+main.cp .cp-flow.is-rv i{display:grid;place-items:center;width:36px;height:36px;border-radius:6px;background:var(--dk3);border:1px solid rgba(255,255,255,.12);font:500 11px/1 var(--mono);color:#fff}
+
+/* versus table: Revolte first and solid, the alternative muted */
+main.cp .cp-vt{display:grid;gap:8px}
+main.cp .cp-vt__h,main.cp .cp-vt__r{display:grid;grid-template-columns:minmax(0,.62fr) minmax(0,1.25fr) minmax(0,1fr);gap:8px}
+main.cp .cp-vt__h{align-items:end;padding-bottom:10px}
+main.cp .cp-vt__h>span{padding:0 22px;font:500 15px/1.3 var(--body);color:var(--mut)}
+main.cp .cp-vt__h a{text-decoration:underline;text-underline-offset:3px}
+main.cp .cp-vt__h .cp-rvh{font-size:17px;color:var(--ink)}
+main.cp .cp-vt__h .cp-rvh i{background:var(--ink);color:#fff}
+main.cp .cp-vt__r>h3{margin:0;padding:22px 20px 22px 0;font:300 clamp(19px,1.6vw,23px)/1.15 var(--head);letter-spacing:-.025em;align-self:center}
+main.cp .cp-vt__r>h3 small{display:block;margin-top:8px;font:400 13.5px/1.45 var(--body);letter-spacing:0;color:var(--mut2)}
+main.cp .cp-vt__c{display:flex;gap:12px;align-items:flex-start;padding:22px;border-radius:6px;background:var(--soft);color:#77776f}
+main.cp .cp-vt__c p{margin:0;font:400 15px/1.5 var(--body);color:inherit}
+main.cp .cp-vt__c.is-rv{background:var(--dk);color:#fff}
+main.cp .cp-vt__c.is-rv p{font-size:16.5px}
+main.cp .cp-vt__c .cp-ck{width:20px;height:20px;margin-top:2px;padding:4px;box-sizing:border-box;border-radius:50%;background:#fff;color:var(--ink);stroke-width:2.4}
+main.cp .cp-vt__l{display:none}
+main.cp .cp-vt__c em{display:inline-block;margin:0 8px 0 0;padding:3px 7px;border-radius:4px;border:1px solid currentColor;font:500 10px/1.3 var(--mono);font-style:normal;letter-spacing:.07em;text-transform:uppercase;vertical-align:2px;opacity:.8}
+main.cp .dark .cp-vt__h>span{color:rgba(255,255,255,.6)}
+main.cp .dark .cp-vt__h .cp-rvh{color:#fff}
+main.cp .dark .cp-vt__h .cp-rvh i{background:#fff;color:var(--ink)}
+main.cp .dark .cp-vt__c{background:var(--dk2);color:rgba(255,255,255,.5)}
+main.cp .dark .cp-vt__c.is-rv{background:#fff;color:var(--ink)}
+main.cp .dark .cp-vt__c.is-rv .cp-ck{background:var(--ink);color:#fff}
+
+/* hub table (seven products): master style, Revolte column solid */
+main.cp .cp-tbl{overflow-x:auto}
+main.cp .cp-tbl table{min-width:1080px;border-collapse:separate;border-spacing:0}
+main.cp .cp-tbl thead a{text-decoration:underline;text-underline-offset:3px}
+main.cp .cp-tbl :is(th,td).x-us{background:var(--dk)!important;color:#fff!important;padding-left:18px!important;padding-right:18px!important;border-color:rgba(255,255,255,.12)!important}
+main.cp .cp-tbl thead th.x-us{border-radius:6px 6px 0 0;font-size:13px!important}
+main.cp .cp-tbl tbody tr:last-child td.x-us{border-radius:0 0 6px 6px}
+
+/* split (heading + rows) */
+main.cp .cp-split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,4.5vw,72px);align-items:start}
+main.cp .cp-plist{list-style:none;margin:0;padding:0;border-top:1px solid color-mix(in srgb,currentColor 14%,transparent)}
+main.cp .cp-plist li{display:grid;grid-template-columns:minmax(0,.5fr) minmax(0,1fr);gap:20px;padding:28px 0;border-bottom:1px solid color-mix(in srgb,currentColor 14%,transparent)}
+main.cp .cp-plist b{font:300 clamp(22px,2vw,28px)/1.1 var(--head);letter-spacing:-.03em}
+main.cp .cp-plist span{font:400 15.5px/1.55 var(--body);color:color-mix(in srgb,currentColor 64%,transparent)}
+
+/* which one fits: Revolte card large on the photo, the alternative a small grey panel */
+main.cp .cp-choose{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:clamp(12px,1.6vw,24px);align-items:stretch}
+main.cp .cp-ch{border-radius:8px;background:var(--soft);color:var(--mut)}
+main.cp .cp-ch.is-rv{order:-1;padding:clamp(14px,2.4vw,36px);background:#0a0a0b center/cover no-repeat;color:#fff}
+main.cp .cp-ch__in{padding:clamp(24px,2.6vw,36px);height:100%;box-sizing:border-box;display:flex;flex-direction:column}
+main.cp .cp-ch.is-rv>.cp-ch__in{padding:clamp(28px,3.4vw,52px);border-radius:8px;background:var(--dk2);border:1px solid rgba(255,255,255,.12);box-shadow:0 40px 80px rgba(0,0,0,.4)}
+main.cp .cp-ch h3{margin:0 0 22px;font:400 13px/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--mut2)}
+main.cp .cp-ch.is-rv h3{margin-bottom:32px;font:300 clamp(34px,3.6vw,54px)/1 var(--head);letter-spacing:-.04em;text-transform:none;color:#fff}
+main.cp .cp-ch ul,main.cp .cp-ov ul{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+main.cp .cp-ch li,main.cp .cp-ov li{display:flex;gap:12px;font:400 15px/1.45 var(--body)}
+main.cp .cp-ch li .cp-ck,main.cp .cp-ov li .cp-ck{margin-top:3px;opacity:.55}
+main.cp .cp-ch.is-rv ul{gap:0}
+main.cp .cp-ch.is-rv li{gap:16px;padding:18px 0;border-top:1px solid rgba(255,255,255,.1);font:400 clamp(17px,1.4vw,20px)/1.4 var(--body);color:#fff}
+main.cp .cp-ch.is-rv li .cp-ck{width:22px;height:22px;margin-top:2px;padding:4px;box-sizing:border-box;border-radius:50%;background:#fff;color:var(--ink);stroke-width:2.4;opacity:1}
+main.cp .cp-ch .cp-ctas{margin-top:auto;padding-top:36px}
+
+/* overlap (dark): Revolte card white and wider */
+main.cp .cp-ovl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.5fr);gap:clamp(10px,1.2vw,16px)}
+main.cp .cp-ov{border-radius:8px;background:var(--dk2);border:1px solid rgba(255,255,255,.1);color:rgba(255,255,255,.6)}
+main.cp .cp-ov h3{margin:0 0 24px;font:300 clamp(22px,1.9vw,27px)/1.1 var(--head);letter-spacing:-.03em;color:rgba(255,255,255,.86)}
+main.cp .cp-ov.is-rv{background:#fff;border-color:#fff;color:var(--ink)}
+main.cp .cp-ov.is-rv .cp-eb{color:var(--mut2)}
+main.cp .cp-ov.is-rv h3{font-size:clamp(30px,3vw,44px);line-height:1.02;letter-spacing:-.04em;color:var(--ink)}
+main.cp .cp-ov.is-rv li{font-size:clamp(16px,1.3vw,18px)}
+main.cp .cp-ov.is-rv li .cp-ck{width:20px;height:20px;padding:4px;box-sizing:border-box;border-radius:50%;background:var(--ink);color:#fff;stroke-width:2.4;opacity:1}
+
+/* hub: landscape. Revolte large on the photo, the other three as rows */
+main.cp .cp-land{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);grid-auto-rows:1fr;gap:0 clamp(24px,3.4vw,56px)}
+main.cp .cp-ld{border-top:1px solid var(--hair);color:var(--mut)}
+main.cp .cp-ld:not(.is-rv):last-of-type{border-bottom:1px solid var(--hair)}
+main.cp .cp-ld>.cp-ch__in{padding:24px 0}
+main.cp .cp-ld h3{margin:0 0 8px;font:300 clamp(22px,1.9vw,26px)/1.1 var(--head);letter-spacing:-.03em;color:var(--ink)}
+main.cp .cp-ld p{margin:0 0 14px;font:400 15px/1.5 var(--body)}
+main.cp .cp-ld .cp-eb{margin-bottom:10px}
+main.cp .cp-ld__t{font:500 14px/1.5 var(--body);color:var(--ink)}
+main.cp .cp-ld__t a{text-decoration:underline;text-underline-offset:3px}
+main.cp .cp-ld.is-rv{grid-column:2;grid-row:1/span 3;border:0;border-radius:8px;padding:clamp(14px,2.4vw,36px);background:#0a0a0b center/cover no-repeat;color:#fff}
+main.cp .cp-ld.is-rv>.cp-ch__in{padding:clamp(28px,3.4vw,48px);border-radius:8px;background:var(--dk2);border:1px solid rgba(255,255,255,.12);box-shadow:0 40px 80px rgba(0,0,0,.4)}
+main.cp .cp-ld.is-rv .cp-eb{color:rgba(255,255,255,.5)}
+main.cp .cp-ld.is-rv h3{margin-bottom:20px;font-size:clamp(34px,3.6vw,54px);line-height:1;letter-spacing:-.04em;color:#fff}
+main.cp .cp-ld.is-rv p{font-size:clamp(17px,1.4vw,20px);color:rgba(255,255,255,.78)}
+main.cp .cp-ld.is-rv .cp-ld__t{margin-top:auto;padding-top:20px;border-top:1px solid rgba(255,255,255,.12);color:#fff}
+
+/* hub: pick rows and comparison cards */
+main.cp .cp-pick{border-top:1px solid var(--hair)}
+main.cp .cp-pick a{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,.8fr) auto;gap:24px;align-items:center;padding:26px 0;border-bottom:1px solid var(--hair);transition:padding .25s}
+main.cp .cp-pick a:hover{padding-left:10px}
+main.cp .cp-pick b{font:300 clamp(20px,1.8vw,26px)/1.2 var(--head);letter-spacing:-.025em}
+main.cp .cp-pick span{font:500 15px/1.3 var(--body);color:var(--mut)}
+main.cp .cp-pick a:last-child span{color:var(--ink)}
+main.cp .cp-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(12px,1.4vw,20px)}
+main.cp .cp-card{display:flex;flex-direction:column;border-radius:8px;border:1px solid var(--hair);overflow:hidden;background:#fff;transition:border-color .2s}
+main.cp .cp-card:hover{border-color:#c9c9c5}
+main.cp .cp-card__v{display:flex;flex-direction:column;justify-content:flex-end;gap:6px;aspect-ratio:16/8;padding:24px;background:#0a0a0b center/220% no-repeat;color:#fff}
+main.cp .cp-card:nth-child(2) .cp-card__v{background-position:20% 30%}
+main.cp .cp-card:nth-child(3) .cp-card__v{background-position:80% 20%}
+main.cp .cp-card:nth-child(4) .cp-card__v{background-position:10% 70%}
+main.cp .cp-card:nth-child(5) .cp-card__v{background-position:60% 80%}
+main.cp .cp-card:nth-child(6) .cp-card__v{background-position:95% 55%}
+main.cp .cp-card__v small{font:500 11px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.7)}
+main.cp .cp-card__v b{font:300 clamp(30px,3vw,42px)/1 var(--head);letter-spacing:-.04em}
+main.cp .cp-card__b{display:flex;flex-direction:column;flex:1;padding:24px}
+main.cp .cp-card h3{margin:0 0 10px;font:300 24px/1.12 var(--head);letter-spacing:-.03em}
+main.cp .cp-card p{margin:0 0 24px;font:400 15px/1.55 var(--body);color:var(--mut)}
+main.cp .cp-card__go{display:inline-flex;align-items:center;gap:8px;margin-top:auto;font:500 14px/1 var(--body)}
+
+/* sources */
+main.cp .cp-src{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,4.5vw,72px)}
+main.cp .cp-src p{margin:18px 0 0;font:400 15.5px/1.6 var(--body);color:var(--mut);max-width:52ch}
+main.cp .cp-src p a,main.cp .cp-src li a{text-decoration:underline;text-underline-offset:3px}
+main.cp .cp-src ul{list-style:none;margin:0;padding:0;border-top:1px solid var(--hair)}
+main.cp .cp-src li{padding:16px 0;border-bottom:1px solid var(--hair);font:400 15px/1.4 var(--body)}
+main.cp .cp-sec--src{padding:clamp(56px,6vw,80px) 0;border-top:1px solid var(--hair)}
+
+@media (max-width:1000px){
+main.cp .cp-hero__g,main.cp .cp-ans,main.cp .cp-split,main.cp .cp-src,main.cp .cp-two,main.cp .cp-choose{grid-template-columns:1fr;align-items:start}
+main.cp .cp-hero__g{gap:20px;padding-bottom:48px}
+main.cp .cp-ans{gap:16px}
+main.cp .cp-ans h2{margin:0}
+main.cp .cp-band__in{flex-direction:column-reverse;align-items:stretch;gap:12px}
+main.cp .cp-them,main.cp .cp-us{flex:none}
+main.cp .cp-them{margin:0 20px;padding:18px 20px;border-radius:8px}
+main.cp .cp-land{grid-template-columns:1fr;grid-auto-rows:auto}
+main.cp .cp-ld.is-rv{grid-column:1;grid-row:1;margin-bottom:16px}
+main.cp .cp-ovl{grid-template-columns:1fr 1fr}
+main.cp .cp-ov.is-rv{grid-column:1/-1;order:-1}
+main.cp .cp-cards{grid-template-columns:1fr 1fr}
+}
+@media (max-width:760px){
+main.cp .cp-w,main.cp .cp-band__in{width:calc(100% - 40px)}
+main.cp .cp-hero{padding-top:92px}
+main.cp .cp-h1{font-size:44px}
+main.cp .cp-us dl>div{grid-template-columns:1fr;gap:8px;padding:20px}
+main.cp .cp-us__h{padding:16px 20px}
+main.cp .cp-us nav a{padding:16px 20px}
+main.cp .cp-us nav span{grid-template-columns:1fr;gap:4px}
+main.cp .cp-ovl,main.cp .cp-cards{grid-template-columns:1fr}
+main.cp .cp-vt{gap:28px}
+main.cp .cp-vt__h{display:none}
+main.cp .cp-vt__r{grid-template-columns:1fr;gap:6px}
+main.cp .cp-vt__r>h3{padding:0 0 6px}
+main.cp .cp-vt__c{padding:16px}
+main.cp .cp-vt__l{display:block;margin-bottom:6px;font:500 10.5px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;opacity:.6}
+main.cp .cp-plist li{grid-template-columns:1fr;gap:10px}
+main.cp .cp-pick a{grid-template-columns:1fr auto;gap:6px 16px}
+main.cp .cp-pick b{grid-column:1/-1}
+main.cp .cp-btn{flex:1 1 auto;justify-content:center}
+main.cp .cp-hero__g .cp-ctas{flex-wrap:wrap}
+}
+/* guards against older page rules */
+main.cp>.x-stage{display:none!important}
+main.cp .cp-note,main.cp .cp-cap{background:none!important;padding:0!important;max-width:none!important;border-radius:0}
+main.cp .cp-hero__f .cp-cap{margin:0!important}
+main.cp .cp-tbl table :is(th,td).x-us,main.cp .cp-tbl table :is(th,td).x-us *{color:#fff!important;opacity:1!important}
+main.cp .cp-tbl table tbody td.x-us{font-size:14.5px!important}
+main.cp .cp-tbl table :is(th,td).x-us+:is(th,td){padding-left:20px!important}
+main.cp .cp-pick a:last-child{margin-top:12px;padding:30px 28px;border:0;border-radius:8px;background:var(--dk);color:#fff!important}
+main.cp .cp-pick a:last-child:hover{padding-left:28px}
+main.cp .cp-pick a:last-child span{color:#fff}
+main.cp .cp-pick a:last-child b{font-size:clamp(24px,2.4vw,34px)}
+main.cp .cp-tbl.cp-tbl table:not(.rv-tbl) tbody td.x-us:not(:first-child),main.cp .cp-tbl.cp-tbl table:not(.rv-tbl) thead th.x-us{color:#fff!important}
+/* same green tick as the homepage comparison table */
+main.cp :is(.cp-us dd,.cp-vt__c,.cp-ch.is-rv li,.cp-ov.is-rv li) .cp-ck{background:#3fb950!important;color:#fff!important}
+/* v320: the whole hero sits on the motion blur landscape photo */
+main.cp .cp-hero{position:relative;isolation:isolate;overflow:hidden;background:#101014;padding-bottom:28px}
+main.cp .cp-hero__ph{position:absolute;inset:0;z-index:-2;background:center/cover no-repeat}
+main.cp .cp-hero::before{content:"";position:absolute;inset:0;z-index:-1;background:rgba(8,9,11,.34)}
+main.cp .cp-band{background:none;overflow:visible}
+main.cp .cp-band__in{padding:0 0 clamp(40px,4.6vw,64px)}
+main.cp .cp-hero__g{padding-bottom:clamp(48px,5vw,72px)}
+main.cp .cp-hero .cp-lede{color:rgba(255,255,255,.86)}
+main.cp .cp-hero .cp-crumb{color:rgba(255,255,255,.85)}
+main.cp .cp-hero__f{padding-top:0}
+main.cp .cp-hero__f p{color:rgba(255,255,255,.72)}
+main.cp .cp-trust b{color:#fff}
+main.cp .cp-btn--od{background:rgba(255,255,255,.16);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+/* versus table headers as column tabs */
+main.cp .cp-vt__h{padding-bottom:0;align-items:stretch}
+main.cp .cp-vt__h>span:not(:first-child){display:flex;align-items:center;min-height:64px;padding:0 22px;border-radius:6px;background:var(--soft)}
+main.cp .cp-vt__h>span.is-rv{background:var(--dk);color:#fff}
+main.cp .cp-vt__h .cp-rvh{color:#fff}
+main.cp .cp-vt__h .cp-rvh i{background:#fff;color:var(--ink)}
+main.cp .dark .cp-vt__h>span:not(:first-child){background:var(--dk2)}
+main.cp .dark .cp-vt__h>span.is-rv{background:#fff;color:var(--ink)}
+main.cp .dark .cp-vt__h .cp-rvh{color:var(--ink)}
+main.cp .dark .cp-vt__h .cp-rvh i{background:var(--ink);color:#fff}
+/* Dec 11: brand logos next to every competitor name */
+main.cp .cp-lg{display:inline-grid;place-items:center;flex:none;width:26px;height:26px;margin-right:9px;border-radius:6px;vertical-align:middle;background:#f3f4f6;color:#111;box-shadow:inset 0 0 0 1px rgba(0,0,0,.06)}
+main.cp .cp-lg svg{width:15px;height:15px}
+main.cp .dark .cp-lg,main.cp .cp-band .cp-lg,main.cp .cp-card__v .cp-lg{background:#1b1b1e;color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+main.cp .cp-bl{white-space:nowrap}
+main.cp .cp-them__h.cp-bl,main.cp .cp-card__v b.cp-bl,main.cp .cp-us--links nav a b.cp-bl,main.cp .cp-pick a>span.cp-bl,main.cp .cp-ld__t a.cp-bl,main.cp .cp-vt__h .cp-bl{display:inline-flex;align-items:center}
+main.cp .cp-card__v b.cp-bl .cp-lg{width:34px;height:34px}
+main.cp .cp-card__v b.cp-bl .cp-lg svg{width:19px;height:19px}
+main.cp .cp-ld__t{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
+main.cp .cp-chip{display:inline-flex;align-items:center}
+main.cp .cp-tbl thead th .cp-lg{display:grid;margin:0 0 8px}
+/* Dec 12: dock hero (Partha's dock reference). Full-bleed landscape, headline and buttons on top, a real dock at
+   the bottom: Revolte is the large lit tile, every other tool a small frosted tile. Dock radii follow the reference. */
+.cp-hero--dock{display:flex;flex-direction:column;min-height:clamp(760px,100svh,940px);padding-bottom:0;background:#101014}
+.cp-hero--dock::before{display:none}
+.cp-dk__ph{position:absolute;inset:0;z-index:-1}
+.cp-dk__ph img{width:100%;height:100%;object-fit:cover;object-position:50% 100%;display:block}
+.cp-hero--dock .cp-hero__g{padding-bottom:40px}
+.cp-dk{display:flex;flex-direction:column;align-items:center;margin-top:auto;padding:150px 24px 34px}
+.cp-dk__bar{position:relative;display:flex;align-items:flex-end;gap:22px;height:176px;padding:0 26px 24px;border-radius:40px;background:rgba(22,20,30,.3);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.34),inset 0 1px 0 1.5px rgba(255,255,255,.2),0 40px 80px -30px rgba(0,0,0,.55);-webkit-backdrop-filter:blur(22px) saturate(1.2);backdrop-filter:blur(22px) saturate(1.2)}
+.cp-dk__t{position:relative;flex:none;display:grid;place-items:center;width:var(--s);height:var(--s);border-radius:calc(var(--s)*.235);background:rgba(255,255,255,.3);box-shadow:inset 0 0 0 1px rgba(255,255,255,.34),inset 0 1px 0 rgba(255,255,255,.4),0 8px 22px -10px rgba(0,0,0,.4);color:rgba(255,255,255,.9);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);transition:transform .4s cubic-bezier(.2,.9,.25,1.15),background .25s;transform-origin:50% 100%;animation:cp-dk-in .8s cubic-bezier(.2,.8,.2,1) both}
+.cp-dk__t--s1{--s:96px;animation-delay:.36s}.cp-dk__t--s2{--s:112px;animation-delay:.27s}.cp-dk__t--s3{--s:128px;animation-delay:.18s}
+.cp-dk__t>i{display:grid;place-items:center;width:42%;height:42%;opacity:.92}
+.cp-dk__t>i svg{width:100%;height:100%;display:block}
+a.cp-dk__t:hover,a.cp-dk__t:focus-visible{transform:scale(1.12);background:rgba(255,255,255,.42)}
+a.cp-dk__t:focus-visible{outline:2px solid #fff;outline-offset:4px}
+.cp-dk__rv{--s:216px;margin:0 4px;background:#fff;color:#0a0a0b;box-shadow:0 0 0 1.5px #fff,0 0 0 9px rgba(255,255,255,.2),0 0 70px 12px rgba(255,255,255,.6),0 0 180px 50px rgba(255,236,214,.38),0 30px 50px -20px rgba(0,0,0,.45);-webkit-backdrop-filter:none;backdrop-filter:none;animation-delay:0s;animation-name:cp-dk-rv;z-index:2}
+.cp-dk__rv::before{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(#ececee,#ececee) 28% 0/1px 100% no-repeat,linear-gradient(#ececee,#ececee) 0 30%/100% 1px no-repeat;pointer-events:none}
+.cp-dk__rv>i{position:relative;width:52%;height:auto;opacity:1}
+.cp-dk__rv::after{content:"";position:absolute;left:50%;top:calc(100% + 9px);width:6px;height:6px;margin-left:-3px;border-radius:50%;background:#16161a}
+.cp-dk__sp{position:absolute;left:50%;top:50%;width:2px;height:2px;border-radius:50%;background:transparent;box-shadow:-150px 20px 0 0 rgba(255,255,255,.9),-178px -44px 0 1px rgba(255,255,255,.6),-134px 78px 0 0 rgba(255,255,255,.7),-204px 64px 0 1px rgba(255,255,255,.5),-166px 118px 0 0 rgba(255,255,255,.8),-236px 8px 0 0 rgba(255,255,255,.45),-122px -86px 0 0 rgba(255,255,255,.6),152px 30px 0 1px rgba(255,255,255,.8),186px -30px 0 0 rgba(255,255,255,.65),140px 92px 0 0 rgba(255,255,255,.7),214px 70px 0 1px rgba(255,255,255,.5),172px 124px 0 0 rgba(255,255,255,.8),244px 14px 0 0 rgba(255,255,255,.4),128px -92px 0 0 rgba(255,255,255,.6),-60px -138px 0 0 rgba(255,255,255,.55),74px -146px 0 1px rgba(255,255,255,.5),8px -168px 0 0 rgba(255,255,255,.6),-96px -176px 0 0 rgba(255,255,255,.35),110px -190px 0 0 rgba(255,255,255,.35);animation:cp-dk-tw 3.2s ease-in-out infinite alternate}
+.cp-dk__cur{position:absolute;right:-6px;bottom:-34px;width:44px;height:44px;filter:drop-shadow(0 4px 8px rgba(0,0,0,.35));z-index:3}
+.cp-dk__n{position:absolute;left:50%;bottom:calc(100% + 14px);transform:translate(-50%,6px);padding:9px 14px;border-radius:10px;background:rgba(255,255,255,.86);box-shadow:0 10px 24px -10px rgba(0,0,0,.45);white-space:nowrap;opacity:0;transition:opacity .2s,transform .25s;pointer-events:none}
+.cp-dk__n b{font:500 14px/1 var(--body);color:#1c1c20}
+.cp-dk__n em{display:none}
+a.cp-dk__t:hover .cp-dk__n,a.cp-dk__t:focus-visible .cp-dk__n,.cp-dk--vs .cp-dk__n{opacity:1;transform:translate(-50%,0)}
+.cp-dk__rv .cp-dk__n{display:none}
+.cp-dk__g{background:rgba(255,255,255,.2)}
+.cp-dk__k{margin-top:22px;font:500 11px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.7)}
+.cp-after{background:var(--dk);color:#fff;padding:0 0 28px}
+.cp-after__in{display:flex;align-items:center;justify-content:center;width:min(1200px,100% - 48px);margin:0 auto;padding:clamp(48px,5vw,72px) 0 clamp(36px,4vw,56px)}
+.cp-after--hub .cp-after__in{display:none}
+.cp-after .cp-hero__f{padding-top:20px}
+.cp-after--hub .cp-hero__f{padding-top:24px}
+.cp-dk__cards{display:flex;align-items:center;justify-content:center;width:100%}
+.cp-dk__list{display:none}
+@keyframes cp-dk-in{from{opacity:0;transform:translateY(26px)}}
+@keyframes cp-dk-rv{from{opacity:0;transform:translateY(36px) scale(.84)}}
+@keyframes cp-dk-tw{from{opacity:.55}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.cp-dk__t,.cp-dk__sp{animation:none;transition:none}}
+@media (max-width:1180px) and (min-width:761px){.cp-dk__bar{gap:14px;height:132px;padding:0 18px 18px;border-radius:30px}.cp-dk__t--s1{--s:68px}.cp-dk__t--s2{--s:80px}.cp-dk__t--s3{--s:96px}.cp-dk__rv{--s:164px}}
+@media (max-width:760px){
+.cp-hero--dock{min-height:0}
+.cp-dk{padding:96px 12px 26px}
+.cp-dk__bar{gap:6px;height:64px;padding:0 9px 9px;border-radius:17px}
+.cp-dk__t--s1{--s:30px}.cp-dk__t--s2{--s:36px}.cp-dk__t--s3{--s:42px}
+.cp-dk__rv{--s:86px;margin:0 1px;box-shadow:0 0 0 1px #fff,0 0 0 4px rgba(255,255,255,.2),0 0 40px 6px rgba(255,255,255,.6),0 0 90px 24px rgba(255,236,214,.38)}
+.cp-dk__rv::after{top:calc(100% + 4px);width:4px;height:4px;margin-left:-2px}
+.cp-dk__sp{transform:scale(.5)}
+.cp-dk__cur{right:-8px;bottom:-22px;width:28px;height:28px}
+.cp-dk__n{display:none}
+.cp-dk--vs .cp-dk__t--s3{--s:50px}.cp-dk--vs .cp-dk__t--s1{--s:38px}
+.cp-dk--vs .cp-dk__n{display:block;padding:6px 9px;border-radius:7px;bottom:calc(100% + 8px)}
+.cp-dk--vs .cp-dk__n b{font-size:11px}
+.cp-dk__k{margin-top:16px}
+.cp-after__in{width:calc(100% - 40px);padding:24px 0}
+.cp-after--hub .cp-after__in{display:block;padding:20px 0 8px}
+.cp-dk__list{display:grid}
+.cp-dk__list a{display:flex;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.08)}
+.cp-dk__list a>span{display:flex;flex-direction:column;gap:3px;flex:1;min-width:0}
+.cp-dk__list b{font:400 16px/1.1 var(--head);color:#fff}
+.cp-dk__list em{font:400 12px/1.1 var(--body);font-style:normal;color:rgba(255,255,255,.5)}
+.cp-dk__list .cp-ar{width:14px;height:14px;opacity:.5}
+.cp-dk__cards{flex-direction:column-reverse;align-items:stretch;gap:12px}
+}
+@media (max-width:760px){.cp-dk--vs .cp-dk__rv .cp-dk__n{display:none}}
+.cp-hero--dock{min-height:0}
+.cp-hero--dock .cp-hero__g{padding-bottom:0}
+.cp-dk{padding-top:clamp(104px,9vw,128px);padding-bottom:40px}
+@media (max-width:760px){.cp-dk{padding-top:84px;padding-bottom:26px}}
+.cp-dk__k{color:rgba(18,26,18,.62)}
+/* v361: white frosted dock (premium white, not grey), tighter spacing */
+.cp-dk{padding-top:clamp(72px,6vw,84px);padding-bottom:30px}
+.cp-dk__bar{background:rgba(255,255,255,.2);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.7),inset 0 2px 0 1.5px rgba(255,255,255,.35),0 30px 70px -30px rgba(10,40,70,.45);-webkit-backdrop-filter:blur(24px) saturate(1.4);backdrop-filter:blur(24px) saturate(1.4)}
+.cp-dk__t{background:rgba(255,255,255,.58);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.85),0 10px 24px -12px rgba(10,40,70,.4);color:rgba(22,48,70,.62)}
+a.cp-dk__t:hover,a.cp-dk__t:focus-visible{background:rgba(255,255,255,.82);color:rgba(22,48,70,.9)}
+.cp-dk__g{background:rgba(255,255,255,.42)}
+.cp-dk__rv{background:#fff;color:#0a0a0b;box-shadow:0 0 0 1.5px #fff,0 0 0 9px rgba(255,255,255,.34),0 0 70px 14px rgba(255,255,255,.85),0 0 190px 60px rgba(255,255,255,.5),0 30px 50px -22px rgba(10,40,70,.5)}
+.cp-dk__k{color:rgba(16,44,66,.7)}
+@media (max-width:760px){.cp-dk{padding-top:64px;padding-bottom:22px}.cp-dk__rv{box-shadow:0 0 0 1px #fff,0 0 0 4px rgba(255,255,255,.34),0 0 40px 8px rgba(255,255,255,.85),0 0 90px 28px rgba(255,255,255,.5)}}
+main.cp .cp-hero a.cp-dk__t{color:rgba(22,48,70,.6)}main.cp .cp-hero a.cp-dk__t:hover,main.cp .cp-hero a.cp-dk__t:focus-visible{color:rgba(22,48,70,.92)}
+/* v363: smaller dock, deeper background */
+@media (min-width:761px){.cp-dk{padding-top:clamp(56px,5vw,68px)}.cp-dk__bar{gap:16px;height:132px;padding:0 20px 18px;border-radius:30px}
+.cp-dk__t--s1{--s:72px}.cp-dk__t--s2{--s:84px}.cp-dk__t--s3{--s:96px}.cp-dk__rv{--s:160px}
+.cp-dk__sp{transform:scale(.78)}.cp-dk__cur{width:36px;height:36px;bottom:-28px}.cp-dk__k{margin-top:18px}}
+@media (max-width:1180px) and (min-width:761px){.cp-dk__bar{gap:12px;height:112px;padding:0 16px 15px;border-radius:26px}.cp-dk__t--s1{--s:58px}.cp-dk__t--s2{--s:68px}.cp-dk__t--s3{--s:80px}.cp-dk__rv{--s:136px}}
+.cp-dk__k{color:rgba(255,255,255,.72)}
+.cp-dk__bar{background:rgba(255,255,255,.14);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.55),inset 0 2px 0 1.5px rgba(255,255,255,.25),0 30px 70px -30px rgba(0,0,0,.6)}
+.cp-dk__t{background:rgba(255,255,255,.5)}
+.cp-dk__g{background:rgba(255,255,255,.3)}
+.cp-dk__rv{background:#fff;box-shadow:0 0 0 1.5px #fff,0 0 0 8px rgba(255,255,255,.24),0 0 60px 10px rgba(255,255,255,.6),0 0 160px 50px rgba(190,215,245,.4),0 30px 50px -22px rgba(0,0,0,.6)}
+/* v364 (Partha): seven-product table. Header sticks while the page scrolls, rows breathe, Revolte column is a quiet
+   grey lane with an orange line under its header instead of a black fill. */
+main.cp .cp-tbl :is(th,td).x-us{background:#f5f5f6!important;color:var(--ink,#0a0a0b)!important;border-color:var(--hair,#e7e7ea)!important;border-radius:0!important}
+main.cp .cp-tbl table :is(th,td).x-us,main.cp .cp-tbl table :is(th,td).x-us *,main.cp .cp-tbl.cp-tbl table:not(.rv-tbl) tbody td.x-us:not(:first-child),main.cp .cp-tbl.cp-tbl table:not(.rv-tbl) thead th.x-us{color:#0a0a0b!important}
+main.cp .cp-tbl table tbody td.x-us{font-weight:500}
+main.cp .cp-tbl thead th.x-us{box-shadow:inset 0 -2px 0 #FF473A!important}
+main.cp .cp-tbl thead th .cp-lg--rv{background:#0a0a0b;color:#fff!important;box-shadow:none}
+main.cp .cp-tbl thead th .cp-lg--rv svg,main.cp .cp-tbl thead th .cp-lg--rv svg *{color:#fff!important}
+main.cp .cp-tbl table tbody :is(th,td){padding-top:34px!important;padding-bottom:34px!important;vertical-align:top}
+main.cp .cp-tbl table tbody td{font-size:14px!important;line-height:1.5!important}
+main.cp .cp-tbl table thead th{padding-top:18px!important;padding-bottom:18px!important;vertical-align:bottom}
+@media (min-width:1130px){
+main.cp .cp-tbl{overflow:visible}
+main.cp .cp-tbl thead th{position:sticky;top:0;z-index:4;background:#fff;transition:top .3s ease}
+body:has(#nav:not(.away)) main.cp .cp-tbl thead th{top:60px}
+}
+@media (min-width:1130px){main.cp .cp-tbl thead th:not(.x-us){background:#fff!important}main.cp .cp-tbl thead th{box-shadow:inset 0 -1px 0 var(--hair,#e7e7ea)}}
+/* v365: hero fills the screen; text sits centred in the space above the dock; no guide lines on the Revolte tile */
+.cp-hero--dock{min-height:100svh}
+.cp-hero--dock>.cp-w{margin-top:auto;margin-bottom:auto}
+.cp-dk{margin-top:0}
+.cp-dk__rv::before{display:none}
+.cp-after--hub{display:none}
+.cp-after .cp-hero__f{justify-content:flex-end}
+@media (max-width:760px){.cp-after--hub{display:block}.cp-after--hub .cp-hero__f{display:none}}
+main.cp .cp-hero--dock>.cp-w{margin-top:auto;margin-bottom:auto}
+main.cp .cp-hero--dock .cp-dk{margin-top:0;padding-bottom:clamp(40px,6svh,72px)}
+.cp-dk__ph img{object-position:50% 100%}
+/* v366: lighter Revolte lane, competitor names not underlined, competitor columns narrower than Revolte's */
+main.cp .cp-tbl :is(th,td).x-us{background:#fafafb!important}
+main.cp .cp-tbl thead a{text-decoration:none}
+main.cp .cp-tbl thead a:hover{text-decoration:none;color:#0a0a0b!important}
+main.cp .cp-tbl table{table-layout:fixed;width:100%}
+main.cp .cp-tbl thead th:first-child{width:10.5%}
+main.cp .cp-tbl thead th.x-us{width:23.5%}
+main.cp .cp-tbl table :is(th,td).x-us{padding-left:24px!important;padding-right:24px!important}
+main.cp .cp-tbl table :is(th,td):not(.x-us):not(:first-child){padding-left:14px!important;padding-right:10px!important}
+main.cp .cp-tbl table :is(th,td).x-us+:is(th,td){padding-left:22px!important}
+main.cp .cp-tbl table tbody td:not(.x-us){font-size:13.5px!important}
+main.cp .cp-tbl table tbody td.x-us{font-size:15px!important}
+/* v367: warm multicolour hero (image-model colour field). Secondary button and dock caption readable on it. */
+.cp-hero--dock .cp-btn--od{background:rgba(20,12,8,.32)!important;color:#fff!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.28)!important;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.cp-hero--dock .cp-btn--od:hover{background:rgba(20,12,8,.46)!important}
+.cp-dk__k{color:rgba(60,32,14,.72)}
+.cp-hero--dock .cp-lede{color:rgba(255,255,255,.92)}
+/* v368: dark hero, warm glow only behind the dock, text higher up */
+.cp-hero--dock{background:#0a0a0b}
+main.cp .cp-hero--dock>.cp-w{margin-top:0;margin-bottom:auto;padding-top:clamp(24px,4svh,48px)}
+.cp-hero--dock .cp-btn--od{background:rgba(255,255,255,.1)!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.16)!important}
+.cp-hero--dock .cp-btn--od:hover{background:rgba(255,255,255,.18)!important}
+.cp-dk__k{color:rgba(60,32,14,.7)}
+.cp-dk__k{color:rgba(255,255,255,.66)}
+/* v369 (Partha): hero is plain dark; the dock bar itself carries the warm gradient image, no dark overlay
+   (like the Solutions gradient cards). Tiles are frosted white on it. */
+.cp-hero--dock{background:#0a0a0b}
+.cp-dk__bar{background:url(../assets/img/cmp-bar.jpg?v1) 50% 55%/cover no-repeat;box-shadow:inset 0 0 0 1px rgba(255,255,255,.35),0 40px 90px -30px rgba(255,140,80,.35);-webkit-backdrop-filter:none;backdrop-filter:none}
+.cp-dk__t{background:rgba(255,255,255,.4);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.7),0 10px 24px -12px rgba(60,20,0,.35);color:rgba(60,28,10,.7)}
+main.cp .cp-hero a.cp-dk__t{color:rgba(60,28,10,.7)}
+main.cp .cp-hero a.cp-dk__t:hover{background:rgba(255,255,255,.62);color:rgba(40,18,6,.95)}
+.cp-dk__g{background:rgba(255,255,255,.3)}
+.cp-dk__rv{box-shadow:0 0 0 1.5px #fff,0 0 0 8px rgba(255,255,255,.3),0 0 50px 8px rgba(255,236,214,.5),0 30px 50px -22px rgba(60,20,0,.5)}
+.cp-dk__sp{display:none}
+.cp-dk__k{color:rgba(255,255,255,.55)}
+.cp-dk .cp-dk__t.cp-dk__rv{background:#fff;color:#0a0a0b;-webkit-backdrop-filter:none;backdrop-filter:none}
+/* v371 (Partha): the gradient lives in one closed, full-width rectangle box; the dock sits inside it on the gradient.
+   Everything around the box stays dark. Dock bar is frosted white glass again (reference dock look). */
+main.cp .cp-hero--dock .cp-dk{width:min(1200px,100% - 48px);margin:0 auto clamp(40px,6svh,72px);padding:clamp(72px,7vw,96px) 24px clamp(30px,3vw,40px);box-sizing:border-box;border-radius:8px;background:url(../assets/img/cmp-bar.jpg?v1) 50% 55%/cover no-repeat;overflow:hidden}
+.cp-dk .cp-dk__bar{background:rgba(255,255,255,.18);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.6),inset 0 2px 0 1.5px rgba(255,255,255,.28),0 30px 60px -30px rgba(60,20,0,.45);-webkit-backdrop-filter:blur(22px) saturate(1.3);backdrop-filter:blur(22px) saturate(1.3)}
+.cp-dk .cp-dk__k{color:rgba(50,24,8,.72)}
+@media (max-width:760px){main.cp .cp-hero--dock .cp-dk{width:calc(100% - 32px);padding:64px 10px 22px;margin-bottom:28px}}
+/* v372 (Partha): slightly smaller hero title, right column top-aligned with the title, gradient box moved up */
+@media (min-width:761px){main.cp .cp-hero--dock .cp-h1{font-size:clamp(40px,4.5vw,68px)}
+main.cp .cp-hero--dock .cp-hero__g{align-items:start}
+main.cp .cp-hero--dock .cp-hero__r{padding-top:8px}}
+main.cp .cp-hero--dock>.cp-w{margin-bottom:0}
+main.cp .cp-hero--dock .cp-dk{margin-top:clamp(36px,4.5vw,56px)}
+main.cp .cp-hero--dock .cp-hero__g{padding-bottom:0}
+@media (min-width:761px){main.cp .cp-hero--dock>.cp-w{padding-top:clamp(8px,1.5svh,20px)}}
+/* v373 (Partha): the short-answer statement fills in word by word on scroll, like the Platform statement */
+main.cp .cp-ans p.wf-on,main.cp .cp-ans p.wf-on span{color:#fff}
+/* v374 (Partha): "Four ways" as four cards in a row (Governance roles card style); the Revolte card alone on the warm gradient */
+main.cp .cp-l4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:clamp(32px,4vw,56px)}
+main.cp .cp-l4__c{display:flex;flex-direction:column;border:1px solid #e6e6e6;border-radius:6px;padding:22px 20px 20px;background:#fff;color:var(--mut)}
+main.cp .cp-l4__ic{width:36px;height:36px;border-radius:6px;background:#f2f2f2;display:grid;place-items:center;color:#33322f}
+main.cp .cp-l4__ic svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+main.cp .cp-l4__ic--rv{background:#fff;color:#0a0a0b}
+main.cp .cp-l4__ic--rv svg{fill:currentColor;stroke:none;width:18px;height:18px}
+main.cp .cp-l4__c h3{margin:18px 0 14px;padding-bottom:14px;border-bottom:1px solid #efefef;font:400 19px/1.2 var(--head);letter-spacing:-.02em;color:var(--ink)}
+main.cp .cp-l4__c p{margin:0 0 20px;font:400 14px/1.55 var(--body)}
+main.cp .cp-l4__t{margin-top:auto;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;font:500 13.5px/1.5 var(--body);color:var(--ink)}
+main.cp .cp-l4__t a{text-decoration:none}
+main.cp .cp-l4__t a:hover{text-decoration:underline;text-underline-offset:3px}
+main.cp .cp-l4__c.is-rv{border-color:transparent;background:url(../assets/img/cmp-bar.jpg?v1) 50% 50%/cover no-repeat;color:rgba(40,20,8,.82)}
+main.cp .cp-l4__c.is-rv h3{color:#1a0e06;border-bottom-color:rgba(60,30,10,.18)}
+main.cp .cp-l4__c.is-rv .cp-l4__t{color:#1a0e06}
+@media (max-width:1000px){main.cp .cp-l4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){main.cp .cp-l4{grid-template-columns:1fr}}
+main.cp .cp-l4__t a.cp-bl{display:inline-flex;align-items:center}
+main.cp .cp-l4__c:not(.is-rv) .cp-l4__t{font-size:0;flex-direction:column;align-items:flex-start;gap:8px}main.cp .cp-l4__t a{font-size:13.5px}
+/* v375 (Partha): "Which one fits" follows the Plan and specify "Under the hood" rows: dark section on the Platform texture,
+   big name with its logo on the left, the need on the right, arrow; more space */
+main.cp .cp-sec--pick{position:relative;background:#0a0a0b url(../assets/img/tx-platform.jpg) 50% 50%/cover no-repeat;padding-top:clamp(96px,10vw,160px);padding-bottom:clamp(96px,10vw,160px)}
+main.cp .cp-sec--pick::before{content:"";position:absolute;inset:0;background:rgba(10,10,11,.55);pointer-events:none}
+main.cp .cp-sec--pick>.cp-w{position:relative}
+main.cp .cp-sec--pick .cp-eb{color:rgba(255,255,255,.6)}
+main.cp .cp-sec--pick .cp-h2{color:#fff}
+main.cp .cp-pk{margin-top:clamp(48px,5.5vw,80px);border-top:1px solid rgba(255,255,255,.14)}
+main.cp .cp-pk a{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 24px;gap:24px;align-items:center;padding:34px 0;border-bottom:1px solid rgba(255,255,255,.14);color:#fff;text-decoration:none;transition:padding .3s}
+main.cp .cp-pk a:hover{padding-left:12px}
+main.cp .cp-pk .cp-pk__n{display:flex;align-items:center;font:300 clamp(28px,3.35vw,48px)/1.1 var(--head);letter-spacing:-.03em;color:#fff}
+main.cp .cp-pk .cp-pk__n .cp-lg{width:52px;height:52px;margin-right:20px;border-radius:12px;background:rgba(255,255,255,.1);color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.16)}
+main.cp .cp-pk .cp-pk__n .cp-lg svg{width:26px;height:26px}
+main.cp .cp-pk .cp-pk__n .cp-lg--rv{background:#fff;color:#0a0a0b}
+main.cp .cp-pk a>span{font:400 16px/1.5 var(--body);color:rgba(255,255,255,.82)}
+main.cp .cp-pk .cp-ar{width:22px;height:22px;color:#fff}
+main.cp .cp-pk a.is-rv{border-bottom-color:#FF473A}
+@media (max-width:760px){main.cp .cp-pk{margin-top:40px}main.cp .cp-pk a{grid-template-columns:1fr 22px;gap:10px 12px;padding:24px 0}
+main.cp .cp-pk a>span{grid-column:1;font-size:14px}main.cp .cp-pk .cp-ar{grid-row:1/3;grid-column:2}
+main.cp .cp-pk .cp-pk__n .cp-lg{width:40px;height:40px;margin-right:14px;border-radius:10px}main.cp .cp-pk .cp-pk__n .cp-lg svg{width:20px;height:20px}}
+main.cp .cp-pk .cp-pk__n small{margin-left:14px;font:400 15px/1.3 var(--body);letter-spacing:0;color:rgba(255,255,255,.6);white-space:nowrap}
+main.cp .cp-sec.cp-sec--pick{background:#0a0a0b url(../assets/img/tx-platform.jpg) 50% 50%/cover no-repeat!important}
+main.cp .cp-pk a.is-rv{border-bottom:1px solid rgba(255,140,90,.9)}
+@media (max-width:760px){main.cp .cp-pk .cp-pk__n{flex-wrap:wrap}main.cp .cp-pk .cp-pk__n small{flex-basis:100%;margin:6px 0 0 54px}}
+/* v376 (Partha): no caption under the dock; tools in the four cards sit two per row */
+main.cp .cp-dk .cp-dk__k{display:none}
+main.cp .cp-hero--dock .cp-dk{padding-bottom:clamp(44px,4.4vw,60px)}
+main.cp .cp-l4__c:not(.is-rv) .cp-l4__t{display:grid;grid-template-columns:repeat(2,max-content);gap:10px 18px;align-items:center}
+/* v377 (Partha): no orange line under Revolte, no line above the first row */
+main.cp .cp-pk{border-top:0}
+main.cp .cp-pk a.is-rv{border-bottom:0}
+/* v378 (Partha): versus cards use the current Compare gradient (same image as the hero box) */
+main.cp .cp-card__v{background-size:260%;color:#1a0e06}
+main.cp .cp-card__v small{color:rgba(50,24,8,.7)}
+main.cp .cp-card__v .cp-lg{background:rgba(255,255,255,.55);color:#1a0e06;box-shadow:inset 0 0 0 1px rgba(255,255,255,.8)}
+/* v379 (Partha): keep the taller card height from the three-line version; logos stay two per row */
+@media (min-width:1001px){main.cp .cp-l4__c{min-height:346px}}
+/* v380 (Partha): Revolte card on a dark, subtle background (Platform texture under a dark wash), white text */
+main.cp .cp-l4__c.is-rv{background:linear-gradient(rgba(10,10,11,.5),rgba(10,10,11,.5)),url(../assets/img/tx-platform.jpg) 50% 50%/cover no-repeat;color:rgba(255,255,255,.78)}
+main.cp .cp-l4__c.is-rv h3{color:#fff;border-bottom-color:rgba(255,255,255,.16)}
+main.cp .cp-l4__c.is-rv .cp-l4__t{color:#fff}
+/* v381 (Partha): the warm orange/teal gradient "doesn't suit". Box and versus cards use the Solutions gradient g2 (soft blue with warm light) */
+main.cp .cp-hero--dock .cp-dk{background:url(../assets/dw/g2.jpg) 50% 50%/cover no-repeat}
+.cp-dk .cp-dk__t,main.cp .cp-hero a.cp-dk__t{color:rgba(20,28,40,.72)}
+main.cp .cp-hero a.cp-dk__t:hover{color:rgba(14,18,26,.95)}
+.cp-dk .cp-dk__bar{box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.6),inset 0 2px 0 1.5px rgba(255,255,255,.28),0 30px 60px -30px rgba(10,20,40,.5)}
+
+main.cp .cp-card__v{color:#fff}
+main.cp .cp-card__v small{color:rgba(255,255,255,.75)}
+main.cp .cp-card__v .cp-lg{background:rgba(255,255,255,.22);color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.4)}
+main.cp .cp-card__v{box-shadow:inset 0 -140px 90px -50px rgba(10,14,22,.55)}
+/* v382 (Partha): option 1, the brown golden Solutions gradient g1, for the hero box and versus cards */
+main.cp .cp-hero--dock .cp-dk{background:url(../assets/dw/g1.jpg) 50% 50%/cover no-repeat}
+.cp-dk .cp-dk__t,main.cp .cp-hero a.cp-dk__t{color:rgba(50,26,12,.75)}
+main.cp .cp-hero a.cp-dk__t:hover{color:rgba(36,18,8,.95)}
+.cp-dk .cp-dk__bar{box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.55),inset 0 2px 0 1.5px rgba(255,255,255,.25),0 30px 60px -30px rgba(30,12,4,.55)}
+main.cp .cp-card__v{box-shadow:inset 0 -140px 90px -50px rgba(20,10,4,.5)}
+/* v383 (Partha): Revolte card uses the chosen brown golden gradient (g1), white text */
+main.cp .cp-l4__c.is-rv{background:linear-gradient(rgba(20,10,4,.18),rgba(20,10,4,.18)),url(../assets/dw/g1.jpg) 50% 50%/cover no-repeat}
+/* v384 (Partha): versus pages put the them/us UI cards inside the gradient box; no dock there */
+main.cp .cp-hero--dock .cp-dk--cards{padding:clamp(48px,5.5vw,80px) clamp(16px,3vw,48px)}
+.cp-after:not(.cp-after--hub) .cp-after__in:empty{display:none}
+/* v385: one shade per versus card (Solutions gradients g1 to g6), shown whole */
+main.cp .cp-card .cp-card__v{background-size:cover!important;background-position:50% 50%!important}
+/* v386 (Partha): the window dots become Apple window controls (site rule for product UI cards), placed top-left */
+main.cp .cp-us__h{justify-content:flex-start}
+main.cp .cp-us__h .cp-dots{order:-1;margin-right:6px}
+main.cp .cp-dots i{width:11px;height:11px}
+main.cp .cp-dots i:nth-child(1){background:#ff5f57}
+main.cp .cp-dots i:nth-child(2){background:#febc2e}
+main.cp .cp-dots i:nth-child(3){background:#28c840}
+/* v388 (Partha): Revolte card header shows only the logo (no window dots); values smaller */
+main.cp .cp-us__h .cp-dots{display:none}
+main.cp .cp-us dd{font-size:clamp(17px,1.5vw,21px);line-height:1.25;gap:12px;align-items:center}
+main.cp~* .cp-after:not(.cp-after--hub),.cp-after:not(.cp-after--hub){display:none}
+/* v391 versus pages: sections below the statement. Competitor = plain muted text, Revolte = product card on the g1 field */
+main.cp .cp-two{grid-template-columns:minmax(0,1fr) minmax(0,2.1fr);gap:clamp(28px,4.5vw,72px);align-items:start}
+main.cp .cp-flow:not(.is-rv){background:none;padding:clamp(8px,1.4vw,20px) 0 0;border-radius:0}
+main.cp .cp-flow:not(.is-rv) li{border-top-color:#ececee;padding:16px 0;color:#6f6f76}
+main.cp .cp-flow:not(.is-rv) li:first-child{border-top:0}
+main.cp .cp-flow.is-rv{padding:clamp(20px,3.6vw,56px);background:#2a1c12 url(../assets/dw/g1.jpg) center/cover no-repeat;border-radius:8px}
+main.cp .cp-flow__in{padding:clamp(20px,2.4vw,34px);border-radius:8px;background:#0b0b0c radial-gradient(rgba(255,255,255,.1) 1px,transparent 1.2px) 0 0/14px 14px;border:1px solid rgba(255,255,255,.14)}
+main.cp .cp-vt{gap:0}
+main.cp .cp-vt__h,main.cp .cp-vt__r{grid-template-columns:minmax(0,.62fr) minmax(0,1.3fr) minmax(0,.9fr);gap:0}
+main.cp .cp-vt__h>span:not(:first-child){min-height:72px;padding:0 26px;border-radius:0;background:none}
+main.cp .cp-vt__h>span.is-rv{background:#f5f5f6;color:var(--ink);border-radius:8px 8px 0 0;box-shadow:inset 0 -2px 0 #FF473A}
+main.cp .cp-vt__h .cp-rvh{color:var(--ink)}
+main.cp .cp-vt__h .cp-rvh i{background:var(--ink);color:#fff}
+main.cp .cp-vt__r{border-bottom:1px solid #ececee}
+main.cp .cp-vt__r:last-child{border-bottom:0}
+main.cp .cp-vt__r>h3{padding:28px 24px 28px 0;align-self:start;font-size:clamp(18px,1.45vw,21px)}
+main.cp .cp-vt__c{padding:28px 26px;border-radius:0;background:none;color:#6f6f76}
+main.cp .cp-vt__c p{font-size:14.5px}
+main.cp .cp-vt__c.is-rv{background:#f5f5f6;color:var(--ink)}
+main.cp .cp-vt__c.is-rv p{font-size:clamp(16px,1.25vw,17.5px);font-weight:500}
+main.cp .cp-vt__r:last-child .cp-vt__c.is-rv{border-radius:0 0 8px 8px}
+main.cp .dark .cp-vt__r{border-bottom-color:rgba(255,255,255,.1)}
+main.cp .dark .cp-vt__h>span:not(:first-child),main.cp .dark .cp-vt__c{background:none;color:rgba(255,255,255,.5)}
+main.cp .dark .cp-vt__h>span.is-rv,main.cp .dark .cp-vt__c.is-rv{background:rgba(255,255,255,.07);color:#fff}
+main.cp .dark .cp-vt__h .cp-rvh{color:#fff}
+main.cp .dark .cp-vt__h .cp-rvh i{background:#fff;color:var(--ink)}
+main.cp .cp-choose{grid-template-columns:1fr;gap:clamp(28px,3vw,44px)}
+main.cp .cp-ch.is-rv{padding:clamp(16px,3.6vw,56px);background:#2a1c12 url(../assets/dw/g1.jpg) center/cover no-repeat!important}
+main.cp .cp-ch.is-rv>.cp-ch__in{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);grid-template-rows:auto 1fr;column-gap:clamp(28px,4vw,64px);padding:clamp(26px,3.6vw,56px);background:#0a0a0b;box-shadow:none}
+main.cp .cp-ch.is-rv h3{grid-column:1;grid-row:1;margin:0;font-size:clamp(36px,4.4vw,64px)}
+main.cp .cp-ch.is-rv ul{grid-column:2;grid-row:1/3;align-self:start}
+main.cp .cp-ch.is-rv li:first-child{border-top:0;padding-top:6px}
+main.cp .cp-ch.is-rv .cp-ctas{grid-column:1;grid-row:2;align-self:end;margin:0;padding-top:40px}
+main.cp .cp-ch:not(.is-rv){background:none;border-radius:0}
+main.cp .cp-ch:not(.is-rv)>.cp-ch__in{display:grid;grid-template-columns:minmax(0,.62fr) minmax(0,2.2fr);gap:24px;padding:0 0 4px}
+main.cp .cp-ch:not(.is-rv) h3{margin:2px 0 0}
+main.cp .cp-ch:not(.is-rv) ul{grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.4vw,36px)}
+main.cp .cp-ch:not(.is-rv) li{color:#6f6f76;font-size:14.5px}
+main.cp .cp-ov:not(.is-rv){background:none;border-color:rgba(255,255,255,.14)}
+main.cp .cp-ov.is-rv{background:linear-gradient(rgba(14,10,6,.38),rgba(14,10,6,.38)),#2a1c12 url(../assets/dw/g1.jpg) center/cover no-repeat;border-color:transparent;color:#fff}
+main.cp .cp-ov.is-rv h3{color:#fff}
+main.cp .cp-ov.is-rv .cp-eb{color:rgba(255,255,255,.7)}
+@media (max-width:1000px){
+main.cp .cp-two{grid-template-columns:1fr}
+main.cp .cp-flow.is-rv{order:-1}
+main.cp .cp-ch.is-rv>.cp-ch__in{display:flex}
+main.cp .cp-ch.is-rv h3{margin-bottom:24px}
+main.cp .cp-ch:not(.is-rv)>.cp-ch__in,main.cp .cp-ch:not(.is-rv) ul{grid-template-columns:1fr;gap:14px}
+}
+@media (max-width:760px){
+main.cp .cp-vt{gap:0}
+main.cp .cp-vt__r{grid-template-columns:1fr;gap:0;padding:22px 0}
+main.cp .cp-vt__r>h3{padding:0 0 12px}
+main.cp .cp-vt__c{padding:10px 0 0}
+main.cp .cp-vt__c.is-rv{padding:16px;border-radius:8px!important}
+}
+@media (max-width:760px){main.cp .cp-flow.is-rv{padding:12px}main.cp .cp-flow.is-rv li{padding:14px 14px 14px 12px;gap:12px}}
+/* v392 versus tables like Partha's reference: competitor then Revolte, logos in header, red cross / green double tick, hairlines only */
+main.cp .cp-vt__h,main.cp .cp-vt__r{grid-template-columns:minmax(0,.8fr) minmax(0,1.05fr) minmax(0,1.05fr);gap:clamp(20px,3vw,48px)}
+main.cp .cp-vt__h{border-bottom:1px solid #cfcfd3;padding-bottom:22px}
+main.cp .cp-vt__h>span:not(:first-child),main.cp .cp-vt__h>span.is-rv,main.cp .dark .cp-vt__h>span:not(:first-child),main.cp .dark .cp-vt__h>span.is-rv{min-height:0;padding:0 0 0 40px;background:none;border-radius:0;box-shadow:none;font:400 clamp(22px,2vw,28px)/1.1 var(--head);letter-spacing:-.02em;color:var(--ink)}
+main.cp .dark .cp-vt__h>span:not(:first-child),main.cp .dark .cp-vt__h>span.is-rv{color:#fff}
+main.cp .cp-vt__h .cp-rvh{font-size:inherit;color:inherit;gap:6px}
+main.cp .cp-vt__h .cp-rvh i,main.cp .dark .cp-vt__h .cp-rvh i{background:none;color:inherit;width:auto;height:auto}
+main.cp .cp-vt__h .cp-rvh i svg{width:1.15em;height:1.15em}
+main.cp .cp-vt__h .cp-bl img,main.cp .cp-vt__h .cp-bl svg{width:1em;height:1em}
+main.cp .cp-vt__r{border-bottom:1px solid #e3e3e6}
+main.cp .cp-vt__r:last-child{border-bottom:1px solid #e3e3e6}
+main.cp .cp-vt__r>h3{padding:30px 0;font:400 clamp(18px,1.5vw,21px)/1.25 var(--head);letter-spacing:-.01em;color:var(--ink)}
+main.cp .cp-vt__c,main.cp .cp-vt__c.is-rv,main.cp .dark .cp-vt__c,main.cp .dark .cp-vt__c.is-rv{padding:30px 0;gap:16px;background:none!important;border-radius:0!important;color:var(--ink)}
+main.cp .cp-vt__c p,main.cp .cp-vt__c.is-rv p{font:400 clamp(15px,1.15vw,16.5px)/1.4 var(--body);color:inherit}
+main.cp .dark .cp-vt__c,main.cp .dark .cp-vt__c.is-rv,main.cp .dark .cp-vt__r>h3{color:#fff}
+main.cp .dark .cp-vt__h{border-bottom-color:rgba(255,255,255,.3)}
+main.cp .dark .cp-vt__r{border-bottom-color:rgba(255,255,255,.12)}
+main.cp .cp-x{flex:none;width:24px;height:24px;margin-top:-1px;fill:none;stroke:#E5533F;stroke-width:1.8;stroke-linecap:round}
+main.cp .cp-dck{flex:none;width:28px;height:24px;margin-top:-2px;fill:none;stroke:#3fb950;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+@media (max-width:760px){
+main.cp .cp-vt__h{display:none}
+main.cp .cp-vt__r{grid-template-columns:1fr;gap:0;padding:22px 0}
+main.cp .cp-vt__r>h3{padding:0 0 10px}
+main.cp .cp-vt__c,main.cp .cp-vt__c.is-rv,main.cp .dark .cp-vt__c,main.cp .dark .cp-vt__c.is-rv{padding:10px 0}
+main.cp .cp-vt__l{display:block;margin-bottom:4px}
+}
+main.cp .cp-vt__c .a-ck{display:block;margin:0 0 6px;font:500 10.5px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#8a8a90}
+/* v393: versus table header sticks to the top while the table scrolls, on a full-width band */
+main.cp section:has(.cp-vt){overflow:visible}
+main.cp .cp-vt__h{position:sticky;top:0;z-index:5;padding-top:22px;background:#f5f5f6;box-shadow:0 0 0 100vmax #f5f5f6;clip-path:inset(0 -100vmax);transition:top .3s ease}
+body:has(#nav:not(.away)) main.cp .cp-vt__h{top:60px}
+main.cp .dark .cp-vt__h{background:#141416;box-shadow:0 0 0 100vmax #141416}
+/* v394: overlap section as a two-circle diagram (competitor outline, Revolte on the brown golden field), lists aligned underneath */
+main.cp .cp-venn{--d:clamp(220px,28vw,380px);position:relative;height:var(--d);margin:0 0 clamp(36px,4vw,56px)}
+main.cp .cp-venn__c{position:absolute;top:0;width:var(--d);height:var(--d);border-radius:50%}
+main.cp .cp-venn__c--rv{left:calc(50% - var(--d)*.18);background:#2a1c12 url(../assets/dw/g1.jpg) center/cover no-repeat;box-shadow:0 0 120px rgba(214,140,70,.22)}
+main.cp .cp-venn__c--them{left:calc(50% - var(--d)*.82);z-index:2;border:1px solid rgba(255,255,255,.34);background:rgba(255,255,255,.05);backdrop-filter:brightness(1.18) saturate(.6)}
+main.cp .cp-venn__t{position:absolute;top:50%;z-index:3;transform:translate(-50%,-50%);white-space:nowrap;color:#fff}
+main.cp .cp-venn__n{left:calc(50% - var(--d)*.52);font:400 clamp(18px,1.6vw,22px)/1 var(--head);color:rgba(255,255,255,.62);display:inline-flex;align-items:center;gap:8px}
+main.cp .cp-venn__t--mid{left:50%;font:500 11px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.85)}
+main.cp .cp-venn__t--rv{left:calc(50% + var(--d)*.52);font:400 clamp(24px,2.3vw,34px)/1 var(--head);letter-spacing:-.02em}
+main.cp .cp-venn__t--rv .cp-rvh{gap:8px;font-size:inherit;color:#fff}
+main.cp .cp-venn__t--rv .cp-rvh i{background:none;color:#fff;width:auto;height:auto}
+main.cp .cp-venn__t--rv .cp-rvh i svg{width:1em;height:1em}
+main.cp .cp-ovl{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.25fr);gap:clamp(16px,2vw,28px);align-items:start}
+main.cp .cp-ov:not(.is-rv){border:0;border-top:1px solid rgba(255,255,255,.18);border-radius:0}
+main.cp .cp-ov:not(.is-rv)>.cp-ch__in{padding:24px 0 0}
+main.cp .cp-ov.is-mid{border-top-color:rgba(255,255,255,.5)}
+main.cp .cp-ov.is-mid h3{color:#fff}
+main.cp .cp-ov.is-mid li{color:rgba(255,255,255,.78)}
+main.cp .cp-ov.is-mid li .cp-ck{opacity:.9}
+@media (max-width:1000px){main.cp .cp-ovl{grid-template-columns:1fr 1fr}}
+@media (max-width:760px){main.cp .cp-venn{--d:46vw;margin-bottom:28px}main.cp .cp-venn__n{font-size:14px}main.cp .cp-venn__n img,main.cp .cp-venn__n svg{display:none}main.cp .cp-venn__t--rv{font-size:18px}main.cp .cp-ovl{grid-template-columns:1fr}}
+@media (max-width:760px){main.cp .cp-venn__n .cp-lg{display:none}}
+/* v395: no fill until the header sticks */
+main.cp .cp-vt__h{background:#fff;box-shadow:0 0 0 100vmax #fff;transition:top .3s ease,background-color .2s ease,box-shadow .2s ease}
+main.cp .dark .cp-vt__h{background:#0a0a0b;box-shadow:0 0 0 100vmax #0a0a0b}
+main.cp .cp-vt__h.is-stuck{background:#f5f5f6;box-shadow:0 0 0 100vmax #f5f5f6}
+main.cp .dark .cp-vt__h.is-stuck{background:#141416;box-shadow:0 0 0 100vmax #141416}
+/* v396: overlap section is one large two-circle infographic; each point is a chip inside its region */
+main.cp .cp-vn{position:relative;width:100%;aspect-ratio:1.6/1;max-height:780px}
+main.cp .cp-vn__c{position:absolute;top:0;height:100%;aspect-ratio:1;border-radius:50%}
+main.cp .cp-vn__c--them{left:0;z-index:1;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.035);backdrop-filter:brightness(1.22) saturate(.7)}
+main.cp .cp-vn__c--rv{right:0;background:#2a1c12 url(../assets/dw/g1.jpg) center/cover no-repeat;box-shadow:0 0 160px rgba(214,140,70,.2)}
+main.cp .cp-vn__g{position:absolute;top:50%;z-index:2;transform:translateY(-50%);display:flex;flex-direction:column;align-items:center;text-align:center}
+main.cp .cp-vn__g--them{left:5%;width:27%}
+main.cp .cp-vn__g--mid{left:38.5%;width:23%}
+main.cp .cp-vn__g--rv{right:4.5%;width:29%}
+main.cp .cp-vn__g .cp-eb{margin-bottom:10px;color:rgba(255,255,255,.55)}
+main.cp .cp-vn__g h3{margin:0 0 22px;font:300 clamp(20px,1.8vw,26px)/1.1 var(--head);letter-spacing:-.03em;color:rgba(255,255,255,.8)}
+main.cp .cp-vn__g--rv h3{font-size:clamp(26px,2.6vw,38px);line-height:1.02;letter-spacing:-.04em;color:#fff}
+main.cp .cp-vn__g--rv .cp-eb{color:rgba(255,255,255,.78)}
+main.cp .cp-vn__g ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;align-items:center;gap:8px}
+main.cp .cp-vn__g li{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:6px;font:400 13px/1.35 var(--body);text-align:left}
+main.cp .cp-vn__g--them li{border:1px solid rgba(255,255,255,.16);color:rgba(255,255,255,.6)}
+main.cp .cp-vn__g--mid li{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);color:rgba(255,255,255,.88);backdrop-filter:blur(6px)}
+main.cp .cp-vn__g--rv li{background:rgba(255,255,255,.94);color:var(--ink);font-size:14px;font-weight:500;padding:10px 14px}
+main.cp .cp-vn__g--rv li .cp-ck{flex:none;width:18px;height:18px;padding:4px;box-sizing:border-box;border-radius:50%;background:#3fb950;color:#fff;stroke-width:2.4}
+@media (max-width:1000px){
+main.cp .cp-vn{aspect-ratio:auto;max-height:none;display:flex;flex-direction:column;gap:14px}
+main.cp .cp-vn__c{display:none}
+main.cp .cp-vn__g{position:static;transform:none;width:auto!important;align-items:flex-start;text-align:left;padding:24px;border-radius:8px;border:1px solid rgba(255,255,255,.14)}
+main.cp .cp-vn__g ul{align-items:flex-start}
+main.cp .cp-vn__g--rv{order:-1;border:0;background:linear-gradient(rgba(14,10,6,.3),rgba(14,10,6,.3)),#2a1c12 url(../assets/dw/g1.jpg) center/cover no-repeat}
+}
+/* v397: Partha's Figma layout. Two huge equal circles running past the edges, lighter lens, plain titles, square bullets (white for the competitor, orange for Revolte), pills in the overlap */
+main.cp section:has(.cp-vn){overflow:clip}
+main.cp .cp-vn{position:relative;width:100%;aspect-ratio:4/3;max-height:none;margin-top:clamp(8px,2vw,24px)}
+main.cp .cp-vn__c,main.cp .cp-vn__c--them,main.cp .cp-vn__c--rv{position:absolute;top:0;height:100%;width:75%;aspect-ratio:auto;border-radius:50%;border:1px solid rgba(255,255,255,.26);background:#060607;box-shadow:none;backdrop-filter:none;z-index:0}
+main.cp .cp-vn__c--them{left:-12.5%}
+main.cp .cp-vn__c--rv{left:37.5%;right:auto}
+main.cp .cp-vn__lens{position:absolute;z-index:1;top:0;left:37.5%;width:25%;height:100%;background:#1a1a1c;clip-path:url(#cp-lens);-webkit-mask:radial-gradient(circle at -50% 50%,#000 calc(50% * 3 - .5px),transparent calc(50% * 3));}
+main.cp .cp-vn__g{position:absolute;inset:0;transform:none;width:auto!important;z-index:2;display:block;text-align:left;padding:0;border:0;background:none!important}
+main.cp .cp-vn__t{position:absolute;top:19%;margin:0;font:400 clamp(30px,3.6vw,52px)/1 var(--head);letter-spacing:-.03em;color:#fff;display:inline-flex;align-items:center;gap:.3em}
+main.cp .cp-vn__g--them .cp-vn__t{left:11%}
+main.cp .cp-vn__g--rv .cp-vn__t{left:70%}
+main.cp .cp-vn__t .cp-rvh{font-size:inherit;color:#fff;gap:.2em}
+main.cp .cp-vn__t .cp-rvh i,main.cp .cp-vn__t .cp-lg{background:none;color:#fff;width:auto;height:auto}
+main.cp .cp-vn__t .cp-rvh i svg,main.cp .cp-vn__t .cp-lg svg,main.cp .cp-vn__t .cp-lg img{width:.95em;height:.95em}
+main.cp .cp-vn__g ul{display:block;position:static}
+main.cp .cp-vn__g li{position:absolute;display:flex;align-items:flex-start;gap:14px;padding:0;margin:0;border:0;border-radius:0;background:none;backdrop-filter:none;font:400 clamp(14px,1.15vw,17px)/1.35 var(--head);letter-spacing:-.005em;color:#fff;max-width:26%}
+main.cp .cp-vn__g--them li::before,main.cp .cp-vn__g--rv li::before{content:"";flex:none;width:11px;height:11px;margin-top:.3em;background:#d9d9db}
+main.cp .cp-vn__g--rv li::before{background:#FF473A}
+main.cp .cp-vn__g--them li{color:rgba(255,255,255,.82)}
+main.cp .cp-vn__g--them li:nth-child(1){left:9%;top:41%}
+main.cp .cp-vn__g--them li:nth-child(2){left:10%;top:53%}
+main.cp .cp-vn__g--them li:nth-child(3){left:10%;top:66%}
+main.cp .cp-vn__g--rv li{max-width:24%}
+main.cp .cp-vn__g--rv li:nth-child(1){left:72%;top:36%}
+main.cp .cp-vn__g--rv li:nth-child(2){left:68%;top:48%}
+main.cp .cp-vn__g--rv li:nth-child(3){left:66%;top:60%}
+main.cp .cp-vn__g--rv li:nth-child(4){left:70%;top:72%}
+main.cp .cp-vn__g--mid li{left:50%;transform:translateX(-50%);max-width:21%;width:max-content;padding:9px 16px;border-radius:20px;border:1px solid rgba(255,255,255,.14);background:#232326;color:#fff;font-size:clamp(13px,1vw,15px);text-align:center}
+main.cp .cp-vn__g--mid li:nth-child(1){top:33%;margin-left:1%}
+main.cp .cp-vn__g--mid li:nth-child(2){top:44%;margin-left:3%}
+main.cp .cp-vn__g--mid li:nth-child(3){top:55%;margin-left:-2%}
+main.cp .cp-vn__g--mid li:nth-child(4){top:65%;margin-left:1%}
+@media (max-width:1000px){
+main.cp .cp-vn{aspect-ratio:auto;display:flex;flex-direction:column;gap:14px}
+main.cp .cp-vn__c,main.cp .cp-vn__lens{display:none}
+main.cp .cp-vn__g{position:static;padding:24px;border-radius:8px;border:1px solid rgba(255,255,255,.14)}
+main.cp .cp-vn__g--rv{order:-1;border-color:rgba(255,255,255,.3)}
+main.cp .cp-vn__t{position:static;margin-bottom:20px;font-size:28px}
+main.cp .cp-vn__g ul{display:grid;gap:12px}
+main.cp .cp-vn__g li,main.cp .cp-vn__g--mid li{position:static;transform:none;margin:0!important;max-width:none;width:auto;font-size:15px}
+main.cp .cp-vn__g--mid li{justify-self:start;text-align:left}
+main.cp .cp-vn__g--mid::before{content:"Both";display:block;margin-bottom:16px;font:400 22px/1 var(--head);color:#fff}
+}
+main.cp .cp-vn__lens{left:37.5%;width:75%;border-radius:50%;-webkit-mask:none;mask:none;clip-path:ellipse(50% 50% at -16.667% 50%)}
+/* v398: overlap back to three cards, on a light section */
+main.cp .cp-sec--ovl .cp-ov:not(.is-rv){background:#fff;border:1px solid var(--hair,#e7e7ea);border-radius:8px;color:#6f6f76}
+main.cp .cp-sec--ovl .cp-ov:not(.is-rv)>.cp-ch__in{padding:clamp(24px,2.6vw,36px)}
+main.cp .cp-sec--ovl .cp-ov:not(.is-rv) h3{color:var(--ink)}
+main.cp .cp-sec--ovl .cp-ov:not(.is-rv) .cp-eb{color:var(--mut2)}
+main.cp .cp-sec--ovl .cp-ov.is-mid li{color:#55555c}
+main.cp .cp-sec--ovl .cp-ovl{align-items:stretch}
+/* v399: "Which fits you" as two tinted columns (Partha's reference): Revolte pale green, competitor pale red, header cell on top, rows with hairlines */
+main.cp .cp-fit{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(8px,1vw,14px);align-items:stretch}
+main.cp .cp-fit__c{display:flex;flex-direction:column;border-radius:8px;background:#f8eeed;overflow:hidden}
+main.cp .cp-fit__c.is-rv{background:#ebf4e8}
+main.cp .cp-fit__h{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0;padding:22px 26px;background:#fadfdd;font:400 clamp(18px,1.5vw,21px)/1.2 var(--head);letter-spacing:-.01em;color:var(--ink)}
+main.cp .cp-fit__c.is-rv .cp-fit__h{background:#dcedd7}
+main.cp .cp-fit__h .cp-rvh{display:inline-flex;align-items:center;gap:6px;font:500 1em/1 var(--head);color:var(--ink)}
+main.cp .cp-fit__h .cp-rvh i{background:none;color:var(--ink);width:auto;height:auto}
+main.cp .cp-fit__h .cp-rvh i svg{width:1.1em;height:1.1em}
+main.cp .cp-fit__n{font-weight:500;display:inline-flex;align-items:center;gap:6px}
+main.cp .cp-fit ul{list-style:none;margin:0;padding:0 26px;display:block}
+main.cp .cp-fit li{display:flex;align-items:flex-start;gap:12px;padding:20px 0;border-bottom:1px solid rgba(20,20,20,.08);font:400 clamp(15px,1.15vw,16.5px)/1.45 var(--body);color:var(--ink)}
+main.cp .cp-fit li:last-child{border-bottom:0}
+main.cp .cp-fit__i{flex:none;display:grid;place-items:center;width:20px;height:20px;margin-top:1px;border-radius:50%}
+main.cp .cp-fit__i svg{width:12px;height:12px;fill:none;stroke:#fff;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+main.cp .cp-fit__i--y{background:#2f7d5b}
+main.cp .cp-fit__i--n{background:#1b1b1e}
+main.cp .cp-fit__i--n svg{width:10px;height:10px}
+main.cp .cp-fit__c:not(.is-rv) li{color:#4a4a50}
+main.cp .cp-fit .cp-ctas{margin-top:auto;padding:8px 26px 26px;display:flex;gap:8px;flex-wrap:wrap}
+main.cp .cp-btn--k{background:var(--ink);color:#fff!important}
+main.cp .cp-btn--ol{background:transparent;color:var(--ink)!important;box-shadow:inset 0 0 0 1px rgba(20,20,20,.22)}
+main.cp .dark .cp-fit__c{background:#2a1d1d}
+@media (max-width:760px){main.cp .cp-fit{grid-template-columns:1fr}main.cp .cp-fit__h,main.cp .cp-fit ul{padding-left:20px;padding-right:20px}main.cp .cp-fit .cp-ctas{padding:8px 20px 22px}}
+main.cp .cp-fit__c.is-rv{order:-1}
+main.cp .cp-fit__n .cp-lg{background:none!important;border:0!important;box-shadow:none!important;width:auto;height:auto;padding:0;color:var(--ink)}
+main.cp .cp-fit__n .cp-lg svg,main.cp .cp-fit__n .cp-lg img{width:1em;height:1em}
+/* v400: "why it matters" style sections use the Platform "Why it compounds" component (.xw from rv.css) on its photo */
+main.cp .cp-sec--xw{position:relative;isolation:isolate;overflow:hidden;padding:clamp(96px,9.5vw,140px) 0 clamp(88px,8vw,120px)}
+main.cp .cp-xph{position:absolute;inset:0;z-index:-1;background:url(../assets/img/tx-workflows-and-agents.jpg) center/cover no-repeat}
+main.cp .cp-xph::after{content:"";position:absolute;inset:0;background:rgba(10,10,14,.35)}
+main.cp .cp-xh{display:flex;justify-content:space-between;align-items:flex-end;gap:48px;flex-wrap:wrap}
+main.cp .cp-xh>div{max-width:760px}
+main.cp .cp-xh .cp-sub{max-width:440px;margin:0;font-size:17px;color:rgba(245,245,245,.78)}
+main.cp .cp-xh .cp-eb{color:rgba(245,245,245,.7)}
+main.cp .cp-xw{grid-template-columns:repeat(3,minmax(0,1fr))}
+main.cp .cp-xw--2{grid-template-columns:repeat(2,minmax(0,1fr));max-width:820px}
+main.cp .cp-xw .xw-c h3{white-space:normal}
+@media (max-width:900px){main.cp .cp-xw{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){main.cp .cp-xw,main.cp .cp-xw--2{grid-template-columns:1fr}}
+/* v401: Revolte column on the right; competitor column neutral grey, no red */
+main.cp .cp-fit__c.is-rv{order:2}
+main.cp .cp-fit__c:not(.is-rv){background:#f4f4f5}
+main.cp .cp-fit__c:not(.is-rv) .cp-fit__h{background:#e9e9eb}
+main.cp .cp-fit__i--n{background:#8a8a90}
+@media (max-width:760px){main.cp .cp-fit__c.is-rv{order:-1}}
+/* v402: competitor steps use the same card layout as the Revolte workflow, in dull grey */
+main.cp .cp-two{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);align-items:stretch}
+main.cp .cp-flow.is-them{padding:clamp(20px,3vw,44px);border-radius:8px;background:#eeeeef}
+main.cp .cp-flow.is-them .cp-flow__in{height:100%;box-sizing:border-box;padding:clamp(20px,2.4vw,34px);border-radius:8px;background:#e3e3e5;border:1px solid #d6d6d9}
+main.cp .cp-flow.is-them h3{margin:0 0 24px;font:500 15px/1.3 var(--body);letter-spacing:0;text-transform:none;color:#6f6f76}
+main.cp .cp-flow.is-them ol{display:grid;gap:12px;position:relative}
+main.cp .cp-flow.is-them ol::before{content:"";position:absolute;left:33px;top:20px;bottom:20px;border-left:1px dashed #c4c4c8}
+main.cp .cp-flow.is-them li{position:relative;align-items:center;gap:16px;padding:16px 18px 16px 16px;border:1px solid #d3d3d6;border-top:1px solid #d3d3d6;border-radius:8px;background:#ececee;font:400 clamp(14px,1.1vw,15.5px)/1.4 var(--body);color:#7a7a80}
+main.cp .cp-flow.is-them li:first-child{border-top:1px solid #d3d3d6}
+main.cp .cp-flow.is-them i{display:grid;place-items:center;flex:none;width:36px;height:36px;border-radius:6px;background:#e0e0e3;border:1px solid #cfcfd3;font:500 11px/1 var(--mono);color:#8a8a90}
+@media (max-width:1000px){main.cp .cp-two{grid-template-columns:1fr}}
+@media (max-width:760px){main.cp .cp-flow.is-them{padding:12px}main.cp .cp-flow.is-them li{padding:14px 14px 14px 12px;gap:12px}}
+/* v403: step numbers without a box, orange on Revolte (grey on the competitor card), aligned to the first line */
+main.cp .cp-flow li,main.cp .cp-flow.is-rv li,main.cp .cp-flow.is-them li{align-items:flex-start}
+main.cp .cp-flow.is-rv li>i,main.cp .cp-flow.is-them li>i{display:block;width:auto;height:auto;padding:0;border:0;background:none;border-radius:0;font:500 12px/1 var(--mono);margin-top:.42em;min-width:18px}
+main.cp .cp-flow.is-rv li>i{color:#FF473A}
+main.cp .cp-flow.is-them li>i{color:#9a9aa0}
+main.cp .cp-flow.is-rv ol::before,main.cp .cp-flow.is-them ol::before{display:none}
+/* v405: competitor steps card has no inner card; rows fill the card width */
+main.cp .cp-flow.is-them .cp-flow__in{padding:0;background:none;border:0;border-radius:0}
+/* v406: simpler competitor card: one flat grey card, plain numbered rows split by hairlines, no boxes or strokes; small gap to the Revolte card */
+main.cp .cp-two{gap:12px}
+main.cp .cp-flow.is-them{padding:clamp(28px,3vw,44px);background:#f2f2f3}
+main.cp .cp-flow.is-them h3{margin:0 0 8px;font:500 15px/1.3 var(--body);color:#6f6f76}
+main.cp .cp-flow.is-them ol{display:block}
+main.cp .cp-flow.is-them li,main.cp .cp-flow.is-them li:first-child{display:flex;gap:14px;padding:18px 0;border:0;border-bottom:1px solid #e2e2e5;border-radius:0;background:none;font:400 clamp(14.5px,1.1vw,16px)/1.45 var(--body);color:#7a7a80}
+main.cp .cp-flow.is-them li:last-child{border-bottom:0}
+/* v407: table header logos start where the row icons start */
+main.cp .cp-vt__h>span:not(:first-child),main.cp .cp-vt__h>span.is-rv,main.cp .dark .cp-vt__h>span:not(:first-child),main.cp .dark .cp-vt__h>span.is-rv{padding-left:0!important}
+/* v410: Factory "Common ground" after the Daylight comparison split (mobbin 26fcfa15 / ea723ab5):
+   one joined card, competitor muted panel left, Revolte panel on g1 right, shared points as a strip below. */
+main.cp .cp-sxw{display:flex;flex-direction:column;gap:12px;margin-top:clamp(32px,4vw,56px)}
+main.cp .cp-sx{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.18fr);border:1px solid rgba(20,20,20,.1);border-radius:8px;overflow:hidden;background:#f4f4f5}
+main.cp .cp-sx__p{padding:clamp(28px,3.4vw,52px);display:flex;flex-direction:column}
+main.cp .cp-sx__eb{font:500 11px/1.2 var(--mono,ui-monospace,monospace);letter-spacing:.08em;text-transform:uppercase;color:#8a8a90}
+main.cp .cp-sx__p h3{margin:18px 0 clamp(24px,3vw,40px);font-size:clamp(26px,2.6vw,38px);line-height:1.1;letter-spacing:-.02em;font-weight:500;max-width:15ch}
+main.cp .cp-sx__p ul{list-style:none;margin:auto 0 0;padding:0}
+main.cp .cp-sx__p li{display:flex;gap:12px;align-items:flex-start;padding:16px 0;border-top:1px solid rgba(20,20,20,.1);font-size:16px;line-height:1.45}
+main.cp .cp-sx__p li:first-child{border-top:0;padding-top:0}
+main.cp .cp-sx__p.is-them h3{color:#6f6f76}
+main.cp .cp-sx__p.is-them li{color:#6f6f76}
+main.cp .cp-sx__p.is-rv{background:#2a1c12 url(../assets/dw/g1.jpg) center/cover no-repeat;color:#fff}
+main.cp .cp-sx__p.is-rv h3{color:#fff}
+main.cp .cp-sx__p.is-rv li{border-top-color:rgba(255,255,255,.22);color:#fff;font-weight:500}
+main.cp .cp-sx__pill{align-self:flex-start;padding:6px 10px;border-radius:999px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.28);font:500 11px/1.2 var(--mono,ui-monospace,monospace);letter-spacing:.08em;text-transform:uppercase;color:#fff;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+main.cp .cp-sx__p.is-rv li svg{flex:none;width:18px;height:18px;margin-top:2px;color:#fff}
+main.cp .cp-sb{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.4fr);gap:clamp(20px,3vw,48px);align-items:start;padding:clamp(24px,3vw,40px);border:1px solid rgba(20,20,20,.1);border-radius:8px;background:#fff}
+main.cp .cp-sb h3{margin:12px 0 0;font-size:clamp(19px,1.6vw,22px);line-height:1.2;font-weight:500;color:#141414}
+main.cp .cp-sb ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0}
+main.cp .cp-sb li{display:flex;flex-direction:column;gap:12px;padding:0 20px;border-left:1px solid rgba(20,20,20,.1);font-size:15px;line-height:1.45;color:#45454b}
+main.cp .cp-sb li svg{width:18px;height:18px;color:#141414}
+@media (max-width:960px){
+ main.cp .cp-sb{grid-template-columns:1fr}
+ main.cp .cp-sb ul{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:20px}
+ main.cp .cp-sb li:nth-child(odd){border-left:0;padding-left:0}
+}
+@media (max-width:760px){
+ main.cp .cp-sx{grid-template-columns:1fr}
+ main.cp .cp-sx__p.is-rv{order:-1}
+ main.cp .cp-sx__p h3{max-width:none}
+ main.cp .cp-sb ul{grid-template-columns:1fr}
+ main.cp .cp-sb li{border-left:0;padding:14px 0 0;border-top:1px solid rgba(20,20,20,.1);flex-direction:row}
+ main.cp .cp-sb li:first-child{border-top:0;padding-top:0}
+}
+main.cp .cp-sx__p ul{margin:0}main.cp .cp-sx__p.is-them .cp-sx__eb{padding:7px 0}
+/* v411: Factory panel text full black with ticks (Partha); Revolte still leads via the bright g1 panel */
+main.cp .cp-sx__p.is-them h3,main.cp .cp-sx__p.is-them li{color:#141414}
+main.cp .cp-sx__p.is-them .cp-sx__eb{color:#141414}
+main.cp .cp-sx__p.is-them li svg{flex:none;width:18px;height:18px;margin-top:2px;color:#141414}

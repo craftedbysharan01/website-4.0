@@ -1,0 +1,622 @@
+[
+ {
+  "slug": "ai-sdlc",
+  "h1": "What is AI SDLC? · AI across the software development lifecycle, and what an AI SDLC platform includes",
+  "title": "AI SDLC",
+  "updated": "Updated 3 December 2026 · Revolte glossary",
+  "ans": {
+   "lab": "Short answer",
+   "h": "What is AI SDLC?",
+   "p": "AI SDLC is the use of AI, and increasingly AI agents, across every stage of the software development lifecycle: planning, building, testing, securing, releasing and operating software. It goes beyond AI coding assistants by running the recurring work around the code, such as tests, upgrades, security fixes and release records, as governed workflows in which people define intent and approve outcomes."
+  },
+  "kt": [
+   "AI SDLC covers the whole lifecycle, not only the coding step.",
+   "Coding assistants speed up individuals. AI SDLC changes how the organisation delivers.",
+   "An AI SDLC platform needs six things: workflows, context, isolated execution, governance, delivery integration and measurement.",
+   "People stay accountable: they set intent, approve higher-risk actions and sign off results."
+  ],
+  "secs": [
+   {
+    "id": "ai-sdlc-0",
+    "h": "Why AI SDLC matters now",
+    "html": "<p>The first wave of AI in engineering made individual developers faster at writing code. Writing code, however, is only part of delivering software. Tests still need writing and maintaining, dependencies upgrading, vulnerabilities fixing, releases recording and incidents investigating. When AI only speeds up the coding step, that surrounding work becomes the bottleneck, and lead time barely moves.</p><p>AI SDLC is the response: applying AI, and specifically AI agents that can take actions, to the full lifecycle, under rules the organisation sets.</p>"
+   },
+   {
+    "id": "ai-sdlc-1",
+    "h": "What AI SDLC covers, stage by stage",
+    "html": "<div class=\"gd-tw\"><table class=\"gd-tb\"><thead><tr><th>Stage</th><th>Typical AI-run work</th><th>What good output looks like</th></tr></thead><tbody><tr><th scope=\"row\">Plan and specify</th><td>Breaking epics into stories, comparing design options</td><td>Stories grounded in existing code; options scored on cost and risk</td></tr><tr><th scope=\"row\">Build</th><td>Features, defect fixes, API and data pipeline changes</td><td>A pull request with tests and reasoning</td></tr><tr><th scope=\"row\">Test</th><td>Regression tests, flaky test repair, test migration</td><td>Tests proven to fail on the bug they target</td></tr><tr><th scope=\"row\">Secure and comply</th><td>Vulnerability remediation, SBOMs, audit evidence</td><td>Fixes confirmed by re-scan; evidence with gaps listed</td></tr><tr><th scope=\"row\">Modernise</th><td>Framework upgrades, legacy and database migration</td><td>Behaviour proven unchanged</td></tr><tr><th scope=\"row\">Release and operate</th><td>Release records, incidents, support, runbooks</td><td>Change records, tested runbooks, fixes under human command</td></tr></tbody></table></div>"
+   },
+   {
+    "id": "ai-sdlc-2",
+    "h": "AI SDLC compared with AI coding assistants",
+    "html": "<div class=\"gd-tw\"><table class=\"gd-tb\"><thead><tr><th></th><th>AI coding assistant</th><th>AI SDLC</th></tr></thead><tbody><tr><th scope=\"row\">Scope</th><td>The coding step</td><td class=\"is-rv\">The whole lifecycle</td></tr><tr><th scope=\"row\">How it starts</th><td>A developer prompts it</td><td class=\"is-rv\">Triggers: tickets, schedules, events</td></tr><tr><th scope=\"row\">Who drives</th><td>The individual developer</td><td class=\"is-rv\">Defined workflows, under organisational rules</td></tr><tr><th scope=\"row\">Output</th><td>Code suggestions and edits</td><td class=\"is-rv\">Reviewed results with evidence</td></tr><tr><th scope=\"row\">Control</th><td>Personal judgement</td><td class=\"is-rv\">Approval gates, sign-off and audit trails</td></tr></tbody></table></div><p>The two are complementary. Many teams keep an assistant for interactive coding, and use an AI SDLC platform for the repeatable work around it.</p>"
+   },
+   {
+    "id": "ai-sdlc-3",
+    "h": "What an AI SDLC platform needs",
+    "html": "<p>Running AI across the lifecycle reliably takes more than a capable model. A platform needs:</p><div class=\"gd-tw\"><table class=\"gd-tb\"><thead><tr><th>Capability</th><th>Why it matters</th><th>In Revolte</th></tr></thead><tbody><tr><th scope=\"row\">Ready-made workflows</th><td>Repeatable work needs a defined process, not a new prompt each time</td><td>AI Workflows and Agents: a workflow library, Workflow Studio and Saved Agents</td></tr><tr><th scope=\"row\">Organisational context</th><td>Agents need your code knowledge, decisions and standards</td><td>Context Studio</td></tr><tr><th scope=\"row\">Isolated execution</th><td>Unattended agents need a safe, disposable place to work</td><td>Revolte Harness: a sandbox per run</td></tr><tr><th scope=\"row\">Governance</th><td>People decide what agents may do alone</td><td>Approval gates by workflow, team or risk; named sign-off</td></tr><tr><th scope=\"row\">Delivery integration</th><td>Output has to reach real pipelines and environments</td><td>Revolte IDP and Platform</td></tr><tr><th scope=\"row\">Measurement</th><td>Leaders need to see what AI delivered</td><td>Delivery Intelligence</td></tr></tbody></table></div>"
+   },
+   {
+    "id": "ai-sdlc-4",
+    "h": "Stages of AI SDLC adoption",
+    "html": "<ol><li><b>Assist.</b> Developers use AI in the editor. Individual speed improves, but the organisation's delivery doesn't change.</li><li><b>Delegate.</b> Developers hand single tasks to agents. Output grows, and so does review load.</li><li><b>Run workflows.</b> Recurring jobs run as defined workflows with triggers, gates and evidence. Delivery capacity changes.</li><li><b>Govern at scale.</b> Workflows, context and controls are shared across teams, with outcomes measured. This is the AI software factory.</li></ol>"
+   },
+   {
+    "id": "ai-sdlc-5",
+    "h": "How to evaluate an AI SDLC platform",
+    "html": "<ul><li>Which lifecycle stages does it cover today with ready-made workflows?</li><li>How are agents grounded in your code, decisions and standards, and who keeps that current?</li><li>Where do agents run, what can they reach, and who approves their actions?</li><li>What evidence comes with each result, and what happens when a run can't finish?</li><li>Can it run in your cloud, and what happens to your code after a run?</li><li>How will you measure what it delivered?</li></ul>"
+   },
+   {
+    "id": "ai-sdlc-6",
+    "h": "How Revolte approaches AI SDLC",
+    "html": "<p>Revolte is an AI SDLC platform. It productises the lifecycle as AI workflows across eight solution areas, from planning and building to quality, security, modernisation and operations. Long-running agents run those workflows around the clock in Revolte's cloud, your cloud or locally. Every run starts from governed context, works in an isolated sandbox, pauses at the approvals you set, and ends with evidence and a named person's sign-off.</p>"
+   }
+  ],
+  "faqh": "Questions about AI SDLC.",
+  "faq": [
+   [
+    "What is the difference between AI SDLC and agentic SDLC?",
+    "<p>They overlap. AI SDLC is the broad idea of applying AI across the lifecycle. Agentic SDLC stresses that AI agents carry out the steps, taking actions rather than suggesting code.</p>"
+   ],
+   [
+    "Is an AI SDLC platform the same as a DevOps platform?",
+    "<p>No. DevOps platforms automate fixed pipelines such as build, test and deploy. An AI SDLC platform runs agent-performed engineering work, such as writing fixes, migrating code or assembling evidence, and delivers it into those pipelines.</p>"
+   ],
+   [
+    "Does AI SDLC replace software engineers?",
+    "<p>No. People define what should be built, set the rules and approve outcomes. Agents take on repeatable work so engineers spend more time on design and judgement.</p>"
+   ],
+   [
+    "Where should a team start with AI SDLC?",
+    "<p>With one recurring job that has a visible backlog and a clear owner, such as defect fixes, flaky tests, vulnerability remediation or an overdue upgrade.</p>"
+   ]
+  ],
+  "sib": [
+   [
+    "glossary-agentic-sdlc.html",
+    "Agentic SDLC"
+   ],
+   [
+    "glossary-ai-software-factory.html",
+    "AI software factory"
+   ],
+   [
+    "glossary-ai-engineering-workflows.html",
+    "AI engineering workflows"
+   ],
+   [
+    "glossary-agent-governance.html",
+    "Agent governance"
+   ]
+  ],
+  "close": {
+   "h": "See AI SDLC working on your code.",
+   "p": "Run one governed workflow on your own repository on the free plan."
+  }
+ },
+ {
+  "slug": "ai-software-factory",
+  "h1": "What is an AI software factory? · How AI agents deliver software through repeatable, governed processes",
+  "title": "AI software factory",
+  "updated": "Updated 3 December 2026 · Revolte glossary",
+  "ans": {
+   "lab": "Short answer",
+   "h": "What is an AI software factory?",
+   "p": "An AI software factory is an approach to software delivery in which AI agents produce and maintain software through repeatable, governed processes, while people define intent and approve outcomes. Like a manufacturing line, each kind of work runs the same way every time, with quality checks built into the process rather than added at the end. Analysts now treat it as an emerging category."
+  },
+  "kt": [
+   "The defining trait is repeatability: the same work runs the same way every time.",
+   "Quality is built into the line through gates and evidence, not inspected at the end.",
+   "A factory still has people: they design the lines, set the rules and sign off output.",
+   "Organisations can assemble one from parts or adopt one ready-made."
+  ],
+  "secs": [
+   {
+    "id": "ai-software-factory-0",
+    "h": "Where the term comes from",
+    "html": "<p>The phrase software factory has been used for decades to describe industrialised software production. The AI software factory is its new form: instead of standard toolchains operated by people, AI agents do much of the production work, inside processes the organisation defines. Gartner describes the category in its <i>Innovation Insight: AI Software Factories</i> research, and several vendors, including Revolte, now use the term.</p>"
+   },
+   {
+    "id": "ai-software-factory-1",
+    "h": "The parts of an AI software factory",
+    "html": "<div class=\"gd-tw\"><table class=\"gd-tb\"><thead><tr><th>Factory part</th><th>What it means in software</th><th>In Revolte</th></tr></thead><tbody><tr><th scope=\"row\">Work orders</th><td>Tickets, schedules, alerts and advisories that start work</td><td class=\"is-rv\">Workflow triggers</td></tr><tr><th scope=\"row\">Production lines</th><td>Defined processes for each kind of job</td><td class=\"is-rv\">Workflows from the library, tuned in Workflow Studio</td></tr><tr><th scope=\"row\">Specifications</th><td>The standards and decisions the work must follow</td><td class=\"is-rv\">Context Studio</td></tr><tr><th scope=\"row\">Workstations</th><td>Safe places for agents to do the work</td><td class=\"is-rv\">Revolte Harness: a sandbox per run</td></tr><tr><th scope=\"row\">Quality control</th><td>Checks that prove each output is right</td><td class=\"is-rv\">Verification steps and expected artefacts</td></tr><tr><th scope=\"row\">Supervisors</th><td>People who approve and accept output</td><td class=\"is-rv\">Approval gates and named sign-off</td></tr><tr><th scope=\"row\">Shipping</th><td>Getting output into real systems</td><td class=\"is-rv\">Revolte IDP and Platform</td></tr><tr><th scope=\"row\">Factory metrics</th><td>What was produced, and what it delivered</td><td class=\"is-rv\">Delivery Intelligence</td></tr></tbody></table></div>"
+   },
+   {
+    "id": "ai-software-factory-2",
+    "h": "What an AI software factory is not",
+    "html": "<ul><li><b>Not a lights-out factory.</b> People remain accountable. They design the processes and approve what ships.</li><li><b>Not a single coding agent.</b> One agent producing pull requests is a tool. A factory is the system of processes, context, controls and measurement around many agents.</li><li><b>Not only for greenfield code.</b> Much of the value is in recurring work: tests, upgrades, security fixes, migrations and operations.</li></ul>"
+   },
+   {
+    "id": "ai-software-factory-3",
+    "h": "Building one versus adopting one",
+    "html": "<p>There are two broad paths. Some platforms give platform teams the parts to assemble their own factory: context stores, orchestration, agent management and policy. Others ship the factory ready to run, with workflows, execution, context and controls already designed. The trade-off is control over every part against time to value and the engineering effort to build and maintain it.</p>"
+   },
+   {
+    "id": "ai-software-factory-4",
+    "h": "How Revolte approaches the AI software factory",
+    "html": "<p>Revolte's tagline is <i>Your always-on Software Factory</i>. It ships the factory ready to run: a library of production-ready workflows across the lifecycle, Context Studio for specifications, a sandbox per run, approval gates and named sign-off, and Delivery Intelligence to measure output. Long-running agents keep the lines running 24/7, and teams change any line in Workflow Studio.</p><p class=\"gd-src\">Source: Gartner, Innovation Insight: AI Software Factories, September 2026. </p>"
+   }
+  ],
+  "faqh": "Questions about AI software factory.",
+  "faq": [
+   [
+    "Is an AI software factory fully autonomous?",
+    "<p>No. Agents do much of the production work, but people define intent, set approval rules and sign off results.</p>"
+   ],
+   [
+    "How is an AI software factory different from CI/CD?",
+    "<p>CI/CD automates fixed build, test and deploy steps. An AI software factory uses agents to do the engineering work itself, such as writing fixes or migrating code, and delivers the result into CI/CD.</p>"
+   ],
+   [
+    "Which companies offer AI software factories?",
+    "<p>Several vendors use the term, with different approaches. Some provide parts to build your own, others agent-first platforms, and Revolte a ready-made factory of governed workflows. See the Revolte comparison pages for details.</p>"
+   ],
+   [
+    "What work suits an AI software factory first?",
+    "<p>Recurring, well-defined work with clear evidence of success, such as defect resolution, test maintenance, vulnerability remediation and framework upgrades.</p>"
+   ]
+  ],
+  "sib": [
+   [
+    "glossary-ai-sdlc.html",
+    "AI SDLC"
+   ],
+   [
+    "glossary-agentic-sdlc.html",
+    "Agentic SDLC"
+   ],
+   [
+    "glossary-ai-engineering-workflows.html",
+    "AI engineering workflows"
+   ],
+   [
+    "glossary-agent-governance.html",
+    "Agent governance"
+   ]
+  ],
+  "close": {
+   "h": "Run your own always-on software factory.",
+   "p": "Start with one production line on the free plan."
+  }
+ },
+ {
+  "slug": "agentic-sdlc",
+  "h1": "What is the agentic SDLC? · How AI agents change the software development lifecycle",
+  "title": "Agentic SDLC",
+  "updated": "Updated 3 December 2026 · Revolte glossary",
+  "ans": {
+   "lab": "Short answer",
+   "h": "What is the agentic SDLC?",
+   "p": "The agentic SDLC is a software development lifecycle in which AI agents carry out multi-step work, using tools to plan, change code, run tests and open pull requests, while people set intent and approve outcomes. It differs from AI-assisted development in who performs the steps: agents do the work, and people decide at defined points."
+  },
+  "kt": [
+   "In an agentic SDLC, agents take actions, not just make suggestions.",
+   "Autonomy is a spectrum, set by risk rather than all or nothing.",
+   "Every role shifts from doing repeatable work to directing and reviewing it.",
+   "Controls such as isolation, scoped access, approvals and audit make agentic delivery safe."
+  ],
+  "secs": [
+   {
+    "id": "agentic-sdlc-0",
+    "h": "From assisted to agentic",
+    "html": "<p>In AI-assisted development, a developer stays in the loop for every step and accepts or rejects suggestions. In an agentic SDLC, the agent performs a sequence of steps on its own: reproducing a bug, writing the fix, running the tests, opening the pull request. People step in at the points that matter.</p>"
+   },
+   {
+    "id": "agentic-sdlc-1",
+    "h": "Levels of autonomy",
+    "html": "<div class=\"gd-tw\"><table class=\"gd-tb\"><thead><tr><th>Level</th><th>What the agent does</th><th>What people do</th></tr></thead><tbody><tr><th scope=\"row\">Suggest</th><td>Proposes code inline</td><td>Accept or reject each suggestion</td></tr><tr><th scope=\"row\">Act in a session</th><td>Edits and runs commands while a developer watches</td><td>Guide and correct in real time</td></tr><tr><th scope=\"row\">Complete a task</th><td>Works in the background on one task, returns a pull request</td><td>Review the result</td></tr><tr><th scope=\"row\">Run a workflow</th><td>Runs a defined multi-step process from a trigger, with verification</td><td>Approve at gates and sign off</td></tr><tr><th scope=\"row\">Run at scale</th><td>Runs workflows across teams and repositories, around the clock</td><td>Set policy, approve by risk, measure outcomes</td></tr></tbody></table></div><p>Most organisations run several levels at once, with the level chosen by the risk of the work.</p>"
+   },
+   {
+    "id": "agentic-sdlc-2",
+    "h": "How roles change",
+    "html": "<div class=\"gd-tw\"><table class=\"gd-tb\"><thead><tr><th>Role</th><th>Before</th><th>In an agentic SDLC</th></tr></thead><tbody><tr><th scope=\"row\">Developers</th><td>Write and maintain everything by hand</td><td class=\"is-rv\">Delegate recurring tasks, review results, focus on design</td></tr><tr><th scope=\"row\">QA</th><td>Write and repair tests</td><td class=\"is-rv\">Set quality rules, approve suite changes</td></tr><tr><th scope=\"row\">SRE</th><td>Investigate and record by hand</td><td class=\"is-rv\">Command incidents while agents investigate and prepare fixes</td></tr><tr><th scope=\"row\">Architects</th><td>Document decisions and hope they are followed</td><td class=\"is-rv\">Encode decisions as context every agent starts from</td></tr><tr><th scope=\"row\">Security</th><td>Gate AI tools case by case</td><td class=\"is-rv\">Set policies, review evidence, use agents on the backlog</td></tr></tbody></table></div>"
+   },
+   {
+    "id": "agentic-sdlc-3",
+    "h": "Risks, and the controls that address them",
+    "html": "<div class=\"gd-tw\"><table class=\"gd-tb\"><thead><tr><th>Risk</th><th>Control</th></tr></thead><tbody><tr><th scope=\"row\">Agents acting beyond the task</th><td class=\"is-rv\">Scoped access and allowlists per workflow</td></tr><tr><th scope=\"row\">Unreviewed changes</th><td class=\"is-rv\">Pull requests only; agents never merge their own work</td></tr><tr><th scope=\"row\">Inconsistent output across teams</th><td class=\"is-rv\">Shared, governed context</td></tr><tr><th scope=\"row\">Work left half-done or guessed</th><td class=\"is-rv\">Declared exits that hand back findings</td></tr><tr><th scope=\"row\">No accountability</th><td class=\"is-rv\">Named sign-off and a full audit trail</td></tr></tbody></table></div>"
+   },
+   {
+    "id": "agentic-sdlc-4",
+    "h": "How to adopt the agentic SDLC",
+    "html": "<ol><li>Pick one recurring job with a clear owner and a measurable backlog.</li><li>Run it as a defined workflow with approval gates where risk is highest.</li><li>Capture the context agents need: standards, decisions, conventions.</li><li>Measure outcomes, then widen to more workflows and teams.</li></ol>"
+   },
+   {
+    "id": "agentic-sdlc-5",
+    "h": "How Revolte approaches the agentic SDLC",
+    "html": "<p>Revolte runs agentic work as governed workflows: agents take the steps, people take the decisions. Autonomy is set per workflow, team or risk level, every run works in an isolated sandbox, and every run ends with a named person's sign-off. This is what Revolte calls autonomy you can audit.</p>"
+   }
+  ],
+  "faqh": "Questions about Agentic SDLC.",
+  "faq": [
+   [
+    "Is the agentic SDLC the same as autonomous software development?",
+    "<p>Not quite. Autonomous development implies no human involvement. In an agentic SDLC, people still set intent, approve higher-risk steps and sign off results.</p>"
+   ],
+   [
+    "What is the difference between agentic SDLC and AI SDLC?",
+    "<p>AI SDLC is the broad idea of applying AI across the lifecycle. Agentic SDLC specifically describes agents carrying out the steps.</p>"
+   ],
+   [
+    "Is the agentic SDLC safe for regulated industries?",
+    "<p>It can be, with isolation per run, scoped access, approvals by risk level, data controls such as zero code retention and running in your own cloud, and a full audit trail.</p>"
+   ],
+   [
+    "Which work should agents take first?",
+    "<p>Recurring work with clear evidence of success: defect fixes, test maintenance, vulnerability remediation and upgrades.</p>"
+   ]
+  ],
+  "sib": [
+   [
+    "glossary-ai-sdlc.html",
+    "AI SDLC"
+   ],
+   [
+    "glossary-long-running-agents.html",
+    "Long-running agents"
+   ],
+   [
+    "glossary-agent-governance.html",
+    "Agent governance"
+   ],
+   [
+    "glossary-ai-engineering-workflows.html",
+    "AI engineering workflows"
+   ]
+  ],
+  "close": {
+   "h": "Bring agents into your SDLC, with control.",
+   "p": "Run one governed workflow on the free plan."
+  }
+ },
+ {
+  "slug": "ai-engineering-workflows",
+  "h1": "What are AI engineering workflows? · The anatomy of governed, repeatable AI work in software delivery",
+  "title": "AI engineering workflows",
+  "updated": "Updated 3 December 2026 · Revolte glossary",
+  "ans": {
+   "lab": "Short answer",
+   "h": "What is an AI engineering workflow?",
+   "p": "An AI engineering workflow is a defined, repeatable process that carries one engineering job, such as fixing a defect or upgrading a framework, from a trigger to a reviewed result. AI agents perform the steps, and people approve at defined points. Each workflow declares its trigger, required context, steps, approval gates, exit paths and the evidence it must produce."
+  },
+  "kt": [
+   "A workflow is the unit of AI work that an organisation can repeat, govern and measure.",
+   "Its anatomy: trigger, context, steps, gates, exits, artefacts and sign-off.",
+   "Workflows differ from prompts, scripts and CI pipelines in both flexibility and control.",
+   "Good workflows close on evidence, not on an agent's word."
+  ],
+  "secs": [
+   {
+    "id": "ai-engineering-workflows-0",
+    "h": "Why workflows, not prompts",
+    "html": "<p>A prompt produces one result, once. Its quality depends on how it was phrased and who wrote it. A workflow defines the job once, so it runs the same way for every team, every time, with the same checks. That makes it repeatable, governable and measurable.</p>"
+   },
+   {
+    "id": "ai-engineering-workflows-1",
+    "h": "The anatomy of a workflow",
+    "html": "<div class=\"gd-tw\"><table class=\"gd-tb\"><thead><tr><th>Part</th><th>What it defines</th><th>Example: defect resolution</th></tr></thead><tbody><tr><th scope=\"row\">Trigger</th><td>What starts a run</td><td>A defect is assigned in Jira</td></tr><tr><th scope=\"row\">Required context</th><td>What the run must know before it starts</td><td>Component history and standards</td></tr><tr><th scope=\"row\">Steps</th><td>Agent work, conditions, loops and actions</td><td>Triage, reproduce, fix, verify</td></tr><tr><th scope=\"row\">Approval gates</th><td>Where people decide</td><td>Review of the pull request</td></tr><tr><th scope=\"row\">Declared exits</th><td>How a run stops when it can't finish</td><td>Cannot reproduce: every attempt recorded</td></tr><tr><th scope=\"row\">Expected artefacts</th><td>What counts as done</td><td>Fix, regression test, root-cause record</td></tr><tr><th scope=\"row\">Sign-off</th><td>Who accepts the result</td><td>The engineer who merges</td></tr></tbody></table></div>"
+   },
+   {
+    "id": "ai-engineering-workflows-2",
+    "h": "Workflows compared with prompts, scripts and pipelines",
+    "html": "<div class=\"gd-tw\"><table class=\"gd-tb\"><thead><tr><th></th><th>Prompt</th><th>Script or CI pipeline</th><th>AI engineering workflow</th></tr></thead><tbody><tr><th scope=\"row\">Handles judgement</th><td>Yes</td><td>No</td><td class=\"is-rv\">Yes</td></tr><tr><th scope=\"row\">Repeatable</th><td>No</td><td>Yes</td><td class=\"is-rv\">Yes</td></tr><tr><th scope=\"row\">Approvals built in</th><td>No</td><td>Sometimes</td><td class=\"is-rv\">Yes</td></tr><tr><th scope=\"row\">Defined ways to fail</th><td>No</td><td>Yes</td><td class=\"is-rv\">Yes</td></tr><tr><th scope=\"row\">Evidence of correctness</th><td>No</td><td>Partial</td><td class=\"is-rv\">Yes</td></tr></tbody></table></div>"
+   },
+   {
+    "id": "ai-engineering-workflows-3",
+    "h": "Examples across the lifecycle",
+    "html": "<ul><li><b>Build:</b> full stack feature development, triage and defect resolution, API changes with consumer checks.</li><li><b>Test:</b> regression test automation, flaky test triage, test framework migration.</li><li><b>Secure:</b> vulnerability remediation across repositories, SBOM maintenance, SOC 2 evidence capture.</li><li><b>Modernise:</b> framework upgrades, COBOL migration with parity proof, database migration with reconciliation.</li><li><b>Operate:</b> incident management, production support, runbook generation, release records.</li></ul>"
+   },
+   {
+    "id": "ai-engineering-workflows-4",
+    "h": "Principles of a good workflow",
+    "html": "<ul><li><b>Close on evidence.</b> A fix is done when a test goes from red to green, or a re-scan comes back clean, not when an agent says so.</li><li><b>List gaps, never infer them.</b> Unknowns are reported for a person, not guessed.</li><li><b>Isolate every run.</b> A fresh sandbox per run, removed afterwards.</li><li><b>Gate by risk.</b> People approve where consequences are real.</li></ul>"
+   },
+   {
+    "id": "ai-engineering-workflows-5",
+    "h": "AI engineering workflows in Revolte",
+    "html": "<p>Revolte ships a library of production-ready workflows across eight solution areas. Teams run them as designed or change any part in Workflow Studio, including steps, gates, exits, tools and the model for each step, and reuse trusted agents as Saved Agents.</p>"
+   }
+  ],
+  "faqh": "Questions about ai engineering workflows.",
+  "faq": [
+   [
+    "Can we build our own AI engineering workflows?",
+    "<p>Yes. In Revolte, Workflow Studio lets teams build workflows from scratch or adapt templates from the library.</p>"
+   ],
+   [
+    "How is an AI workflow different from a CI pipeline?",
+    "<p>A CI pipeline runs fixed steps such as build and test. An AI workflow uses agents for steps that need judgement, such as writing a fix, and delivers the result into your pipeline.</p>"
+   ],
+   [
+    "What happens when a workflow can't finish?",
+    "<p>It stops on a declared exit and hands back what it found, so a person can continue from there.</p>"
+   ],
+   [
+    "Do workflows run without people?",
+    "<p>They run unattended between approval points. People approve at the gates and sign off the result.</p>"
+   ]
+  ],
+  "sib": [
+   [
+    "glossary.html#t-workflow-library",
+    "Workflow library"
+   ],
+   [
+    "glossary-ai-sdlc.html",
+    "AI SDLC"
+   ],
+   [
+    "glossary-agent-governance.html",
+    "Agent governance"
+   ],
+   [
+    "glossary-long-running-agents.html",
+    "Long-running agents"
+   ]
+  ],
+  "close": {
+   "h": "Run your first AI engineering workflow.",
+   "p": "Pick one from the library and run it on your repository."
+  }
+ },
+ {
+  "slug": "context-engineering",
+  "h1": "What is context engineering? · Giving AI agents the knowledge they need, and managing it across teams",
+  "title": "Context engineering",
+  "updated": "Updated 3 December 2026 · Revolte glossary",
+  "ans": {
+   "lab": "Short answer",
+   "h": "What is context engineering?",
+   "p": "Context engineering is the practice of deciding what information an AI agent receives before it works, such as code structure, architecture decisions, standards and prior work, and keeping that information accurate over time. For teams, it means managing one governed source of context that every agent uses, rather than each developer maintaining their own."
+  },
+  "kt": [
+   "Most poor agent output traces back to missing or stale context, not a weak model.",
+   "Context comes in several types: code, decisions, standards, prior work and live signals.",
+   "At team scale, context must be shared, owned, required and kept healthy.",
+   "Good context engineering is how organisations prevent architecture drift from AI agents."
+  ],
+  "secs": [
+   {
+    "id": "context-engineering-0",
+    "h": "Why context decides agent quality",
+    "html": "<p>An agent that doesn't know your conventions will invent its own. One that hasn't seen your architecture decisions will make different ones. As more code is written by agents, those small differences compound. Thoughtworks notes that increased use of AI coding agents can accelerate drift from intended architecture designs.</p>"
+   },
+   {
+    "id": "context-engineering-1",
+    "h": "Types of context",
+    "html": "<div class=\"gd-tw\"><table class=\"gd-tb\"><thead><tr><th>Type</th><th>What it includes</th><th>What goes wrong without it</th></tr></thead><tbody><tr><th scope=\"row\">Code structure</th><td>Services, dependencies, interfaces and ownership</td><td>Changes that break callers</td></tr><tr><th scope=\"row\">Decisions</th><td>Architecture decision records, reference architectures</td><td>Agents reopen settled decisions</td></tr><tr><th scope=\"row\">Standards</th><td>Conventions, security rules, API guidelines</td><td>Inconsistent code across teams</td></tr><tr><th scope=\"row\">Prior work</th><td>Past fixes, incidents and known issues</td><td>Repeated mistakes</td></tr><tr><th scope=\"row\">Live signals</th><td>Logs, traces, deployments</td><td>Fixes based on guesses</td></tr></tbody></table></div>"
+   },
+   {
+    "id": "context-engineering-2",
+    "h": "Context engineering for individuals versus teams",
+    "html": "<div class=\"gd-tw\"><table class=\"gd-tb\"><thead><tr><th></th><th>Individual practice</th><th>Team practice</th></tr></thead><tbody><tr><th scope=\"row\">Where context lives</th><td>A file per repository or a developer's setup</td><td class=\"is-rv\">One governed source for the organisation</td></tr><tr><th scope=\"row\">Who maintains it</th><td>Whoever remembers</td><td class=\"is-rv\">Named owners</td></tr><tr><th scope=\"row\">Consistency</th><td>Varies by repository and person</td><td class=\"is-rv\">The same decisions for every agent</td></tr><tr><th scope=\"row\">Enforcement</th><td>Optional</td><td class=\"is-rv\">Required before a run starts</td></tr><tr><th scope=\"row\">Freshness</th><td>Unknown</td><td class=\"is-rv\">Measured as context health</td></tr></tbody></table></div>"
+   },
+   {
+    "id": "context-engineering-3",
+    "h": "Practices that work at scale",
+    "html": "<ul><li><b>Make critical context required.</b> A run that lacks it should not start.</li><li><b>Assign ownership.</b> Decisions and standards need owners, like code.</li><li><b>Manage it at more than one level.</b> Some context applies to the whole organisation, some to a domain, some to one repository.</li><li><b>Measure context health.</b> Track completeness and freshness, and fix gaps.</li><li><b>Detect drift.</b> Compare documentation and decisions against the code regularly.</li></ul>"
+   },
+   {
+    "id": "context-engineering-4",
+    "h": "Context engineering in Revolte",
+    "html": "<p>Context Studio is Revolte's main differentiator. It captures codebase knowledge, architecture decisions, standards and prior work as governed, reusable context, managed at four levels from the organisation down to the individual repository.  Every run starts from it, workflows can require specific context before they start, and context health shows where agents lack what they need.</p><p class=\"gd-src\">Source: <a href=\"https://www.thoughtworks.com/en-us/radar/techniques/architecture-drift-reduction-with-llms\">Thoughtworks Technology Radar, April 2026</a>.</p>"
+   }
+  ],
+  "faqh": "Questions about context engineering.",
+  "faq": [
+   [
+    "How is context engineering different from prompt engineering?",
+    "<p>Prompt engineering tunes the instruction given to a model. Context engineering manages the information the model works from, which matters more for consistent results across many tasks.</p>"
+   ],
+   [
+    "Isn't a CLAUDE.md or AGENTS.md file enough?",
+    "<p>For one repository and one developer, a file can work. Across many teams and repositories, organisations need shared, owned and enforced context, with a view of its health.</p>"
+   ],
+   [
+    "What is context health?",
+    "<p>A measure of how complete, current and relevant the context available to agents is.</p>"
+   ],
+   [
+    "How does context engineering reduce architecture drift?",
+    "<p>When every agent starts from the same decisions and standards, and drift is checked against the code, agents reinforce the intended architecture instead of diverging from it.</p>"
+   ]
+  ],
+  "sib": [
+   [
+    "glossary.html#t-context-studio",
+    "Context Studio"
+   ],
+   [
+    "glossary.html#t-context-health",
+    "Context health"
+   ],
+   [
+    "glossary-ai-engineering-workflows.html",
+    "AI engineering workflows"
+   ],
+   [
+    "glossary-agent-governance.html",
+    "Agent governance"
+   ]
+  ],
+  "close": {
+   "h": "Give every agent the same context.",
+   "p": "Add your standards and decisions to Context Studio on the free plan."
+  }
+ },
+ {
+  "slug": "long-running-agents",
+  "h1": "What are long-running agents? · AI agents that work for hours, unattended, in software engineering",
+  "title": "Long-running agents",
+  "updated": "Updated 3 December 2026 · Revolte glossary",
+  "ans": {
+   "lab": "Short answer",
+   "h": "What is a long-running agent?",
+   "p": "A long-running agent is an AI agent that keeps working on a task for hours, across many steps or on a recurring schedule, without a person watching. In software engineering, long-running agents handle work such as estate-wide upgrades, migrations and scheduled triage, pausing for human approval at defined points and leaving a full record of what they did."
+  },
+  "kt": [
+   "Long-running agents work unattended for hours or around the clock.",
+   "They suit work that is large, recurring or spread across many repositories.",
+   "They need things sessions don't: durable execution, approval pauses, isolation and records.",
+   "They can run in a vendor's cloud, your cloud or locally."
+  ],
+  "secs": [
+   {
+    "id": "long-running-agents-0",
+    "h": "Sessions versus long-running agents",
+    "html": "<div class=\"gd-tw\"><table class=\"gd-tb\"><thead><tr><th></th><th>Interactive session</th><th>Long-running agent</th></tr></thead><tbody><tr><th scope=\"row\">Duration</th><td>Minutes, while someone watches</td><td class=\"is-rv\">Hours, or on a recurring schedule</td></tr><tr><th scope=\"row\">Starts from</th><td>A person typing</td><td class=\"is-rv\">A trigger or schedule</td></tr><tr><th scope=\"row\">Supervision</th><td>Continuous</td><td class=\"is-rv\">At approval gates</td></tr><tr><th scope=\"row\">Typical work</th><td>Exploring and changing code</td><td class=\"is-rv\">Waves of upgrades, migrations, triage</td></tr><tr><th scope=\"row\">Record</th><td>The conversation</td><td class=\"is-rv\">A full run record and evidence</td></tr></tbody></table></div>"
+   },
+   {
+    "id": "long-running-agents-1",
+    "h": "Where long-running agents fit",
+    "html": "<ul><li><b>Estate-wide changes:</b> patching a CVE or upgrading a runtime across hundreds of repositories, in waves.</li><li><b>Migrations:</b> translating and verifying code or data batch by batch over days.</li><li><b>Recurring maintenance:</b> nightly flaky test triage, SBOM updates, documentation refresh.</li><li><b>Operations:</b> support tickets and runbook upkeep around the clock.</li></ul>"
+   },
+   {
+    "id": "long-running-agents-2",
+    "h": "What long-running agents need",
+    "html": "<ul><li><b>Durable execution</b> that survives long tasks and resumes after approvals.</li><li><b>Approval pauses</b> where the run waits for a person, then continues.</li><li><b>Isolation per run,</b> so nothing persists or leaks between runs.</li><li><b>Halt conditions,</b> such as stopping a wave when failures pass a threshold.</li><li><b>Complete records</b> of every step, call and approval.</li></ul>"
+   },
+   {
+    "id": "long-running-agents-3",
+    "h": "Risks and controls",
+    "html": "<div class=\"gd-tw\"><table class=\"gd-tb\"><thead><tr><th>Risk</th><th>Control</th></tr></thead><tbody><tr><th scope=\"row\">Runaway work or cost</th><td class=\"is-rv\">Defined scope, halt thresholds and declared exits</td></tr><tr><th scope=\"row\">Actions no one approved</th><td class=\"is-rv\">Approval gates for higher-risk steps</td></tr><tr><th scope=\"row\">Drift from standards over long runs</th><td class=\"is-rv\">Required context at the start of every run</td></tr><tr><th scope=\"row\">Exposure of code or credentials</th><td class=\"is-rv\">A sandbox per run and scoped access</td></tr><tr><th scope=\"row\">No visibility</th><td class=\"is-rv\">Run records and Delivery Intelligence</td></tr></tbody></table></div>"
+   },
+   {
+    "id": "long-running-agents-4",
+    "h": "Long-running agents in Revolte",
+    "html": "<p>Revolte's hybrid, long-running agents run complex engineering workflows 24/7 in Revolte Cloud, in your AWS or Google Cloud account (BYOC), or locally. Each run works in a Revolte Harness sandbox, pauses at your approval gates, halts on the conditions you set and ends with expected artefacts and a named person's sign-off.</p>"
+   }
+  ],
+  "faqh": "Questions about long-running agents.",
+  "faq": [
+   [
+    "Are long-running agents the same as background agents?",
+    "<p>They overlap. Background describes working without a person guiding. Long-running stresses duration and recurrence: hours of work, schedules and multi-day programmes.</p>"
+   ],
+   [
+    "Can long-running agents run in our own environment?",
+    "<p>In Revolte, yes: in your AWS or Google Cloud account with BYOC, or locally, as well as in Revolte Cloud.</p>"
+   ],
+   [
+    "What stops a long-running agent from going too far?",
+    "<p>Scoped access, approval gates, halt thresholds and declared exits, all defined by the workflow.</p>"
+   ],
+   [
+    "Do long-running agents need someone on call?",
+    "<p>No one needs to watch them, but named people approve at gates and sign off results.</p>"
+   ]
+  ],
+  "sib": [
+   [
+    "glossary-agentic-sdlc.html",
+    "Agentic SDLC"
+   ],
+   [
+    "glossary-ai-engineering-workflows.html",
+    "AI engineering workflows"
+   ],
+   [
+    "glossary-agent-governance.html",
+    "Agent governance"
+   ],
+   [
+    "glossary.html#t-hybrid-agents",
+    "Hybrid agents"
+   ]
+  ],
+  "close": {
+   "h": "Put long-running agents to work, with control.",
+   "p": "Start a scheduled workflow on the free plan."
+  }
+ },
+ {
+  "slug": "agent-governance",
+  "h1": "What is agent governance? · Controlling where AI agents run, what they reach and what they do in software engineering",
+  "title": "Agent governance",
+  "updated": "Updated 3 December 2026 · Revolte glossary",
+  "ans": {
+   "lab": "Short answer",
+   "h": "What is agent governance?",
+   "p": "Agent governance is the set of controls an organisation uses to decide where AI agents run, what they can access, what they may do without human approval, and how their actions are recorded. In software engineering, it applies identity, least privilege, isolation, approvals and audit to agents that change code and systems, so organisations can adopt them without losing control."
+  },
+  "kt": [
+   "Agents take actions, so they need the controls applied to privileged identities.",
+   "Governance has layers: identity and access, isolation, action approval, data protection, audit and measurement.",
+   "Autonomy should be set by risk, not allowed or banned wholesale.",
+   "Governance turns security teams from gatekeepers into sponsors of AI adoption."
+  ],
+  "secs": [
+   {
+    "id": "agent-governance-0",
+    "h": "Why agents need governance",
+    "html": "<p>Suggestions are reviewed before they take effect. Agents act. They change code, call APIs and can reach production systems. Security leaders are rarely confident in their controls: Okta's 2026 survey of more than 300 CISOs found fewer than half are confident they can identify all AI agents in their environment, or centrally control what those agents can access.</p>"
+   },
+   {
+    "id": "agent-governance-1",
+    "h": "The three questions",
+    "html": "<ol><li><b>Where are my agents?</b> Which agents are running, and where?</li><li><b>What can they reach?</b> Which systems, data and credentials can each one access?</li><li><b>What can they do?</b> Which actions need approval, and who gives it?</li></ol>"
+   },
+   {
+    "id": "agent-governance-2",
+    "h": "Layers of agent governance",
+    "html": "<div class=\"gd-tw\"><table class=\"gd-tb\"><thead><tr><th>Layer</th><th>What it controls</th><th>In Revolte</th></tr></thead><tbody><tr><th scope=\"row\">Identity and access</th><td>What each agent can reach</td><td>Connections scoped per workflow; read-only by default where possible</td></tr><tr><th scope=\"row\">Isolation</th><td>Where agents run</td><td>A sandbox per run, torn down after</td></tr><tr><th scope=\"row\">Action approval</th><td>What agents may do alone</td><td>Approval gates per workflow, team or risk level</td></tr><tr><th scope=\"row\">Data protection</th><td>What happens to code and data</td><td>Zero code retention; no training on customer code; BYOC</td></tr><tr><th scope=\"row\">Audit</th><td>What is recorded</td><td>Every action logged; named sign-off on every run</td></tr><tr><th scope=\"row\">Measurement</th><td>What agents delivered</td><td>Delivery Intelligence</td></tr></tbody></table></div>"
+   },
+   {
+    "id": "agent-governance-3",
+    "h": "Setting autonomy by risk",
+    "html": "<div class=\"gd-tw\"><table class=\"gd-tb\"><thead><tr><th>Risk</th><th>Example actions</th><th>Typical rule</th></tr></thead><tbody><tr><th scope=\"row\">Low</th><td>Read code, run tests in a sandbox</td><td>Agent acts alone</td></tr><tr><th scope=\"row\">Medium</th><td>Open a pull request, comment on a ticket</td><td>Agent acts; people review the result</td></tr><tr><th scope=\"row\">High</th><td>Merge, roll out to more services</td><td>Named approval required</td></tr><tr><th scope=\"row\">Critical</th><td>Touch production data or systems</td><td>Not allowed, or explicit approval per action</td></tr></tbody></table></div>"
+   },
+   {
+    "id": "agent-governance-4",
+    "h": "An agent governance checklist",
+    "html": "<ul><li>Is every agent run isolated, and removed afterwards?</li><li>Is access scoped per task, and read-only by default?</li><li>Can agents merge or deploy their own work? They shouldn't.</li><li>Are higher-risk actions gated by named approvers?</li><li>Is every action, call and approval recorded and exportable?</li><li>Is code retained, or used for training?</li><li>Can execution run in your own cloud?</li></ul>"
+   },
+   {
+    "id": "agent-governance-5",
+    "h": "Agent governance in Revolte",
+    "html": "<p>Revolte builds governance into every workflow: agents ask before they act where your policy says so, approval gates are set per workflow, team or risk level, every run ends with a named sign-off, and every action is logged. Revolte is SOC 2 Type 2 and GDPR compliant, keeps zero code retention and never trains on customer code.</p><p class=\"gd-src\">Source: <a href=\"https://www.okta.com/en-ca/newsroom/articles/global-ciso-insights-2026/\">Okta, Global CISO Insights 2026</a>.</p>"
+   }
+  ],
+  "faqh": "Questions about agent governance.",
+  "faq": [
+   [
+    "How is agent governance different from an AI usage policy?",
+    "<p>A policy states the rules. Agent governance enforces them in the system: what agents can reach, what they can do and what is recorded.</p>"
+   ],
+   [
+    "Should AI agents be treated as non-human identities?",
+    "<p>Yes. Like service accounts, agents need scoped, short-lived access and a record of what they did.</p>"
+   ],
+   [
+    "Can agents be allowed to merge their own changes?",
+    "<p>Good practice is no. Segregation of duties means a person approves and merges agent work.</p>"
+   ],
+   [
+    "How does agent governance help adoption?",
+    "<p>Clear controls let security teams approve AI use with confidence, instead of blocking tools one by one.</p>"
+   ]
+  ],
+  "sib": [
+   [
+    "glossary.html#t-agent-sandbox",
+    "Agent sandbox"
+   ],
+   [
+    "glossary.html#t-least-privilege-for-ai-agents",
+    "Least privilege for AI agents"
+   ],
+   [
+    "glossary.html#t-prompt-injection",
+    "Prompt injection"
+   ],
+   [
+    "glossary-agentic-sdlc.html",
+    "Agentic SDLC"
+   ]
+  ],
+  "close": {
+   "h": "Govern AI agents from day one.",
+   "p": "See approval gates, isolation and audit on a live run."
+  }
+ }
+]

@@ -13,7 +13,7 @@ g.classList.add('tg3');
 const TT={};$$('i',document.getElementById('tgtools').content).forEach(i=>TT[i.dataset.k]=i.innerHTML);
 const TS={Build:['jira','github','figma'],Assure:['github','jira','gitlab'],Secure:['github','sentry'],Modernise:['github','docker','kubernetes'],Operate:['kubernetes','terraform','datadog'],Run:['sentry','datadog','grafana'],Plan:['jira','figma','linear'],Assess:['github','jira']};
 const tools=k=>(TS[k]||[]).map(n=>`<b title="">${TT[n]||''}</b>`).join('');
-const card=(st,t,n,ix)=>{const tall=n<=3,wide=n===2||n===4||(n===5&&ix>2);return `<a class="tcard tpx${tall?' tall':''}${wide?' wide':''}" href="#"><div class="tch"><span class="tico">${TGI[st[2]]||TGI['zap']}</span><span class="tarr" aria-hidden="true">${AR2}</span></div><div class="tcb"><h3>${t[0]}</h3><p>${t[1]}</p><div class="tmeta"><div class="tflow"><span class="tf"><b>Trigger</b>${PV[st[0]][0]}</span><span class="tf"><b>Agent</b>${PV[st[0]][1]}</span><span class="tf"><b>Gate</b>${PV[st[0]][2]}</span><s></s></div><div class="tout"><b>Output</b>${st[4]}</div></div><span class="ttools">${tools(st[0])}</span></div></a>`};
+const card=(st,t,n,ix)=>{const tall=n<=3,wide=n===2||n===4||(n===5&&ix>2);return `<a class="tcard tpx${tall?' tall':''}${wide?' wide':''}" href="workflows-triage-and-defect-resolution.html"><div class="tch"><span class="tico">${TGI[st[2]]||TGI['zap']}</span><span class="tarr" aria-hidden="true">${AR2}</span></div><div class="tcb"><h3>${t[0]}</h3><p>${t[1]}</p><div class="tmeta"><div class="tflow"><span class="tf"><b>Trigger</b>${PV[st[0]][0]}</span><span class="tf"><b>Agent</b>${PV[st[0]][1]}</span><span class="tf"><b>Gate</b>${PV[st[0]][2]}</span><s></s></div><div class="tout"><b>Output</b>${st[4]}</div></div><span class="ttools">${tools(st[0])}</span></div></a>`};
 const m=document.createElement('span');m.className='tgm';const pb=document.createElement('span');pb.className='tgp';pb.innerHTML='<i></i>';
 TG.forEach((st,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('role','tab');b.innerHTML=`<span>${st[1]}</span><em>${st[5].length}</em>`;b.addEventListener('click',()=>{if(i!==cur)show(i);hold()});f.appendChild(b)});
 f.appendChild(m);f.appendChild(pb);
@@ -184,7 +184,7 @@ if('IntersectionObserver' in window){let done=false;new IntersectionObserver(es=
 })();
 /* ---------- nav state */
 $$('#nav a[href="#"]').forEach(a=>a.addEventListener('click',e=>e.preventDefault()));$$('#nav .mi').forEach(m=>{const t=m.querySelector('.top'),set=v=>t.setAttribute('aria-expanded',v);m.addEventListener('mouseenter',()=>set(true));m.addEventListener('mouseleave',()=>set(false));m.addEventListener('focusin',()=>set(true));m.addEventListener('focusout',()=>set(false))});
-const nav=$('#nav'),darks=$$('.dark,.omx,.close,.pov');let lastY=scrollY;const onS=()=>{const y=scrollY;nav.classList.toggle('scrolled',y>24);nav.classList.toggle('ondark',darks.some(d=>{const r=d.getBoundingClientRect();return r.top<=30&&r.bottom>30}));if(y>lastY+6&&y>400)nav.classList.add('away');else if(y<lastY-6||y<=400)nav.classList.remove('away');lastY=y};onS();addEventListener('scroll',onS,{passive:true});
+const nav=$('#nav'),darks=$$('.hero,.dark,.omx,.close,.pov');let lastY=scrollY;const onS=()=>{const y=scrollY;nav.classList.toggle('scrolled',y>24);nav.classList.toggle('ondark',darks.some(d=>{const r=d.getBoundingClientRect();return r.top<=30&&r.bottom>30}));if(y>lastY+6&&y>400)nav.classList.add('away');else if(y<lastY-6||y<=400)nav.classList.remove('away');lastY=y};onS();addEventListener('scroll',onS,{passive:true});
 
 if(!window.gsap||reduce){document.documentElement.classList.remove('pre');typeLoop(PROMPTS);$('#x8').textContent='8';return}
 gsap.registerPlugin(ScrollTrigger);
@@ -323,3 +323,9 @@ gsap.from('.fbrand,.fc',{y:20,opacity:0,filter:'blur(10px)',duration:.6,stagger:
 $$('.btn-red').forEach(b=>{b.addEventListener('mouseenter',()=>gsap.to(b,{scale:1.03,duration:.25,ease:'power2.out'}));b.addEventListener('mouseleave',()=>gsap.to(b,{scale:1,duration:.3,ease:'power2.out'}))});
 addEventListener('load',()=>ScrollTrigger.refresh());
 })();
+/* Book a demo popup + contact links, site wide */
+(function(){var s=document.createElement('script');s.src='js/demo.js';s.defer=true;document.head.appendChild(s)})();
+/* v674 (Partha: the prompt must pull people in): after the intro, put the caret in the prompt on desktop, and click anywhere on the box to type */
+(function(){var pr=document.getElementById('prompt'),pi=document.getElementById('pin');if(!pr||!pi)return;
+ pr.addEventListener('mousedown',function(e){if(e.target.closest('a,button'))return;if(e.target!==pi){e.preventDefault();pi.focus({preventScroll:true})}});
+ if(matchMedia('(pointer:fine)').matches)setTimeout(function(){if(scrollY<120&&document.activeElement===document.body)pi.focus({preventScroll:true})},2300)})();

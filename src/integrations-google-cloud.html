@@ -1,0 +1,73 @@
+<!--
+title: Revolte on Google Cloud: BYOC, cost optimisation, resilience
+description: Run Revolte agents in your own Google Cloud project, find and verify cost savings and run resilience tests, with read-only access by default.
+parts: css/parts-integrations.css
+photo: delivery-intelligence
+script: js/platform.js
+-->
+<main class="pg ax" id="p-google-cloud">
+
+<section class="pg-hero">
+  <div class="wrap">
+    <div class="pg-hero__t"><nav aria-label="Breadcrumb" class="x-crumb"><a href="integrations.html">Integrations</a><span>›</span><span>Google Cloud</span></nav><h1 class="x-h1eb">Google Cloud integration · Run and optimise on Google Cloud</h1><p class="x-dh1">Your Google Cloud project, your rules<span class="fs">.</span></p><p class="pg-lede">Run Revolte's agent sandboxes inside your own Google Cloud project for full control over where code is processed. Then let Revolte find and prove cost savings and test resilience, all with read-only access unless you approve a change.</p><div class="pg-ctas"><a class="btn btn-ink" href="#">Start free {{AR}}</a><a class="btn btn-ghost" href="#">Book a demo </a></div></div>
+    <div class="pg-hero__v"><div class="a-sf"><div class="a-sfh"><span>BYOC · Google Cloud</span><span class="a-st a-ok">Healthy</span></div><div class="a-sfb a-ans"><div><span class="a-lab">Project</span>acme-revolte-runs</div><div><span class="a-lab">Region</span>europe-west2 (London)</div><div><span class="a-lab">Active sandboxes</span>14 · one per run</div><div><span class="a-lab">Data residency</span>Within your chosen region</div></div></div><p class="a-illu">Illustrative deployment. </p></div>
+  </div>
+</section>
+
+<section class="pg-sec pg-paper x-after"><div class="wrap"><div class="a-defq"><h2>How does Revolte work with Google Cloud?</h2><p>Revolte works with Google Cloud in two main ways. You can run Revolte's agent sandboxes in your own Google Cloud project (bring your own cloud), and Revolte can find and verify cost savings and run resilience tests in approved windows. Nothing changes in your project without approval.</p></div></div></section>
+
+<section class="pg-sec pg-paper"><div class="wrap">
+
+<span class="mono pg-eb">What runs where</span>
+<h2>With BYOC, the work happens in your project.</h2>
+<div class="a-scroll"><table class="a-src a-stack" style="margin-top:28px">
+<thead><tr><th>Part of a run</th><th>Where it happens with BYOC on Google Cloud</th></tr></thead>
+<tbody>
+<tr><td data-l="Part">Agent sandboxes</td><td data-l="Where">Your Google Cloud project, one sandbox per run</td></tr>
+<tr><td data-l="Part">Code checkout and tests</td><td data-l="Where">Inside the sandbox, in your project</td></tr>
+<tr><td data-l="Part">Network access</td><td data-l="Where">Governed by your VPC and firewall rules</td></tr>
+<tr><td data-l="Part">Identity</td><td data-l="Where">Your IAM policies and service accounts</td></tr>
+<tr><td data-l="Part">Approvals and audit trail</td><td data-l="Where">The same as Revolte Cloud </td></tr>
+</tbody>
+</table></div>
+<p class="a-illu">Draft architecture summary. </p>
+</div></section>
+
+<section class="pg-sec"><div class="wrap">
+<div class="a-split">
+<div><span class="mono pg-eb">Optimise and test</span><h2>Lower costs you can prove. Recovery you've tested.</h2></div>
+<ul class="a-plist">
+<li><b>Cost optimisation</b><span>Right-sizing and waste found from utilisation, changes raised as infrastructure code, and savings measured after a full window.</span></li>
+<li><b>Resilience testing</b><span>Failure injected against your recovery objectives, during agreed test windows only.</span></li>
+<li><b>Read-only by default</b><span>Nothing changes without a named person's approval.</span></li>
+</ul>
+</div>
+</div></section>
+
+<section class="pg-sec pg-paper"><div class="wrap">
+<span class="mono pg-eb">Access</span>
+<h2>What Revolte reads and changes in Google Cloud.</h2>
+<div class="a-bounds" style="margin-top:28px"><div><span class="a-lab">Reads</span><ul><li>Project inventory</li><li>Configuration and utilisation</li><li>Billing and usage data</li></ul></div><div><span class="a-lab">Writes</span><ul><li>Proposed infrastructure changes, as reviewable code</li><li>Nothing applied without approval</li></ul></div><div><span class="a-lab">Can start a workflow</span><ul><li>Cost anomaly alerts</li><li>Scheduled reviews</li></ul><p class="a-sm a-mut" style="margin-top:12px">Writes made by: Changes go through your infrastructure-as-code pipeline</p></div></div>
+<p class="a-illu">Draft scopes from the integration registry. </p>
+</div></section>
+
+<section class="faq pg-faq" id="faq">
+  <div class="wrap g">
+    <div class="l rv"><span class="mono">FAQ</span><h2>Questions about Google Cloud.</h2></div>
+    <div class="pg-qs rv">
+      {{Q|Can we keep all execution in a specific region?|With BYOC, sandboxes run in your project and region, under your residency rules.}}
+      {{Q|Is BYOC available on every plan?|BYOC is part of Revolte Enterprise.}}
+      {{Q|Is there a Google Cloud architecture review like the AWS one?|Not as a packaged workflow today. You can build one in Workflow Studio, using the same approach.}}
+    </div>
+  </div>
+</section>
+
+<section class="close pg-close">
+  <div class="wrap">
+    <h2 class="rv">Keep the work in your project<span class="fs">.</span></h2>
+    <div class="pg-ctas pg-ctas--c rv"><a class="btn btn-white" href="#">Start free {{AR}}</a><a class="btn btn-ghost" href="integrations-mcp.html">See MCP connections </a></div>
+  </div>
+</section>
+
+</main>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "name": "Revolte on Google Cloud: BYOC, cost optimisation, resilience", "url": "https://revolte.ai/integrations/google-cloud", "description": "Run Revolte agents in your own Google Cloud project, find and verify cost savings and run resilience tests, with read-only access by default.", "about": [{"@type": "SoftwareApplication", "name": "Revolte", "applicationCategory": "DeveloperApplication"}, {"@type": "Thing", "name": "Google Cloud"}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://revolte.ai/"}, {"@type": "ListItem", "position": 2, "name": "Integrations", "item": "https://revolte.ai/integrations"}, {"@type": "ListItem", "position": 3, "name": "Google Cloud", "item": "https://revolte.ai/integrations/google-cloud"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How does Revolte work with Google Cloud?", "acceptedAnswer": {"@type": "Answer", "text": "Revolte works with Google Cloud in two main ways. You can run Revolte's agent sandboxes in your own Google Cloud project (bring your own cloud), and Revolte can find and verify cost savings and run resilience tests in approved windows. Nothing changes in your project without approval."}}, {"@type": "Question", "name": "Can we keep all execution in a specific region?", "acceptedAnswer": {"@type": "Answer", "text": "With BYOC, sandboxes run in your project and region, under your residency rules."}}, {"@type": "Question", "name": "Is BYOC available on every plan?", "acceptedAnswer": {"@type": "Answer", "text": "BYOC is part of Revolte Enterprise."}}, {"@type": "Question", "name": "Is there a Google Cloud architecture review like the AWS one?", "acceptedAnswer": {"@type": "Answer", "text": "Not as a packaged workflow today. You can build one in Workflow Studio, using the same approach."}}]}]}</script>

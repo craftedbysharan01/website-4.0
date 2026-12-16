@@ -1,0 +1,116 @@
+/* Contact page (ct-). Content from the live revolte.ai/contact; look follows the site rules: Platform landscape hero,
+   white stroked form card, channels as plain rows with hairlines, shared FAQ and close from Pricing. */
+#p-gloss.ctc .ct-hero{position:relative;isolation:isolate;overflow:hidden;padding:clamp(128px,11vw,168px) 0 clamp(72px,7vw,104px);background:#0a0a0b;color:#fff}
+#p-gloss.ctc .ct-ph{position:absolute;inset:0;z-index:-1;background:url(../assets/platform/landscape.jpg) center/cover}
+#p-gloss.ctc .ct-ph::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,9,11,.78),rgba(8,9,11,.42) 60%,rgba(8,9,11,.3))}
+#p-gloss.ctc .ct-g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,520px);gap:clamp(40px,6vw,96px);align-items:start}
+#p-gloss.ctc .ct-l .gx-eb{color:rgba(255,255,255,.6)}
+#p-gloss.ctc .ct-l .gx-h1{color:#fff;max-width:11ch;margin:16px 0 0}
+#p-gloss.ctc .ct-l .gx-lede{color:rgba(255,255,255,.78);max-width:44ch;margin:var(--rv-t2d,20px) 0 0}
+#p-gloss.ctc .ct-ch{list-style:none;margin:clamp(40px,5vw,64px) 0 0;padding:0;max-width:520px;border-top:1px solid rgba(255,255,255,.16)}
+#p-gloss.ctc .ct-ch li{display:grid;grid-template-columns:20px minmax(0,1fr);gap:16px;padding:22px 0;border-bottom:1px solid rgba(255,255,255,.16)}
+#p-gloss.ctc .ct-ch i{display:block;width:20px;height:20px;margin-top:2px;color:#fff}
+#p-gloss.ctc .ct-ch svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+#p-gloss.ctc .ct-ch h3{margin:0 0 6px;font:500 17px/1.3 var(--body);letter-spacing:-.01em;color:#fff}
+#p-gloss.ctc .ct-ch p{margin:0;font:400 15px/1.55 var(--body);color:rgba(255,255,255,.72)}
+#p-gloss.ctc .ct-ch a{color:#fff;text-decoration:underline;text-decoration-color:rgba(255,255,255,.4);text-underline-offset:3px;transition:text-decoration-color .2s}
+#p-gloss.ctc .ct-ch a:hover{text-decoration-color:#fff}
+#p-gloss.ctc .ct-ch .ct-mail{font:500 17px/1.3 var(--body)}
+#p-gloss.ctc .ct-form{background:#fff;color:var(--ink,#141414);border-radius:8px;padding:clamp(24px,2.6vw,36px);box-shadow:inset 0 0 0 1px rgba(20,20,20,.08)}
+#p-gloss.ctc .ct-form h2{margin:0 0 24px;font:400 clamp(24px,2.2vw,30px)/1.15 var(--head);letter-spacing:-.03em}
+#p-gloss.ctc .ct-fs{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+#p-gloss.ctc .ct-f{display:flex;flex-direction:column;gap:8px;min-width:0}
+#p-gloss.ctc .ct-f--w{grid-column:1/-1}
+#p-gloss.ctc .ct-f label{font:500 13px/1.2 var(--body);color:rgba(20,20,20,.72)}
+#p-gloss.ctc .ct-f input,#p-gloss.ctc .ct-f textarea{box-sizing:border-box;width:100%;border:1px solid #d9d9d6;border-radius:6px;background:#fff;padding:0 14px;height:46px;font:400 16px/1.4 var(--body);color:#141414;outline:0;transition:border-color .2s,box-shadow .2s}
+#p-gloss.ctc .ct-f textarea{height:auto;min-height:112px;padding:12px 14px;resize:vertical}
+#p-gloss.ctc .ct-f input:hover,#p-gloss.ctc .ct-f textarea:hover{border-color:#b5b5b1}
+#p-gloss.ctc .ct-f input:focus-visible,#p-gloss.ctc .ct-f textarea:focus-visible{border-color:#141414;box-shadow:0 0 0 3px rgba(20,20,20,.1)}
+#p-gloss.ctc .ct-f.is-bad input,#p-gloss.ctc .ct-f.is-bad textarea{border-color:#d93025}
+#p-gloss.ctc .ct-ok{margin:18px 0 0;font:400 13px/1.5 var(--body);color:rgba(20,20,20,.62)}
+#p-gloss.ctc .ct-ok a{color:#141414;text-decoration:underline;text-underline-offset:3px}
+#p-gloss.ctc .ct-sub{all:unset;box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:48px;margin-top:20px;border-radius:6px;background:var(--dk,#0a0a0b);color:#fff;font:500 15px/1 var(--body);cursor:pointer;transition:background .2s}
+#p-gloss.ctc .ct-sub:hover{background:#000}
+#p-gloss.ctc .ct-sub:focus-visible{outline:2px solid #141414;outline-offset:3px}
+#p-gloss.ctc .ct-sub .gx-ar{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s}
+#p-gloss.ctc .ct-sub:hover .gx-ar{transform:translateX(3px)}
+#p-gloss.ctc .ct-l>*,#p-gloss.ctc .ct-form{animation:ctin .7s cubic-bezier(.16,1,.3,1) both}
+#p-gloss.ctc .ct-l>:nth-child(2){animation-delay:.06s}#p-gloss.ctc .ct-l>:nth-child(3){animation-delay:.12s}#p-gloss.ctc .ct-l>:nth-child(4){animation-delay:.2s}#p-gloss.ctc .ct-form{animation-delay:.16s}
+@keyframes ctin{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media (max-width:980px){#p-gloss.ctc .ct-g{grid-template-columns:1fr}#p-gloss.ctc .ct-l .gx-h1{max-width:none}#p-gloss.ctc .ct-ph::after{background:rgba(8,9,11,.66)}}
+@media (max-width:520px){#p-gloss.ctc .ct-hero{padding-top:112px}#p-gloss.ctc .ct-fs{grid-template-columns:1fr}#p-gloss.ctc .ct-form{padding:22px 18px}}
+@media (prefers-reduced-motion:reduce){#p-gloss.ctc .ct-l>*,#p-gloss.ctc .ct-form{animation:none}}
+/* v455 (Partha: change the background): bright sunrise-over-water motion-blur photo, lighter veil that only darkens the text side */
+#p-gloss.ctc .ct-ph{background:url(../assets/img/why-revolte.jpg) center 60%/cover}
+#p-gloss.ctc .ct-ph::after{background:linear-gradient(90deg,rgba(8,14,24,.62),rgba(8,14,24,.28) 55%,rgba(8,14,24,.12)),linear-gradient(180deg,rgba(8,14,24,.35),transparent 30%)}
+@media (max-width:980px){#p-gloss.ctc .ct-ph{background-image:url(../assets/img/why-revolte-m.jpg)}#p-gloss.ctc .ct-ph::after{background:rgba(8,14,24,.5)}}
+/* v456 (Partha): heading on two lines; form card is frosted glass (translucent, blurred, not fully clear) */
+#p-gloss.ctc .ct-l .gx-h1{max-width:none;font-size:clamp(34px,3.75vw,56px);text-wrap:balance}
+#p-gloss.ctc .ct-form{background:rgba(255,255,255,.16);-webkit-backdrop-filter:blur(26px) saturate(1.2);backdrop-filter:blur(26px) saturate(1.2);color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.3)}
+#p-gloss.ctc .ct-form h2{color:#fff}
+#p-gloss.ctc .ct-f label{color:rgba(255,255,255,.85)}
+#p-gloss.ctc .ct-f input,#p-gloss.ctc .ct-f textarea{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.34);color:#fff}
+#p-gloss.ctc .ct-f input:hover,#p-gloss.ctc .ct-f textarea:hover{border-color:rgba(255,255,255,.6)}
+#p-gloss.ctc .ct-f input:focus-visible,#p-gloss.ctc .ct-f textarea:focus-visible{border-color:#fff;box-shadow:0 0 0 3px rgba(255,255,255,.22)}
+#p-gloss.ctc .ct-f.is-bad input,#p-gloss.ctc .ct-f.is-bad textarea{border-color:#ffb4ab}
+#p-gloss.ctc .ct-ok{color:rgba(255,255,255,.78)}
+#p-gloss.ctc .ct-ok a{color:#fff}
+#p-gloss.ctc .ct-sub{background:#fff;color:#0d0d0e}
+#p-gloss.ctc .ct-sub:hover{background:#f1f1ef}
+#p-gloss.ctc .ct-sub:focus-visible{outline-color:#fff}
+/* v457 (Partha): community row carries the GitHub and Reddit logos, as on the live page */
+#p-gloss.ctc .ct-ch .ct-soc{display:flex;gap:10px;margin-top:14px}
+#p-gloss.ctc .ct-ch .ct-soc a{display:grid;place-items:center;width:40px;height:40px;border-radius:6px;color:#fff;text-decoration:none;box-shadow:inset 0 0 0 1px rgba(255,255,255,.28);background:rgba(255,255,255,.08);transition:background .2s,box-shadow .2s}
+#p-gloss.ctc .ct-ch .ct-soc a:hover{background:rgba(255,255,255,.18);box-shadow:inset 0 0 0 1px rgba(255,255,255,.55)}
+#p-gloss.ctc .ct-ch .ct-soc a:focus-visible{outline:2px solid #fff;outline-offset:2px}
+#p-gloss.ctc .ct-ch .ct-soc svg{width:20px;height:20px;fill:currentColor;stroke:none}
+@media(max-width:640px){#p-gloss.ctc .ct-ch .ct-soc a{width:44px;height:44px}}
+/* v458 (Partha): hero background exactly like the Platform pages: the Platform motion-blur photo (tx-platform) on #0a0a0b, .35 dark wash, fading into the dark at the bottom */
+#p-gloss.ctc .ct-hero{background:#0a0a0b}
+#p-gloss.ctc .ct-ph{background:url(../assets/img/tx-platform.jpg) center/cover;-webkit-mask:linear-gradient(#000 0,#000 calc(100% - 260px),transparent 100%);mask:linear-gradient(#000 0,#000 calc(100% - 260px),transparent 100%)}
+#p-gloss.ctc .ct-ph::after{background:rgba(10,10,11,.35)}
+@media (max-width:760px){#p-gloss.ctc .ct-ph{background-image:url(../assets/img/tx-platform-m.jpg)}#p-gloss.ctc .ct-ph::after{background:rgba(10,10,11,.35)}}
+/* v459 (Partha): logo links are bare icons, no containers; no rule above the first channel row or below the last */
+#p-gloss.ctc .ct-ch{border-top:0}
+#p-gloss.ctc .ct-ch li:first-child{padding-top:0}
+#p-gloss.ctc .ct-ch li:last-child{border-bottom:0;padding-bottom:0}
+#p-gloss.ctc .ct-ch .ct-soc{gap:18px;margin-top:12px}
+#p-gloss.ctc .ct-ch .ct-soc a,#p-gloss.ctc .ct-ch .ct-soc a:hover{width:auto;height:auto;padding:6px;margin:-6px;background:none;box-shadow:none;border-radius:4px;opacity:.85;transition:opacity .2s}
+#p-gloss.ctc .ct-ch .ct-soc a:hover{opacity:1}
+#p-gloss.ctc .ct-ch .ct-soc svg{width:22px;height:22px}
+@media(max-width:640px){#p-gloss.ctc .ct-ch .ct-soc a{width:auto;height:auto;padding:11px;margin:-11px}}
+/* v460 (Partha): its own premium colour field like the Workflows & Agents hero (tools/make_contact_bg.py), not the Platform photo */
+#p-gloss.ctc .ct-ph{background-image:url(../assets/img/tx-contact.jpg)}
+#p-gloss.ctc .ct-ph::after{background:rgba(10,10,11,.22)}
+@media (max-width:760px){#p-gloss.ctc .ct-ph{background-image:url(../assets/img/tx-contact-m.jpg)}#p-gloss.ctc .ct-ph::after{background:rgba(10,10,11,.22)}}
+/* v461 (Partha): six colour options for the hero colour field, with a TEMPORARY review switcher (remove .ct-opt once he picks) */
+#p-gloss.ctc[data-bg="blue"] .ct-ph{background-image:url(../assets/img/tx-contact-blue.jpg)}
+#p-gloss.ctc[data-bg="purple"] .ct-ph{background-image:url(../assets/img/tx-contact-purple.jpg)}
+#p-gloss.ctc[data-bg="teal"] .ct-ph{background-image:url(../assets/img/tx-contact-teal.jpg)}
+#p-gloss.ctc[data-bg="green"] .ct-ph{background-image:url(../assets/img/tx-contact-green.jpg)}
+#p-gloss.ctc[data-bg="graphite"] .ct-ph{background-image:url(../assets/img/tx-contact-graphite.jpg)}
+#p-gloss.ctc[data-bg="wine"] .ct-ph{background-image:url(../assets/img/tx-contact-wine.jpg)}
+@media (max-width:760px){#p-gloss.ctc[data-bg="blue"] .ct-ph{background-image:url(../assets/img/tx-contact-blue-m.jpg)}#p-gloss.ctc[data-bg="purple"] .ct-ph{background-image:url(../assets/img/tx-contact-purple-m.jpg)}#p-gloss.ctc[data-bg="teal"] .ct-ph{background-image:url(../assets/img/tx-contact-teal-m.jpg)}#p-gloss.ctc[data-bg="green"] .ct-ph{background-image:url(../assets/img/tx-contact-green-m.jpg)}#p-gloss.ctc[data-bg="graphite"] .ct-ph{background-image:url(../assets/img/tx-contact-graphite-m.jpg)}#p-gloss.ctc[data-bg="wine"] .ct-ph{background-image:url(../assets/img/tx-contact-wine-m.jpg)}}
+#p-gloss.ctc .ct-opt{position:absolute;left:50%;bottom:20px;transform:translateX(-50%);z-index:3;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px;max-width:calc(100% - 32px);padding:6px;border-radius:12px;background:rgba(20,20,20,.92);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);font:13px/1 system-ui,-apple-system,"Segoe UI",sans-serif}
+#p-gloss.ctc .ct-opt span{padding:0 8px;color:rgba(255,255,255,.45);font-size:11px}
+#p-gloss.ctc .ct-opt button{all:unset;padding:8px 10px;border-radius:8px;color:rgba(255,255,255,.65);cursor:pointer}
+#p-gloss.ctc .ct-opt button:hover{color:#fff}
+#p-gloss.ctc .ct-opt button[aria-pressed="true"]{background:rgba(255,255,255,.14);color:#fff;font-weight:500}
+#p-gloss.ctc .ct-opt button:focus-visible{outline:2px solid rgba(255,255,255,.7);outline-offset:2px}
+#p-gloss.ctc .ct-hero{padding-bottom:clamp(104px,9vw,136px)}
+@media (max-width:980px){#p-gloss.ctc .ct-hero{display:flex;flex-direction:column}#p-gloss.ctc .ct-opt{position:relative;left:auto;bottom:auto;transform:none;order:2;margin:28px 16px 0;max-width:none}#p-gloss.ctc .ct-hero{padding-bottom:40px}}
+/* v462 (Partha): message box half as tall; "(include your project name...)" starts its own line on desktop */
+#p-gloss.ctc .ct-f textarea{height:60px;min-height:60px}
+@media (max-width:640px){#p-gloss.ctc .ct-ch .ct-br{display:none}}
+/* v463 (Partha picked Graphite): tx-contact.jpg is now the grey field; colour options and the review switcher removed */
+#p-gloss.ctc[data-bg] .ct-ph{background-image:url(../assets/img/tx-contact.jpg)}
+#p-gloss.ctc .ct-hero{padding-bottom:clamp(72px,7vw,104px)}
+@media (max-width:980px){#p-gloss.ctc .ct-hero{display:block;padding-bottom:clamp(56px,7vw,104px)}}
+/* v464 (Partha: card "feels off"): milky white glass -> the site's dark smoked glass (as the Platform glass cards, rgba(16,16,18,.62)),
+   heavier blur so the bright streaks behind stop showing through unevenly; quieter fields */
+#p-gloss.ctc .ct-form{background:rgba(16,16,18,.58);-webkit-backdrop-filter:blur(40px) saturate(1.1);backdrop-filter:blur(40px) saturate(1.1);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
+#p-gloss.ctc .ct-f label{color:rgba(255,255,255,.72)}
+#p-gloss.ctc .ct-f input,#p-gloss.ctc .ct-f textarea{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.16)}
+#p-gloss.ctc .ct-f input:hover,#p-gloss.ctc .ct-f textarea:hover{border-color:rgba(255,255,255,.34)}
+#p-gloss.ctc .ct-f input:focus-visible,#p-gloss.ctc .ct-f textarea:focus-visible{border-color:rgba(255,255,255,.8);box-shadow:0 0 0 3px rgba(255,255,255,.14)}
+#p-gloss.ctc .ct-ok{color:rgba(255,255,255,.62)}
