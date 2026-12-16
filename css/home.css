@@ -3337,3 +3337,33 @@ main .hero .chips .chip,main .hero .chips .chip:hover{border-color:transparent!i
 .integ-b .orb .si[fill="#000000"],.integ-b .orb .si[fill="#111110"],.integ-b .orb .si[fill="#181717"],.integ-b .orb .si[fill="#343434"],.integ-b .orb .si[fill="#362D59"],.integ-b .orb .si[fill="#632CA6"],.integ-b .orb .si[fill="#5E6AD2"]{fill:#fff!important}
 .integ-b .orb .si[fill="#0052CC"]{fill:#2684FF!important}
 .integ-b .orb.nat::after{background:#fff;border-color:#1f2023}
+/* v701 (Partha: footer looked clumsy; add socials + Trust Center): one tidy row of five equal columns
+   (Platform, Solutions, Why Revolte, Resources, Company); brand above on narrower screens; two columns on phones.
+   Bottom bar: copyright left, social icons + legal links right. */
+footer .fcols{display:grid!important;grid-template-columns:240px minmax(0,1fr)!important;gap:64px!important}
+footer .fcols .fright{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:40px 28px!important;border:0!important;padding:0!important}
+footer .fcols .fright .fc{display:contents!important}
+footer .fcols .fright .fgrp{display:flex!important;flex-direction:column;gap:12px!important;padding:0!important;margin:0!important;border:0!important}
+footer .fcols .fright .fgrp>.mono{margin:0 0 6px!important;min-height:0!important;pointer-events:none}
+footer .fcols .fright .fgrp>.mono::after{display:none!important}
+footer .fcols .fright .fgrp>a,footer .fcols .fright .fgrp.open>a{display:block!important;padding:0!important;min-height:0!important;font-size:14px!important;line-height:1.4}
+footer .fcols .fright .fc:nth-child(2) .fgrp:nth-child(1){order:1} /* Platform */
+footer .fcols .fright .fc:nth-child(3) .fgrp{order:2}               /* Solutions */
+footer .fcols .fright .fc:nth-child(1) .fgrp:nth-child(2){order:3} /* Why Revolte */
+footer .fcols .fright .fc:nth-child(2) .fgrp:nth-child(2){order:4} /* Resources */
+footer .fcols .fright .fc:nth-child(1) .fgrp:nth-child(1){order:5} /* Company */
+footer .legal{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:space-between;gap:20px!important;flex-wrap:wrap}
+footer .legal>span{margin-right:auto}
+footer .fsoc{display:flex;gap:6px;align-items:center}
+footer .fsoc a{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;color:rgba(255,255,255,.62);transition:color .2s,background .2s;min-height:0!important}
+footer .fsoc a:hover{color:#fff;background:rgba(255,255,255,.08)}
+footer .fsoc svg{width:16px;height:16px}
+@media(max-width:1180px){footer .fcols{grid-template-columns:1fr!important;gap:44px!important}footer .fbrand p{max-width:420px}}
+@media(max-width:900px){footer .fcols .fright{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
+@media(max-width:760px){
+ footer .fcols .fright{grid-template-columns:1fr 1fr!important;gap:36px 20px!important;border-top:1px solid rgba(255,255,255,.1)!important;padding-top:32px!important}
+ footer .fcols .fright .fgrp{gap:10px!important}
+ footer .fcols .fright .fgrp>a,footer .fcols .fright .fgrp.open>a{font-size:14.5px!important}
+ footer .legal{flex-direction:column!important;align-items:flex-start!important;gap:14px!important}
+ footer .fsoc{margin-left:0}
+}
