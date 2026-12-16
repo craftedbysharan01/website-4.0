@@ -9,6 +9,7 @@ SOC=('<div class="fsoc">'
  +a('https://www.linkedin.com/company/revolte-ai/','Revolte on LinkedIn',f'<svg viewBox="0 0 256 256" aria-hidden="true">{I["li"]}</svg>')
  +a('https://www.instagram.com/revolteai/','Revolte on Instagram',f'<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="{I["ig"]}"/></svg>')
  +a('https://x.com/Revolte_ai','Revolte on X',f'<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="{I["x"]}"/></svg>')
+ +a('https://www.youtube.com/@RevolteAI','Revolte on YouTube',f'<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="{I["yt"]}"/></svg>')
  +'</div>')
 TC='<a href="https://trustcenter.revolte.ai/" target="_blank" rel="noopener">Trust Center</a>'
 n=0
