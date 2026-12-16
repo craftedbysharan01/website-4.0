@@ -94,9 +94,15 @@ def page(c):
     ends = ''.join(f'<tr><td>{a}</td><td>{b}</td><td>{d}</td></tr>' for a, b, d in c['ends'])
     # artifacts: tab list + document window (same component as Make it yours)
     atabs = ''.join(f'<button aria-selected="{"true" if i == 0 else "false"}" class="wf-tn" data-i="{i}" role="tab" type="button"><i>{ic("ps")}</i><span><b>{x["n"]}</b><em><span>{x["s"]}</span></em></span></button>' for i, x in enumerate(c['arts']))
-    aps = ''.join(f'<div class="wf-st__p wf-ad{" on" if i == 0 else ""}" data-i="{i}" role="tabpanel"><div class="wf-st__k">{ic("ps")}{x["n"]}{f'<b class="wf-ad__pl{chr(32)+"is-ok" if x.get("pc") == "ok" else ""}">{x["pl"]}</b>' if x["pl"] else ""}</div>{f'<div class="wf-ad__b">{x["h"]}</div>' if x["h"] else f'<p class="wf-ad__s">{x["s"]}</p>'}<p class="wf-ad__u"><b>Helps decide</b> {x["u"][:1].upper() + x["u"][1:]}</p></div>' for i, x in enumerate(c['arts']))
+    def kind(n):
+        l = n.lower()
+        for k, ws in (('Pull request', ('pull request', ' pr', 'pr ', 'diff', 'branch', 'patch', 'fix')), ('Report', ('report', 'summary', 'scorecard', 'assessment', 'review', 'analysis', 'brief')),
+                      ('Task', ('ticket', 'task', 'story', 'stories', 'issue', 'backlog', 'epic')), ('Record', ('record', 'log', 'evidence', 'ledger', 'register', 'history', 'trail', 'inventory', 'sbom'))):
+            if any(w in ' ' + l + ' ' for w in ws): return k
+        return 'Document'
+    aps = ''.join(f'<div class="wf-st__p wf-ad{" on" if i == 0 else ""}" data-i="{i}" role="tabpanel"><div class="wf-ad__k"><span class="wf-ad__t">{kind(x["n"])}</span><b class="wf-ad__n">{x["n"]}</b>{f'<span class="wf-ad__pl{chr(32)+"is-ok" if x.get("pc") == "ok" else ""}">{x["pl"]}</span>' if x["pl"] else ""}</div>{f'<div class="wf-ad__b">{x["h"]}</div>' if x["h"] else f'<p class="wf-ad__s">{x["s"]}</p>'}<p class="wf-ad__u"><b>Helps decide</b> {x["u"][:1].upper() + x["u"][1:]}</p></div>' for i, x in enumerate(c['arts']))
     arts = (f'<div class="wf-tn__l" role="tablist" aria-label="Artifacts">{atabs}</div>'
-            f'<div class="wf-st"><div class="wf-st__h"><span class="wf-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>Run artifacts</span></div><div class="wf-st__b">{aps}</div></div>')
+            f'<div class="wf-dk"><div class="wf-dk__b">{aps}</div></div>')
     # make it yours
     tg = lambda on=True: f'<span class="wf-tg{" on" if on else ""}"><i></i></span>'
     def row(r):
@@ -170,10 +176,10 @@ def page(c):
 <div class="wf-tune__x wf-rv" style="--d:1">{arts}</div>
 </div>
 </section>
-<section class="wf-sec wf-mid">
+<section class="wf-sec wf-mid dark">
 <div class="ps-w"><div class="wf-mid__g wf-rv">
 <div><h2 class="wf-h2">{mt}</h2><p>{mp}</p></div>
-<a class="wf-btn wf-btn--k" href="#">{mb} {ARROW}</a>
+<a class="wf-btn wf-btn--w" href="#">{mb} {ARROW}</a>
 </div></div>
 </section>
 <section class="wf-sec wf-tune dark">

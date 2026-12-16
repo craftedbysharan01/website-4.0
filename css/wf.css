@@ -668,3 +668,34 @@ body:has(.nav:not(.away)) #p-workflows .wf-bar{top:60px}
 #p-workflows .wf-mid__g .wf-btn{flex:none}
 @media (max-width:760px){#p-workflows .wf-mid__g{flex-direction:column;align-items:flex-start}#p-workflows .wf-ad__b .opt{grid-template-columns:1fr}#p-workflows .wf-ad__b{max-height:none}}
 #p-workflows .wf-ad__s{margin:10px 0 0;font:300 22px/1.3 var(--head);letter-spacing:-.02em;color:#fff}
+/* v713 (Partha): mid CTA as a dark designed card; run artifacts as white document cards on a gradient panel */
+#p-workflows .wf-mid.dark{background:#0a0a0b}
+#p-workflows .wf-mid.dark .wf-mid__g{position:relative;overflow:hidden;isolation:isolate;min-height:260px;padding:clamp(36px,4.4vw,64px);border:1px solid rgba(255,255,255,.1);border-radius:8px;background:#141416 url(../assets/home/ibg-slate-ink.jpg) center/cover no-repeat}
+#p-workflows .wf-mid.dark .wf-mid__g::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(10,10,11,.55),rgba(10,10,11,.1) 70%)}
+#p-workflows .wf-mid.dark .wf-mid__g::after{content:"";position:absolute;right:-60px;top:50%;z-index:-1;width:420px;height:420px;transform:translateY(-50%);border-radius:50%;border:1px solid rgba(255,255,255,.08);box-shadow:0 0 0 70px rgba(255,255,255,.025),0 0 0 140px rgba(255,255,255,.018)}
+#p-workflows .wf-mid.dark .wf-h2{color:#fff;font-size:clamp(28px,3vw,44px);letter-spacing:-.025em}
+#p-workflows .wf-mid.dark .wf-mid__g p{color:rgba(255,255,255,.72);font-size:17px}
+#p-workflows .wf-dk{position:relative;display:grid;border-radius:8px;overflow:hidden;padding:clamp(22px,3.2vw,48px);background:#141416 url(../assets/img/tx-workflows.jpg) center/cover no-repeat}
+#p-workflows .wf-dk__b{display:grid;align-items:center}
+#p-workflows .wf-dk .wf-st__p{grid-area:1/1}
+#p-workflows .wf-arts .wf-dk .wf-st__p.wf-ad{max-width:none;align-self:center;padding:0;border:0;background:#fff;border-radius:6px;box-shadow:0 24px 60px rgba(10,10,11,.28);color:#0a0a0b;overflow:hidden}
+#p-workflows .wf-ad__k{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:16px 22px;border-bottom:1px solid rgba(10,10,11,.08)}
+#p-workflows .wf-ad__t{font:500 11px/1 "Geist Mono",monospace;text-transform:uppercase;letter-spacing:.06em;padding:6px 8px;border-radius:4px;background:#f1f1ef;color:rgba(10,10,11,.62)}
+#p-workflows .wf-ad__n{font:500 15px/1.3 var(--body);color:#0a0a0b}
+#p-workflows .wf-dk .wf-ad__pl{margin-left:auto;font:500 12px/1 var(--body);padding:6px 9px;border:1px solid rgba(10,10,11,.12);border-radius:5px;color:rgba(10,10,11,.6);white-space:nowrap}
+#p-workflows .wf-dk .wf-ad__pl.is-ok{color:#1f7a45;border-color:rgba(31,122,69,.3);background:#eef7f1}
+#p-workflows .wf-dk .wf-ad__b,#p-workflows .wf-dk .wf-ad__s,#p-workflows .wf-dk .wf-ad__u{margin:0;padding:18px 22px}
+#p-workflows .wf-dk .wf-ad__b{color:rgba(10,10,11,.72);max-height:380px}
+#p-workflows .wf-dk .wf-ad__b h3,#p-workflows .wf-dk .wf-ad__b h4,#p-workflows .wf-dk .wf-ad__b b,#p-workflows .wf-dk .wf-ad__b strong{color:#0a0a0b}
+#p-workflows .wf-dk .wf-ad__b li{border-top-color:rgba(10,10,11,.07)}
+#p-workflows .wf-dk .wf-ad__b code{color:rgba(10,10,11,.6)}
+#p-workflows .wf-dk .wf-ad__b th{color:rgba(10,10,11,.45);border-bottom-color:rgba(10,10,11,.1)}
+#p-workflows .wf-dk .wf-ad__b td{border-bottom-color:rgba(10,10,11,.07)}
+#p-workflows .wf-dk .wf-ad__b .src,#p-workflows .wf-dk .wf-ad__b .pill{border-color:rgba(10,10,11,.12);color:rgba(10,10,11,.6)}
+#p-workflows .wf-dk .wf-ad__b .opt>div{border-color:rgba(10,10,11,.1)}
+#p-workflows .wf-dk .wf-ad__b .opt>.pk{border-color:rgba(10,10,11,.34);background:#f7f7f5}
+#p-workflows .wf-dk .wf-ad__b .nt{color:rgba(10,10,11,.5)}
+#p-workflows .wf-dk .wf-ad__s{font:300 22px/1.3 var(--head);letter-spacing:-.02em;color:#0a0a0b}
+#p-workflows .wf-dk .wf-ad__u{border-top:1px solid rgba(10,10,11,.08);background:#fafaf9;color:rgba(10,10,11,.66)}
+#p-workflows .wf-dk .wf-ad__u b{color:rgba(10,10,11,.42)}
+@media (max-width:760px){#p-workflows .wf-mid.dark .wf-mid__g::after{display:none}#p-workflows .wf-dk{padding:16px}#p-workflows .wf-ad__k{padding:14px 16px}#p-workflows .wf-dk .wf-ad__b,#p-workflows .wf-dk .wf-ad__s,#p-workflows .wf-dk .wf-ad__u{padding:14px 16px}}
