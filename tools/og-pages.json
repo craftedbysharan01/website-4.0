@@ -510,12 +510,6 @@
   "pos": "50% 50%"
  },
  {
-  "k": "workflows-triage-and-defect-resolution",
-  "label": "AI Defect Triage and Resolution Workflow",
-  "img": "assets/img/tx-workflows.jpg",
-  "pos": "50% 50%"
- },
- {
   "k": "workflows-vapt-testing-and-remediation",
   "label": "AI Penetration Test Remediation, Ready for Retest",
   "img": "assets/img/tx-workflows.jpg",

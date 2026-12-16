@@ -28,6 +28,7 @@ for _c in C:
         if '${' in _a.get('pl', ''): _a['pl'] = ''
 slug = lambda t: re.sub(r'[^a-z0-9]+', '-', t.lower().replace('optimization', 'optimisation').replace('rationalization', 'rationalisation')).strip('-')
 for c in C: DETAIL[next((w['t'] for w in W if slug(w['t']) == c['slug']), c['name'])] = f"workflows-{c['slug']}.html"
+SLUGS = {c['slug'] for c in C}
 TYPE = {'Trigger': 'trigger', 'Agent': 'agent', 'Condition': 'cond', 'Approval': 'approval', 'Action': 'action', 'Loop': 'loop'}
 TOOLS = [('Jira', 'jira'), ('GitHub', 'github'), ('Figma', 'figma'), ('AWS', 'aws'), ('Google Cloud', 'google-cloud'), ('MCP', 'mcp')]
 def tune_icon(n):
@@ -123,7 +124,7 @@ def page(c):
         w = next((w for w in W if slug(w['t']) == slug(n)), None)
         if w: w = dict(w, d=d); return card(w)
         return card({'t': n, 'd': d, 'sol': 'fe', 'solname': '', 'role': '', 'start': '', 'tools': '', 'q': n.lower(), 'chips': []})
-    rel = ''.join(relcard(r[0], r[1]) for r in c['rel'][:4])
+    rel = ''.join(relcard(r[0], r[1]) for r in [r for r in c['rel'] if slug(r[0]) in SLUGS][:4])
     mt, mp, mb = c['mid']
     body = f'''{SPRITE}
 <section class="wf-dh">
@@ -218,5 +219,5 @@ if __name__ == '__main__':
     for c in C: page(c)
     print(len(C), 'workflow pages built')
     import subprocess
-    subprocess.run(['python3', ROOT + '/tools/sync_chrome.py', 'workflows.html'] + sorted(f'workflows-{c["slug"]}.html' for c in C) + ['workflows-triage-and-defect-resolution.html'], cwd=ROOT, check=True)
+    subprocess.run(['python3', ROOT + '/tools/sync_chrome.py', 'workflows.html'] + sorted(f'workflows-{c["slug"]}.html' for c in C), cwd=ROOT, check=True)
     subprocess.run(['python3', ROOT + '/tools/build_seo.py'], cwd=ROOT, check=True)

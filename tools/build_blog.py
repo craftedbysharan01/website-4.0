@@ -168,8 +168,8 @@ secs=''
 for i,(t,ps) in enumerate(zip(OUT,BODY)):
     secs+=f'<section class="bl-s" id="s{i+1}"><h2>{t}</h2>'+''.join(SUB.get(x) or f'<p>{x}</p>' for x in ps)+'</section>'
 toc=''.join(f'<a href="#s{i+1}"{" class=\'on\'" if i==0 else ""}>{t}</a>' for i,t in enumerate(OUT))
-EXPL=[('Workflows','Regression test automation','Tests are generated or repaired for a changed component and kept aligned as the code moves beneath them.','workflows-triage-and-defect-resolution.html'),
-      ('Workflows','Triage and defect resolution','A reported defect is triaged against the live system, reproduced in the workflow sandbox, fixed under a bounded retry and proven with a regression test.','workflows-triage-and-defect-resolution.html'),
+EXPL=[('Workflows','Regression test automation','Tests are generated or repaired for a changed component and kept aligned as the code moves beneath them.','workflows-regression-test-automation.html'),
+      ('Workflows','Flaky test triage','Separates real failures from noise, repairs unstable tests or parks them with a named owner and an end date.','workflows-flaky-test-triage.html'),
       ('Solutions by job','Quality engineering','Test estates designed to be generated, migrated, repaired and pruned, with coverage mapped to risk rather than line counts.','solutions.html')]
 expl=''.join(f'<a class="bl-ex bl-rv" href="{u}" style="--d:{i}"><em>{k}</em><b>{t}</b><span>{d}</span>{ARROW}</a>' for i,(k,t,d,u) in enumerate(EXPL))
 REL=['why-every-workflow-gets-its-own-sandbox','why-the-reproduction-gate-cannot-be-configured-away','why-we-cap-retries-and-then-stop']
@@ -188,7 +188,7 @@ body=f'''<article class="bl-art">
 <div class="ps-w bl-ag">
 <aside class="bl-toc"><nav aria-label="In this article"><i aria-hidden="true" class="bl-toc__r">{"<b></b>"*48}</i><i aria-hidden="true" class="bl-toc__m"></i>{toc}</nav></aside>
 <div class="bl-body">{secs}
-<a class="bl-tail" href="workflows-triage-and-defect-resolution.html"><span class="bl-tail__t"><span class="bl-eb">Next step</span><b>See the workflow this explains</b><span>Regression test automation</span></span><span class="bl-btn bl-btn--k">Open the workflow {ARROW}</span></a>
+<a class="bl-tail" href="workflows-regression-test-automation.html"><span class="bl-tail__t"><span class="bl-eb">Next step</span><b>See the workflow this explains</b><span>Regression test automation</span></span><span class="bl-btn bl-btn--k">Open the workflow {ARROW}</span></a>
 </div>
 </div>
 </article>
