@@ -43,6 +43,11 @@ START=[('ticket','A ticket'),('event','A pipeline or system event'),('schedule',
 WITH=[('GitHub','GitHub'),('Jira','Jira'),('Figma','Figma'),('AWS','AWS'),('Google Cloud','Google Cloud'),('MCP','Other tools via MCP')]
 W=json.load(open(ROOT+'/src/workflow-library.json'))
 DETAIL={'Triage and defect resolution':'workflows-triage-and-defect-resolution.html'}
+# every workflow with content in src/workflows/content.json has its own page (tools/build_wf_pages.py)
+_sl=lambda t: re.sub(r'[^a-z0-9]+','-',t.lower().replace('optimization','optimisation').replace('rationalization','rationalisation')).strip('-')
+for _c in json.load(open(ROOT+'/src/workflows/content.json')):
+    for _w in W:
+        if _sl(_w['t'])==_c['slug']: DETAIL[_w['t']]='workflows-'+_c['slug']+'.html'
 
 def esc(s): return s.replace('&','&amp;').replace('"','&quot;')
 def tile(w):

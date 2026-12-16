@@ -636,3 +636,35 @@ body:has(.nav:not(.away)) #p-workflows .wf-bar{top:60px}
 #p-workflows .wf-tn>i{color:rgba(255,255,255,.5)}
 #p-workflows .wf-tn[aria-selected=true]>i{color:#fff}
 #p-workflows .wf-tn>i{margin-top:2px}
+/* v711 workflow template pages: run artifacts viewer, mid CTA band, muted settings value */
+#p-workflows .wf-arts .wf-st__p.wf-ad{max-width:620px;align-self:start;padding:22px 24px}
+#p-workflows .wf-ad .wf-st__k{justify-content:flex-start}
+#p-workflows .wf-ad__pl{margin-left:auto;font:500 12px/1 var(--body);padding:6px 9px;border:1px solid rgba(255,255,255,.14);border-radius:6px;color:rgba(255,255,255,.62);white-space:nowrap}
+#p-workflows .wf-ad__pl.is-ok{color:#7fd3a0;border-color:rgba(127,211,160,.35)}
+#p-workflows .wf-ad__b{font:400 14px/1.55 var(--body);color:rgba(255,255,255,.72);max-height:420px;overflow:auto;scrollbar-width:thin}
+#p-workflows .wf-ad__b h3,#p-workflows .wf-ad__b h4{margin:18px 0 8px;font:500 14px/1.3 var(--body);color:#fff;letter-spacing:0}
+#p-workflows .wf-ad__b h3:first-child{margin-top:6px}
+#p-workflows .wf-ad__b p{margin:8px 0}
+#p-workflows .wf-ad__b ul,#p-workflows .wf-ad__b ol{margin:0;padding:0;list-style:none}
+#p-workflows .wf-ad__b li{padding:8px 0;border-top:1px solid rgba(255,255,255,.07)}
+#p-workflows .wf-ad__b li:first-child{border-top:0}
+#p-workflows .wf-ad__b b,#p-workflows .wf-ad__b strong{color:#fff;font-weight:500}
+#p-workflows .wf-ad__b code{font:400 12px/1.4 "Geist Mono",monospace;color:rgba(255,255,255,.62)}
+#p-workflows .wf-ad__b table{width:100%;border-collapse:collapse;font-size:13px}
+#p-workflows .wf-ad__b th{text-align:left;font:500 11px/1.2 "Geist Mono",monospace;text-transform:uppercase;letter-spacing:.04em;color:rgba(255,255,255,.45);padding:8px 10px 8px 0;border-bottom:1px solid rgba(255,255,255,.1)}
+#p-workflows .wf-ad__b td{padding:9px 10px 9px 0;border-bottom:1px solid rgba(255,255,255,.07);vertical-align:top}
+#p-workflows .wf-ad__b .src,#p-workflows .wf-ad__b .pill{display:inline-block;margin-left:6px;padding:2px 7px;border:1px solid rgba(255,255,255,.14);border-radius:5px;font:500 11px/1.4 var(--body);color:rgba(255,255,255,.6)}
+#p-workflows .wf-ad__b .opt{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0}
+#p-workflows .wf-ad__b .opt>div{padding:12px;border:1px solid rgba(255,255,255,.1);border-radius:6px}
+#p-workflows .wf-ad__b .opt>.pk{border-color:rgba(255,255,255,.34);background:rgba(255,255,255,.04)}
+#p-workflows .wf-ad__b .nt{color:rgba(255,255,255,.5);font-size:13px}
+#p-workflows .wf-ad__u{margin:16px 0 0;padding-top:14px;border-top:1px solid rgba(255,255,255,.08);font:400 13.5px/1.5 var(--body);color:rgba(255,255,255,.62)}
+#p-workflows .wf-ad__u b{display:block;margin-bottom:4px;font:500 11px/1 "Geist Mono",monospace;text-transform:uppercase;letter-spacing:.06em;color:rgba(255,255,255,.4)}
+#p-workflows .wf-st__pl--m{color:rgba(255,255,255,.5);border-style:dashed}
+#p-workflows .wf-mid{padding-top:clamp(56px,6vw,88px);padding-bottom:clamp(56px,6vw,88px)}
+#p-workflows .wf-mid__g{display:flex;align-items:center;justify-content:space-between;gap:32px;padding:clamp(28px,3vw,44px);border:1px solid rgba(10,10,11,.1);border-radius:6px}
+#p-workflows .wf-mid__g .wf-h2{margin:0;font-size:clamp(24px,2.4vw,34px)}
+#p-workflows .wf-mid__g p{margin:10px 0 0;max-width:620px;font:400 16px/1.5 var(--body);color:rgba(10,10,11,.62)}
+#p-workflows .wf-mid__g .wf-btn{flex:none}
+@media (max-width:760px){#p-workflows .wf-mid__g{flex-direction:column;align-items:flex-start}#p-workflows .wf-ad__b .opt{grid-template-columns:1fr}#p-workflows .wf-ad__b{max-height:none}}
+#p-workflows .wf-ad__s{margin:10px 0 0;font:300 22px/1.3 var(--head);letter-spacing:-.02em;color:#fff}
