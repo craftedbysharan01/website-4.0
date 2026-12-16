@@ -678,26 +678,14 @@ body:has(.nav:not(.away)) #p-workflows .wf-bar{top:60px}
 #p-workflows .wf-dk{position:relative;display:grid;border-radius:8px;overflow:hidden;padding:clamp(22px,3.2vw,48px);background:#141416 url(../assets/img/tx-workflows.jpg) center/cover no-repeat}
 #p-workflows .wf-dk__b{display:grid;align-items:center}
 #p-workflows .wf-dk .wf-st__p{grid-area:1/1}
-#p-workflows .wf-arts .wf-dk .wf-st__p.wf-ad{max-width:none;align-self:center;padding:0;border:0;background:#fff;border-radius:6px;box-shadow:0 24px 60px rgba(10,10,11,.28);color:#0a0a0b;overflow:hidden}
-#p-workflows .wf-ad__k{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:16px 22px;border-bottom:1px solid rgba(10,10,11,.08)}
-#p-workflows .wf-ad__t{font:500 11px/1 "Geist Mono",monospace;text-transform:uppercase;letter-spacing:.06em;padding:6px 8px;border-radius:4px;background:#f1f1ef;color:rgba(10,10,11,.62)}
-#p-workflows .wf-ad__n{font:500 15px/1.3 var(--body);color:#0a0a0b}
-#p-workflows .wf-dk .wf-ad__pl{margin-left:auto;font:500 12px/1 var(--body);padding:6px 9px;border:1px solid rgba(10,10,11,.12);border-radius:5px;color:rgba(10,10,11,.6);white-space:nowrap}
-#p-workflows .wf-dk .wf-ad__pl.is-ok{color:#1f7a45;border-color:rgba(31,122,69,.3);background:#eef7f1}
+#p-workflows .wf-arts .wf-dk .wf-st__p.wf-ad{max-width:none;align-self:center;padding:0;border:1px solid rgba(255,255,255,.12);background:rgba(16,16,18,.92);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-radius:6px;box-shadow:0 24px 60px rgba(0,0,0,.4);color:#fff;overflow:hidden}
+#p-workflows .wf-ad__k{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:16px 22px;border-bottom:1px solid rgba(255,255,255,.08)}
+#p-workflows .wf-ad__t{font:500 11px/1 "Geist Mono",monospace;text-transform:uppercase;letter-spacing:.06em;padding:6px 8px;border-radius:4px;background:rgba(255,255,255,.08);color:rgba(255,255,255,.62)}
+#p-workflows .wf-ad__n{font:500 15px/1.3 var(--body);color:#fff}
+#p-workflows .wf-dk .wf-ad__pl{margin-left:auto}
 #p-workflows .wf-dk .wf-ad__b,#p-workflows .wf-dk .wf-ad__s,#p-workflows .wf-dk .wf-ad__u{margin:0;padding:18px 22px}
-#p-workflows .wf-dk .wf-ad__b{color:rgba(10,10,11,.72);max-height:380px}
-#p-workflows .wf-dk .wf-ad__b h3,#p-workflows .wf-dk .wf-ad__b h4,#p-workflows .wf-dk .wf-ad__b b,#p-workflows .wf-dk .wf-ad__b strong{color:#0a0a0b}
-#p-workflows .wf-dk .wf-ad__b li{border-top-color:rgba(10,10,11,.07)}
-#p-workflows .wf-dk .wf-ad__b code{color:rgba(10,10,11,.6)}
-#p-workflows .wf-dk .wf-ad__b th{color:rgba(10,10,11,.45);border-bottom-color:rgba(10,10,11,.1)}
-#p-workflows .wf-dk .wf-ad__b td{border-bottom-color:rgba(10,10,11,.07)}
-#p-workflows .wf-dk .wf-ad__b .src,#p-workflows .wf-dk .wf-ad__b .pill{border-color:rgba(10,10,11,.12);color:rgba(10,10,11,.6)}
-#p-workflows .wf-dk .wf-ad__b .opt>div{border-color:rgba(10,10,11,.1)}
-#p-workflows .wf-dk .wf-ad__b .opt>.pk{border-color:rgba(10,10,11,.34);background:#f7f7f5}
-#p-workflows .wf-dk .wf-ad__b .nt{color:rgba(10,10,11,.5)}
-#p-workflows .wf-dk .wf-ad__s{font:300 22px/1.3 var(--head);letter-spacing:-.02em;color:#0a0a0b}
-#p-workflows .wf-dk .wf-ad__u{border-top:1px solid rgba(10,10,11,.08);background:#fafaf9;color:rgba(10,10,11,.66)}
-#p-workflows .wf-dk .wf-ad__u b{color:rgba(10,10,11,.42)}
+#p-workflows .wf-dk .wf-ad__b{max-height:380px}
+#p-workflows .wf-dk .wf-ad__u{border-top:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.03)}
 @media (max-width:760px){#p-workflows .wf-mid.dark .wf-mid__g::after{display:none}#p-workflows .wf-dk{padding:16px}#p-workflows .wf-ad__k{padding:14px 16px}#p-workflows .wf-dk .wf-ad__b,#p-workflows .wf-dk .wf-ad__s,#p-workflows .wf-dk .wf-ad__u{padding:14px 16px}}
 /* v714 (Partha): hero infographic from the content, restyled in site theme */
 #p-workflows .wf-hx{margin:0;background:#fff;border:1px solid var(--hair);border-radius:8px;--ink:#0a0a0b;--mut:rgba(10,10,11,.6);--soft:rgba(10,10,11,.5);--line:rgba(10,10,11,.09);--bg2:#f7f7f5;--ok:#1f7a45;--warn:#9a4b00;padding:0;overflow:hidden;color:var(--ink);font:400 15px/1.45 var(--body);box-shadow:0 30px 70px rgba(10,10,11,.12)}
