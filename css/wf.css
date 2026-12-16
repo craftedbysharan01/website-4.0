@@ -909,3 +909,30 @@ body:has(.nav:not(.away)) #p-workflows .wf-bar{top:60px}
 #p-workflows .wfh-phs{gap:16px;padding:5px}
 #p-workflows .wfh-ph p{margin-top:12px}
 @media (max-width:560px){#p-workflows .wfh-phs{gap:12px}#p-workflows .wfh-ph__s{border-radius:18px;padding:20px 7px 7px}}
+/* v719 (Partha): no full-black fills in hero infographics; calm slate instead */
+#p-workflows .wfh{--acc:#5b6b82;--acc2:#a9b4c4;--accl:#e8edf3}
+#p-workflows .wfh-f-ink,#p-workflows .wfh-c-ink,#p-workflows .wfh-gt s.wfh-c-ink,#p-workflows .wfh-ln__r s.wfh-c-ink{background:var(--acc);color:#fff}
+#p-workflows .wfh-gt s.wfh-c-mut{background:var(--acc2)}
+#p-workflows .wfh-lg i.wfh-c-ink{background:var(--acc)}
+#p-workflows .wfh-dots i.wfh-c-ink{background:var(--acc)}
+#p-workflows .wfh-chip.wfh-ink{background:var(--accl);color:#3d4a5c}
+#p-workflows .wfh-steps li::before{background:var(--acc)}
+#p-workflows .wfh-steps li>i{background:var(--acc)}
+#p-workflows .wfh-steps li.wfh-s-next>i{background:#fff;box-shadow:inset 0 0 0 2px var(--acc),0 0 0 3px #fff}
+#p-workflows .wfh-fl em{background:var(--accl);color:#3d4a5c}
+#p-workflows .wfh-ph__s>span{background:var(--accl);color:#2f3b4c}
+#p-workflows .wfh-chain li::after{background:var(--acc)}
+#p-workflows .wfh-chart .wfh-l2{stroke:var(--acc)}
+#p-workflows .wfh-gt u{background:#3d4a5c}
+#p-workflows .wfh-lg .wfh-goal{background:#3d4a5c}
+#p-workflows .wfh-code{background:#f3f5f8;color:#2f3b4c;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+#p-workflows .wfh-sg{display:grid;gap:5px}
+#p-workflows .wfh-sg__h{display:flex;justify-content:space-between;margin-bottom:4px;font-size:13px}
+#p-workflows .wfh-sg__h b{font-weight:500}#p-workflows .wfh-sg__h em{font-style:normal;color:var(--mut)}
+#p-workflows .wfh-sg__r{display:grid;grid-template-columns:76px minmax(0,1fr);align-items:center;gap:8px;font-size:11.5px;color:var(--mut)}
+#p-workflows .wfh-sg__r>i{position:relative;height:10px;border-radius:2px;background:#f4f5f7}
+#p-workflows .wfh-sg__r s{position:absolute;top:0;bottom:0;border-radius:2px}
+#p-workflows .wfh-sg__r s.wfh-c-ink{background:var(--acc)}#p-workflows .wfh-sg__r s.wfh-c-mut{background:var(--acc2)}
+#p-workflows .wfh-split .wfh-sg{padding-right:14px}#p-workflows .wfh-split>div+div .wfh-sg{padding:0 0 0 14px}
+#p-workflows .wfh-lg i.wfh-c-mut{background:var(--acc2)}
+@media (prefers-reduced-motion:no-preference){#p-workflows .wfh-sg__r s{animation:wfhGrow .8s cubic-bezier(.2,.7,.2,1) both .4s;transform-origin:left}}

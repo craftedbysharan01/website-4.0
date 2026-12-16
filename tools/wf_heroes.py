@@ -218,10 +218,14 @@ def gantt(label, total, segs, scale):
     s = ''.join(f'<s class="wfh-c-{t}" style="left:{a / scale * 100:.1f}%;width:{(b - a) / scale * 100:.1f}%" title="{E(n)}"></s>' for a, b, n, t in segs)
     return f'<div class="wfh-gt"><div><b>{E(label)}</b><em>{E(total)}</em></div><i>{s}</i></div>'
 
+def stagegantt(label, total, segs, scale):
+    rows_ = ''.join(f'<div class="wfh-sg__r" style="--i:{i}"><span>{E(n)}</span><i><s class="wfh-c-{t}" style="left:{a / scale * 100:.1f}%;width:{max(.8, (b - a) / scale * 100):.1f}%"></s></i></div>' for i, (a, b, n, t) in enumerate(segs))
+    return f'<div class="wfh-sg"><div class="wfh-sg__h"><b>{E(label)}</b><em>{E(total)}</em></div>{rows_}</div>'
+
 H['pipeline-optimisation'] = win('checkout-web · CI on every pull request', '40 of 40 still caught', 'ok',
-    pad(gantt('Before', '31 min', [(0, 2, 'Setup', 'ink'), (2, 5, 'Type check', 'ink'), (5, 6.5, 'Lint', 'mut'), (6.5, 14, 'Unit tests', 'ink'), (14, 17, 'Security scan', 'mut'), (17, 23, 'Build', 'ink'), (23, 31, 'End-to-end tests', 'ink')], 31) +
-        gantt('After', '10 min', [(0, 0.6, 'Setup', 'ink'), (0.6, 3, 'Type check', 'mut'), (0.6, 2, 'Lint', 'mut'), (0.6, 8, 'Unit tests', 'ink'), (0.6, 3.5, 'Security scan', 'mut'), (0.6, 2.4, 'Build', 'mut'), (2.4, 10, 'End-to-end, split in two', 'ink')], 31) +
-        '<div class="wfh-lg"><span><i class="wfh-c-ink"></i>Sets the wait</span><span><i class="wfh-c-mut"></i>Runs alongside</span></div>') +
+    pad(split(stagegantt('Before', '31 min', [(0, 2, 'Setup', 'ink'), (2, 5, 'Type check', 'ink'), (5, 6.5, 'Lint', 'ink'), (6.5, 14, 'Unit tests', 'ink'), (14, 17, 'Security scan', 'ink'), (17, 23, 'Build', 'ink'), (23, 31, 'End-to-end', 'ink')], 31),
+              stagegantt('After', '10 min', [(0, 0.6, 'Setup', 'ink'), (0.6, 3, 'Type check', 'mut'), (0.6, 2, 'Lint', 'mut'), (0.6, 8, 'Unit tests', 'mut'), (0.6, 3.5, 'Security scan', 'mut'), (0.6, 2.4, 'Build', 'ink'), (2.4, 6.2, 'End-to-end 1', 'ink'), (6.2, 10, 'End-to-end 2', 'ink')], 31)) +
+        '<div class="wfh-lg"><span><i class="wfh-c-ink"></i>Sets the wait</span><span><i class="wfh-c-mut"></i>Runs alongside, doesn’t add to the wait</span></div>') +
     stats([('31 → 10 min', 'wait on every pull request', 'ok'), ('40 of 40', 'known bugs still caught', 'ink')]))
 
 H['automated-production-support'] = win('Support ticket', 'Solved in 26 minutes', 'ok',
