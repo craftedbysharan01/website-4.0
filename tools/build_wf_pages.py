@@ -142,9 +142,9 @@ def page(c):
 <p class="wf-lede">{c['lede']}</p>
 <div class="wf-dh__c"><a class="wf-btn wf-btn--k" href="#">Start free {ARROW}</a><a class="wf-btn wf-btn--o" href="#run">Walk through a run</a></div>
 </div>
-<figure class="wf-runc">
-<div class="wf-runc__h"><span class="wf-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>{head_icon}Run · {c['ticket']} · {c['name']}</span><b>{c['ends'][0][0]}</b></div>
-<ol>{runrows}</ol>
+<figure class="wf-hx"><style>{c['hero']['css']}</style>
+<div class="wf-hx__d"><span class="wf-dots" aria-hidden="true"><i></i><i></i><i></i></span></div>
+{c['hero']['html'].replace('<table class="','<table class="hx-t ').replace('<table>','<table class="hx-t">')}
 </figure>
 </div>
 </section>
