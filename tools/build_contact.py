@@ -59,7 +59,7 @@ body=f'''
 {fld('cf-co','Company Name','company','text','organization',True)}
 {fld('cf-ms','How can we help?','message','area','',True)}
 </div>
-<p class="ct-ok">By submitting this, I confirm that I have read and understood the <a href="#">Privacy Policy</a></p>
+<p class="ct-ok">By submitting this, I confirm that I have read and understood the <a href="privacy.html">Privacy Policy</a></p>
 <button class="ct-sub" type="submit">Submit {ARROW}</button>
 </form>
 </div>
