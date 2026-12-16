@@ -3345,3 +3345,6 @@ footer .fsoc a{display:inline-grid;place-items:center;width:34px;height:34px;bor
 footer .fsoc a:hover{color:#fff;background:rgba(255,255,255,.08)}
 footer .fsoc svg{width:16px;height:16px}
 @media(max-width:760px){footer .legal{flex-direction:column!important;align-items:flex-start!important;gap:14px!important}}
+/* v706 (Partha): social icons sit on the left, right after the copyright; legal links stay right */
+footer .legal>span{margin-right:8px}
+footer .legal .fsoc{margin-right:auto}
