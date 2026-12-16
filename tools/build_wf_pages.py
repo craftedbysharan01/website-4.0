@@ -4,6 +4,7 @@ Copy comes from src/workflows/content.json (taken verbatim from Partha's workflo
 LXmbRs1mLeC87CCncCW9zj; its design, notes, SEO notes and hero visuals are NOT used).
 Layout = our approved workflow template page (workflows-triage-and-defect-resolution.html, css/wf.css, js/wf.js).
 Run after tools/build_workflows.py, then tools/build_seo.py."""
+import sys as _s; _s.path.insert(0, __import__("os").path.dirname(__file__)); from wf_heroes import H as HERO
 import re, json, os, html as H
 from bs4 import BeautifulSoup as BS
 ROOT = __file__.rsplit('/tools/', 1)[0]
@@ -142,10 +143,7 @@ def page(c):
 <p class="wf-lede">{c['lede']}</p>
 <div class="wf-dh__c"><a class="wf-btn wf-btn--k" href="#">Start free {ARROW}</a><a class="wf-btn wf-btn--o" href="#run">Walk through a run</a></div>
 </div>
-<figure class="wf-hx"><style>{c['hero']['css']}</style>
-<div class="wf-hx__d"><span class="wf-dots" aria-hidden="true"><i></i><i></i><i></i></span></div>
-{c['hero']['html'].replace('<table class="','<table class="hx-t ').replace('<table>','<table class="hx-t">')}
-</figure>
+<figure class="wf-hx">{HERO[c['slug']]}</figure>
 </div>
 </section>
 <section class="wf-def">
