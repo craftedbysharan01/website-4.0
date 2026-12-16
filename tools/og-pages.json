@@ -1,0 +1,350 @@
+[
+ {
+  "k": "blog-why-a-test-that-passes-twice-is-discarded",
+  "label": "Why a test that passes before and after is discarded",
+  "img": "assets/blog/cv-governance-and-trust.jpg",
+  "pos": "25% 100%"
+ },
+ {
+  "k": "blog",
+  "label": "Blog",
+  "img": "assets/blog/cv-why-we-build-it-this-way.jpg",
+  "pos": "50% 50%"
+ },
+ {
+  "k": "changelog",
+  "label": "Changelog",
+  "img": "assets/blog/cv-evidence-and-quality.jpg",
+  "pos": "50% 50%"
+ },
+ {
+  "k": "compare-claude-code",
+  "label": "Revolte vs Claude Code",
+  "img": "assets/img/tx-compare.jpg",
+  "pos": "50% 50%"
+ },
+ {
+  "k": "compare-copilot",
+  "label": "Revolte vs GitHub Copilot",
+  "img": "assets/img/tx-compare.jpg",
+  "pos": "50% 50%"
+ },
+ {
+  "k": "compare-devin",
+  "label": "Revolte vs Devin",
+  "img": "assets/img/tx-compare.jpg",
+  "pos": "50% 50%"
+ },
+ {
+  "k": "compare-factory",
+  "label": "Revolte vs Factory",
+  "img": "assets/img/tx-compare.jpg",
+  "pos": "50% 50%"
+ },
+ {
+  "k": "compare-ona",
+  "label": "Revolte vs Ona (Gitpod)",
+  "img": "assets/img/tx-compare.jpg",
+  "pos": "50% 50%"
+ },
+ {
+  "k": "compare-port",
+  "label": "Revolte vs Port",
+  "img": "assets/img/tx-compare.jpg",
+  "pos": "50% 50%"
+ },
+ {
+  "k": "compare",
+  "label": "Compare Revolte",
+  "img": "assets/img/tx-compare.jpg",
+  "pos": "50% 50%"
+ },
+ {
+  "k": "contact",
+  "label": "Contact",
+  "img": "assets/img/tx-contact.jpg",
+  "pos": "50% 50%"
+ },
+ {
+  "k": "context-studio",
+  "label": "Context Studio",
+  "img": "assets/img/tx-context-studio.jpg",
+  "pos": "50% 50%"
+ },
+ {
+  "k": "cookies",
+  "label": "Cookie policy",
+  "img": "assets/blog/cv-agentic-sdlc.jpg",
+  "pos": "40% 60%"
+ },
+ {
+  "k": "delivery-intelligence",
+  "label": "Delivery Intelligence",
+  "img": "assets/img/tx-delivery-intelligence.jpg",
+  "pos": "50% 50%"
+ },
+ {
+  "k": "glossary-agent-governance",
+  "label": "What is agent governance?",
+  "img": "assets/blog/cv-agentic-sdlc.jpg",
+  "pos": "50% 40%"
+ },
+ {
+  "k": "glossary-agentic-sdlc",
+  "label": "What is the agentic SDLC?",
+  "img": "assets/blog/cv-agentic-sdlc.jpg",
+  "pos": "50% 40%"
+ },
+ {
+  "k": "glossary-ai-engineering-workflows",
+  "label": "What is an AI engineering workflow?",
+  "img": "assets/blog/cv-agentic-sdlc.jpg",
+  "pos": "50% 40%"
+ },
+ {
+  "k": "glossary-ai-sdlc",
+  "label": "What is AI SDLC?",
+  "img": "assets/blog/cv-agentic-sdlc.jpg",
+  "pos": "50% 40%"
+ },
+ {
+  "k": "glossary-ai-software-factory",
+  "label": "What is an AI software factory?",
+  "img": "assets/blog/cv-agentic-sdlc.jpg",
+  "pos": "50% 40%"
+ },
+ {
+  "k": "glossary-context-engineering",
+  "label": "What is context engineering?",
+  "img": "assets/blog/cv-agentic-sdlc.jpg",
+  "pos": "50% 40%"
+ },
+ {
+  "k": "glossary-long-running-agents",
+  "label": "What is a long-running agent?",
+  "img": "assets/blog/cv-agentic-sdlc.jpg",
+  "pos": "50% 40%"
+ },
+ {
+  "k": "glossary",
+  "label": "AI SDLC Glossary",
+  "img": "assets/blog/cv-agentic-sdlc.jpg",
+  "pos": "50% 40%"
+ },
+ {
+  "k": "governance",
+  "label": "Governance",
+  "img": "assets/img/tx-governance.jpg",
+  "pos": "50% 50%"
+ },
+ {
+  "k": "harness",
+  "label": "Revolte Harness",
+  "img": "assets/img/tx-harness.jpg",
+  "pos": "50% 50%"
+ },
+ {
+  "k": "idp",
+  "label": "IDP and Platform",
+  "img": "assets/img/tx-idp.jpg",
+  "pos": "50% 50%"
+ },
+ {
+  "k": "index",
+  "label": "The AI SDLC platform",
+  "img": "assets/img/tx-delivery-intelligence.jpg",
+  "pos": "50% 50%"
+ },
+ {
+  "k": "integrations-aws",
+  "label": "Revolte on AWS",
+  "img": "assets/dw/ig-aws.jpg",
+  "pos": "50% 50%"
+ },
+ {
+  "k": "integrations-figma",
+  "label": "Revolte for Figma",
+  "img": "assets/dw/ig-figma.jpg",
+  "pos": "50% 50%"
+ },
+ {
+  "k": "integrations-github",
+  "label": "Revolte for GitHub",
+  "img": "assets/dw/ig-github.jpg",
+  "pos": "50% 50%"
+ },
+ {
+  "k": "integrations-google-cloud",
+  "label": "Revolte on Google Cloud",
+  "img": "assets/dw/ig-google-cloud.jpg",
+  "pos": "50% 50%"
+ },
+ {
+  "k": "integrations-jira",
+  "label": "Revolte for Jira",
+  "img": "assets/dw/ig-jira.jpg",
+  "pos": "50% 50%"
+ },
+ {
+  "k": "integrations-mcp",
+  "label": "MCP integrations",
+  "img": "assets/dw/ig-mcp.jpg",
+  "pos": "50% 50%"
+ },
+ {
+  "k": "integrations",
+  "label": "Integrations",
+  "img": "assets/img/tx-integrations.jpg",
+  "pos": "50% 50%"
+ },
+ {
+  "k": "platform",
+  "label": "The AI SDLC platform for engineering teams",
+  "img": "assets/img/tx-platform.jpg",
+  "pos": "50% 50%"
+ },
+ {
+  "k": "pricing",
+  "label": "Pricing",
+  "img": "assets/img/tx-context-studio.jpg",
+  "pos": "50% 50%"
+ },
+ {
+  "k": "privacy",
+  "label": "Privacy policy",
+  "img": "assets/blog/cv-evidence-and-quality.jpg",
+  "pos": "60% 30%"
+ },
+ {
+  "k": "roles-architects",
+  "label": "Revolte for Architects",
+  "img": "assets/img/tx-why-revolte.jpg",
+  "pos": "50% 50%"
+ },
+ {
+  "k": "roles-data-engineers",
+  "label": "Revolte for Data Engineers",
+  "img": "assets/img/tx-why-revolte.jpg",
+  "pos": "50% 50%"
+ },
+ {
+  "k": "roles-platform-engineers",
+  "label": "Revolte for Platform Engineers",
+  "img": "assets/img/tx-why-revolte.jpg",
+  "pos": "50% 50%"
+ },
+ {
+  "k": "roles-qa",
+  "label": "Revolte for QA and Test Leads",
+  "img": "assets/img/tx-why-revolte.jpg",
+  "pos": "50% 50%"
+ },
+ {
+  "k": "roles-sre",
+  "label": "Revolte for SREs",
+  "img": "assets/img/tx-why-revolte.jpg",
+  "pos": "50% 50%"
+ },
+ {
+  "k": "solutions-fleet-operations",
+  "label": "Fleet-wide Vulnerability Patching, SBOM and Cloud Cost",
+  "img": "assets/img/tx-solutions.jpg",
+  "pos": "50% 50%"
+ },
+ {
+  "k": "solutions-forward-engineering",
+  "label": "AI Feature Development and Defect Resolution",
+  "img": "assets/img/tx-solutions.jpg",
+  "pos": "50% 50%"
+ },
+ {
+  "k": "solutions-modernisation-and-migration",
+  "label": "AI Legacy Modernisation and Code Migration",
+  "img": "assets/img/tx-solutions.jpg",
+  "pos": "50% 50%"
+ },
+ {
+  "k": "solutions-non-functional-assurance",
+  "label": "AI Security Remediation, Performance and Compliance",
+  "img": "assets/img/tx-solutions.jpg",
+  "pos": "50% 50%"
+ },
+ {
+  "k": "solutions-one-off-assessments",
+  "label": "AI Code and Cloud Assessments",
+  "img": "assets/img/tx-solutions.jpg",
+  "pos": "50% 50%"
+ },
+ {
+  "k": "solutions-plan-and-specify",
+  "label": "AI for Requirements and Solution Design",
+  "img": "assets/img/tx-solutions.jpg",
+  "pos": "50% 50%"
+ },
+ {
+  "k": "solutions-quality-engineering",
+  "label": "AI Test Automation and Quality Engineering",
+  "img": "assets/img/tx-solutions.jpg",
+  "pos": "50% 50%"
+ },
+ {
+  "k": "solutions-run-and-operate",
+  "label": "AI Incident Management and Production Support",
+  "img": "assets/img/tx-solutions.jpg",
+  "pos": "50% 50%"
+ },
+ {
+  "k": "solutions",
+  "label": "AI SDLC Solutions",
+  "img": "assets/img/tx-solutions.jpg",
+  "pos": "50% 50%"
+ },
+ {
+  "k": "terms",
+  "label": "Terms and conditions",
+  "img": "assets/blog/cv-governance-and-trust.jpg",
+  "pos": "30% 60%"
+ },
+ {
+  "k": "why-revolte-developers",
+  "label": "Revolte for Developers",
+  "img": "assets/img/tx-why-revolte.jpg",
+  "pos": "50% 50%"
+ },
+ {
+  "k": "why-revolte-security",
+  "label": "Revolte for Security Leaders",
+  "img": "assets/img/tx-why-revolte.jpg",
+  "pos": "50% 50%"
+ },
+ {
+  "k": "why-revolte-startups",
+  "label": "Revolte for Startups",
+  "img": "assets/img/tx-why-revolte.jpg",
+  "pos": "50% 50%"
+ },
+ {
+  "k": "why-revolte",
+  "label": "Revolte for Enterprises",
+  "img": "assets/img/tx-why-revolte.jpg",
+  "pos": "50% 50%"
+ },
+ {
+  "k": "workflows-and-agents",
+  "label": "AI Workflows and Agents",
+  "img": "assets/img/tx-workflows-and-agents.jpg",
+  "pos": "50% 50%"
+ },
+ {
+  "k": "workflows-triage-and-defect-resolution",
+  "label": "AI Defect Triage and Resolution Workflow",
+  "img": "assets/img/tx-workflows.jpg",
+  "pos": "50% 50%"
+ },
+ {
+  "k": "workflows",
+  "label": "AI Engineering Workflow Library",
+  "img": "assets/img/tx-workflows.jpg",
+  "pos": "50% 50%"
+ }
+]
