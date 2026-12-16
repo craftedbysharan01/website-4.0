@@ -699,3 +699,4 @@ body:has(.nav:not(.away)) #p-workflows .wf-bar{top:60px}
 #p-workflows .wf-hx table{margin:0}
 #p-workflows .wf-hx b,#p-workflows .wf-hx strong{font-weight:500}
 #p-workflows .wf-hx table.hx-t{width:100%}
+#p-workflows .wf-dh__bg{opacity:.5}
