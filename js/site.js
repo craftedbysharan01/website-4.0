@@ -16,7 +16,7 @@ function onS(){var y=scrollY;nav.classList.toggle('scrolled',y>24);
 onS();addEventListener('scroll',onS,{passive:true});
 
 /* FAQ: one answer open at a time */
-$$('.q').forEach(function(q){var b=q.querySelector('button'),a=q.querySelector('.a');
+$$('.q').forEach(function(q){var b=q.querySelector('button'),a=q.querySelector('.a');if(!b||!a)return;
   var id='qa'+Math.random().toString(36).slice(2,8);a.id=id;b.setAttribute('aria-controls',id);
   b.addEventListener('click',function(){var open=!q.classList.contains('open');
     $$('.q.open',q.parentNode).forEach(function(o){if(o!==q)toggle(o,false)});toggle(q,open)})});

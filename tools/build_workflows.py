@@ -42,7 +42,12 @@ ROLE=[('dev','Developers'),('qe','QA and test'),('sre','SRE and support'),('plat
 START=[('ticket','A ticket'),('event','A pipeline or system event'),('schedule','A schedule'),('manual','Started by a person')]
 WITH=[('GitHub','GitHub'),('Jira','Jira'),('Figma','Figma'),('AWS','AWS'),('Google Cloud','Google Cloud'),('MCP','Other tools via MCP')]
 W=json.load(open(ROOT+'/src/workflow-library.json'))
-DETAIL={'Triage and defect resolution':'workflows-triage-and-defect-resolution.html'}
+# every workflow with content in src/workflows/content.json has its own page (tools/build_wf_pages.py)
+_sl=lambda t: re.sub(r'[^a-z0-9]+','-',t.lower().replace('optimization','optimisation').replace('rationalization','rationalisation')).strip('-')
+# Partha (Dec 16): the library shows ONLY the templates in content.json, under their names there
+_CN={_c['slug']:_c['name'] for _c in json.load(open(ROOT+'/src/workflows/content.json'))}
+W=[dict(_w,t=_CN[_sl(_w['t'])]) for _w in W if _sl(_w['t']) in _CN]
+DETAIL={_w['t']:'workflows-'+_sl(_w['t'])+'.html' for _w in W}
 
 def esc(s): return s.replace('&','&amp;').replace('"','&quot;')
 def tile(w):
@@ -59,7 +64,7 @@ def shelf():
 def card(w):
     # homepage "Start from a workflow template" card (.tcard.tpx): icon tile, title, description, round tool logos
     tools=''.join(f'<b title="{c}">{lg(TOOL[c])}<span class="wf-sr">{c}</span></b>' for c in w['chips'])
-    href=DETAIL.get(w["t"],"workflows-triage-and-defect-resolution.html")  # every card opens the workflow template page until each workflow has its own
+    href=DETAIL.get(w["t"])  # every card opens the workflow template page until each workflow has its own
     data=f'data-sol="{w["sol"]}" data-role="{w["role"]}" data-start="{w["start"]}" data-tools="{w["tools"]}" data-q="{esc(w["q"])}"'
     go=f'<span class="wf-tc__go" aria-hidden="true">{ic("ne")}</span>' if href else ''
     inner=(f'<div class="wf-tc__h"><span class="wf-tc__i" title="{w["solname"]}">{ic(w["sol"])}</span>{go}</div>'
@@ -78,6 +83,12 @@ def opts(o,a): return f'<option value="">{a}</option>'+''.join(f'<option value="
 def sel(i,label,o,a): return f'<label class="wf-sel"><span class="wf-sr">{label}</span><select aria-label="{label}" id="{i}">{opts(o,a)}</select>{ic("chev","wf-sel__c")}</label>'
 
 doc=BS(open(ROOT+'/src/wf-base/workflows.html').read(),'html.parser')
+for _sc in doc.find_all('script',type='application/ld+json'):
+    _j=json.loads(_sc.string)
+    for _g in _j.get('@graph',[]):
+        if _g.get('@type')=='ItemList':
+            _g['itemListElement']=[{'@type':'ListItem','position':i+1,'name':w['t'],'url':'https://revolte.ai/workflows/'+_sl(w['t'])} for i,w in enumerate(W)]
+    _sc.string=json.dumps(_j,ensure_ascii=False)
 main=doc.find('main');main['id']='p-workflows';main['class']=['pg','ax','ps5','wf']
 for l in doc.find_all('link',href='css/parts-workflows.css'): l.decompose()
 rv=doc.find('link',href='css/rv.css')
@@ -156,7 +167,7 @@ body=f'''{SPRITE}
 <i aria-hidden="true" class="wf-ph" style="background-image:url(assets/dw/wf-hero.jpg)"></i>
 <div class="ps-w">
 <h2 class="wf-rv">Run your first workflow this week<span class="fs">.</span></h2>
-<div class="wf-close__c wf-rv" style="--d:1"><a class="wf-btn wf-btn--k" href="#">Start free {ARROW}</a><a class="wf-btn wf-btn--o" href="workflows-triage-and-defect-resolution.html">Open triage and defect resolution</a></div>
+<div class="wf-close__c wf-rv" style="--d:1"><a class="wf-btn wf-btn--k" href="#">Start free {ARROW}</a><a class="wf-btn wf-btn--o" href="workflows-flaky-test-triage.html">Open flaky test triage</a></div>
 </div>
 </section>
 '''
@@ -331,4 +342,4 @@ main.clear();main.append(BS(body,'html.parser'))
 html=str(doc)
 if 'pg-faq .q button' not in html: html=html.replace('</body>','\n'.join(FAQJS)+'\n</body>')
 if 'js/wf.js' not in html: html=html.replace('</body>','<script src="js/wf.js"></script>\n</body>')
-open(ROOT+'/workflows-triage-and-defect-resolution.html','w').write(html);print('workflows-triage-and-defect-resolution.html built')
+print('triage detail page retired (not in the 32 templates)')

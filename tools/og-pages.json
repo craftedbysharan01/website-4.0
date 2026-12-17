@@ -330,14 +330,200 @@
   "pos": "50% 50%"
  },
  {
+  "k": "workflows-accessibility-testing",
+  "label": "AI Accessibility Testing for WCAG, With Fixes",
+  "img": "assets/img/tx-workflows.jpg",
+  "pos": "50% 50%"
+ },
+ {
   "k": "workflows-and-agents",
   "label": "AI Workflows and Agents",
   "img": "assets/img/tx-workflows-and-agents.jpg",
   "pos": "50% 50%"
  },
  {
-  "k": "workflows-triage-and-defect-resolution",
-  "label": "AI Defect Triage and Resolution Workflow",
+  "k": "workflows-api-and-integration-development",
+  "label": "AI API Development",
+  "img": "assets/img/tx-workflows.jpg",
+  "pos": "50% 50%"
+ },
+ {
+  "k": "workflows-automated-production-support",
+  "label": "AI Production Support for L2 and L3 Tickets",
+  "img": "assets/img/tx-workflows.jpg",
+  "pos": "50% 50%"
+ },
+ {
+  "k": "workflows-aws-well-architected-review",
+  "label": "AWS Well-Architected Review With AI Agents",
+  "img": "assets/img/tx-workflows.jpg",
+  "pos": "50% 50%"
+ },
+ {
+  "k": "workflows-cloud-resource-finops",
+  "label": "AI Cloud Cost Optimization You Can See on the Bill",
+  "img": "assets/img/tx-workflows.jpg",
+  "pos": "50% 50%"
+ },
+ {
+  "k": "workflows-data-pipeline-development",
+  "label": "AI Data Pipeline Development for dbt and SQL",
+  "img": "assets/img/tx-workflows.jpg",
+  "pos": "50% 50%"
+ },
+ {
+  "k": "workflows-database-migration",
+  "label": "AI Database Migration",
+  "img": "assets/img/tx-workflows.jpg",
+  "pos": "50% 50%"
+ },
+ {
+  "k": "workflows-documentation-refresh",
+  "label": "AI Documentation Maintenance That Checks Facts",
+  "img": "assets/img/tx-workflows.jpg",
+  "pos": "50% 50%"
+ },
+ {
+  "k": "workflows-flaky-test-triage",
+  "label": "AI Flaky Test Triage That Finds the Real Cause",
+  "img": "assets/img/tx-workflows.jpg",
+  "pos": "50% 50%"
+ },
+ {
+  "k": "workflows-framework-upgrades",
+  "label": "AI Framework Upgrades, One Safe Step at a Time",
+  "img": "assets/img/tx-workflows.jpg",
+  "pos": "50% 50%"
+ },
+ {
+  "k": "workflows-full-stack-feature-development",
+  "label": "AI Feature Development",
+  "img": "assets/img/tx-workflows.jpg",
+  "pos": "50% 50%"
+ },
+ {
+  "k": "workflows-incident-management",
+  "label": "AI Incident Management That Restores Service First",
+  "img": "assets/img/tx-workflows.jpg",
+  "pos": "50% 50%"
+ },
+ {
+  "k": "workflows-legacy-code-migration",
+  "label": "AI Legacy Code Migration From COBOL to Java",
+  "img": "assets/img/tx-workflows.jpg",
+  "pos": "50% 50%"
+ },
+ {
+  "k": "workflows-mobile-app-development",
+  "label": "AI Mobile App Development for iOS and Android",
+  "img": "assets/img/tx-workflows.jpg",
+  "pos": "50% 50%"
+ },
+ {
+  "k": "workflows-open-source-compliance",
+  "label": "AI Open-Source License Compliance and Fixes",
+  "img": "assets/img/tx-workflows.jpg",
+  "pos": "50% 50%"
+ },
+ {
+  "k": "workflows-performance-testing",
+  "label": "AI Performance and Load Testing With Root Cause",
+  "img": "assets/img/tx-workflows.jpg",
+  "pos": "50% 50%"
+ },
+ {
+  "k": "workflows-pipeline-optimisation",
+  "label": "AI CI/CD Pipeline Optimization for GitHub Actions",
+  "img": "assets/img/tx-workflows.jpg",
+  "pos": "50% 50%"
+ },
+ {
+  "k": "workflows-production-support-runbook-generation",
+  "label": "AI Runbook Generation, Rehearsed Before You Need It",
+  "img": "assets/img/tx-workflows.jpg",
+  "pos": "50% 50%"
+ },
+ {
+  "k": "workflows-regression-test-automation",
+  "label": "AI Regression Test Automation That Catches Bugs",
+  "img": "assets/img/tx-workflows.jpg",
+  "pos": "50% 50%"
+ },
+ {
+  "k": "workflows-release-notes-generation",
+  "label": "AI Release Notes That Catch What Tickets Miss",
+  "img": "assets/img/tx-workflows.jpg",
+  "pos": "50% 50%"
+ },
+ {
+  "k": "workflows-requirement-grooming-and-decomposition",
+  "label": "AI Backlog Refinement",
+  "img": "assets/img/tx-workflows.jpg",
+  "pos": "50% 50%"
+ },
+ {
+  "k": "workflows-resilience-testing",
+  "label": "AI Resilience Testing and Chaos Engineering",
+  "img": "assets/img/tx-workflows.jpg",
+  "pos": "50% 50%"
+ },
+ {
+  "k": "workflows-sbom-maintenance",
+  "label": "AI SBOM Maintenance for Every Release in Use",
+  "img": "assets/img/tx-workflows.jpg",
+  "pos": "50% 50%"
+ },
+ {
+  "k": "workflows-security-testing-and-remediation",
+  "label": "AI Security Testing and Remediation With Proof",
+  "img": "assets/img/tx-workflows.jpg",
+  "pos": "50% 50%"
+ },
+ {
+  "k": "workflows-snowflake-cost-optimisation",
+  "label": "AI Snowflake Cost Optimization, Idle Time Included",
+  "img": "assets/img/tx-workflows.jpg",
+  "pos": "50% 50%"
+ },
+ {
+  "k": "workflows-soc-2-evidence-capture",
+  "label": "AI SOC 2 Evidence Collection for Engineering Teams",
+  "img": "assets/img/tx-workflows.jpg",
+  "pos": "50% 50%"
+ },
+ {
+  "k": "workflows-solution-blueprint",
+  "label": "AI Solution Architecture",
+  "img": "assets/img/tx-workflows.jpg",
+  "pos": "50% 50%"
+ },
+ {
+  "k": "workflows-test-case-migration",
+  "label": "AI Test Migration",
+  "img": "assets/img/tx-workflows.jpg",
+  "pos": "50% 50%"
+ },
+ {
+  "k": "workflows-test-case-rationalisation",
+  "label": "AI Test Suite Optimization That Keeps Protection",
+  "img": "assets/img/tx-workflows.jpg",
+  "pos": "50% 50%"
+ },
+ {
+  "k": "workflows-vapt-testing-and-remediation",
+  "label": "AI Penetration Test Remediation, Ready for Retest",
+  "img": "assets/img/tx-workflows.jpg",
+  "pos": "50% 50%"
+ },
+ {
+  "k": "workflows-vendor-code-assessment",
+  "label": "AI Vendor Code Assessment Before You Accept",
+  "img": "assets/img/tx-workflows.jpg",
+  "pos": "50% 50%"
+ },
+ {
+  "k": "workflows-vulnerability-remediation",
+  "label": "AI Vulnerability Remediation Across Repositories",
   "img": "assets/img/tx-workflows.jpg",
   "pos": "50% 50%"
  },
