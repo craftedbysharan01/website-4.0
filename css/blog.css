@@ -400,3 +400,6 @@
 #p-blog .bl-au__av{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#0a0a0b;color:#fff;flex:none}
 #p-blog .bl-au__av svg{width:16px;height:16px}
 @media(max-width:860px){#p-blog .bl-ah__g .bl-meta .bl-au{grid-column:1/-1}}
+#p-blog .bl-ah__g .bl-meta .bl-pub dd{display:block;padding:0;border:0;border-radius:0;background:none;font:400 15px/1.3 var(--body)}
+#p-blog .bl-pub time span{margin-left:8px;padding-left:8px;border-left:1px solid var(--hair);color:var(--mute,#6b6b70)}
+@media(max-width:860px){#p-blog .bl-pub time span{display:block;margin:4px 0 0;padding:0;border:0}}
